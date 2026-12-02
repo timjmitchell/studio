@@ -1,4 +1,5 @@
-# Software units whose audio reaches Console through virtual channels.
+# Software units on the Mac Studio: DAWs and system audio (whose audio reaches Console through
+# virtual channels), plus monitor correction and editor apps.
 
 [[unit]]
 id = "logic-pro"
@@ -58,3 +59,19 @@ Apollo Monitor Correction (realtime, on the Apollo), not as a DAW plugin. Profil
 'Mackie left mix – 2023-06-14', headphones 'Sony MDR-7506 Wired Average'. On/off state is live
 Console state (see data/snapshots/ua-console/)."""
 manual = "data/manuals/controllers-interfaces/UAD-Console/27-apollo-monitor-correction-by-sonarworks.md"
+
+[[unit]]
+id = "novation-components"
+name = "Novation Components"
+kind = "editor"
+status = "owned"
+product = { vendor = "Novation", model = "Components", variant = "Standalone", version = "1.70.2" }
+functions = ["control"]
+runs_on = "mac-studio"
+controls = ["launchkey-mini-mk4"]
+notes = """Version and bundle id (com.novationmusic.circuitcomponents) from /Applications/Components.app
+(2026-11-30). Also available as a web app at components.novationmusic.com (needs Web MIDI:
+Chrome/Opera). Used for Launchkey firmware updates, Custom modes (4 slots: encoders and pads,
+selected with Shift + pads 13-16) and backup/restore. Talks to the Launchkey over its USB MIDI
+ports, so the Launchkey must be connected. Launchkey firmware version: ?"""
+manual = "data/manuals/controllers-interfaces/Novation-Launchkey-Mk4-Mini-25-User-Guide.md"

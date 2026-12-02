@@ -16,7 +16,7 @@ so keep the layout human-friendly.
 | `data/manuals/` | **Manuals** for owned gear and software, converted to Markdown, plus hand-written `*-Field-Notes.md` | Registry: `data/manuals/sources.toml`. Mirrors: UAD Console, MIDI Guitar 3, music21 |
 | `docs/research/` | Research notes, music-format investigation, named techniques, papers | |
 | `kb/` | Retrieval index over `data/manuals`, `docs` and `music` | Rebuild: `uv run kb/index.py` |
-| `scripts/` | Converters, fetchers, `sync_bounces.py`, `inventory.py`, `midi_dump.py` | Each has usage in its docstring |
+| `scripts/` | Converters, fetchers, `sync_bounces.py`, `inventory.py`, `midi_dump.py`, `sd3.py` (Superior Drummer 3 kits, grooves, MIDI → project/AU preset) | Each has usage in its docstring |
 
 **Outside the repo:** Logic projects live on `/Volumes/Samsung_X5/Hot Fog/` (check it's
 mounted). Club Business and other soul/originals sessions (Logic, LUNA and Ableton) are in
