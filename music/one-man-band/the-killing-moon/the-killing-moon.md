@@ -14,7 +14,7 @@ time_signature:
 
 # The Killing Moon
 
-Cover of **The Killing Moon** by Echo & the Bunnymen, for one-man-band.
+This is a cover of **The Killing Moon** by Echo & the Bunnymen, for one-man-band.
 
 ## Files
 

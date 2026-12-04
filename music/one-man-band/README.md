@@ -1,7 +1,7 @@
 # One Man Band
 
-Cover songs for my one-man looping / live performance project (name TBD). One folder per
-song. Each folder has a song doc (`<song>.md`), plus lyrics and charts where I have them.
+These are cover songs for my one-man looping / live performance project (name TBD). Each song
+has its own folder. Each folder has a song doc (`<song>.md`), plus lyrics and charts where I have them.
 
 - **Live rig (planned):** [docs/studio/rigs/one-man-band-live-rig.md](../../docs/studio/rigs/one-man-band-live-rig.md)
 - **Ableton / AbleSet control notes:** [docs/studio/rigs/one-man-band-ableton-ableset.md](../../docs/studio/rigs/one-man-band-ableton-ableset.md)
@@ -35,9 +35,9 @@ song. Each folder has a song doc (`<song>.md`), plus lyrics and charts where I h
 | [Web in Front](web-in-front/web-in-front.md) | Archers of Loaf |
 | [You Said Something](you-said-something/you-said-something.md) | PJ Harvey |
 
-## Wishlist (no folder yet)
+## Wishlist
 
-From the original song list:
+These come from the original song list and don't have folders yet:
 
 - The Alarm, *Rain in the Summertime*
 - Red Rockers, *China*

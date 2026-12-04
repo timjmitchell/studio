@@ -20,23 +20,23 @@ so keep the layout human-friendly.
 | `agents/` | **Agents that act on the studio** (first pass): [control.md](agents/control.md) (what an agent can drive, how far each path is proven), `drums/` (Launchkey pads + `sd3.py`: SD3 kits, grooves, MIDI → project/AU preset), `console/` (`ua_snapshot.py`, `ua_schema.py`: live Console state). See [agents/README.md](agents/README.md) | Agent-specific notes live here; product field notes stay in `data/manuals` |
 | `scripts/` | Converters, fetchers, `sync_bounces.py`, `inventory.py`, `midi_dump.py` | Each has usage in its docstring |
 
-**Outside the repo:** Logic projects live on `/Volumes/Samsung_X5/Hot Fog/` (check it's
+Outside the repo, Logic projects live on `/Volumes/Samsung_X5/Hot Fog/` (check it's
 mounted). Club Business and other soul/originals sessions (Logic, LUNA and Ableton) are in
 `/Volumes/Samsung_X5/Soul Originals/`. Rehearsal recordings are on `/Volumes/RAID/`. Bounces are in Google Drive (`My
 Drive/Hot Fog/New- 3rd Album/Bounces`).
 
 ## How to answer and act
 
-- **Look things up, don't guess.** Use the `kb` skill for gear, manuals and songs, and
+- Look things up; don't guess. Use the `kb` skill for gear, manuals and songs, and
   `logichelp` for Logic Pro. Cite files as links. If the docs don't cover something, say so.
-- **Studio questions** (what's connected, why there's no sound, what can do X): read
+- For studio questions (what's connected, why there's no sound, what can do X), read
   `docs/studio/overview.md`, then query `data/inventory/`, then read **live state** (below).
   Live state beats saved state, and saved state beats notes.
-- **Vocabulary:** store precisely, talk naturally. Use the reference terms in
+- Store vocabulary precisely and talk about it naturally. Use the reference terms in
   `docs/ontology/model.md` §4 (e.g. *monitor mix*, *main mix*, *submix*) and keep vendor terms
   exact (UA *Cue*, Boss *Patch*). Tim says "monitor mix" for what UA calls a cue. Bare
   "monitor" means the main mix.
-- **Unknowns stay unknown.** Mark them `?` and ask. Never fill in wiring, locations or models
+- Unknowns stay unknown. Mark them `?` and ask. Never fill in wiring, locations or models
   by guessing.
 
 ## Live studio surfaces
@@ -53,7 +53,7 @@ Drive/Hot Fog/New- 3rd Album/Bounces`).
 - **Machine probes:** `system_profiler`, `ioreg` (vendor device names), CoreMIDI, plugin
   folders.
 
-**Read-only by default.** Before any write (UA engine `set`, AppleScript that changes
+Everything is read-only by default. Before any write (UA engine `set`, AppleScript that changes
 Logic, MIDI to gear, moving files on the external drives): confirm with Tim, show a dry run,
 read back the result, and keep the prior state so it can be undone.
 
@@ -64,11 +64,13 @@ read back the result, and keep the prior state so it can be undone.
   `uv run scripts/sync_bounces.py`.
 - **Claim confidence** in notes: ✅ documented · 🔶 inferred · 🧪 tested (with date) · ❓ to
   test.
-- **New manuals:** add the PDF and a `sources.toml` entry, then
+- To add a manual, add the PDF and a `sources.toml` entry, then
   `uv run scripts/convert_manuals.py` and `uv run kb/index.py`. Online-only manuals get a
   fetch script (see `scripts/fetch_*`).
-- **Adding gear:** follow the capture workflow in `docs/studio/inventory.md` §7, then run
+- To add gear, follow the capture workflow in `docs/studio/inventory.md` §7, then run
   `uv run scripts/inventory.py check`.
+- Follow [docs/writing.md](docs/writing.md) when you write or edit docs. Headings name the
+  topic only, and every paragraph and list item starts with a real sentence.
 
 ## Toolchain preferences
 

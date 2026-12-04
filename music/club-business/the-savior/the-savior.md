@@ -23,7 +23,7 @@ drive:
 
 # The Savior
 
-> **Source of truth for this song.** If the Logic or LUNA session disagrees, this doc wins.
+> This doc is the song's source of truth. If the Logic or LUNA session disagrees, this doc wins.
 
 | | |
 |---|---|
@@ -37,7 +37,7 @@ drive:
 **Logic** (48k)
 - [Dulli_groove_48.logicx](<file:///Volumes/Samsung_X5/Soul%20Originals/Finished/The%20Savior/Dulli_groove_Logic/Dulli_groove_48.logicx>) on Samsung_X5
 - Alternatives (folder and last saved): 000 2025-12-19 · 001 2024-10-20 · 002 2024-12-04 · 003 2025-01-11
-- Working title "Dulli groove". The LUNA session folder also has `Melodyne_files/`
+- The working title was "Dulli groove". The LUNA session folder also has `Melodyne_files/`
 
 **LUNA**
 - [Dulli_groove_48.luna](<file:///Volumes/Samsung_X5/Soul%20Originals/Finished/The%20Savior/Dulli_groove_48/Dulli_groove_48.luna>) on Samsung_X5

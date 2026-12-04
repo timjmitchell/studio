@@ -11,15 +11,15 @@ Hardware solutions (hex pickups) solve this at the signal level by isolating eac
 
 ---
 
-## Core Insight: Guitar Playing is Highly Constrained
+## Guitar playing constraints
 
 Human hands have physical limitations that dramatically reduce the solution space:
 
-- **Hand span**: Typically 4 frets max, occasionally 5-6
-- **Finger count**: 4 fretting fingers available
-- **Position continuity**: Hands don't teleport—sequential notes tend to cluster
-- **Ergonomic preferences**: Guitarists minimize effort (open strings when available, avoid awkward stretches)
-- **Idiomatic patterns**: Chord shapes, scale boxes, and interval patterns are finite and well-documented
+- Hand span is typically 4 frets max, occasionally 5-6
+- There are 4 fretting fingers available
+- Position is continuous: hands don't teleport, so sequential notes tend to cluster
+- Guitarists prefer ergonomic choices and minimize effort (open strings when available, avoid awkward stretches)
+- Idiomatic patterns (chord shapes, scale boxes, and interval patterns) are finite and well-documented
 
 ---
 
@@ -51,9 +51,9 @@ This is set intersection / pattern matching, not complex pathfinding.
 
 ## Constraint Architecture
 
-### Hard Constraints (Boolean — Reject Violations)
+### Hard constraints
 
-These are physical impossibilities:
+These are physical impossibilities, so any candidate that violates one is rejected:
 
 | Constraint | Rule |
 |------------|------|
@@ -63,9 +63,9 @@ These are physical impossibilities:
 | Open string reality | Fret 0 = specific fixed pitches only |
 | Physical reach | Simultaneous notes must be reachable by one hand |
 
-### Soft Constraints (Scored Tendencies)
+### Soft constraints
 
-These represent likelihood, not impossibility:
+These are scored tendencies. They represent likelihood, not impossibility:
 
 | Pattern | Likelihood Score |
 |---------|------------------|
@@ -80,7 +80,7 @@ These represent likelihood, not impossibility:
 
 ### Interval Patterns
 
-Common interval shapes that strongly predict fingering:
+These common interval shapes strongly predict fingering:
 
 | Interval | Typical Shape |
 |----------|---------------|
@@ -95,7 +95,7 @@ Common interval shapes that strongly predict fingering:
 
 The LLM acts as a **translator between fuzzy human intent and structured parameters**.
 
-### Example: User Prompt → Typed Constraints
+### Example User Prompts and Typed Constraints
 
 **Input**: "Jazz voicings, Wes Montgomery style"
 
@@ -130,17 +130,17 @@ These typed parameters can feed directly into constraint weights or library filt
 
 ## Algorithm Options
 
-### Pattern Matching (Primary)
+### Pattern Matching
 
-For chords and simultaneous notes:
+Pattern matching is the primary method. It handles chords and simultaneous notes:
 1. Enumerate all physically possible (string, fret) assignments
 2. Check against known chord shape masks
 3. If match found, prefer that voicing
 4. If no match, score by soft constraints and pick best
 
-### Path Search (Sequential Notes)
+### Path Search
 
-For melodic lines:
+Path search handles sequential notes in melodic lines:
 1. Build graph: nodes = (pitch, string, fret), edges = transitions
 2. Weight edges by hand movement cost + soft constraints
 3. Viterbi or beam search for optimal path

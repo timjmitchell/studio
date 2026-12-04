@@ -191,9 +191,9 @@ The DAW is already sending track names, fader positions, receiving commands.
 
 ## Options
 
-**Option A: Add second control surface (cleanest)**
+### Option A. A second control surface
 
-Logic/Luna support multiple MCU devices. Add your voice agent as another one:
+This is the cleanest option. Logic/Luna support multiple MCU devices, so add your voice agent as another one:
 
 ```
 Hardware Controller ←──→ Logic/Luna ←──→ Voice Agent (IAC)
@@ -201,9 +201,9 @@ Hardware Controller ←──→ Logic/Luna ←──→ Voice Agent (IAC)
 
 Both receive track names, both can send commands. They coexist.
 
-Setup: In Logic, add another Mackie Control pointing to IAC Driver.
+To set it up, add another Mackie Control in Logic pointing to IAC Driver.
 
-**Option B: Tap into existing MIDI stream**
+### Option B. Tap into the existing MIDI stream
 
 If your hardware uses a MIDI interface you can route:
 
@@ -215,7 +215,7 @@ Hardware ──→ MIDI Interface ──→ Logic
 
 You'd use MIDI routing software to split/copy the stream. More complex, and you can only listen—sending commands gets messy.
 
-**Option C: Software merge/inject**
+### Option C. Software merge/inject
 
 Your agent merges its commands into the hardware's MIDI stream:
 
@@ -225,11 +225,11 @@ Hardware ────┐
 Voice Agent ─┘
 ```
 
-Works but adds latency and complexity.
+It works but adds latency and complexity.
 
 ## Recommendation
 
-**Option A**—just add a second MCU instance in the DAW. 
+Go with Option A: just add a second MCU instance in the DAW.
 
 - Zero changes to your hardware setup
 - Voice agent gets full bidirectional communication

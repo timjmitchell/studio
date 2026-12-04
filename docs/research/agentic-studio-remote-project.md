@@ -41,7 +41,7 @@ I might want to have notation for multiple syllables for vowel mod - so like “
 Use Midi Guitar 3 as audio-> midi
 
 
-Current solution- have free Kontakt player with Shredder plugin
+The current solution is to have the free Kontakt player with the Shredder plugin
 
 or 
 
@@ -52,7 +52,7 @@ Fretlab - lua scripts …. Plugins in midi guitar 3
 Text to notation
 I type something like 3x0033 (g chord) and model knows how to convert to tab or notation or to the chord
 
-Chords to plug-ins: What can I feed into ez keys or scalar? Need the chords and the timing
+What chords can I feed into plug-ins like ez keys or scalar? Need the chords and the timing
 
 I can tell it a scale and position - a fretboard “shape” or it can tell me that - give it memory for scales and fretboard shapes
 

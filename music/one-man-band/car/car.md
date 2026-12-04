@@ -14,7 +14,7 @@ time_signature:
 
 # Car
 
-Cover of **Car** by Built to Spill, for one-man-band. Several charts: standard, capo 1, capo 3, half-step down.
+This is a cover of **Car** by Built to Spill, for one-man-band. There are several charts: standard, capo 1, capo 3, half-step down.
 
 ## Files
 

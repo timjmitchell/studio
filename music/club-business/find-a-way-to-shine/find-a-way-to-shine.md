@@ -17,7 +17,7 @@ lyrics:
 
 # Find a Way to Shine
 
-An original that's still being written.
+This is an original that's still being written.
 
 | | |
 |---|---|

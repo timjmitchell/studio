@@ -17,7 +17,7 @@ lyrics:
 
 # Nothing to See Here
 
-An original that's still being written.
+This is an original that's still being written.
 
 | | |
 |---|---|
@@ -29,7 +29,7 @@ An original that's still being written.
 ## Sessions
 
 - **Ableton Live:** [Nothing2See_live.als](<file:///Volumes/Samsung_X5/Soul%20Originals/Nothing%20To%20See%20Here/Nothing2See_live%20Project/Nothing2See_live.als>)
-- Ableton set named `Nothing2See_live`.
+- The Ableton set is named `Nothing2See_live`.
 
 ## Structure
 

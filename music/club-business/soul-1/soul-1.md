@@ -17,7 +17,7 @@ lyrics:
 
 # Soul 1
 
-An original that's still being written.
+This is an original that's still being written.
 
 | | |
 |---|---|
@@ -29,7 +29,7 @@ An original that's still being written.
 ## Sessions
 
 - **Logic:** [soul 1.logicx](<file:///Volumes/Samsung_X5/Soul%20Originals/soul%201.logicx>)
-- 3 tracks.
+- The project has 3 tracks.
 
 ## Structure
 

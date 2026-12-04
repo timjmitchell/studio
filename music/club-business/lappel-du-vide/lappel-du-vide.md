@@ -23,7 +23,7 @@ drive:
 
 # L'appel du vide
 
-> **Source of truth for this song.** If the Logic or LUNA session disagrees, this doc wins.
+> This doc is the song's source of truth. If the Logic or LUNA session disagrees, this doc wins.
 
 | | |
 |---|---|
@@ -37,7 +37,7 @@ drive:
 **Logic** (48k)
 - [Lappelle du vide 48.logicx](<file:///Volumes/Samsung_X5/Soul%20Originals/Finished/Lappelle%20du%20vide%2048/Lappelle-du-vide-Logic/Lappelle%20du%20vide%2048.logicx>) on Samsung_X5
 - Alternatives (folder and last saved): 000 2025-12-19 · 001 2024-10-25
-- Side project in the same folder: `lapelle-carl-sagan.logicx` (44.1k, 5 tracks, saved 2025-11-09). Purpose ❓
+- Side project in the same folder: `lapelle-carl-sagan.logicx` (44.1k, 5 tracks, saved 2025-11-09). What it's for is unknown ❓
 
 **LUNA**
 - [Lappelle du Vide.luna](<file:///Volumes/Samsung_X5/Soul%20Originals/Finished/Lappelle%20du%20vide%2048/Lappelle%20du%20Vide%20-%20Luna/Lappelle%20du%20Vide.luna>) on Samsung_X5

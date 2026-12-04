@@ -17,7 +17,7 @@ lyrics:
 
 # Neo Soul Try
 
-An original that's still being written.
+This is an original that's still being written.
 
 | | |
 |---|---|
@@ -29,7 +29,7 @@ An original that's still being written.
 ## Sessions
 
 - **Logic:** [Neo Soul Try.logicx](<file:///Volumes/Samsung_X5/Soul%20Originals/Neo%20Soul%20Try.logicx>)
-- 2 tracks.
+- The project has 2 tracks.
 
 ## Structure
 

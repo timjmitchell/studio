@@ -23,7 +23,7 @@ drive:
 
 # Alluminium Sister
 
-> **Source of truth for this song.** Where session notes or the Logic project disagree,
+> This doc is the song's source of truth. Where session notes or the Logic project disagree,
 > this doc wins.
 
 | | |

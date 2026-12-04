@@ -14,7 +14,7 @@ time_signature:
 
 # Seven Seas
 
-Cover of **Seven Seas** by Echo & the Bunnymen, for one-man-band.
+This is a cover of **Seven Seas** by Echo & the Bunnymen, for one-man-band.
 
 ## Files
 

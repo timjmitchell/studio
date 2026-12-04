@@ -17,7 +17,7 @@ lyrics:
 
 # Sad Sad Song
 
-An original that's still being written.
+This is an original that's still being written.
 
 | | |
 |---|---|
@@ -29,7 +29,7 @@ An original that's still being written.
 ## Sessions
 
 - **Logic:** [Sad Sad Song.logicx](<file:///Volumes/RAID/Soul/Sad%20Sad%20Song/Sad%20Sad%20Song.logicx>)
-- **This song is only on the RAID**, not on Samsung_X5. Audio: guitar ×3, vocal, a conga loop.
+- This song is only on the RAID, not on Samsung_X5. Audio: guitar ×3, vocal, a conga loop.
 
 ## Structure
 

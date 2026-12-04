@@ -23,7 +23,7 @@ drive:
 
 # Arbitrary Overlord
 
-> **Source of truth for this song.** Where [session notes](session-notes.md) or the Logic
+> This doc is the song's source of truth. Where [session notes](session-notes.md) or the Logic
 > project disagree (e.g. tempo), this doc wins.
 
 | | |
@@ -38,7 +38,7 @@ drive:
 
 **Lyrics**
 - **Canonical:** [Google Doc: "Arbitrary Overloard"](https://docs.google.com/document/d/1vOwBTDSK5aX5LGf7vQo2pRzXUWDuSnrXIVeyNK5UA04/edit) (in *New- 3rd Album*)
-- Older draft, not current: [Obsidian note: Areas/Arbitrary Overlord](obsidian://open?vault=Main%20Remote&file=Areas%2FArbitrary%20Overlord). Worth keeping for the background idea ("Dragon" = probability, the tail = the long tail of the improbable).
+- Older draft, not current: [Obsidian note: Areas/Arbitrary Overlord](obsidian://open?vault=Main%20Remote&file=Areas%2FArbitrary%20Overlord). It's worth keeping for the background idea ("Dragon" = probability, the tail = the long tail of the improbable).
 
 **Logic**
 - [arbitrary-overlord.logicx](file:///Volumes/Samsung_X5/Hot%20Fog/arbitrary-overlord.logicx) on Samsung_X5. The working alternative is `arb-overlord-feb`; pick it from File > Project Alternatives.

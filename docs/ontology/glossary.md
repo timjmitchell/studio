@@ -1,11 +1,11 @@
 # Glossary (solution-layer terms)
 
-> 🚧 **Under construction**, like everything in [docs/ontology/](README.md). This will become
+> 🚧 This page is under construction, like everything in [docs/ontology/](README.md). This will become
 > the **vocabulary**, with mappings in SSSOM terms (see the README).
 
-Vendor terms, exact and manual-grounded, mapped to the reference concepts in
+This page lists vendor terms, exact and manual-grounded, mapped to the reference concepts in
 [model §4](model.md#4-vocabulary-and-ontology-method) per
-[model §4.1a](model.md#41a-two-layers-reference-and-solution-architecture). Moved out of the
+[model §4.1a](model.md#41a-reference-and-solution-architecture-layers). Moved out of the
 [first-pass notes](../studio/inventory-first-pass.md#33-monitor-mixes-on-the-ua-system) §3.3
 on 2026-12-04; the UA cue rules and Tim's monitoring practice stay there.
 

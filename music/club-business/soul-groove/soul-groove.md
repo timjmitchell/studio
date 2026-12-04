@@ -17,7 +17,7 @@ lyrics:
 
 # Soul Groove
 
-An original that's still being written.
+This is an original that's still being written.
 
 | | |
 |---|---|

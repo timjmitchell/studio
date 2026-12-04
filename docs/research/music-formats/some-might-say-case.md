@@ -1,6 +1,6 @@
-# Case study: four files for one song ("Some Might Say", Oasis)
+# Four files for one song ("Some Might Say", Oasis)
 
-Tested 2026-10-12 against the files in
+This was tested 2026-10-12 against the files in
 [music/one-man-band/some-might-say/](../../../music/one-man-band/some-might-say/) and the Logic
 session `/Volumes/Samsung_X5/Oneman Band/some-might-say-oasis/`. Every claim below was run
 unless it's marked otherwise (🧪 tested · 🔶 inferred · ❓ to test). See also the general
@@ -16,13 +16,13 @@ unless it's marked otherwise (🧪 tested · 🔶 inferred · ❓ to test). See 
 | `some might say tab.pdf` | Ultimate Guitar page printed by jsPDF, 5 pages, image only. This is the "text tab", an ASCII tab by wuggle15, rendered as a picture | Guitar ASCII tab by section | Vision model reading the image | 🧪 OCR garbles it (`0|---7`, `А|`, `B1--`). A vision model reads it, but transcribing 5 pages is slow and error-prone |
 | Logic session | `some-might-say-oasis.logicx`, 48k, plus the audio file and 4 stems (`_Vocals`, `_Drums`, `_Bass`, `_Guitar`, each 333.5 s) | The real recording, split into stems | `afinfo`, project `MetaData.plist`, AppleScript (UI) | 🧪 File facts read fine. ⚠️ The saved project (22:34) predates the stem split (22:41). Its saved tempo (63.07) and key (C♯m) look like auto-detection, so don't trust them |
 
-No duplicates: the repo copies have the same MD5 hashes as the originals in `~/Downloads`.
+There are no duplicates: the repo copies have the same MD5 hashes as the originals in `~/Downloads`.
 
 Lengths: MIDI 334.7 s · GP ≈ 150 bars at 108 bpm · stems 333.5 s · album MP3 (RAID) 329.0 s · source
 `.aif` 337.4 s. They're close but not identical, so **nothing lines up with the audio
 automatically** (see "Lining up with the recording").
 
-## What we can do (tested)
+## Tested conversions
 
 | From → To | How | Result |
 |---|---|---|
@@ -44,19 +44,19 @@ Tooling notes:
   `.gp3`/`.gp5` files (there are several Oasis ones in `~/Downloads`) would also work with
   PyGuitarPro.
 
-## Mix and match: what combining the sources gives us
+## What combining the sources gives us
 
-1. **Song doc and chart (ready to do).** Take lyrics and chords from the chords PDF (vision
+1. A song doc and chart are ready to do. Take lyrics and chords from the chords PDF (vision
    model), check the chords against `chordify` on the MIDI or GP, and take section order and
    bar counts from the GP sections. The result is `some-might-say.md`, `lyrics.md` and a
    chords file in the house style.
-2. **Part extraction for the one-man band.** Write the GP bass or rhythm part to ASCII tab or
+2. Parts can be extracted for the one-man band. Write the GP bass or rhythm part to ASCII tab or
    MusicXML, and pull single parts out of the GP-derived MIDI to loop or practise against.
-3. **Lyrics on the vocal melody (needs work).** The GP vocal track has the notes but no words,
+3. Putting lyrics on the vocal melody needs work. The GP vocal track has the notes but no words,
    and the PDF has the words but no timing. Putting each syllable on its note is an
    LLM-assisted alignment job. The result could be written back with alphaTab's GP7 exporter
    or as MusicXML. ❓
-4. **Lining up with the recording (the hard part).** The MIDI and GP have a fixed tempo
+4. Lining up with the recording is the hard part. The MIDI and GP have a fixed tempo
    (109 / 108), but the record drifts. Options:
    - Logic **Smart Tempo** on the drum stem, then import the MIDI to follow the project
      tempo. 🔶 This is the Logic-native route, but it means writing to the Logic project.
@@ -64,14 +64,15 @@ Tooling notes:
      tempo map. ❓
    - Once lined up, the MIDI section markers become Logic markers over the stems, and MIDI
      instruments can play along with the real recording.
-5. **Transpose, capo, re-voice.** Deterministic in music21 once a part is in MusicXML or MIDI.
+5. Transposing, capo math and re-voicing are deterministic in music21 once a part is in
+   MusicXML or MIDI.
 
 ## Gaps and decisions
 
-- **PDFs are the weak link.** Prefer the source the PDF was printed from (UG text, `.gp`
+- PDFs are the weak link. Prefer the source the PDF was printed from (UG text, `.gp`
   downloads). Use a vision model for chord sheets and treat image tab as a last resort.
-- **The saved Logic project is out of date** compared with what's open, so save before
+- The saved Logic project is out of date compared with what's open, so save before
   reading it from disk. Reading track names while Logic is running needs UI scripting. ❓
-- **Worth turning into scripts** (prototype code is in the 2026-10-12 session):
+- These are worth turning into scripts (prototype code is in the 2026-10-12 session):
   `gp_dump.py` (GP7 → sections, chords, ASCII tab per track), `gp2mid` (alphaTab), and a
   `music21` summary (sections, chords per bar) extending `midi_dump.py`.

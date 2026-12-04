@@ -17,7 +17,7 @@ lyrics:
 
 # Swing 1
 
-An original that's still being written.
+This is an original that's still being written.
 
 | | |
 |---|---|
@@ -29,7 +29,7 @@ An original that's still being written.
 ## Sessions
 
 - **Logic:** [Swing1.logicx](<file:///Volumes/Samsung_X5/Soul%20Originals/Swing1.logicx>)
-- 2 alternatives.
+- The project has 2 alternatives.
 
 ## Structure
 

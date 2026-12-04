@@ -20,7 +20,7 @@ lyrics:
 
 # Time Clock of the Heart
 
-A **cover** I'm thinking of doing (original by Culture Club, 1982).
+This is a **cover** I'm thinking of doing (original by Culture Club, 1982).
 
 | | |
 |---|---|

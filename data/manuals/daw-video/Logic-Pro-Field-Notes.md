@@ -1,7 +1,7 @@
-# Logic Pro — Field Notes
+# Logic Pro field notes
 
-Practical notes on Logic Pro: what the manual says, how it plays out in this rig,
-and what can be scripted from Claude Code. These fill in the gaps the official
+These are practical notes on Logic Pro. They cover what the manual says, how it plays out in
+this rig, and what can be scripted from Claude Code. These fill in the gaps the official
 guide leaves out. They were written while working on Hot Fog sessions (see
 [arbitrary-overlord session notes](../../../music/hot-fog/arbitrary-overlord/session-notes.md)).
 
@@ -9,7 +9,7 @@ guide leaves out. They were written while working on Hot Fog sessions (see
 - [Logic Pro User Guide](logic-pro-mac-user-guide.md), cited as **UG § Heading (line N)**
 - [Effects](logic-pro-mac-effects-user-guide.md) and [Instruments](logic-pro-mac-instruments-user-guide.md) guides
 
-**How much to trust each claim.** Each claim is marked with one of:
+Each claim is marked with how much to trust it:
 - ✅ **Manual**: stated in the manual text.
 - 🔶 **Inferred**: worked out from the wording, but not stated directly.
 - 🧪 **Tested**: confirmed in Logic on this machine (with date).
@@ -17,9 +17,9 @@ guide leaves out. They were written while working on Hot Fog sessions (see
 
 ---
 
-## 1. Slowing down playback: Varispeed vs Flex & Follow
+## 1. Slowing down playback with Varispeed or Flex & Follow
 
-Two different tools. Pick by intent:
+These are two different tools. Pick one by intent:
 
 | Goal | Use | Touches tracks/regions? |
 |---|---|---|
@@ -30,9 +30,9 @@ Two different tools. Pick by intent:
 
 - ✅ Speeds up or slows down the **entire project**, audio and MIDI together, from −50% (half tempo) to +100% (double). It's meant for "checking how a project might sound at a faster or slower tempo, and for practicing or recording a performance at a lower speed" (UG § Use Varispeed in Logic Pro for Mac, line 16650).
 - ✅ Modes (click the **upper** part of the Varispeed display):
-  - **Speed Only**: pitch-shifts the master output to cancel the pitch change. *Speed changes, pitch doesn't.* ← the practice mode
-  - **Varispeed (Speed and Pitch)**: tape-style; pitch follows speed.
-  - **Varispeed and MIDI**: tape-style, and also transposes *External* MIDI tracks to match (quantized to semitones).
+  - **Speed Only** pitch-shifts the master output to cancel the pitch change. *Speed changes, pitch doesn't.* ← the practice mode
+  - **Varispeed (Speed and Pitch)** is tape-style; pitch follows speed.
+  - **Varispeed and MIDI** is tape-style and also transposes *External* MIDI tracks to match (quantized to semitones).
 - ✅ Units (click the **lower** part of the display): % · resulting bpm · detune (st) · tuning reference (Hz). Drag vertically on the value, or double-click to type.
 - ✅ The control bar's Tempo display keeps showing the **original** tempo while Varispeed is on.
 - 🔶 Speed Only works by pitch-shifting the whole mix, so expect some artifacts at large settings. −10 to −20% is usually fine for practice.
@@ -54,29 +54,29 @@ The non-obvious part is step 3. With the display on a preset (e.g. *Beats & Proj
 
 - ✅ In **bpm** units, the readout is "the resulting tempo, dependent on the current tempo, which changes along with any tempo changes in the project."
 - 🔶 So Varispeed **doesn't flatten or override a tempo map**. It scales the whole map by the same ratio (e.g. −20%: 122 → ~97.6, 130 → 104, 150 → 120). Bars, beats, markers, regions and the click all stay lined up.
-- 🔶 **Use % units with a tempo map.** A bpm value only matches one point in the song; a percentage means the same thing everywhere.
+- 🔶 Use % units with a tempo map. A bpm value only matches one point in the song; a percentage means the same thing everywhere.
 - 🔶 The tempo map itself isn't edited. Turning Varispeed off returns everything to normal.
 
-### Flex & Follow (changing the real tempo)
+### Flex & Follow
 
 - ✅ Per audio region, in the Region inspector's **Flex & Follow** pop-up (UG § Choose how Flex Time and Follow Tempo adjust individual regions, line 16010):
-  - **Off**: region does **not** follow project tempo changes.
-  - **On**: follows tempo changes and manual Flex edits.
-  - **On + Align Bars**: also conforms to the project tempo at every downbeat, using Smart Tempo beat markers.
-  - **On + Align Bars and Beats**: same, at every beat.
+  - With **Off**, the region does **not** follow project tempo changes.
+  - **On** follows tempo changes and manual Flex edits.
+  - **On + Align Bars** also conforms to the project tempo at every downbeat, using Smart Tempo beat markers.
+  - **On + Align Bars and Beats** does the same at every beat.
 - 🔶 MIDI follows tempo changes automatically. Audio only follows if Flex & Follow is on, so check every audio region before changing the tempo or the tempo map.
 - ✅ The defaults for new recordings and imported audio are set in **Smart Tempo project settings** (UG line 38827).
 - 🔶 Time-stretching artifacts depend on the Flex algorithm and the material (drums, vocals). Varispeed is safer when the goal is only to listen or practice.
 
 ---
 
-## 2. Project alternatives (not "workspace")
+## 2. Project alternatives
 
 - ✅ "Workspace" in the manual just means the editing area of a window (e.g. the Tracks area). It isn't a versioning concept (UG line 1107).
 - ✅ **Project alternatives** are named versions of a project with their own settings: different cuts, mixes, etc. They're **saved inside the same project and share the same assets**. Find them under File > Project Alternatives (UG § Use project alternatives and backups, line 4163).
 - ✅ **Main** always exists and can't be removed. New Alternative creates one; Edit Alternatives renames or removes them.
 - ✅ Switching alternatives prompts you to save unsaved changes first. Only one is open at a time.
-- ✅ **Backups are per alternative.** Each ⌘S saves one, up to 10 per alternative, listed newest first under File > Revert to.
+- ✅ Backups are per alternative. Each ⌘S saves one, up to 10 per alternative, listed newest first under File > Revert to.
 - 🔶 Arrangement and mix edits stay in their alternative, but the audio files are shared, so destructive audio edits and File > Project Management > Clean Up affect **all** alternatives.
 - 🧪 The window title shows the open alternative: `<project> - <alternative> - Tracks` (2026-10-06).
 - 🧪 On disk: `<project>.logicx/Alternatives/000, 001, …`. Each has its own `ProjectData`, `Project File Backups/`, `Autosave/`, and `MetaData.plist` (key, signature), but **no name field**. The names only come from Logic's File menu (2026-10-08).
@@ -91,7 +91,7 @@ The non-obvious part is step 3. With the display on a preset (e.g. *Beats & Proj
 - ✅ Saved key command sets go in `~/Music/Audio Music Apps/Key Commands/` by default.
 - ✅ Default transport keys: **Space** = play/stop, **Return** = play/stop / go to start (UG line 3461), **R** = record, **C** = cycle (UG line 3797).
 - ✅ "Most of these transport key commands have no default assignment, and need to be assigned manually." Examples are *Stop and Go to Left Locator* and *Play from Previous Bar* (UG § Use transport key commands, line 3565).
-- ✅ **Learn New Assignment** (Key Commands window, bottom right): select a command and send a MIDI message, and Logic binds that message to the command (UG § Learn a controller assignment, line 40328).
+- ✅ With **Learn New Assignment** (Key Commands window, bottom right), select a command and send a MIDI message, and Logic binds that message to the command (UG § Learn a controller assignment, line 40328).
 - ❓ Metronome = **K** is the long-standing Logic default but wasn't found in the manual text.
 
 🧪 This machine (2026-10-06), from `defaults read com.apple.logic10`:
@@ -120,22 +120,22 @@ How to script Logic (UI scripting, what's readable, gotchas) moved to
 | UAD-2 DSP vs Native | `/Library/Audio/Plug-Ins/Components/` | 224 `UAD …` (DSP) components, 0 `UADx …` (Native): every UAD plugin in Logic runs on Apollo/Satellite DSP |
 | Console Recall | the same scans | installed (`Console Recall.component`). Wasn't in the project at first 🔶 (no match in ProjectData strings); **Tim added it with SYNC on, 2026-10-11 ~23:40**. Console still showed session `Default-20261011` (SYNC acts only on save + reload ✅) |
 
-- 🧪 **Console Recall test (2026-10-11, snapshots `ua-console/2026-10-11_2331` → `_2332` → `_2334`).**
+- 🧪 Console Recall was tested on 2026-10-11 (snapshots `ua-console/2026-10-11_2331` → `_2332` → `_2334`).
   Baseline A7 −10.5 dB and CUE 3 mono on, mirror Line 3-4. Logic project saved 23:31:29. Then A7 → −31 dB and mono off, nothing saved.
   Closed without saving and reopened:
   - Console session became `../../../Library/Preferences/Universal Audio/extAppSyncSession`, so Recall loaded. That path held no file afterwards.
   - **A7 came back as −13.43 dB**, the `Default-20261011` value, not the −10.5 dB that was live at the save. 🔶 So Recall seems to capture Console's state when SYNC is switched on (Default at the time), not at each save. ❓ To retest: change something, save, reopen.
-  - **CUE 3's mirror was cleared (Line 3-4 → None), and mono was off.** CUE 2's mirror (Line 7-8) survived. `UA Mixer Engine.ini` was rewritten at 23:34:32 with CUE 3 = −1. So a Recall load **can change the global cue mirrors**, even though Console sessions don't save them. ❓ Why only CUE 3?
-  - ⚠️ Practical: after opening a project with Recall, check the monitor mixes (in-ears, wedge) before playing.
+  - CUE 3's mirror was cleared (Line 3-4 → None), and mono was off. CUE 2's mirror (Line 7-8) survived. `UA Mixer Engine.ini` was rewritten at 23:34:32 with CUE 3 = −1. So a Recall load **can change the global cue mirrors**, even though Console sessions don't save them. ❓ Why only CUE 3?
+  - ⚠️ In practice, after opening a project with Recall, check the monitor mixes (in-ears, wedge) before playing.
 - Logic shows only the **driver names** (I/O Matrix) for inputs and outputs, never Console labels (Tim).
 - The new-track defaults are stored in the same plist (`InputIndex`, `OutputIndex`, `InputMonitoring` per track type). For example, Vocals defaults to InputIndex 34 = driver input 35 = B MIC/LINE/HIZ 1 (the Twin X's input 1).
 - ❓ **Software Monitoring** (Settings > Audio > Devices) wasn't found in the plist. Read it from the settings UI, or find its key.
 - 🔶 The open alternative of arbitrary-overlord ("arb-overlord-feb") is `001`: its folder changed when the project opened (22:59), and it has 17 tracks.
 - ⚠️ Counting tracks via `entire contents` of the Tracks splitter group failed this time; the query needs revisiting.
 
-## 5. MIDI onto a Smart Tempo map (MIDI follows the audio)
+## 5. MIDI onto a Smart Tempo map
 
-Tim's workflow: stem the record → Smart Tempo map from the **drum stem** → bring in a MIDI
+Tim's workflow is to stem the record → Smart Tempo map from the **drum stem** → bring in a MIDI
 transcription. Then either (a) **the MIDI follows the tempo map** (what's used here) or
 (b) the audio is flexed to the MIDI's grid. First case: *Some Might Say*, 2026-10-12.
 
@@ -150,15 +150,15 @@ Tempo project settings, line 38843):
 3. Put the **playhead (cursor) on the first downbeat**, i.e. the bar line where the song's
    bar 1 should be, so the trimmed region lands there.
 
-- ✅ **MIDI regions always follow the project tempo.** There's no Flex & Follow setting for
+- ✅ MIDI regions always follow the project tempo. There's no Flex & Follow setting for
   MIDI (UG § The Flex & Follow audio region parameter, line 27794). So once the map exists,
   the MIDI rides it with nothing else to do.
-- ⚠️ **Set the LCD to Keep Project Tempo before importing.** In Adapt mode "the project tempo
+- ⚠️ Set the LCD to Keep Project Tempo before importing. In Adapt mode "the project tempo
   does change to adapt to imported audio or MIDI files" (UG line 27894), which would overwrite
   the drum map. Auto should behave like Keep here (the stems count as a tempo reference,
   line 27902), but don't rely on it.
 - ❓ The import sections (UG line 10119) don't say whether a MIDI file's tempo or markers
-  come in on *import* (File > Open brings in both). Belt and braces: import a copy with the
+  come in on *import* (File > Open brings in both). To be safe, import a copy with the
   tempo events stripped (e.g. `music/one-man-band/some-might-say/midi/some-might-say_no-tempo.mid`).
 - ✅ Import places the file at the playhead or drop point **rounded to the bar** (UG line 10121).
   Line up on the transcription's **first full-band downbeat**, not on bar 1, because intros

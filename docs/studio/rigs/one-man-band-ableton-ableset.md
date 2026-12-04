@@ -1,8 +1,8 @@
-# One-Man-Band Rig — Ableton, AbleSet & MIDI/OSC Control
+# Ableton, AbleSet and MIDI/OSC Control for the One-Man-Band Rig
 
-> **Status: research notes for the planned [live rig](one-man-band-live-rig.md).** What's
-> installed, what each layer of Ableton/AbleSet scripting needs, and how AbleSet can drive
-> the pedals. Checked against vendor docs on 2026-10-11.
+> These are research notes for the planned [live rig](one-man-band-live-rig.md). They cover
+> what's installed, what each layer of Ableton/AbleSet scripting needs, and how AbleSet can
+> drive the pedals. Checked against vendor docs on 2026-10-11.
 
 ## What's installed
 
@@ -19,20 +19,20 @@ covers Link Audio, so it's ahead of the installed version.
 
 ---
 
-## Scripting layers: what each needs
+## What each scripting layer needs
 
 | Layer | Needs | Status |
 |---|---|---|
 | **Python control scripts** ("MIDI Remote Scripts") | Any Live edition | ✅ Live bundles its own Python; create `~/Music/Ableton/User Library/Remote Scripts/` |
-| **AbletonOSC**: a free control script that exposes Live over OSC | Any Live edition | ❌ Easiest way for outside scripts, agents or AbleSet to drive Live |
-| **Max for Live**: custom devices inside Live, using Live's internal API | Live Suite, or the Max add-on for Standard | ❌ Not needed for this rig (see below) |
+| **AbletonOSC**, a free control script that exposes Live over OSC | Any Live edition | ❌ Easiest way for outside scripts, agents or AbleSet to drive Live |
+| **Max for Live**, custom devices inside Live, using Live's internal API | Live Suite, or the Max add-on for Standard | ❌ Not needed for this rig (see below) |
 | **AbleSet** | All editions of Live 10–12; Live 11+ for section clips and lyrics tracks | ❌ Works with Standard; its Max for Live controller is optional and "isn't needed anymore" |
 | **AbleSet scripting / OSC Tracks** | AbleSet **Pro** | ❌ |
 
 ### What Max for Live would add
 - Devices saved with the set that process audio or MIDI, with a UI.
 - Access to Live's internals from inside a device: tracks, clips, locators, tempo,
-  parameters. Not sample-accurate.
+  parameters. It isn't sample-accurate.
 - Suite's Max for Live devices: LFO, Envelope Follower, Shaper, Expression Control,
   Connection Kit (OSC), CV Tools, plus maxforlive.com.
 - **Custom MIDI logic** that plain clips can't do:
@@ -57,13 +57,13 @@ AbleSet can **send** OSC and turn OSC into MIDI, so it can control both network 
 the MIDI-only pedals (VG-800, VE-500, GM-800).
 
 ### OSC out (network devices: TouchOSC, mixers, lighting, video)
-- **OSC Tracks:** a MIDI track whose name contains `+OSC`. Each clip's name is a command,
+- **OSC Tracks** are MIDI tracks whose names contain `+OSC`. Each clip's name is a command,
   sent when the playhead reaches it, e.g. `192.168.1.5:3000/scene 2`. Chain commands with
   `;` and add pauses with `//sleep 2500`. Track-name attributes set a default target or
   prefix: `External +OSC [192.168.1.25:3000]`.
-- **OSC Connections:** name a target once in settings, then send `:X32/ch/1/mix/on 1`. A
+- With **OSC Connections**, you name a target once in settings, then send `:X32/ch/1/mix/on 1`. A
   Listen Port receives values for Canvases and scripts.
-- **MIDI mapping:** a footswitch can fire a custom OSC command.
+- With **MIDI mapping**, a footswitch can fire a custom OSC command.
 - **Scripts** (Pro).
 
 ### MIDI out (the pedals)

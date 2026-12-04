@@ -1,6 +1,6 @@
 # Club Business
 
-Originals project (soul / neo-soul), plus covers I'm considering. One folder per song. The song doc (`<song>.md`) is the source of truth for
+This is my originals project (soul / neo-soul), plus covers I'm considering. Each song has its own folder. The song doc (`<song>.md`) is the source of truth for
 the song. The **Club Business EP** has three songs so far. The rest are songs I'm still writing, plus one cover I'm considering.
 
 - **Sessions:** `/Volumes/Samsung_X5/Soul Originals/` (the drive must be mounted). This is the
@@ -31,23 +31,25 @@ The track order is ❓.
 
 ## How the sessions fit together 🔶
 
-Inferred from file dates, sample rates and LUNA's audio metadata. Tim to confirm.
+This is inferred from file dates, sample rates and LUNA's audio metadata. Tim still needs to
+confirm it.
 
-1. **Tracking, 2024 (Logic, 48k).** Each song has a `<name> 48.logicx` with dated
+1. Tracking was done in 2024, in Logic at 48k. Each song has a `<name> 48.logicx` with dated
    alternatives from Sep 2024 to Jan 2025.
-2. **LUNA sessions.** Each song also has a LUNA session (~210–230 audio files). It holds parts
+2. Each song also has a LUNA session (~210–230 audio files). It holds parts
    recorded through the Apollo (files named after Apollo inputs, `A MIC/LINE 3`, `A LINE 5`, …),
    comps imported from Logic (`… - Comp A.wav`), and frozen BGV stacks. It contains both 44.1k
    and 48k audio.
-3. **Mixing, Oct–Nov 2025 (Logic).** Mixes are bounced to each Logic project's `Bounces/`
+3. Mixing was done in Logic, Oct–Nov 2025. Mixes are bounced to each Logic project's `Bounces/`
    folder as `<song>_mix_YYMMDD[-tag].wav`. Tags `tape`, `notape` and `tapeonly` look like A/B
    tests with tape emulation on and off.
-4. **EP comparison (LUNA).** Those bounces were imported into `Club-business-ep-mix.luna`.
+4. For the EP comparison, those bounces were imported into the LUNA session
+   `Club-business-ep-mix.luna`.
 5. All the Logic and LUNA sessions were saved again on **2025-12-19**.
 
-## Songs in progress (originals, being written)
+## Originals in progress
 
-All at status `idea`. Tempo and key in the song docs come from the Logic project settings 🔶.
+All of these are at status `idea`. Tempo and key in the song docs come from the Logic project settings 🔶.
 Titles are tidied-up session names, so correct them as they settle.
 
 | Song | Sessions | Session dates |
@@ -83,7 +85,7 @@ Titles are tidied-up session names, so correct them as they settle.
 | [You Make Me Smile](you-make-me-smile/you-make-me-smile.md) | LUNA | 2021-08-10 → 2025-02-21 |
 | [You're Loose](youre-loose/youre-loose.md) | LUNA | 2024-11-02 → 2025-12-19 |
 
-## Covers (considering)
+## Covers under consideration
 
 | Song | Original artist | Sessions |
 |---|---|---|
@@ -91,5 +93,5 @@ Titles are tidied-up session names, so correct them as they settle.
 
 ## Not songs
 
-- `Soul Originals/Test Keyboards/Test Keyboards.logicx`: a 3-track keyboard test (2024-11-28)
-  🔶. Not given a song folder.
+- `Soul Originals/Test Keyboards/Test Keyboards.logicx` is a 3-track keyboard test (2024-11-28)
+  🔶. It doesn't have a song folder.

@@ -1,6 +1,6 @@
 # music/
 
-My projects and their songs. This is where I work.
+This folder holds my projects and their songs. This is where I work.
 
 ```text
 music/

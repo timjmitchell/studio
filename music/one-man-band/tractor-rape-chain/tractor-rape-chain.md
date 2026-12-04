@@ -14,7 +14,7 @@ time_signature:
 
 # Tractor Rape Chain
 
-Cover of **Tractor Rape Chain** by Guided by Voices, for one-man-band.
+This is a cover of **Tractor Rape Chain** by Guided by Voices, for one-man-band.
 
 ## Files
 

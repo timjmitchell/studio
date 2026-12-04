@@ -1,22 +1,22 @@
-# Inventory: first pass (2026-10-11)
+# Inventory first pass (2026-10-11)
 
-> **Working notes and evidence** from the first inventory pass: findings, the live UA
-> snapshot, the vendor glossary, Tim's monitoring practice, the parking lot and open
+> These are the working notes and evidence from the first inventory pass: findings, the live
+> UA snapshot, the vendor glossary, Tim's monitoring practice, the parking lot and open
 > questions. The **rules** for deriving the inventory are in
 > [studio-inventory.md](inventory.md). The **structured data** is in
 > [inventory/](../../data/inventory/README.md), and the **one-page summary** in
 > [studio-overview.md](overview.md). Content here moves into `inventory/` as it's
 > structured.
 >
-> **Migrated 2026-12-04:** the units in §2 and §4–9 (computer, MIDI, controllers, instruments,
-> pedals, monitoring, software) are now in [inventory/](../../data/inventory/README.md), which
+> On 2026-12-04 the units in §2 and §4–9 (computer, MIDI, controllers, instruments, pedals,
+> monitoring, software) were migrated to [inventory/](../../data/inventory/README.md), which
 > wins where the two disagree. §10 Connections and §11 Places are superseded by
 > `connections.studio.toml` and `places.toml`. Still only here: the UA live snapshot (§3.1),
 > the vendor glossary (now in [docs/ontology/](../ontology/README.md)), plugin families (§9.3), the parking lot and the open questions.
 
 ## How to read this
 
-**Sources.** Every fact is tagged with where it came from:
+Every fact is tagged with where it came from:
 
 | Tag | Source | Repeatable? |
 |---|---|---|
@@ -27,7 +27,7 @@
 | 👤 | **Tim**: only you know (wiring, location, status, unconnected gear) | No |
 | ❓ | Open: needs an answer (numbered **[I#]**, collected at the end) | |
 
-**Depth levels.** How far each entity is filled in:
+The depth levels show how far each entity is filled in:
 
 | Level | Means | Typical source |
 |---|---|---|
@@ -43,38 +43,38 @@
 
 These came out of comparing the probe, the manuals and the repo notes.
 
-1. **UA rig: Apollo x8 + Apollo Twin X + UAD-2 Satellite, in series over Thunderbolt.**
-   *Resolved 2026-10-11.* 👤 One Console system: all inputs, outputs and DSP from all three
+1. The UA rig is an Apollo x8, an Apollo Twin X and a UAD-2 Satellite, in series over
+   Thunderbolt. *Resolved 2026-10-11.* 👤 One Console system: all inputs, outputs and DSP from all three
    units are available together. The Twin X acts as the **monitor controller** (main monitor
    level, switching between speakers and headphones).
    - The UA driver names all three units 🏷 (`ioreg`): **Apollo x8 – HEXA**, **Apollo Twin X –
      QUAD**, **UAD-2 Satellite TB3 – QUAD**.
    - `system_profiler` lists the x8 only as "Thunderbolt 3 Option Card" (its Thunderbolt
-     module). **Lesson:** the generic probe can misname devices; the vendor driver is more
-     reliable.
+     module). The lesson is that the generic probe can misname devices; the vendor driver is
+     more reliable.
    - The [MIDI Guitar 3 field notes](../../data/manuals/plugins/MIDI-Guitar-3/MIDI-Guitar-3-Field-Notes.md)
      ("Apollo x8, input 4") were right.
-2. **The MIDI Guitar 3 notes are out of date.** They say 3.0.55 is installed (observed
+2. The MIDI Guitar 3 notes are out of date. They say 3.0.55 is installed (observed
    2026-10-03). 🏷 3.0.74 is installed now, which matches the docs. The "version drift" section
    of the notes no longer applies.
-3. **The LUNA manual is behind.** 📘 The manual is 2.0.1; 🏷 LUNA 3.0.0 is installed.
-4. **The live rig plan names gear that appears nowhere else.** The VG-800, GK-5, NUX Optima
+3. The LUNA manual is behind. 📘 The manual is 2.0.1; 🏷 LUNA 3.0.0 is installed.
+4. The live rig plan names gear that appears nowhere else. The VG-800, GK-5, NUX Optima
    Air, MOTU M4 and AbleSet have no manual and don't show up in the probe. They're probably
    `planned`. The GM-800 has manuals but isn't connected. **[I2]**
-5. **UAD plugins come in two implementations.** 🏷 There are 224 `UAD …` AU plugins (DSP: run
+5. UAD plugins come in two implementations. 🏷 There are 224 `UAD …` AU plugins (DSP: run
    on the Apollo/Satellite chips) and about 68 `uaudio_…` plugins (UAD Native: run on the
    Mac's CPU). Several are the *same emulation* in both forms (1176 Rev A, LA-2A, Pultec, Neve
    1073…). This is the Studio Ontology's **implementation** layer, which the model skipped. →
    model change: an emulation can have several implementations, each with its own host.
-6. **Sample rates differ.** 🏷 The Apollo runs at 48 kHz and the VE-500's USB audio at
+6. Sample rates differ. 🏷 The Apollo runs at 48 kHz and the VE-500's USB audio at
    44.1 kHz. That matters only if they're combined in an aggregate device or used together in
    one session.
-7. **The system drive is 86% full.** 🏷 65 GB free on the 460 GB internal SSD. Sessions live
+7. The system drive is 86% full. 🏷 65 GB free on the 460 GB internal SSD. Sessions live
    on Samsung_X5, so this is mostly a housekeeping note.
-8. **Many software products have no manual.** Arturia (41 instruments), Kontakt, iZotope,
+8. Many software products have no manual. Arturia (41 instruments), Kontakt, iZotope,
    Auto-Tune, FabFilter, AmpliTube, TONEX software. That's fine: for software, the probe
    plus a vendor lookup is usually enough. Manuals matter most for hardware. Everything
-   without a manual is listed in the [Parking lot](#parking-lot-no-manual-yet).
+   without a manual is listed in the [Parking lot](#parking-lot).
 
 ---
 
@@ -105,7 +105,7 @@ Anker dock ─ USB  ─► Launchkey Mini MK4 25, generic USB audio, generic USB
 (unknown hub)     ─► BOSS VE-500
 ```
 
-**Depth reached:** L1–L2, almost entirely automatic. The probe gives the full Thunderbolt and
+This section reached L1–L2, almost entirely automatically. The probe gives the full Thunderbolt and
 USB topology and firmware.
 
 ---
@@ -127,11 +127,11 @@ USB topology and firmware.
 UA software 🏷: UAD Console 1.3.1 · UA Connect 1.11.0 · UA Midi Control 5.11.1 · UAD Meter &
 Control Panel.
 
-### 3.1 UA Console I/O: live snapshot (2026-10-11)
+### 3.1 Live snapshot of UA Console I/O (2026-10-11)
 
-Read-only from the **UA Mixer Engine** (local port 4710, `get /devices/...`) 🏷. Console
-**channel names are your own labels for what's plugged in**, so they work as a declared wiring
-map that the agent can read.
+This was read, read-only, from the **UA Mixer Engine** (local port 4710, `get /devices/...`) 🏷.
+Console **channel names are your own labels for what's plugged in**, so they work as a declared
+wiring map that the agent can read.
 
 **Monitoring path**
 
@@ -147,7 +147,7 @@ map that the agent can read.
 | Twin X outputs | HP, LINE 3/4 (feed monitor mixes), MONITOR (muted) | 🏷 |
 | Cue buses | 3 active per unit (CUE 1–3) | 🏷 |
 
-**Inputs: current names**
+**Current input names**
 
 | Unit | Input | Type | Live name | Meaning 🔶 |
 |---|---|---|---|---|
@@ -163,8 +163,8 @@ map that the agent can read.
 | both | ADAT 1–8, S/PDIF | | unnamed | mostly muted / unused; Twin X optical set to S/PDIF |
 | both | VIRTUAL 1–8 | | | software returns (V1, V3 active on the x8) |
 
-**Three names per channel** (Tim + engine, 2026-10-11 🧪). A Console label hides which port a
-channel really is, and **the DAW never sees Console labels**: Logic's I/O settings show only the
+Each channel has three names (Tim + engine, 2026-10-11 🧪). A Console label hides which port
+a channel really is, and **the DAW never sees Console labels**: Logic's I/O settings show only the
 driver (I/O Matrix) names. So the stable identity is the inventory port, and the names hang off it:
 
 | Identity (inventory port) | Hardware name (engine default) | Driver name (what Logic sees) | Console label |
@@ -177,8 +177,8 @@ driver (I/O Matrix) names. So the stable identity is the inventory port, and the
 driver name can be changed in the I/O Matrix and saved in a `.uadio` preset; that is the only way
 to give Logic a meaningful channel name.
 
-**Naming history** (from 33 saved `.uadmix` sessions, 2023–2025 🏷). The physical inputs have
-moved around. Recurring patterns:
+The naming history in 33 saved `.uadmix` sessions (2023–2025 🏷) shows that the physical
+inputs have moved around. Recurring patterns:
 - **x8 1–2:** SM7 / Vox, Pedalboard "O2", Bass, Tonex, Mod5.
 - **x8 3–4:** Condenser / KX67 / Rode, plus "PB Dir" (pedalboard direct).
 - **x8 5–6:** OX 1 / OX 2, every time.
@@ -187,12 +187,12 @@ moved around. Recurring patterns:
 The most-used Unison preamps were **Neve Preamp** (18) and **Manley VOXBOX** (10). The most-used
 inserts were **Pure Plate** (15), **1176 Rev A** (11) and **RealVerb-Pro** (6).
 
-> **Recommendation:** keep Console input names in a fixed `A#`/`B#` + source form (e.g.
+> We recommend keeping Console input names in a fixed `A#`/`B#` + source form (e.g.
 > `A5 OX 1`, `B2 Guit Dir`). That makes them a reliable wiring declaration the agent can read
 > live.
 
-**Channel counts: three levels** (read from the engine 2026-10-11 22:05 🧪, 13 confirmed by Tim
-in the Console UI). "How many channels" means a different thing at each layer:
+Channel counts come at three levels (read from the engine 2026-10-11 22:05 🧪, 13 confirmed by
+Tim in the Console UI). "How many channels" means a different thing at each layer:
 
 | Layer | Count now | What it is | Engine source |
 |---|---|---|---|
@@ -202,17 +202,17 @@ in the Console UI). "How many channels" means a different thing at each layer:
 
 - The 44 driver inputs are split as follows. x8 has 34: 8 analog, 8 ADAT, 2 S/PDIF, 8 virtual (5–8 inactive), MON L/R, AUX 1–2 L/R and talkback 1–2 (inactive). Twin X has 10: 2 analog, 4 virtual (3–4 inactive), 2 S/PDIF and talkback 1–2. MON, AUX and talkback appear only as driver inputs (for recording the mix), not as strips.
 - The 42 driver outputs are split as follows. x8 has 36: MON L/R, LINE 1–8, 8 ADAT, 2 S/PDIF, 8 virtual (5–8 inactive) and CUE 1–4 L/R (CUE 4 inactive). Twin X has 6: MON L/R and 4 virtual (3–4 inactive).
-- **A stereo pair is one strip.** The right side reports `Active = false` (e.g. VIRTUAL 2, VIRTUAL 4, S/PDIF R).
-- **Hidden is not off.** x8 ADAT 1–8 and both units' S/PDIF L are `Active` but `ChannelHidden`, so they are hidden with Show/Hide Inputs. Hiding removes the strip and its meter-bridge meter ✅ ([Meter Bridge](../../data/manuals/controllers-interfaces/UAD-Console/03-meter-bridge.md)). 🔶 It probably doesn't stop audio, so a hidden input could still feed a mix. ❓ to test.
-- **Talkback isn't a strip.** The Twin X TALKBACK slot is `Active` and not hidden, but Console doesn't show it as a channel.
+- A stereo pair is one strip. The right side reports `Active = false` (e.g. VIRTUAL 2, VIRTUAL 4, S/PDIF R).
+- Hidden is not off. x8 ADAT 1–8 and both units' S/PDIF L are `Active` but `ChannelHidden`, so they are hidden with Show/Hide Inputs. Hiding removes the strip and its meter-bridge meter ✅ ([Meter Bridge](../../data/manuals/controllers-interfaces/UAD-Console/03-meter-bridge.md)). 🔶 It probably doesn't stop audio, so a hidden input could still feed a mix. ❓ to test.
+- Talkback isn't a strip. The Twin X TALKBACK slot is `Active` and not hidden, but Console doesn't show it as a channel.
 - **What gets saved where** (from the files 🏷):
   - A **Console session** (`Sessions/*.uadmix`) saves each input's `kPropChannelHidden` and `kPropEnabledByUser` (the "selected" part), plus its name, fader, sends and plugins. It does **not** save Cue Outputs (cue mirrors and their assignments), hardware gains, sample rate or the I/O Matrix: those are global and stay the same across session loads ✅ ([Console Sessions](../../data/manuals/controllers-interfaces/UAD-Console/25-console-sessions.md)). Confirmed in `Default-20261011.uadmix` 🧪: the cue outputs carry only fixed bus numbers (`kPropSynchOut`), with no mirror.
-  - **Global settings live in `~/Library/Preferences/Universal Audio/UA Mixer Engine.ini`** (XML) 🧪 2026-10-11. It can be read without touching the engine:
+  - Global settings live in `~/Library/Preferences/Universal Audio/UA Mixer Engine.ini` (XML) 🧪 2026-10-11. It can be read without touching the engine:
     - `CueOutputDestinations`: the cue mirrors, per cue (`cueNum` 0 = CUE 1). The values use the session's `kPropSynchOut` numbers for x8 outputs: −1 = none, 8–15 = Line 1–8 (the first of the pair), 16–23 = ADAT 1–8, 6 = S/PDIF. Now: CUE 2 = 14 (Line 7-8), CUE 3 = 10 (Line 3-4), matching the engine.
     - `CueMixInSources`: 0 = main mix, 2 = the cue's own mix (CUE 2 and 3 own).
     - Also held here: `CueBusCount`, `MonMixToMono`, sample rate, clock, buffer size, alt monitors, dim, the correction on/off states, and the monitor level.
     - ❓ The per-cue **mono** setting isn't in the ini, and isn't on the cue outputs in the session file. Where it persists is to test (does it survive a session load or a restart?).
-  - **I/O Matrix presets** (`IOPresets/*.uadio`) 🧪 2026-10-11. The live map is **Default** (`IOMapUsingDefault`, no preset loaded; the engine also reports `IOMapPresetDirty = true` ❓). Compared by slot name with the live driver routes:
+  - I/O Matrix presets are saved as `IOPresets/*.uadio` 🧪 2026-10-11. The live map is **Default** (`IOMapUsingDefault`, no preset loaded; the engine also reports `IOMapPresetDirty = true` ❓). Here they are compared by slot name with the live driver routes:
 
     | Preset | Saved | What it changes from the live Default | Use 🔶 |
     |---|---|---|---|
@@ -222,7 +222,7 @@ in the Console UI). "How many channels" means a different thing at each layer:
     | `Reset?` | 2024-11-22 | an older order: outputs without CUE 4, MON after the virtuals | probably a reset/backup |
     | 14 factory presets | (installer, 2026-09-09) | other Apollo models (A16, x16, 8p…), PT and Legacy layouts | not this rig |
 
-  - **Why the I/O Matrix matters to the DAW:** a Logic project's inputs and outputs refer to driver channel numbers, not to Apollo inputs. Loading `Stream` or `Screencapture` would make Logic's Input 1 record the main mix or Aux 2 instead of x8 mic 1. So an I/O preset change is a configuration-scope change that ripples into every DAW project. It needs the DAW closed (manual) and a check of the project's I/O afterwards.
+  - The I/O Matrix matters to the DAW because a Logic project's inputs and outputs refer to driver channel numbers, not to Apollo inputs. Loading `Stream` or `Screencapture` would make Logic's Input 1 record the main mix or Aux 2 instead of x8 mic 1. So an I/O preset change is a configuration-scope change that ripples into every DAW project. It needs the DAW closed (manual) and a check of the project's I/O afterwards.
   - Two root flags, `kPropHiddenChannelsInSession` and `kPropChannelNamesInSession` (both on in `Tracking.uadmix`), 🔶 decide whether hidden state and names load with the session or stay global.
   - An **I/O preset** (`IOPresets/*.uadio`) saves only the driver map: which hardware channel sits in each of the 44/42 driver slots, and their names (e.g. "UAD OX1").
   - Neither file holds the cue bus count or sample rate. Those are hardware settings.
@@ -230,7 +230,7 @@ in the Console UI). "How many channels" means a different thing at each layer:
 
 ### 3.2 How the UA system is used (from Tim, 2026-10-11)
 
-**What Console is.** UAD Console is a control surface for the UA devices. It closely emulates
+UAD Console is a control surface for the UA devices. It closely emulates
 the console of a traditional recording studio: preamps and inputs going *to tape*, and
 monitoring of the signal coming *off tape*. Monitoring through Console bypasses the DAW, so
 latency is very low. DAW outputs can be routed back into Console, which then acts as the
@@ -238,9 +238,9 @@ latency is very low. DAW outputs can be routed back into Console, which then act
 
 Two Console features matter most for routing:
 
-- **Virtual channels.** Both the x8 and the Twin X have virtual inputs: stereo returns from
-  the computer, each with its own Console fader.
-- **Cue outputs.** These set up separate monitor mixes (UA: cues). For each one you choose how
+- Both the x8 and the Twin X have **virtual channels**: virtual inputs that carry stereo
+  returns from the computer, each with its own Console fader.
+- **Cue outputs** set up separate monitor mixes (UA: cues). For each one you choose how
   many there are, which device and outputs carry it, and whether it's the same audio as the
   main L/R monitor mix or its own mix.
 
@@ -269,20 +269,20 @@ Two Console features matter most for routing:
 
 ### 3.3 Monitor mixes on the UA system
 
-Terms: **monitor mix**, **main mix**, **submix**, **virtual channel** and the rest are
-reference concepts defined in [model §4.7](../ontology/model.md#47-starting-concepts-mixing-and-monitoring).
+The terms **monitor mix**, **main mix**, **submix**, **virtual channel** and the rest are
+reference concepts defined in [model §4.7](../ontology/model.md#47-starting-concepts-for-mixing-and-monitoring).
 UA calls monitor mixes **cues**. Below are the UA-specific terms, rules, Tim's practice, and
 the live configuration.
 
 **How UA's cue system works** ✅
 ([Console manual: Cues](../../data/manuals/controllers-interfaces/UAD-Console/18-cues.md)):
 
-1. **Cue mix buses:** 2–4 stereo buses (the Twin X always has 2, labelled HP and LINE 3/4).
-2. **Cue sends:** per channel level, pan and mute into each cue. They are **pre-fader and
-   pre-mute**.
-3. **Cue Outputs:** a matrix routing each cue to hardware outputs. The **MIX** switch makes an
+1. There are 2–4 stereo **cue mix buses** (the Twin X always has 2, labelled HP and LINE 3/4).
+2. **Cue sends** set the per-channel level, pan and mute into each cue. They are **pre-fader
+   and pre-mute**.
+3. **Cue Outputs** is a matrix routing each cue to hardware outputs. The **MIX** switch makes an
    output carry the main mix instead of the cue bus (`MixInSource: mon` vs `cue`).
-4. **Cue monitoring:** the main monitors can be switched to listen to any cue.
+4. With **cue monitoring**, the main monitors can be switched to listen to any cue.
 
 **Vendor terms** (UA *Cue*, *MONITOR*, *Cue Mirror to*…) and what they map to are in the
 [glossary](../ontology/glossary.md).
@@ -301,8 +301,8 @@ the live configuration.
   (HP, LINE 3/4). Cues 3–4 are unavailable at 176.4 and 192 kHz
   ([Hardware Settings](../../data/manuals/controllers-interfaces/UAD-Console/33-hardware-settings-panel.md)).
 - **ALT Count** of 1 takes Line 1-2, and 2 takes Line 1-4, overriding other assignments.
-- **The cue / virtual channel trade-off** that Tim described: the manual frames it as driver
-  I/O channel count. The I/O Matrix "Custom" modes allow "up to 4 CUE mixes, or … up to 8
+- The manual frames **the cue / virtual channel trade-off** that Tim described as driver I/O
+  channel count. The I/O Matrix "Custom" modes allow "up to 4 CUE mixes, or … up to 8
   Virtual I/O channels" within the driver's channel budget
   ([I/O Matrix](../../data/manuals/controllers-interfaces/UAD-Console/34-i-o-matrix-settings-panel.md)).
   🔶 So the limit is driver I/O channels, not DSP.
@@ -325,7 +325,7 @@ the live configuration.
   x8's front headphone jacks. The front jacks are still handy for plugging in another pair of
   headphones with a different mix.
 
-**How DAW playback gets into monitor mixes** (Tim). The DAW is usually involved, because it's
+Tim explained how DAW playback gets into monitor mixes. The DAW is usually involved, because it's
 playing back the song while live inputs are monitored through Console at low latency. There
 are three ways to combine them:
 
@@ -335,10 +335,10 @@ are three ways to combine them:
 | **B. Blend in the DAW** | DAW **aux sends / buses** build separate playback mixes. Each bus's output goes to a virtual channel or straight to a hardware output pair | Detailed per-performer playback mixes using the DAW's mixer, sends and automation |
 | **C. Both** | The DAW sends a few **submixes** (e.g. drums, everything else) to their own virtual channels. Console's monitor sends then blend those with the live inputs | "More me / more drums" control per performer without rebuilding the DAW mix. This is what x8 VIRTUAL 3/4 is for (e.g. a drum submix on its own fader for headphone tracking) |
 
-**Preferred realization per scenario.** These patterns are examples; the gear can realize a
-monitor mix many other ways (DAW output assignment, Flex Routing, either Apollo's outputs…).
-Possible realizations are derived, and only the preferred ones are recorded (model §2,
-*intent vs realization*):
+These patterns are examples; the gear can realize a monitor mix many other ways (DAW output
+assignment, Flex Routing, either Apollo's outputs…). Possible realizations are derived, and
+only the preferred realization for each scenario is recorded (model §2, *intent vs
+realization*):
 
 | Scenario | Listener / transducer | Preferred realization | Status |
 |---|---|---|---|
@@ -353,8 +353,8 @@ Constraints that apply to all of them ✅:
 - An output used by a monitor-mix mirror can't also be a DAW output.
 - A DAW output routed to the same hardware output as a monitor mix is **summed** with it.
 
-**Current configuration** (live 🏷 2026-10-11). The cue buses are shared across both units. On
-the Twin X, cue 1 is labelled "HP" and cue 2 "LINE 3/4".
+Here is the current configuration (live 🏷 2026-10-11). The cue buses are shared across both
+units. On the Twin X, cue 1 is labelled "HP" and cue 2 "LINE 3/4".
 
 | Mix | Carries (Mix toggle) | Format | Mirror (rear) | Outputs | Wiring → listener |
 |---|---|---|---|---|---|
@@ -364,20 +364,20 @@ the Twin X, cue 1 is labelled "HP" and cue 2 "LINE 3/4".
 | **CUE 3** | own monitor mix | **mono** | **x8 Line 3-4** | x8 outputs 3 and 4 | **Turbosound wedge** on x8 output 3 |
 | CUE 4 | — | | | inactive | |
 
-⚠ **The in-ears aren't routed right now.** The PSM300 is on x8 outputs 7/8, but no cue is
+⚠ The in-ears aren't routed right now. The PSM300 is on x8 outputs 7/8, but no cue is
 mirrored to Line 7-8. Each cue has one mirror destination, so using the IEMs means pointing a
 cue's mirror at Line 7-8, for example CUE 2. **[I24]**
 
-⚠ **Possible Alt-monitor conflict.** On the x8, Alt 1 is fixed to line outputs 1-2 and **Alt
-2 to line outputs 3-4** ✅ ([Hardware Settings](../../data/manuals/controllers-interfaces/UAD-Console/33-hardware-settings-panel.md)). The
+⚠ There's a possible Alt-monitor conflict. On the x8, Alt 1 is fixed to line outputs 1-2 and
+**Alt 2 to line outputs 3-4** ✅ ([Hardware Settings](../../data/manuals/controllers-interfaces/UAD-Console/33-hardware-settings-panel.md)). The
 wedge is on output 3 via the CUE 3 mirror. Setting the Alt count to 2 would clash with it.
 Alt count is 0 now (AltMonSelection 0, MaxAltMons 2) 🏷.
 
-**What this means for the agent.** "Why can't I hear myself in the in-ears?" is answerable
+For the agent, this means "Why can't I hear myself in the in-ears?" is answerable
 from the live engine: check which mix mirrors to Line 7-8, whether that mix follows main, and
 the channel's send level to that mix.
 
-**Depth reached:** L1 and channel counts automatically. **What isn't discoverable:** what is
+This section reached L1 and channel counts automatically. What isn't discoverable is what is
 physically plugged into each Apollo input and output. That's 👤, and it's the main gap for
 troubleshooting.
 
@@ -396,10 +396,11 @@ CoreMIDI endpoints right now 🏷:
 | **IAC Driver StreamDeck UAD** | ✓ | ✓ | virtual bus: Stream Deck → UAD Console | 🔶 UA Midi Control + Stream Deck 6.8.1 🏷 |
 | **Network DAW Control Session** | ✓ | ✓ | macOS network MIDI session | 📄 [uad-midi-ai research](../research/uad-midi-ai.md) / DAW-voice-agent? **[I9]** |
 
-Not enumerated now (disconnected, or behind the UM-ONE): GM-800, TD-17, MPK249, ES-8, FP-30X.
+These aren't enumerated now (disconnected, or behind the UM-ONE): GM-800, TD-17, MPK249,
+ES-8, FP-30X.
 
-**Depth reached:** L0–L1 for endpoints automatically. **What isn't discoverable:** DIN-side
-wiring and MIDI channel assignments (👤). Program-change and CC maps are L3 and come from the
+This section reached L0–L1 for endpoints automatically. DIN-side wiring and MIDI channel
+assignments aren't discoverable (👤). Program-change and CC maps are L3 and come from the
 MIDI Implementation manuals 📘.
 
 ---
@@ -433,8 +434,8 @@ MIDI Implementation manuals 📘.
 
 ## 7. Pedals, effects and loopers
 
-All from manuals 📘. None of these have USB/MIDI that appears in the probe, so status, board
-position and wiring are all 👤 **[I14]**.
+All of these come from manuals 📘. None of them have USB/MIDI that appears in the probe, so
+status, board position and wiring are all 👤 **[I14]**.
 
 | Unit | Kind (model §4.6) | Has MIDI / app? | Notes |
 |---|---|---|---|
@@ -522,7 +523,7 @@ the user folder).
 | Sonnox | Oxford Limiter (as a UAD plugin) | | ✓ | |
 | Akai | VIP 3.0 | not found 🏷 | ✓ | Still used? **[I16]** |
 
-**Depth lesson:** a hand-written plugin list would go stale in weeks. The full list, versions
+The depth lesson is that a hand-written plugin list would go stale in weeks. The full list, versions
 and formats should be **generated by the probe**. This doc should keep only families and the
 emulation links that need judgment.
 
@@ -544,7 +545,7 @@ emulation links that need judgment.
 
 ---
 
-## 10. Connections and signals (known so far)
+## 10. Connections and signals
 
 Very little of the wiring is known. Everything below is either probed or from repo notes.
 
@@ -582,10 +583,10 @@ Nothing is recorded yet. 👤 **[I18]**
 
 ---
 
-## Parking lot: no manual yet
+## Parking lot
 
-Gear and software that is owned or in use but has **no manual in `data/manuals/`**. When one
-is added, register it in [`sources.toml`](../../data/manuals/sources.toml), run
+This lists gear and software that is owned or in use but has **no manual in
+`data/manuals/`**. When one is added, register it in [`sources.toml`](../../data/manuals/sources.toml), run
 `scripts/convert_manuals.py`, and remove the row here.
 
 **Priority** reflects what a manual would unlock:
@@ -615,7 +616,7 @@ is added, register it in [`sources.toml`](../../data/manuals/sources.toml), run
 | **"O2"** (Console session names "A2 Pedalboard O2", "PB O2") | ? | Med | What is O2? [I15] | 👤 |
 | Samsung LC34G55T / LG display | owned | Low | | — |
 
-*Resolved:* **UAD Console for Apollo manual**: mirrored on 2026-10-11 to
+*Resolved:* the **UAD Console for Apollo manual** was mirrored on 2026-10-11 to
 [`manuals/controllers-interfaces/UAD-Console/`](../../data/manuals/controllers-interfaces/UAD-Console/INDEX.md)
 (39 articles) by `scripts/fetch_uad_console_docs.py`, from UA's help center via the Zendesk
 API. Re-run the script to pick up UA's edits.
@@ -637,7 +638,9 @@ API. Re-run the script to pick up UA's edits.
 | **Guitar Pro 7** | | Low | GP8 manual covers it |
 | **Moises, Jamzone, Stage Traxx 3** | | Low | Practice / backing tools |
 
-### Planned (from the live rig plan): no manual, not owned yet?
+### Planned gear from the live rig plan
+
+None of this has a manual, and it may not be owned yet.
 
 | Item | Notes |
 |---|---|
@@ -649,43 +652,45 @@ API. Re-run the script to pick up UA's edits.
 
 ## 13. Questions for you
 
-- ~~**[I1]** Apollo units~~ *Answered:* x8 + Twin X + Satellite in series; Twin X is the
+- ~~**[I1]** Which Apollo units are in the rig?~~ *Answered:* x8 + Twin X + Satellite in series; Twin X is the
   monitor controller.
 - ~~**[I2]**~~ *Answered (2026-12-04):* manuals-only gear is owned (MPK249, iRig HD X,
   FP-30X, all pedals), except the **GM-800 (planned)** and the **TD-17 (no longer owned)**.
   The rig-plan gear (VG-800, GK-5, NUX Optima Air, MOTU M4, foot controller, AbleSet) is all
   planned, none owned yet.
 - **[I3]** Is there an LG display in use?
-- ~~**[I4]** Generic USB devices on the Anker hub~~ *Resolved (inferred):* the dock's own SD card slot (Genesys reader) and its audio in/out jack, per the dock manual.
+- ~~**[I4]** What are the generic USB devices on the Anker hub?~~ *Resolved (inferred):* the dock's own SD card slot (Genesys reader) and its audio in/out jack, per the dock manual.
 - **[I5]** Is OneDrive used for anything music-related?
 - **[I6]** Add the Apollo x8, Apollo Twin X and UAD Console manuals to `data/manuals/`? (The
   models are now known: x8 HEXA, Twin X QUAD.)
 - **[I7]** What's in the Multi-Output Device, and what is it for?
 - **[I8]** What's plugged into the UM-ONE's DIN end?
-- **[I9]** IAC Bus 1: what's it for? (*Partly answered:* Console's prefs configure the
+- **[I9]** What's IAC Bus 1 for? (*Partly answered:* Console's prefs configure the
   "Network DAW Control Session" as a bidirectional **MCU control surface** 🏷. Is that the
   DAW-voice-agent work?)
-- **[I10]** Stream Deck: which model, and is it in use?
+- **[I10]** Which Stream Deck model is it, and is it in use?
 - **[I11]** Which GK pickup is on which guitar?
-- **[I12]** Guitars: which ones have the EMG JMaster and the T-Bender?
-- **[I13]** Studio monitors, headphones, IEMs, and how many Turbosound wedges?
-- **[I14]** Pedalboard: which pedals are on it, in what order, and how is the ES-8 looped?
+- **[I12]** Which guitars have the EMG JMaster and the T-Bender?
+- **[I13]** What models are the studio monitors, headphones and IEMs, and how many
+  Turbosound wedges are there?
+- **[I14]** Which pedals are on the pedalboard, in what order, and how is the ES-8 looped?
 - **[I15]** What are the Pinwheel, TonePrint and MOD5 devices?
-- **[I16]** Logic manual version; is Akai VIP still used?
-- **[I17]** Main signal paths: mic → ?, guitar → ?, outputs → monitors and headphones.
-- **[I18]** Places: room layout, desk, racks, pedalboard(s).
+- **[I16]** Which version is the Logic manual, and is Akai VIP still used?
+- **[I17]** What are the main signal paths: mic → ?, guitar → ?, outputs → monitors and
+  headphones?
+- **[I18]** Where is everything placed: room layout, desk, racks, pedalboard(s)?
 - **[I19]** *Partly answered:* HR824s ← x8 MONITOR L/R; the Twin X is the remote monitor
   controller (confirmed live); MDR-7506s ← Twin X HP. Still open: what are the Twin X LINE
   3/4 outputs feeding? Is anything on the x8's HP 1/2 or the alt monitor outputs?
-- ~~**[I21]** x8 VIRTUAL 3/4~~ *Answered:* a DAW submix (e.g. drums) on its own
+- ~~**[I21]** What is x8 VIRTUAL 3/4 for?~~ *Answered:* a DAW submix (e.g. drums) on its own
   Console fader, so it can be balanced separately in a monitor mix (pattern C, §3.3).
-- ~~**[I22]** Monitor-mix map~~ *Answered from the live engine* (§3.3): CUE 1 follows main →
+- ~~**[I22]** What is the monitor-mix map?~~ *Answered from the live engine* (§3.3): CUE 1 follows main →
   Twin X HP; CUE 2 independent → x8 HP 2 + Twin X LINE 3/4; CUE 3 mono → mirror to x8 Line
   3-4 (wedge).
-- **[I24]** In-ears: which cue do you usually mirror to Line 7-8 for the PSM300, and
-  is it the same one the wedge or headphones use? Is the PSM300 set to stereo or mono
+- **[I24]** Which cue do you usually mirror to Line 7-8 for the in-ears (PSM300), and is it
+  the same one the wedge or headphones use? Is the PSM300 set to stereo or mono
   (mixed) mode?
-- **[I23]** Snake: what are channels 5–6 for, and does it have returns?
+- **[I23]** What are snake channels 5–6 for, and does the snake have returns?
 - ~~**[I20]**~~ *Resolved:* yes, the clean guitar is on x8 input 4, via ES-8 TUNER → Peterson → JHS Clover → snake 4. Console's name 'A4 Mic' was misleading. Was: Is the MG3 setup still "guitar on x8 input 4", or is it now the Twin X "B2 Guit
   Dir"?
 

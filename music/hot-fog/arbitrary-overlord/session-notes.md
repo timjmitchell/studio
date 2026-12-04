@@ -1,7 +1,7 @@
-# Arbitrary Overlord — Session Notes
+# Arbitrary Overlord session notes
 
-Song-specific notes from probing the open Logic session via Claude Code + AppleScript.
-Doubles as groundwork for a `/session <song>` skill that prepares the machine for a song.
+These are song-specific notes from probing the open Logic session via Claude Code + AppleScript.
+They double as groundwork for a `/session <song>` skill that prepares the machine for a song.
 
 General Logic knowledge (Varispeed, Flex & Follow, project alternatives, key commands,
 scripting Logic) lives in [Logic Pro Field Notes](../../../data/manuals/daw-video/Logic-Pro-Field-Notes.md).
@@ -50,7 +50,7 @@ On disk (`arbitrary-overlord.logicx/Alternatives/`):
 | `001` | arb-overlord-feb (open now) | C♯ minor | 2026-10-06 |
 
 The names are inferred from key and date. The folder metadata has no name field.
-See [Field Notes §2](../../../data/manuals/daw-video/Logic-Pro-Field-Notes.md#2-project-alternatives-not-workspace) for how alternatives work.
+See [Field Notes §2](../../../data/manuals/daw-video/Logic-Pro-Field-Notes.md#2-project-alternatives) for how alternatives work.
 
 ## For the `/session` skill
 

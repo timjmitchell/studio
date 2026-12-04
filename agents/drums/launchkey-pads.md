@@ -1,23 +1,23 @@
-# Launchkey Mini MK4 → Superior Drummer 3: custom drum pads
+# Custom Launchkey Mini MK4 drum pads for Superior Drummer 3
 
-**Status:** sent to the Launchkey as Custom pad mode **"SD3 Default"** in **slot 1** on
-2026-11-30, via the Components web app (Shift + pad 13 to select it). Not yet tested in SD3 (❓).
-Pad 5 (Tom 2, note 47) added and re-sent the same day. **Revised 2026-11-30:** the hi-hat
-pair moved to just left of the kick (pads 3 / 11) and the pads to its left shifted left;
-re-sent to slot 1. Not saved to a Novation account or exported.
+This layout was sent to the Launchkey as Custom pad mode **"SD3 Default"** in **slot 1** on
+2026-11-30, via the Components web app (Shift + pad 13 to select it). It hasn't been tested in SD3 yet (❓).
+Pad 5 (Tom 2, note 47) was added and re-sent the same day. In a revision on 2026-11-30, the
+hi-hat pair moved to just left of the kick (pads 3 / 11), the pads to its left shifted left,
+and the layout was re-sent to slot 1. It hasn't been saved to a Novation account or exported.
 
 **Method** (decided 2026-11-30; ❓ not yet tested end to end):
 
-1. **The Launchkey layout is fixed.** The Custom pad mode "SD3 Default" sends SD3's standard
+1. The Launchkey layout is fixed. The Custom pad mode "SD3 Default" sends SD3's standard
    note numbers and doesn't change between kits.
-2. **Kits that use SD3's standard notes** (like basic-slinger) need nothing more: SD3's MIDI
+2. Kits that use SD3's standard notes (like basic-slinger) need nothing more: SD3's MIDI
    In / E-Drums stays on **Default**.
-3. **Other kits or alternative layouts get an SD3 MIDI In preset** that maps the Launchkey's
+3. Other kits or alternative layouts get an SD3 MIDI In preset that maps the Launchkey's
    fixed notes to that kit. We write these as files and you load them in SD3. Each is saved
    with its SD3 project.
 
 How to read a kit's notes and write a preset:
-[SD3 Field Notes](../../data/manuals/plugins/Superior-Drummer-3-Field-Notes.md) §2–3, and the [method](README.md#method-one-standard-kit-adapt-any-preset-to-it).
+[SD3 Field Notes](../../data/manuals/plugins/Superior-Drummer-3-Field-Notes.md) §2–3, and the [method](README.md#adapting-any-preset-to-one-standard-kit).
 Components and Launchkey details:
 [Launchkey Field Notes](../../data/manuals/controllers-interfaces/Novation-Launchkey-Mk4-Mini-25-Field-Notes.md).
 Manuals: [Launchkey User Guide](../../data/manuals/controllers-interfaces/Novation-Launchkey-Mk4-Mini-25-User-Guide.md)
@@ -30,9 +30,9 @@ Manuals: [Launchkey User Guide](../../data/manuals/controllers-interfaces/Novati
 |---|---|---|
 | Default (built in) | basic-slinger | notes match, ❓ to test |
 
-## Design: laid out like a drum kit
+## Design
 
-Tim's finger assignments (✅ declared, 2026-11-30):
+The pads are laid out like a drum kit. Tim's finger assignments (✅ declared, 2026-11-30):
 
 - **Kick:** right-hand middle finger.
 - **Snare:** left-hand index finger, with the right-hand index finger on a second snare pad for
@@ -79,7 +79,7 @@ Notes are for the SD3 project **basic-slinger** (✅ read from
 | 15 | Percussion 2: one-shot (TA33_01) | 1 | R | PERC 2 |
 | 16 | Percussion 2: one-shot (2nd pad) | 1 | R | PERC 2 |
 
-**Which percussion is 1 and which is 2 (🔶):** basic-slinger has two percussion slots, a
+Which percussion is 1 and which is 2 is a guess 🔶. basic-slinger has two percussion slots, a
 tambourine and a one-shot, so tambourine became percussion 1 and the one-shot percussion 2.
 Swap them if you meant the other way round.
 
@@ -95,7 +95,7 @@ first note listed and a few others):
 **MIDI channel:** 10, the same as the Launchkey's built-in Drum mode. SD3's MIDI In channel is
 "Any" by default, so any channel works.
 
-**How the notes were read:** the `.sd3p` project file is plain text. Each instrument block has
+The notes were read from the `.sd3p` project file, which is plain text. Each instrument block has
 `alias <articulation> <notes…>` lines, e.g. `alias percFH 54 76` for the tambourine. The
 project's MIDI In preset is `EdrumPreset 0 "empty_id"`, i.e. the Default preset with no
 remapping, and MIDI In channel is any (`MidiInChannel -1`). A different SD3 kit can use other
@@ -103,19 +103,19 @@ notes, so re-check if you change kit.
 
 ## Things to watch
 
-- **Hi-hats:** note 42 is a fixed closed-tip hit and 46 a fixed open (level 2) hit in this
+- Note 42 is a fixed closed-tip hit and 46 a fixed open (level 2) hit in this
   kit, so pads 11 and 3 don't need a hi-hat pedal. For a more open sound on pad 3, use 26 or 60.
   ❓ to test by ear.
-- **One-shot on note 1:** check that Components accepts note 1 for a pad. If not, map the
+- Check that Components accepts note 1 for a pad (the one-shot). If not, map the
   one-shot to another note in SD3's MIDI Mapping. ❓ to test.
-- **SD3 MIDI In preset:** Default for kits on SD3's standard notes. Otherwise load the
+- Use SD3's Default MIDI In preset for kits on SD3's standard notes. Otherwise load the
   matching preset from the table above.
-- **Cymbal chokes:** 🧪 2026-11-30: with the Launchkey's default Pad Aftertouch (Poly,
-  threshold Normal), cymbals played their choke: the kit's cymbals have `aftertouchrelay`
+- 🧪 2026-11-30: cymbals played their choke with the Launchkey's default Pad Aftertouch
+  (Poly, threshold Normal). The kit's cymbals have `aftertouchrelay`
   (Mute Tail on aftertouch) and even a tap sends aftertouch. Fix on the Launchkey: Settings →
   **Pad AT Threshold → High** (squeeze to choke), or **Pad Aftertouch → Off** (no chokes).
   Which one works: ❓
-- **Custom mode slot:** the layout goes in Custom 1–4. Switch to it with Shift + pad 13–16.
+- The layout goes in a Custom mode slot, 1–4. Switch to it with Shift + pad 13–16.
   Slot used: **1**.
 
 ## Colours
@@ -147,19 +147,19 @@ Launchkey connected:
 4. **Send to Launchkey Mini MK4** → choose the slot → **Overwrite Custom Mode**.
 5. **Save** stores it in your Novation account (needs a login).
 
-## Background: common finger-drumming layouts
+## Common finger-drumming layouts
 
-There's no single standard. Researched 2026-11-30:
+There's no single standard. This was researched on 2026-11-30:
 
-- **Kick and snare doubled:** MPC-style layouts often put kicks on pads 1 and 5 and snares on 2
-  and 6, so either hand can play them. This layout doubles the snare (pads 10–11).
-- **Core groove on the nearest row:** Melodics starts beginners with kick bottom-left, snare
+- MPC-style layouts often double the kick and snare, putting kicks on pads 1 and 5 and snares
+  on 2 and 6, so either hand can play them. This layout doubles the snare (pads 10–11).
+- Melodics puts the core groove on the nearest row. It starts beginners with kick bottom-left, snare
   to its right, and closed hat above the snare
   ([Melodics](https://melodics.com/blog/the-3-universal-components-of-finger-drumming)).
-- **Kit-shaped maps:** players coming from a real kit often prefer maps that follow the kit's
+- Players coming from a real kit often prefer kit-shaped maps that follow the kit's
   physical layout over the General MIDI order
   ([ask.audio](https://ask.audio/articles/everything-producers-need-to-know-about-drum-maps),
   [Ardour forum](https://discourse.ardour.org/t/just-a-new-launchpad-pro-mk3-user-with-some-jack2-feedback/111406?page=2)).
-- **Doubled pads in a grid:** ZipDJ describes a grid with two hi-hats, two snares, two
+- ZipDJ describes a grid of doubled pads, with two hi-hats, two snares, two
   sidesticks and two kicks
   ([ZipDJ](https://www.zipdj.com/blog/finger-drumming)).

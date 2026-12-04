@@ -1,6 +1,6 @@
 # Mapping the studio onto the SemOps substrate space
 
-> **Status:** exercise, 2026-10-11 (issue #9). We're testing whether SemOps'
+> This is an exercise, dated 2026-10-11 (issue #9). We're testing whether SemOps'
 > [substrate space](https://github.com/semops-ai/semops-core/blob/main/docs/SUBSTRATE_SPACE.md)
 > fits the [studio model](../ontology/model.md). It may not fit fully, and that's fine. Nothing here
 > changes the model yet.
@@ -29,7 +29,7 @@ and is read at the same addresses as the present.
 | Y: hierarchy | SKOS broader / narrower | monitoring → monitor mix → wedge monitor mix |
 | X: functions | the console sections in §4 below, or §7 Functions | input → insert → tape → return → monitor |
 | A solution bound at many places, each with a role | one Product, many capabilities | the x8 at input, monitor mix and main mix |
-| Edges between places | **wiring**: connections are edges in the graph (control plane) | `jhs-clover:xlr-out → snake 4 → x8 in-4` |
+| Edges between places | **wiring**, where connections are edges in the graph (control plane) | `jhs-clover:xlr-out → snake 4 → x8 in-4` |
 | Choice without data | declared, not observed | the `wedge-vocal-ideas` scenario |
 | Data without a choice | observed, nothing declared | A7/A8 active; x8 VIRTUAL 3 → CUE 2; the Twin X LINE 3/4 mix |
 | Assumed value | declared, and the data can't reach it | A6 "pad on" (line inputs don't report a pad) |
@@ -41,7 +41,7 @@ and is read at the same addresses as the present.
 
 ## 3. Where the studio differs
 
-**Wiring is an edge, tested by traversal.** A cable can't be read. A connection is a
+Wiring is an edge, tested by traversal. A cable can't be read. A connection is a
 control-plane edge, and it is tested by data at its ends:
 - **Thunderbolt and USB edges** have their own data (`system_profiler`, `ioreg`).
 - **Virtual routes** show in the engine and in `.uadmix` files.
@@ -57,7 +57,7 @@ The wedge shows the difference. The cable `x8 line-out-3 → wedge` may be fine.
 the binding upstream of it (no cue mirrored to Line 3-4). That's a different finding from "the
 cable is wrong."
 
-**The solution is a stack, not one layer.** SemOps' solution layer is thin: a named system object
+The solution is a stack, not one layer. SemOps' solution layer is thin: a named system object
 bound at a place, emitting a table. Ours has levels, each with its own cost to change:
 
 | Level | Example | Stored in | Changes |
@@ -76,15 +76,15 @@ Configuration, session and live are three records of one thing at different chan
 Edge's three records of the same clean. Where they disagree is useful: saved session vs engine
 means unsaved changes.
 
-**Owning a Product makes all of its capabilities available.** The solution binds only the subset
+Owning a Product makes all of its capabilities available. The solution binds only the subset
 we use, so the agent searches across the whole set (and across other owned products) at a place,
 not only what is bound or observed. That's how it can suggest things outside the snapshot. Each
 suggestion says which level it changes, so cost is visible.
 
-**We write back.** SemOps reads a company; the studio cascade acts on it. In these terms, a `set`
+We write back. SemOps reads a company; the studio cascade acts on it. In these terms, a `set`
 turns a projection into the present, and the read-back is the data that confirms it.
 
-**The machinery is lighter.** SemOps is SQL over one database; we use TOML and scripts. The
+The machinery is lighter. SemOps is SQL over one database; we use TOML and scripts. The
 concepts carry over; the machinery doesn't need to.
 
 ## 4. Deriving the reference from the solution
@@ -94,7 +94,7 @@ driving the reference, so we **work backwards**: derive it from the solutions we
 add an address when the gear shows a capability with no reference place. Anchoring on one
 archetype keeps that consistent.
 
-**The archetype for the audio path: an analog console plus a tape machine.** UA Console and the
+The archetype for the audio path is an analog console plus a tape machine. UA Console and the
 DAWs both copy it, so it's the natural coordinate system.
 
 | Console-and-tape section | UA Console | Logic (and Ableton) |
@@ -112,18 +112,18 @@ DAWs both copy it, so it's the natural coordinate system.
 | **2-track master recorder** | (none) | bounce |
 
 What this already shows:
-- **"Virtual channel" gets a reference term: tape return.** §4.7 of the model said it had "no
+- "Virtual channel" gets a reference term, tape return. §4.7 of the model said it had "no
   older generic term." Derived from the solution, it's the monitor return from the multitrack.
 - **Patchbay** is the reference concept behind the I/O Matrix and Flex Routing, and probably
   behind the KHE amp switcher and the ES-8 loops (patchbays for amps and pedals).
-- **Channel visibility has no counterpart in the archetype.** Hiding a strip is a view choice,
+- Channel visibility has no counterpart in the archetype. Hiding a strip is a view choice,
   which supports *hidden ≠ off*.
 
-**Where the archetype runs out:** MIDI, instruments, the guitar rig, and Ableton's
+The archetype runs out at MIDI, instruments, the guitar rig, and Ableton's
 live-performance side. These need other anchors ("the backline", "the stage"?), also derived from
 gear we own.
 
-### 4.1 Overlapping solutions: one section, several candidates
+### 4.1 Overlapping solutions
 
 Two solutions often cover the same place. A DAW is built to be the input and monitor sections too
 (Logic and Ableton *software monitoring*). Most setups are just an interface, its driver and the
@@ -144,18 +144,18 @@ So in this studio **the DAW is the tape machine plus the mixing console**, and *
 the input and monitor sections**.
 
 Why this matters to an agent:
-- **Overlap is a hazard, not just a choice.** If both solutions perform at the same place, the
+- Overlap is a hazard, not just a choice. If both solutions perform at the same place, the
   signal is handled twice. For example, Logic software monitoring on while Console also monitors
   the input gives a doubled, delayed (phasey) signal. A check: at each place, at most one
   candidate *performs*. ❓ Read Logic's software-monitoring setting as data (preferences or
   AppleScript) so the check can run.
-- **Suggestions can still use a non-performing candidate**, flagged as a change of role. For
+- Suggestions can still use a non-performing candidate, flagged as a change of role. For
   example, "use Logic's software monitoring for this overdub" would fit a setup that tracks
   through an amp-sim plugin only Logic can run.
-- **The role is per scenario.** A future live rig (Ableton as the input and monitor console)
+- The role is per scenario. A future live rig (Ableton as the input and monitor console)
   would bind the roles differently. That's a projection.
 
-### 4.2 Software instruments: the physical model, moved inside the DAW
+### 4.2 Software instruments
 
 The reference for a software instrument is **any instrument**. It makes sound, the sound goes
 into an input channel (and its preamp), and it is recorded and monitored as if it were plugged
@@ -182,7 +182,7 @@ Location becomes a property of the **binding** (inside or outside the DAW), not 
 reference place. The questions an agent asks are the same either way: what makes the sound,
 what's playing it, where does its audio enter a channel, and who monitors it (§4.1).
 
-**Two things can be recorded.** In the physical archetype you record the audio. With a
+Two things can be recorded. In the physical archetype you record the audio. With a
 sequencer you can also record the performance itself (the MIDI), and print the audio later.
 That lines up with the model's Performance vs Recording split (§5), and it's where reamping
 fits too: the clean DI is to the guitar what the MIDI is to a synth.
@@ -193,7 +193,7 @@ Modern DAWs and plugins have huge routing capabilities. Almost all of them could
 old-school mixer with aux sends, extra channels and a lot of patching. The convenience is new;
 the pattern is old.
 
-**Example: side-chain compression.** Today it's a menu in the compressor, often with a key
+Take side-chain compression as an example. Today it's a menu in the compressor, often with a key
 filter or even a transient shaper on the trigger. On a console it's a composition:
 - an aux send from the trigger source (kick) into the compressor's **key input**;
 - for a filtered trigger, route that send through an EQ before the key input;
@@ -213,16 +213,16 @@ summing stack). Otherwise the pattern can still be **composed** from the primiti
 does have.
 
 Why it matters to an agent:
-- **More things are possible than the feature list shows.** If no owned product packages a
+- More things are possible than the feature list shows. If no owned product packages a
   pattern, the agent can build it from primitives: any channel, aux and insert that exists is a
   building block. That's another way to suggest solutions outside the snapshot.
-- **Cost ranks the options.** A packaged capability is cheap: one setting, at session scope. A
+- Cost ranks the options. A packaged capability is cheap: one setting, at session scope. A
   composition uses more resources (channels, sends, buses, DSP, ports that have to be free) and
   is harder to undo. Show both, packaged first.
-- **The pattern is the stable address.** "Side-chain the bass to the kick" names the same place
+- The pattern is the stable address. "Side-chain the bass to the kick" names the same place
   whether it's realized as a plugin menu in Logic or as a send-to-key-input patch through
   Console and outboard gear. This is the reference coordinate, and the products bind to it.
-- **Decomposing explains behaviour.** Breaking a packaged feature back into primitives
+- Decomposing explains behaviour. Breaking a packaged feature back into primitives
   explains latency, gain staging and why something is silent (no signal reaching the key input
   is a missing edge).
 
@@ -244,18 +244,18 @@ principle).
 | **Instrument** | each instrument's own vocabulary and technique (guitar: bends, palm muting, open tunings; drums: rudiments) | effect types (§4.6) |
 
 How the dimensions meet:
-- **A product capability lands at a point in several dimensions.** A compressor acts on
+- A product capability lands at a point in several dimensions. A compressor acts on
   amplitude over time, sits at an insert, and is used in mixing or tracking.
-- **The agent can cross dimensions.** "Make the verse feel more laid back" starts in groove,
+- The agent can cross dimensions. "Make the verse feel more laid back" starts in groove,
   moves into editing or performance, and possibly into the signal path (a slapback delay timed
   to the tempo).
-- **Digital limits are capacity constraints.** Sample rate, for example: UA cues 3–4 aren't
+- Digital limits are capacity constraints. Sample rate, for example: UA cues 3–4 aren't
   available at 176.4 or 192 kHz.
 
-### 4.5 One device, top to bottom: the compressor
+### 4.5 One compressor, top to bottom
 
-*A sketch: the levels and their order aren't settled.* At a single place, a product has its own stack, running from the reference down into the
-infrastructure. Example: the **UAD 1176 Rev A** on A1 in the 2026-10-11 snapshot.
+*This is a sketch; the levels and their order aren't settled.* At a single place, a product has its own stack, running from the reference down into the
+infrastructure. The example is the **UAD 1176 Rev A** on A1 in the 2026-10-11 snapshot.
 
 | Level | What it holds | 1176 Rev A on A1 | In the model |
 |---|---|---|---|
@@ -268,12 +268,12 @@ The snapshot shows the state: Input −32.68 dB, Output −20.08 dB, Attack 7.00
 power off.
 
 Two things this adds to the model:
-- **Character comes from state relative to the signal, not from the product alone.** An 1176
+- Character comes from state relative to the signal, not from the product alone. An 1176
   has a fixed threshold, so the input level against the source decides how hard it compresses
   and whether it saturates. The same goes for hardware, by its electrical behaviour. So a
   trait is often **conditional**: "fast attack" at attack 7; "saturates" when driven. The
   model puts traits on the reference Product; some belong on a State plus an input level.
-- **The infrastructure level is in scope, to the extent an agent needs it.**
+- The infrastructure level is in scope, to the extent an agent needs it.
   - Does a control exist? An LA-2A has no attack or release.
   - Format and host: VST3 / AU / UAD DSP / Native, or hardware.
   - For hardware: levels and impedance, and whether it sits at line or instrument level on an
@@ -283,16 +283,16 @@ Two things this adds to the model:
   The model currently skips the "implementation layer" (circuits, algorithms). Keep skipping
   the internals, but record these interface facts.
 
-**Open: character may sit above the product.** The model already treats traits as reference
-concepts (§6.3: `fast-attack`, `program-dependent-release`) that any product can share. Read
-that way, character is reference vocabulary that a product *claims*, and it sits between
-purpose and product, not below the product. To think about.
+It's an open question whether character sits above the product. The model already treats traits
+as reference concepts (§6.3: `fast-attack`, `program-dependent-release`) that any product can
+share. Read that way, character is reference vocabulary that a product *claims*, and it sits
+between purpose and product, not below the product. It's something to think about.
 
-**"1176" is above the product, in the reference: an archetype.** "The 1176" now names the whole family of
-compressors modelled on it, and there are many: the UA original and its revisions, hardware
-clones, and plugin emulations (the UAD 1176 Rev A on A1; Logic's Compressor has a "Vintage FET"
-circuit type, 🔶 1176-inspired). The original hardware is one member of the family, its
-**origin**, not the top of it:
+"1176" names an archetype in the reference, above the product. "The 1176" now names the whole
+family of compressors modelled on it, and there are many: the UA original and its revisions,
+hardware clones, and plugin emulations (the UAD 1176 Rev A on A1; Logic's Compressor has a
+"Vintage FET" circuit type, 🔶 1176-inspired). The original hardware is one member of the
+family, its **origin**, not the top of it:
 
 ```text
 compressor ─► fet-compressor ─► 1176 (archetype: carries the traits)
@@ -302,19 +302,20 @@ compressor ─► fet-compressor ─► 1176 (archetype: carries the traits)
                                   └── Logic Compressor "Vintage FET" 🔶
 ```
 
-- **The traits live on the archetype**, so "1176-style" resolves to the archetype's traits,
+- The traits live on the archetype, so "1176-style" resolves to the archetype's traits,
   and any member (or a non-member with those traits) can supply them.
-- **Members differ, and measurement shows how.** Each member claims the archetype; the data
+- Members differ, and measurement shows how. Each member claims the archetype; the data
   layer (below) says how close it actually is to the origin, or to each other.
-- **Higher means towards the reference.** The archetype is a reference concept, which is
+- Higher means towards the reference. The archetype is a reference concept, which is
   where the model already puts the elevated term "an 1176" (§4.1a). It's a refinement, not a
   contradiction: the archetype is its own concept, narrower than `fet-compressor`, instead of
   an `alt` label for every FET compressor. Members (the original, clones, emulations) are
-  products in the solution layer that bind to it. Same pattern for LA-2A, Pultec, Leslie.
+  products in the solution layer that bind to it. The same pattern holds for LA-2A, Pultec
+  and Leslie.
 
-**Character has a data layer: measurement.** A trait is a claim (from the vendor, reputation or
-the manual). A measurement says what the device actually does, at a given setting and input
-level. That's the control plane vs data plane split again, applied to sound:
+Character also has a data layer, which is measurement. A trait is a claim (from the vendor,
+reputation or the manual). A measurement says what the device actually does, at a given setting
+and input level. That's the control plane vs data plane split again, applied to sound:
 
 | Claimed (control plane) | Measured (data plane) |
 |---|---|
@@ -324,12 +325,12 @@ level. That's the control plane vs data plane split again, applied to sound:
 | "warm", "bright" | frequency response at a setting |
 | "zero latency" (DSP) | measured latency |
 
-- **Tools:** a plugin analyser such as Plugin Doctor (not installed here; ❓) measures
+- A plugin analyser such as Plugin Doctor (not installed here; ❓) measures
   frequency and phase response, harmonics, dynamics and timing. Hardware can be measured by
   looping it through the Apollo with a test signal.
-- **Measurements are conditional, like character.** Each one is tied to a State and an input
+- Measurements are conditional, like character. Each one is tied to a State and an input
   level, so it's recorded with them.
-- **The same binding statuses apply:** a trait the measurement confirms, one it contradicts
+- The same binding statuses apply: a trait the measurement confirms, one it contradicts
   (the emulation doesn't behave like the original), and one nobody has measured (assumed).
   Comparing an emulation with its target, or two emulations with each other, becomes a
   data-plane question.
@@ -340,9 +341,10 @@ the character on this signal → the controls this format actually has.
 
 ## 5. Open questions
 
-- **X axis:** are the console-and-tape sections, §7 Functions, or both the "across" axis?
-- **Model wording:** v0.4 used "layer" for configuration / session / live, which clashes with
-  reference / solution / data. Proposed: call those **scope** and keep "layer" for SemOps' sense.
-- **Coverage report:** for a drift check, report bindings as confirmed / contradicted /
+- Which is the "across" (X) axis: the console-and-tape sections, §7 Functions, or both?
+- Model v0.4 used "layer" for configuration / session / live, which clashes with
+  reference / solution / data. The proposal is to call those **scope** and keep "layer" for
+  SemOps' sense.
+- For a drift check, a coverage report should list bindings as confirmed / contradicted /
   hypothesis / unbound (assumed). Unbound is the dangerous case: wrong but hidden.
-- **Meters:** add meter reads to the snapshot so analog edges can be tested by signal.
+- Add meter reads to the snapshot so analog edges can be tested by signal.

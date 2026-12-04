@@ -1,51 +1,51 @@
-# Novation Launchkey Mini MK4 25: Field Notes
+# Novation Launchkey Mini MK4 25 field notes
 
-Practical notes on setting up the Launchkey: Novation Components, Custom modes, and the
-links to Novation's online help. They fill in what the
+These are practical notes on setting up the Launchkey with Novation Components and Custom
+modes, plus links to Novation's online help. They fill in what the
 [User Guide](Novation-Launchkey-Mk4-Mini-25-User-Guide.md) leaves out. The User Guide covers
 the hardware but not the Components editor.
 
-**Studio use:** the pads drive Superior Drummer 3 through the Custom mode **"SD3 Default"**
-(slot 1). Layout and method: [agents/drums/launchkey-pads.md](../../../agents/drums/launchkey-pads.md).
+The pads drive Superior Drummer 3 through the Custom mode **"SD3 Default"** (slot 1). The
+layout and method are in [agents/drums/launchkey-pads.md](../../../agents/drums/launchkey-pads.md).
 
-**How much to trust each claim:** ✅ documented (manual or Novation help) · 🔶 inferred ·
-🧪 tested (with date) · ❓ to test.
+Claims are marked by how much to trust them: ✅ documented (manual or Novation help) ·
+🔶 inferred · 🧪 tested (with date) · ❓ to test.
 
 ---
 
 ## 1. Novation Components
 
-- **Two versions:** the desktop app (installed: `/Applications/Components.app`, 1.70.2) and
-  the web app at [components.novationmusic.com](https://components.novationmusic.com). The
-  web app needs Web MIDI (Chrome or Opera). ✅ User Guide p.7
-- **What it does:** firmware updates, Custom modes, backup and restore. ✅ User Guide p.7
-- **The web app works with the desktop app still open** (CoreMIDI lets both connect).
+- Components comes in two versions: the desktop app (installed:
+  `/Applications/Components.app`, 1.70.2) and the web app at
+  [components.novationmusic.com](https://components.novationmusic.com). The web app needs Web MIDI (Chrome or Opera). ✅ User Guide p.7
+- It handles firmware updates, Custom modes, and backup and restore. ✅ User Guide p.7
+- The web app works with the desktop app still open (CoreMIDI lets both connect).
   🧪 2026-11-30
-- **Firmware:** on 2026-11-30 the home screen showed the Launchkey as "Up to date", while a
+- On 2026-11-30 the home screen showed the Launchkey's firmware as "Up to date", while a
   banner advertised firmware v2.0 ("new arp modes, improved routing"). Which version is
   installed is still ❓; it should show on the Launchkey's update page.
 
 ## 2. Building a Custom pad mode (web app, 🧪 2026-11-30)
 
-1. **Home → Manage Launchkey Mini MK4.** The Launchkey must show under Connected Products.
-   This opens **Custom Modes**. The other tabs are **Pedal** and **Mod Strip**.
+1. Go to **Home → Manage Launchkey Mini MK4**. The Launchkey must show under Connected
+   Products. This opens **Custom Modes**. The other tabs are **Pedal** and **Mod Strip**.
 2. Choose **Create Custom Mode → Pads**. (Encoders is the other type.) Or choose **Get
    Custom Mode from Launchkey Mini MK4** to edit what's in a slot, or **Upload Custom Mode**
    to load a file.
 3. **Name the mode** by clicking its title at the top left. The name shows on the
    Launchkey's screen.
 4. **Click a pad** to open its panel:
-   - **Name:** shows on the screen when the pad is hit.
+   - The **Name** shows on the screen when the pad is hit.
    - **Message type:** Off, Note, Control Change, Program Change, NRPN or Keystroke. **Off**
      disables the pad and leaves it unlit.
-   - **Note:** a note name (C–B) plus an **Octave**. The lowest octave is −2, so
+   - The **Note** is a note name (C–B) plus an **Octave**. The lowest octave is −2, so
      **C-2 = note 0, C1 = 36, C3 = 60**, matching the User Guide's Drum mode (C1–D♯2 =
      36–51).
    - **Behaviour:** Momentary or Toggle.
-   - **Velocity:** variable, or a fixed value if you tick **Fixed velocity**.
+   - **Velocity** is variable, or a fixed value if you tick **Fixed velocity**.
    - **MIDI channel:** Global channel or Channel 1–16.
-   - **Colour:** a fixed palette of about 30 colours, plus **LED off**. This is the colour
-     at rest.
+   - **Colour** is the colour at rest, from a fixed palette of about 30 colours plus **LED
+     off**.
 5. **On colour,** under the grid, is one hit colour shared by all pads.
 6. **Send to Launchkey Mini MK4**, pick slot **1–4**, then **Overwrite Custom Mode**. The
    dialog just closes; nothing confirms the send. Check on the keyboard.
@@ -53,28 +53,28 @@ the hardware but not the Components editor.
    page also describes exporting a mode as a SysEx file; whether the Launchkey MK4 offers
    that is ❓.
 
-**On the keyboard:** Shift + pads 13–16 select Custom modes 1–4. ✅ User Guide p.31, and the
+On the keyboard, Shift + pads 13–16 select Custom modes 1–4. ✅ User Guide p.31, and the
 Shift table on p.11.
 
-**Pad numbering:** top row 1–8, bottom row 9–16, left to right. ✅ User Guide p.11. The
-Components grid uses the same numbering.
+Pads are numbered left to right, 1–8 on the top row and 9–16 on the bottom row. ✅ User
+Guide p.11. The Components grid uses the same numbering.
 
-## 3. Drum mode (built-in, no Components)
+## 3. Drum mode
 
-Drum mode sends C1 to D♯2 (36–51), from bottom left to top right, on channel 10. The pad
+Drum mode is built in and needs no Components setup. It sends C1 to D♯2 (36–51), from bottom left to top right, on channel 10. The pad
 bank buttons transpose it by 8 semitones. ✅ User Guide p.20. Whether the notes run across
 each row in order is ❓. It's the default "fixed" layout if a Custom mode isn't used.
 
 ## 3a. Troubleshooting (🧪 2026-11-30)
 
-- **Custom-mode pads one semitone high:** after changing Settings (pad aftertouch, fixed
+- Custom-mode pads once played one semitone high. After changing Settings (pad aftertouch, fixed
   velocity), every pad in "SD3 Default" sent its note +1 (kick 36 → 37 = sidestick in SD3),
   though the screen still showed the right pad names. Transpose, octave and pad ▲▼ resets
   and re-sending the mode didn't help; **unplugging and replugging USB fixed it.**
 - **Check what the pads really send** (read-only), with the pads tapped while it runs:
   `uv run --with mido --with python-rtmidi python -c "import mido; [print(m) for m in mido.open_input('Launchkey Mini MK4 25 MIDI Out')]"`
-- **Cymbals play their choke in SD3:** the pads' polyphonic aftertouch triggers SD3's Mute
-  Tail. Settings → Pad AT Threshold → High, or Pad Aftertouch → Off. See the pad doc.
+- If cymbals play their choke in SD3, the pads' polyphonic aftertouch is triggering SD3's
+  Mute Tail. Set Settings → Pad AT Threshold → High, or Pad Aftertouch → Off. See the pad doc.
 
 ## 4. Novation online help and references
 

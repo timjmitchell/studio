@@ -14,7 +14,7 @@ time_signature:
 
 # Sugar Spun Sister
 
-Cover of **Sugar Spun Sister** by The Stone Roses, for one-man-band.
+This is a cover of **Sugar Spun Sister** by The Stone Roses, for one-man-band.
 
 ## Files
 

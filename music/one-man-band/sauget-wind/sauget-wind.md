@@ -14,7 +14,7 @@ time_signature:
 
 # Sauget Wind
 
-Cover of **Sauget Wind** by Uncle Tupelo, for one-man-band.
+This is a cover of **Sauget Wind** by Uncle Tupelo, for one-man-band.
 
 ## Files
 

@@ -14,7 +14,7 @@ time_signature:
 
 # Waterfall
 
-Cover of **Waterfall** by The Stone Roses, for one-man-band.
+This is a cover of **Waterfall** by The Stone Roses, for one-man-band.
 
 ## Files
 

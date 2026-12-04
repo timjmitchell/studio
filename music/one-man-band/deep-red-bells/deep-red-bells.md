@@ -14,7 +14,7 @@ time_signature:
 
 # Deep Red Bells
 
-Cover of **Deep Red Bells** by Neko Case, for one-man-band.
+This is a cover of **Deep Red Bells** by Neko Case, for one-man-band.
 
 ## Files
 

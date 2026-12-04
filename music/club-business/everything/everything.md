@@ -23,7 +23,7 @@ drive:
 
 # Everything
 
-> **Source of truth for this song.** If the Logic or LUNA session disagrees, this doc wins.
+> This doc is the song's source of truth. If the Logic or LUNA session disagrees, this doc wins.
 
 | | |
 |---|---|

@@ -1,20 +1,20 @@
 # Studio Model
 
-> **Status:** draft v0.4 (2026-10-11). This is a conceptual model, not a formal schema yet.
+> This is draft v0.4 (2026-10-11) of a conceptual model, not a formal schema yet.
 > Decisions still open are marked **[Q#]** and collected in [§12 Open questions](#12-open-questions).
 >
 > **v0.4 changes** (from the first UA Console snapshot, issue #9):
-> - **Capability vs captured state.** Every fact has a scope: capability, configuration,
->   session or live. A snapshot captures state, and suggestions are searched across
->   capability (§2, §6.4). Exploratory mapping to SemOps' reference / solution / data layers:
->   [substrate-space mapping](../research/substrate-space-mapping.md).
+> - Capability is now separate from captured state. Every fact has a scope: capability,
+>   configuration, session or live. A snapshot captures state, and suggestions are searched
+>   across capability (§2, §6.4). Exploratory mapping to SemOps' reference / solution / data
+>   layers: [substrate-space mapping](../research/substrate-space-mapping.md).
 >
 > **v0.3 changes** (from a review of the [Studio Ontology Framework](../research/papers/Fazekas-Sandler-2011-Studio-Ontology-Framework.md)):
 > - **Emulation** is now first-class. An effect or instrument can *emulate* a reference
 >   device, which ties presets and settings to a real company, device, revision and year
 >   (§6.3).
-> - **State**: a device takes part in an activity *in a particular state*. A Preset is a
->   named, saved State (§6.4).
+> - Added **State**. A device takes part in an activity *in a particular state*. A Preset is
+>   a named, saved State (§6.4).
 > - **Events** now cover activities as well as occasions: tracking, mixing, bouncing,
 >   performing. Each records who did what, when, using what (§5).
 > - **Port** now has both a **connector** and a **protocol**. Added **part-of**
@@ -22,27 +22,28 @@
 > - Added two principles: **prescriptive vs descriptive**, and **a signal changes identity
 >   when it's transformed**.
 >
-> **v0.2:** Work / Version / Recording / Performance / Release music layer; ontology method (§4).
+> v0.2 added the Work / Version / Recording / Performance / Release music layer and the
+> ontology method (§4).
 
 ## 1. Purpose
 
 This repo is the agentic context for the studio. Claude Code and other agents use it for
 workflows, automation, research, and session prep. To do that well, an agent needs to know:
 
-- **what exists**: works, projects, devices, software, files;
-- **what each thing can do**: generate, process, route, record, convert, and what it
+- what exists (works, projects, devices, software, files);
+- what each thing can do (generate, process, route, record, convert) and what it
   *emulates*;
-- **how things are connected**: signal paths, hosting, control;
-- **what state things were in**: settings and presets, now and at past sessions;
-- **what happened**: who tracked, mixed or played what, when, and using what;
-- **where the data lives**: files, formats, drives, cloud folders.
+- how things are connected (signal paths, hosting, control);
+- what state things were in (settings and presets, now and at past sessions);
+- what happened (who tracked, mixed or played what, when, and using what);
+- where the data lives (files, formats, drives, cloud folders).
 
 This document defines a **common vocabulary and a set of entities** for that knowledge. The
 studio combines several systems (Logic, Ableton, UAD, Boss pedals, notation tools, Google
 Drive), and each one names the same ideas differently. The model gives them one set of
 concepts, with every system's words attached.
 
-### The core idea: cascading semantic input into execution
+### Cascading semantic input into execution
 
 The point of the model is to take **semantic input**, meaning what a musician or engineer
 says, and **cascade it into real technical execution** on *this* studio's specific surface:
@@ -81,7 +82,7 @@ cascade.
 | **Diagnostic** | "why can't I hear myself in the in-ears?" | trace the graph + read live state + constraints | an explanation, plus a proposed fix |
 | **Musical position** | "on the chorus", "from bar 33" | Version structure → session timeline | a time-scoped Event (automation, program change) |
 
-**Execution needs safety rails** that are part of the cascade, not extras: confirm before
+Execution needs safety rails that are part of the cascade, not extras: confirm before
 writing, a dry run that shows the planned operations, read-back to verify, undo (keep the
 prior State), and a descriptive Event for every run. The execution surfaces actually found on
 this studio, and how far each has been tested, are tracked in the
@@ -89,14 +90,14 @@ this studio, and how far each has been tested, are tracked in the
 
 ### What we intend to do with it
 
-1. **Settle the vocabulary and entities.** That's this document.
-2. **Create canonical records** in the repo, one home per entity, plus a vocabulary file of
+1. Settle the vocabulary and entities. That's this document.
+2. Create canonical records in the repo, one home per entity, plus a vocabulary file of
    concepts and their labels (§4). Each top-level folder gets a short README saying what
    lives there and what's canonical.
-3. **Rewrite `CLAUDE.md`** as a real system prompt for the repo: what the studio is, where each
+3. Rewrite `CLAUDE.md` as a real system prompt for the repo: what the studio is, where each
    entity lives, the source-of-truth rules, the conventions, the vocabulary, and the tools to
    use.
-4. **Later:**
+4. Later:
    - a formal schema and a validation script;
    - a `kb` store over the records;
    - a graph of the studio, so an agent can answer "what can the studio do" and "how does
@@ -130,34 +131,34 @@ this studio, and how far each has been tested, are tracked in the
 
 ## 2. Principles
 
-- **One canonical home per entity.** Every fact has exactly one place where it is declared.
+- Each entity has one canonical home. Every fact has exactly one place where it is declared.
   Everything else links to it. This follows the existing song-doc rule ("this doc wins over
   session notes and the Logic project").
-- **One concept, many words.** Each concept has one precise preferred term, used in records
+- One concept can have many words. Each concept has one precise preferred term, used in records
   and queries, plus the everyday words you actually say and the words vendors use (§4). The
   agent stores precisely and talks naturally.
-- **Align with existing standards where they exist.**
+- Align with existing standards where they exist.
   - Music entities: MusicBrainz and DDEX/RIAA practice (Work vs Recording).
   - Vocabulary: SKOS.
   - Devices, connectivity, state and signal: the Studio Ontology and Music Ontology.
 
   We borrow terms and structure; we don't adopt the full specs.
-- **Declared vs observed** is about *state*.
+- Declared vs observed is about *state*.
   - A *declared* fact is what we say is true: the song is in C♯m, input 4 is the guitar.
   - An *observed* fact is what a tool reported at a moment in time: a Logic session
     snapshot, `system_profiler`, an editor dump.
   - Observations are dated and never overwrite declarations. A mismatch is **drift** to
     resolve.
-- **Prescriptive vs descriptive** is about *process*.
+- Prescriptive vs descriptive is about *process*.
   - A *prescriptive* record is a plan or template: the live-rig plan, an Ableton set's
     program-change track, a `/session` skill, a mixing checklist.
   - A *descriptive* record says what actually happened: a session log, a bounce, a gig.
   - Both are Events (§5); a field says which kind.
-- **A signal changes identity when it's transformed.** The clean DI guitar and the GM-800 wet
+- A signal changes identity when it's transformed. The clean DI guitar and the GM-800 wet
   output are *different signals*, even though one came from the other. Wiring (Connections)
   and what happened to which signal (Signals and Events) are two parallel views of the same
   setup.
-- **Every claim carries a confidence.** This reuses the field-notes markers:
+- Every claim carries a confidence. This reuses the field-notes markers:
 
   | Marker | Meaning |
   |---|---|
@@ -167,15 +168,15 @@ this studio, and how far each has been tested, are tracked in the
   | ❓ `to-test` | open; should be checked |
   | 🏷 `observed` | read from the machine (settings, logs, files), with date |
 
-- **Intent vs realization.** Model *what* a setup is for separately from *how* it's
-  routed. For example, a monitor mix (listener, transducer, blend), "record a DI and an amp
+- Model intent (*what* a setup is for) separately from realization (*how* it's
+  routed). For example, a monitor mix (listener, transducer, blend), "record a DI and an amp
   track", or "send the click only to the drummer". The studio can usually realize an intent
   in many ways:
   - **possible** realizations are *derived* from the graph and constraints, never written
     down;
   - the **preferred** realization per scenario *is* recorded, as prescriptive state.
-- **Capability vs captured state.** What a product *can* do and what a unit *is set to* are
-  different facts. A snapshot captures state, and the agent must be able to propose solutions
+- Capability and captured state are different facts: what a product *can* do is not what a
+  unit *is set to*. A snapshot captures state, and the agent must be able to propose solutions
   outside it. "There's no free cue" is a fact about the current configuration, not a limit of
   the hardware. Every fact has one scope, and each scope can only narrow the one above:
 
@@ -186,26 +187,26 @@ this studio, and how far each has been tested, are tracked in the
   | **session** | What is chosen and laid out from what's enabled? | 13 visible strips, names, sends, plugins | Console session (`.uadmix`), Logic project |
   | **live** | What is it doing right now? | unsaved tweaks, mutes, meters | the device only |
 
-  - **Search across capability, rank by scope.** The agent derives possible realizations from
-    capability and constraints, not just from the current state. Each suggestion says the
+  - The agent searches across capability and ranks by scope. It derives possible realizations
+    from capability and constraints, not just from the current state. Each suggestion says the
     highest scope it changes: a live or session change is cheap, while a configuration change
     is disruptive (e.g. a new cue count changes the Core Audio channels Logic sees) and is
     called out as such.
-  - **"Why isn't X there?" is answered top-down:** not supported (capability), not enabled
+  - "Why isn't X there?" is answered top-down: not supported (capability), not enabled
     (configuration), hidden or not routed (session), muted or silent (live).
-  - **Drift is compared within one scope.** Engine vs saved session = unsaved changes. Saved
+  - Drift is compared within one scope. Engine vs saved session = unsaved changes. Saved
     session vs declared intent = stale wiring or scenario.
-  - **Hidden is not absent.** Hiding a Console strip is a session view choice; the input is
+  - Hidden is not absent. Hiding a Console strip is a session view choice; the input is
     still enabled at the configuration layer.
-- **Ports have one owner at a time.** A hardware output claimed by one mechanism (on UA: a
+- Ports have one owner at a time. A hardware output claimed by one mechanism (on UA: a
   monitor-mix mirror, Flex Routing, or an alt-monitor assignment) is no longer available to
   others, such as the DAW. The agent checks ownership before routing.
-- **Capacity is a constraint, not a detail.** Products have budgets that trade off against
+- Capacity is a constraint, not a detail. Products have budgets that trade off against
   each other: on UA, monitor mixes vs virtual channels within the driver's I/O channel count,
   and DSP for plug-ins. Realizations must fit the budget.
-- **Function over category.** Things are described by what they *do*, using a small verb list
-  ([§7](#7-functions)). One product can do several things.
-- **Not pedantic.** Model only what helps answer real questions. A property earns its place
+- Things are described by function, not category: by what they *do*, using a small verb
+  list ([§7](#7-functions)). One product can do several things.
+- Don't be pedantic. Model only what helps answer real questions. A property earns its place
   when a workflow needs it.
 
 ---
@@ -214,15 +215,15 @@ this studio, and how far each has been tested, are tracked in the
 
 The model has three layers, plus two cross-cutting views:
 
-- **Music**: abstract things we make and play, like works, versions, recordings, and
-  performances.
-- **Infrastructure**: things that *do* something, like devices, software, components,
-  connections, places, and what they emulate.
-- **Data**: files and formats. This is where the two layers meet: sessions, recordings and
-  documents are files that infrastructure reads and writes.
-- **Events and State** (cross-cutting): what happened, and the state each device was in when
-  it did.
-- **Vocabulary** (cross-cutting, §4): the concepts and the words attached to them.
+- The **music** layer holds abstract things we make and play, like works, versions,
+  recordings, and performances.
+- The **infrastructure** layer holds things that *do* something, like devices, software,
+  components, connections, places, and what they emulate.
+- The **data** layer holds files and formats. This is where the two layers meet: sessions,
+  recordings and documents are files that infrastructure reads and writes.
+- **Events and State** (cross-cutting) record what happened, and the state each device was
+  in when it did.
+- **Vocabulary** (cross-cutting, §4) holds the concepts and the words attached to them.
 
 ```mermaid
 erDiagram
@@ -297,21 +298,21 @@ standard for controlled vocabularies. Each **concept** has:
 
 **How the agent uses it:**
 
-- **Records and queries use `id` / `pref`.** Records always say `output-transducer` or
+- Records and queries use `id` / `pref`. Records always say `output-transducer` or
   `studio-monitor`, never "speakers".
-- **Conversation uses `alt`.** When you say "speakers", the agent resolves it to
+- Conversation uses `alt`. When you say "speakers", the agent resolves it to
   `studio-monitor` (or `pa-speaker` in the live rig). It replies in your words unless precision
   matters.
-- **Searches expand to all labels and narrower concepts.** A search for "patch" also hits
+- Searches expand to all labels and narrower concepts. A search for "patch" also hits
   `preset` and Boss "patch" pages. A search for "compressor" also hits FET, VCA and opto
   compressors, and everything that emulates one (§6.3).
-- **Ambiguous words get resolved, not guessed.** "Patch", "channel", "track" and "recording"
+- Ambiguous words get resolved, not guessed. "Patch", "channel", "track" and "recording"
   each map to several concepts. The agent picks one from context, or asks.
 
 The vocabulary will live in one file: a TOML registry, for example `model/vocabulary.toml`.
 This document lists the starting concepts. **[Q10]**
 
-### 4.1a Two layers: reference and solution architecture
+### 4.1a Reference and solution-architecture layers
 
 The vocabulary has two layers (Tim's framing, from his work practice):
 
@@ -320,12 +321,12 @@ The vocabulary has two layers (Tim's framing, from his work practice):
 | **Reference layer** | Generic nouns and verbs of the domain, independent of any product: main mix, monitor mix, submix, preset, compressor, port, record, mix | **SKOS** concepts: one preferred term, *many* alternative and everyday terms, broader/narrower, related | A long history: studio practice, standards (MusicBrainz, the Studio Ontology), usage across vendors |
 | **Solution-architecture layer** | A specific device's or program's own terms: UA *Cue*, *MONITOR*, *Cue Mirror to*, *Virtual*; Logic *Summing Stack*, *Groups*; Ableton *Group Track*; Boss *Patch* | A plain **glossary**, *not* SKOS. Each term is **exact**: one term, one meaning, no synonyms | **The product's manual.** If it's in the manual, we know it's that product's vocabulary, so a citation is required |
 
-**Why SKOS only at the reference layer.** SKOS exists to manage fuzzy vocabularies: many
-words for one idea, hierarchies, everyday versus formal usage. Solution vocabulary has none
+SKOS is used only at the reference layer, because it exists to manage fuzzy vocabularies:
+many words for one idea, hierarchies, everyday versus formal usage. Solution vocabulary has none
 of that. The manual fixes each term's meaning, so it needs no alternative labels and no
 confidence markers, just its source.
 
-**Solution terms can look identical to reference terms.** UA's "Mute" or Logic's "Bus" may be
+Solution terms can look identical to reference terms. UA's "Mute" or Logic's "Bus" may be
 spelled like the generic word. They are still product-scoped terms, because their meaning
 comes from that product's manual. They map to the reference concept with the relation
 `same`.
@@ -352,14 +353,14 @@ comes from that product's manual. They map to the reference concept with the rel
 | `implements` | A mechanism that realizes the concept | UA *Cue Outputs*, *Cue Mirror to* → delivering a monitor mix to outputs |
 
 **Rules:**
-- **Records and queries use reference concepts.** Product facts (live state, settings,
+- Records and queries use reference concepts. Product facts (live state, settings,
   manual citations) use that product's exact terms.
-- **Reasoning crosses layers through `maps_to`.** To realize "a monitor mix for the wedge",
+- Reasoning crosses layers through `maps_to`. To realize "a monitor mix for the wedge",
   the agent goes from `monitor mix` to UA *Cue* (close: check the MIX switch), then *Cue
   Mirror to* (implements) to reach the hardware outputs.
-- **Searches expand both ways.** A reference concept's labels plus every solution term that
-  maps to it.
-- **Elevated terms live in both layers.** Vendor words often become common language:
+- Searches expand both ways, to a reference concept's labels and to every solution term
+  that maps to it.
+- Elevated terms live in both layers. Vendor words often become common language:
   "cue" for a monitor mix, "an 1176" for a FET compressor, "Auto-Tune" for pitch
   correction, "a Leslie" for a rotary speaker, "Pultec-style" for a passive EQ. That's fine,
   because the whole vocabulary is a **query surface**. The everyday usage becomes an `alt`
@@ -367,7 +368,7 @@ comes from that product's manual. They map to the reference concept with the rel
   with its manual citation. A query for "1176" matches both: the concept (any FET
   compressor) and the product term (the UA 1176 emulations). The agent picks one from
   context, or offers both.
-- **An elevated term can resolve to three kinds of thing.** It isn't always a concept:
+- An elevated term can resolve to three kinds of thing. It isn't always a concept:
 
   | It may mean | Example | Resolves to |
   |---|---|---|
@@ -377,11 +378,11 @@ comes from that product's manual. They map to the reference concept with the rel
 
   "X-style" and "X-like" phrasings usually mean character. When it matters, the agent should
   say which reading it took.
-- **A term with no manual can't enter the solution layer.** That product goes to the parking
+- A term with no manual can't enter the solution layer. That product goes to the parking
   lot until its manual is mirrored.
-- **Choosing a preferred reference term is a judgement call,** made with the person who uses
+- Choosing a preferred reference term is a judgement call, made with the person who uses
   it. Industry usage is evidence, not the rule ("monitor mix" was chosen over "cue mix").
-- **The same layering already appears elsewhere in the model:**
+- The same layering already appears elsewhere in the model:
   - effect type (reference) vs a product's emulation (solution);
   - Product (catalogue) vs Unit (your instance).
 
@@ -433,7 +434,7 @@ maps_to = [{ concept = "monitor-mix", relation = "close" }]
 | Multitrack: Project, Track, Clip; Edit events | Later extension | Session internals |
 | Timelines (physical, musical, media time) | Later extension | Wall clock vs bars/beats vs position in the audio |
 
-### 4.3 Starting concepts: signal, data, and connections
+### 4.3 Starting concepts for signal, data and connections
 
 The studio's manuals name the same ideas differently. Term counts across the Logic, UAD,
 LUNA, Ableton, Boss and pedal manuals showed:
@@ -442,7 +443,7 @@ LUNA, Ableton, Boss and pedal manuals showed:
   "signal type".
 - **"media"** almost never means signal. In Logic it means the Media Browser or media files;
   elsewhere it's nearly absent. We don't use it.
-- **endpoint words split by world.** Boss and pedal makers say **jack**. DAWs say
+- Endpoint words split by world. Boss and pedal makers say **jack**. DAWs say
   **input/output**, and **port** for MIDI.
 - **"patch"** means three things: a Boss preset, a Logic channel-strip setting, and a cable
   connection.
@@ -469,12 +470,12 @@ LUNA, Ableton, Boss and pedal manuals showed:
 | **midi channel** / **mixer channel** | Always qualified | channel | channel (bare: ambiguous) |
 | **track** (DAW) | A lane in a Session | track | *also* a Release track (§4.4): ambiguous |
 
-> **Connector ≠ protocol.** The same TRS jack can carry balanced line audio, TRS-MIDI or an
+> A connector is not a protocol. The same TRS jack can carry balanced line audio, TRS-MIDI or an
 > expression pedal. One micro-USB port on the VE-500 carries USB audio *and* USB MIDI. The
 > GK-5 speaks `gk-serial`, while older GK pickups speak `gk-13pin`. Compatibility ("can this
 > plug into that?") means checking protocol, level and channel count, not just the plug.
 
-### 4.4 Starting concepts: music
+### 4.4 Starting concepts for music
 
 | Concept (`pref`) | Definition | `alt` (everyday) | `match` |
 |---|---|---|---|
@@ -489,13 +490,13 @@ LUNA, Ableton, Boss and pedal manuals showed:
 | **project** (narrower of artist) | An Artist that is *you*, alone or with others | band, project | — |
 | **event** | Something that happened, or is planned, at a time: an occasion (gig, rehearsal, session day) or an activity (tracking, mixing, bouncing) | gig, session, take, mix pass | MusicBrainz Event; MO / Event Ontology Event |
 
-> **Why "arrangement" isn't the per-project entity.** In industry and copyright usage, an
+> "Arrangement" isn't the per-project entity, because in industry and copyright usage an
 > arrangement creates new musical material, which makes it a derivative work. A cover keeps the
 > Work's melody and fundamental character and changes the interpretation: key, tempo, feel,
 > instrumentation. Most of what we do is the second, so the per-project entity is **Version**.
 > A real arrangement is recorded as a Work → Work relationship.
 
-### 4.5 Starting concepts: device kinds
+### 4.5 Starting concepts for device kinds
 
 Category is a concept hierarchy, so "speakers" and "headphones" resolve properly. This is a
 partial tree to extend.
@@ -530,7 +531,7 @@ daw                         alt: DAW, Logic, the session
 editor                      alt: editor app                hidden: librarian
 ```
 
-### 4.6 Starting concepts: effect types
+### 4.6 Starting concepts for effect types
 
 The *kind of effect* is separate from any device. A pedal, a plugin, a VE-500 block and a
 Logic mode can all be the same kind. These concepts are also the bottom of every
@@ -572,7 +573,7 @@ filter                      alt: wah, envelope filter
 
 ---
 
-### 4.7 Starting concepts: mixing and monitoring
+### 4.7 Starting concepts for mixing and monitoring
 
 These are reference-layer (SKOS) concepts, settled with Tim on 2026-10-11. The UA, Logic,
 Ableton and Boss terms that map onto them are in the solution [glossary](glossary.md).
@@ -590,16 +591,16 @@ Ableton and Boss terms that map onto them are in the solution [glossary](glossar
 | **VCA group** | Channels whose faders and controls are linked, **without** summing audio | VCA, DCA, linked faders |
 
 **Decisions and guards:**
-- **"Monitor mix", not "cue mix".** "Cue" is UA's word and the older studio term, so it stays
+- We say "monitor mix", not "cue mix". "Cue" is UA's word and the older studio term, so it stays
   as an `alt` label. "Monitor mix" is Tim's everyday word.
-- **The bare word "monitor" means the main mix.** UA labels the main control-room mix and its
+- The bare word "monitor" means the main mix. UA labels the main control-room mix and its
   outputs MONITOR. So "monitor" alone and "MONITOR outputs" mean the main mix, while "monitor
   mix" always means a performer's mix.
-- **Bare "group" is ambiguous** between `submix` and `VCA group`. Resolve it from context.
-- **The traditional-studio picture:** on a studio console, you aux out different mixes of the
-  playback (plus live inputs) to different headphone mixes or submixes, one per performer or
+- Bare "group" is ambiguous between `submix` and `VCA group`. Resolve it from context.
+- This follows the traditional studio. On a studio console, you aux out different mixes of
+  the playback (plus live inputs) to different headphone mixes or submixes, one per performer or
   destination. Monitor-mix systems such as UA Console's are that job, as dedicated buses.
-- **Rejected:** "playback submix" (nobody says it). The idea is covered by monitor mix plus
+- We rejected "playback submix" (nobody says it). The idea is covered by monitor mix plus
   submix.
 
 ---
@@ -619,14 +620,14 @@ Work ──(version of)── Version ──worked on in──► Events (record
  └── recording of ◄── every Recording (yours and the original artist's)
 ```
 
-**A cover, step by step.** You start from the Work "The Killing Moon" (written by Echo & the
-Bunnymen) and their Recording, perhaps with some MIDI. Once you load that into a Session and
-start changing it, you've created a **Version**: onemanband's cover. That Version is then either
-**performed** (a performance Event at a gig) or **recorded** (record and mix Events produce a
-Recording, which may go on a Release). The original Recording stays linked to the Version as
-a **reference**.
+A cover works like this, step by step. You start from the Work "The Killing Moon" (written by
+Echo & the Bunnymen) and their Recording, perhaps with some MIDI. Once you load that into a
+Session and start changing it, you've created a **Version**: onemanband's cover. That Version
+is then either **performed** (a performance Event at a gig) or **recorded** (record and mix
+Events produce a Recording, which may go on a Release). The original Recording stays linked to
+the Version as a **reference**.
 
-**An original works the same way.** The Work "Arbitrary Overlord" (written by you / Hot Fog)
+An original works the same way. The Work "Arbitrary Overlord" (written by you / Hot Fog)
 has a Hot Fog Version, which has produced several Recordings: the riff idea, the first demo,
 the rough mix, and the Tim and band mixes.
 
@@ -643,7 +644,7 @@ the rough mix, and the Tim and band mixes.
 
 ### Work
 
-The composition, independent of who plays it or how.
+A Work is the composition, independent of who plays it or how.
 
 | Property | Notes |
 |---|---|
@@ -656,8 +657,9 @@ The composition, independent of who plays it or how.
 
 ### Version
 
-Our take on a Work, developed by one Project. This is where the musical specifics live, and
-it's what most studio workflows act on. A cover is a Version of someone else's Work. **[Q2]**
+A Version is our take on a Work, developed by one Project. This is where the musical specifics
+live, and it's what most studio workflows act on. A cover is a Version of someone else's Work.
+**[Q2]**
 
 Examples:
 - Hot Fog's Arbitrary Overlord (Drop C♯, 115/180).
@@ -681,9 +683,9 @@ Examples:
 
 ### Recording
 
-The audio that results from recording and mixing a Work: **one specific mix or edit**,
-following MusicBrainz. A new mix is a new Recording. That matches how the song docs already
-list them, one row per mix. Recordings by other artists that we use as references are
+A Recording is the audio that results from recording and mixing a Work: **one specific mix or
+edit**, following MusicBrainz. A new mix is a new Recording. That matches how the song docs
+already list them, one row per mix. Recordings by other artists that we use as references are
 Recordings too.
 
 The Recording is the *result*. The act of tracking or mixing is an Event that produces it, and
@@ -703,7 +705,7 @@ the mp3s and wavs are its Files.
 
 ### Event
 
-Something that happened, or is planned, at a time. Events cover two things:
+An Event is something that happened, or is planned, at a time. Events cover two things:
 
 - **Occasions:** a gig, a rehearsal, a session day.
 - **Activities within them:** tracking a vocal, an overdub, a mix pass, a bounce, changing a
@@ -738,7 +740,8 @@ The existing session-notes snapshots and the bounce log are informal Event recor
 
 ### Release
 
-A published package of Recordings. Example: Hot Fog's third album (untitled).
+A Release is a published package of Recordings, for example Hot Fog's third album
+(untitled).
 
 | Property | Notes |
 |---|---|
@@ -747,15 +750,15 @@ A published package of Recordings. Example: Hot Fog's third album (untitled).
 
 ### Artist
 
-Who is credited: as writer of a Work, or as performer of a Recording or Performance. Most
-Artists are lightweight: a name and maybe a link (Echo & the Bunnymen, Built to Spill, Joy
-Division).
+An Artist is whoever is credited, as writer of a Work or as performer of a Recording or
+Performance. Most Artists are lightweight: a name and maybe a link (Echo & the Bunnymen, Built
+to Spill, Joy Division).
 
 ### Project
 
-An Artist that is *you*, alone or with others: Hot Fog, Club Business, Logjams, onemanband.
-It's an Artist (so credits work the same way for yours and everyone else's), plus the studio
-context that only your own projects need. **[Q1]**
+A Project is an Artist that is *you*, alone or with others: Hot Fog, Club Business, Logjams,
+onemanband. It's an Artist (so credits work the same way for yours and everyone else's), plus
+the studio context that only your own projects need. **[Q1]**
 
 | Property | Notes |
 |---|---|
@@ -768,8 +771,8 @@ context that only your own projects need. **[Q1]**
 
 ### Person
 
-A human: you, bandmates, collaborators. A Person can be a member of a Project, can be credited
-directly (as a writer, or for a mix), and takes roles in Events.
+A Person is a human: you, bandmates, collaborators. A Person can be a member of a Project, can
+be credited directly (as a writer, or for a mix), and takes roles in Events.
 
 | Property | Notes |
 |---|---|
@@ -779,8 +782,8 @@ directly (as a writer, or for a mix), and takes roles in Events.
 
 ### Document
 
-Written content about a Work, Version or Product. Lyrics and notation are both Documents.
-What a Document holds is described by **facets**, not separate types.
+A Document is written content about a Work, Version or Product. Lyrics and notation are both
+Documents. What a Document holds is described by **facets**, not separate types.
 
 | Facet | Example |
 |---|---|
@@ -802,8 +805,8 @@ What a Document holds is described by **facets**, not separate types.
 
 ### Session
 
-A DAW project file in which a Version is worked on. Its internals (tracks, regions, takes)
-are a later extension, following the Studio Ontology's multitrack model.
+A Session is a DAW project file in which a Version is worked on. Its internals (tracks,
+regions, takes) are a later extension, following the Studio Ontology's multitrack model.
 
 | Property | Notes |
 |---|---|
@@ -819,8 +822,8 @@ are a later extension, following the Studio Ontology's multitrack model.
 
 ### 6.1 Product
 
-A *kind* of thing that exists in the world, hardware or software. Manuals, capabilities,
-parameters, supported formats and MIDI implementations belong here.
+A Product is a *kind* of thing that exists in the world, hardware or software. Manuals,
+capabilities, parameters, supported formats and MIDI implementations belong here.
 
 A Product doesn't have to be something you own. **Reference products**, the real devices that
 plugins and models emulate, are Products with no Units, such as the original 1176 (§6.3).
@@ -845,7 +848,7 @@ plugins and models emulate, are Products with no Units, such as the original 117
 
 ### 6.2 Component
 
-A part of a device. A component can be:
+A Component is a part of a device. It can be:
 - a processing block: VE-500 input, vocal-FX and mixer stages;
 - a mode: Logic Compressor's circuit types;
 - a module or engine: GM-800 synth engines;
@@ -899,7 +902,7 @@ Its presets and settings sit in that device's terms.
 | `parameter_map` | the emulation's Parameters → the reference device's controls |
 | `confidence` | vendor claim vs inferred |
 
-**Traits** (on the reference Product). These are the characteristics people mean by
+**Traits** sit on the reference Product. They are the characteristics people mean by
 "X-style": what the device is known for, separate from what kind of device it is.
 
 | Property | Notes |
@@ -914,22 +917,22 @@ Traits are themselves reference-layer concepts (`fast-attack`, `program-dependen
 
 **Why it matters:**
 
-- **Search by sound, not product.** "Do I have an opto compressor?" finds hardware, plugins,
+- You can search by sound, not product. "Do I have an opto compressor?" finds hardware, plugins,
   Console inserts and Logic modes.
-- **Settings travel.** A State written in the reference device's terms ("1176: 4:1, input 24,
+- Settings travel. A State written in the reference device's terms ("1176: 4:1, input 24,
   attack 3, release 7") can be applied to *any* emulation that has a `parameter_map`.
-- **Context comes for free.** The reference Product carries the company, year, history, and
+- Context comes for free. The reference Product carries the company, year, history, and
   the classic records it's known for, which helps research and presets.
-- **One emulation can have several implementations** with different hosts. UA ships many
+- One emulation can have several implementations with different hosts. UA ships many
   emulations both as **UAD DSP** plugins (running on Apollo/Satellite chips, hostable in
   Console) and as **UAD Native** plugins (running on the Mac's CPU, DAW only). Same reference
   device and `parameter_map`, different host and latency.
-- **It covers instruments too.** Amp models (GM-800, ToneX, the OX's speaker models), piano
+- It covers instruments too. Amp models (GM-800, ToneX, the OX's speaker models), piano
   modelling (FP-30X), and sampled drum kits are all emulations.
 
 ### 6.4 Parameter, State and Preset
 
-**Parameter.** A named, settable control on a Product or Component.
+A **Parameter** is a named, settable control on a Product or Component.
 
 | Property | Notes |
 |---|---|
@@ -937,8 +940,8 @@ Traits are themselves reference-layer concepts (`fast-attack`, `program-dependen
 | `midi` | how to set it remotely: CC number, NRPN, SysEx address (from the MIDI Implementation docs) |
 | `maps_to` | → the reference device's control, for emulations |
 
-**State.** The values of a Unit's (or Component's) parameters at a moment: what it was *set
-to*. This includes unsaved tweaks, which a Preset alone can't capture.
+A **State** is the values of a Unit's (or Component's) parameters at a moment: what it was
+*set to*. This includes unsaved tweaks, which a Preset alone can't capture.
 
 | Property | Notes |
 |---|---|
@@ -950,7 +953,7 @@ to*. This includes unsaved tweaks, which a Preset alone can't capture.
 | `source` | `declared` (written down), `observed` (editor dump, SysEx dump, plugin state in a session, screenshot, photo of the knobs) |
 | `confidence` | |
 
-**Preset.** A named, saved State, stored in a device slot or a file. A preset saves one
+A **Preset** is a named, saved State, stored in a device slot or a file. A preset saves one
 scope: a UA I/O preset saves configuration; a Console session saves session state.
 
 | Property | Notes |
@@ -962,9 +965,9 @@ scope: a UA I/O preset saves configuration; a Console session saves session stat
 | `stored_in` | device slot, plugin preset file, editor backup → File |
 | `versions` | → Versions that use it |
 
-**Allowed states: interlocks and supervision.** Not every combination of parameter values is
-a valid State. Some devices enforce rules about which states are allowed, often for safety.
-They come in three kinds:
+Not every combination of parameter values is a valid State. Some devices enforce rules
+about which states are allowed (interlocks and supervision), often for safety. They come in
+three kinds:
 
 | Kind | Means | Example (KHE ACS amp/cab switcher) |
 |---|---|---|
@@ -973,19 +976,19 @@ They come in three kinds:
 | **Capacity** | A limit on how many things can be active together | At most 2 loads in parallel (Dual Cab Mode) |
 
 These live on the Product as `constraints`, and the agent uses them three ways:
-- **To explain:** "why won't amp 3 come on?" → slot not wired, or no cab selected.
-- **To plan only valid States:** a MIDI preset that selects an amp must also select a load.
-- **To never work around them:** interlocks are safety rules, not obstacles. The agent
+- It explains faults: "why won't amp 3 come on?" → slot not wired, or no cab selected.
+- It plans only valid States: a MIDI preset that selects an amp must also select a load.
+- It never works around them: interlocks are safety rules, not obstacles. The agent
   never tries to defeat supervision or switch an amp on without a load.
 
-**State changes are Events** (`configure`). That covers a program change in the live set at
+State changes are Events (`configure`). That covers a program change in the live set at
 bar 33, a mix automation move, and "I switched the GM-800 to patch 12 and lengthened the
 delay". A chain of state changes over time is how a session gets recalled.
 
 ### 6.5 Unit
 
-A specific instance you have (or plan to have). Wiring, location, status and state attach to
-the **Unit**. For software, a Unit is an *install* on a computer. **[Q4]**
+A Unit is a specific instance you have (or plan to have). Wiring, location, status and state
+attach to the **Unit**. For software, a Unit is an *install* on a computer. **[Q4]**
 
 | Property | Notes |
 |---|---|
@@ -1004,9 +1007,9 @@ the **Unit**. For software, a Unit is an *install* on a computer. **[Q4]**
 
 ### 6.6 Signal
 
-A **named signal** at a point in the setup. Signals give the event view something to talk
-about. The wiring says what's connected; Signals say *which audio* is flowing, and what it
-came from.
+A Signal is a **named signal** at a point in the setup. Signals give the event view something
+to talk about. The wiring says what's connected; Signals say *which audio* is flowing, and what
+it came from.
 
 | Property | Notes |
 |---|---|
@@ -1017,14 +1020,14 @@ came from.
 | `carried_on` | → Connections |
 | `channels` | mono, stereo |
 
-**Example.** The guitar's `guitar-di` goes into the Apollo. The GM-800's output is
+For example, the guitar's `guitar-di` goes into the Apollo. The GM-800's output is
 `gm800-wet`, derived from the guitar. The VE-500's `ve500-vocal` is derived from the mic and
 contains no guitar (OUTPUT L/R). A Logic track records one of these, so "did I record the DI
 or the wet?" has an answer. **[Q13]**
 
 ### 6.7 Port
 
-An endpoint on a Unit. The Studio Ontology calls it a *terminal*.
+A Port is an endpoint on a Unit. The Studio Ontology calls it a *terminal*.
 
 | Property | Notes |
 |---|---|
@@ -1039,7 +1042,8 @@ An endpoint on a Unit. The Studio Ontology calls it a *terminal*.
 
 ### 6.8 Connection
 
-A link from one Port to another: the edges of the studio graph.
+A Connection is a link from one Port to another. Connections are the edges of the studio
+graph.
 
 | Property | Notes |
 |---|---|
@@ -1058,18 +1062,18 @@ sends and returns) are a later extension.
 
 ### 6.9 Rig
 
-A named configuration: a set of Units and Connections in use together, with each Unit's
+A Rig is a named configuration: a set of Units and Connections in use together, with each Unit's
 default State. The same Unit can be in several Rigs and wired differently in each. Examples:
 `studio`, `live-one-man`. **[Q6]**
 
 ### 6.10 Place
 
-Where a physical Unit sits, or where an Event happens. Places nest: room → desk / rack /
-shelf / pedalboard / stand. This is the "furniture and structures" layer.
+A Place is where a physical Unit sits, or where an Event happens. Places nest: room → desk /
+rack / shelf / pedalboard / stand. This is the "furniture and structures" layer.
 
 ### 6.11 File
 
-Data at rest.
+A File is data at rest.
 
 | Property | Notes |
 |---|---|
@@ -1082,9 +1086,9 @@ Data at rest.
 
 ### 6.12 Format
 
-An encoding. Products declare which formats they `read` and `write`. That gives a **conversion
-graph**: getting from `.gp5` to a Logic MIDI region is a path search. This builds on
-[music-formats/investigation.md](../research/music-formats/investigation.md).
+A Format is an encoding. Products declare which formats they `read` and `write`. That gives a
+**conversion graph**: getting from `.gp5` to a Logic MIDI region is a path search. This builds
+on [music-formats/investigation.md](../research/music-formats/investigation.md).
 
 | Property | Notes |
 |---|---|
@@ -1094,12 +1098,12 @@ graph**: getting from `.gp5` to a Logic MIDI region is a path search. This build
 
 ### 6.14 Technique
 
-A **named, reusable recipe**, often named after the person, studio or label that made it
-famous: the Abbey Road reverb trick, New York compression, the Motown trick, the Decca Tree,
-the Glyn Johns method, the Wall of Sound. It's **prescriptive**: a template for Events, and
-the same intent-vs-realization split used for monitor mixes. The Studio Ontology calls these
-prescriptive workflows; its `MicrophoneArrangement` (e.g. Decca Tree) is one kind. Seed log:
-[research/named-techniques.md](../research/named-techniques.md).
+A Technique is a **named, reusable recipe**, often named after the person, studio or label that
+made it famous: the Abbey Road reverb trick, New York compression, the Motown trick, the Decca
+Tree, the Glyn Johns method, the Wall of Sound. It's **prescriptive**: a template for Events,
+and the same intent-vs-realization split used for monitor mixes. The Studio Ontology calls
+these prescriptive workflows; its `MicrophoneArrangement` (e.g. Decca Tree) is one kind. Seed
+log: [research/named-techniques.md](../research/named-techniques.md).
 
 | Property | Notes |
 |---|---|
@@ -1113,7 +1117,8 @@ prescriptive workflows; its `MicrophoneArrangement` (e.g. Decca Tree) is one kin
 
 ### 6.13 Tool
 
-Something in *this repo* that acts on the model: scripts, skills, kb stores, MCP servers.
+A Tool is something in *this repo* that acts on the model: scripts, skills, kb stores, MCP
+servers.
 
 | Property | Notes |
 |---|---|
@@ -1150,7 +1155,9 @@ Product can have several. Like every concept, each function has everyday words a
 
 ---
 
-## 8. Relationships (summary)
+## 8. Relationships
+
+This table summarizes the relationships between entities.
 
 | From | Relationship | To |
 |---|---|---|
@@ -1205,7 +1212,7 @@ Product can have several. Like every concept, each function has everyday words a
 
 These are illustrative and use facts already in the repo. Real records come in step 2.
 
-### Effect pedal: Boss VE-500
+### Boss VE-500 effect pedal
 
 ```yaml
 product: boss-ve-500
@@ -1228,7 +1235,7 @@ documents: [Boss-VE-500-Owners-Manual, Boss-VE-500-Parameter-Guide, Boss-VE-500-
 controlled_by: [boss-ve-500-editor]
 ```
 
-### Emulation: "an 1176"
+### Emulating "an 1176"
 
 🔶 These are illustrative. Check the plugin names and details against what's actually
 installed when seeding.
@@ -1264,7 +1271,7 @@ The agent can apply that State to any installed Unit whose Product `emulates` th
 a `parameter_map`. For a generic emulation like "Vintage FET", it can approximate the State and
 say so.
 
-### Event + State: tracking guitar (studio rig)
+### Tracking guitar as an Event with State (studio rig)
 
 ```yaml
 event:
@@ -1281,7 +1288,7 @@ event:
   outputs: [{ recording: track "Guittim", captures: [guitar-di] }]
 ```
 
-### Software instrument: a synth hosted in MIDI Guitar 3
+### A software instrument hosted in MIDI Guitar 3
 
 ```yaml
 product: midi-guitar-3
@@ -1300,7 +1307,7 @@ ports:
   - { name: audio out, direction: out, connector: virtual, signal_types: [audio] }
 ```
 
-### A connection chain and its signals: clean guitar into Logic (studio rig)
+### Connection chain and signals for clean guitar into Logic (studio rig)
 
 ```text
 wiring:   guitar ─(ts, analog-unbalanced)→ Apollo x8 INPUT 4 ─(virtual)→ UAD Console ch 4 ─(virtual)→ Logic audio track
@@ -1312,7 +1319,7 @@ signals:  guitar-di ────────────────────
 Each wiring arrow is a Connection with `rig: studio`. A MIDI cable would be the same thing,
 with `connector: din5`, `protocol: midi-1`, `medium: physical`.
 
-### Original: Arbitrary Overlord
+### Arbitrary Overlord (original)
 
 ```yaml
 work:
@@ -1342,7 +1349,7 @@ recordings:                 # one per mix, as in the song doc; each produced by 
   - { date: 2026-05-07, kind: mix, tag: timmix, by: tim }
 ```
 
-### Cover: The Killing Moon (onemanband)
+### The Killing Moon (onemanband cover)
 
 ```yaml
 work:
@@ -1366,7 +1373,7 @@ events: []                 # performances once it's played live
 
 ## 10. Where things live today
 
-*Updated 2026-10-11 after the repo reorganization.*
+*This section was updated on 2026-10-11 after the repo reorganization.*
 
 | Entity | Current home | Gap |
 |---|---|---|
@@ -1393,29 +1400,30 @@ events: []                 # performances once it's played live
 
 ## 11. Roadmap
 
-1. **This document**: agree on entities, properties, vocabulary.
-2. **Vocabulary file**: move §4's concepts into the registry, and grow it from the manuals
-   (vendor terms become `hidden` labels).
-3. **Record format and location.**
+1. Use this document to agree on entities, properties and vocabulary.
+2. Create the vocabulary file: move §4's concepts into the registry, and grow it from the
+   manuals (vendor terms become `hidden` labels).
+3. Decide the record format and location.
    - Proposed format: Markdown with YAML frontmatter, one file per Product/Unit, Work,
      Version and Project. This matches the song docs, and `kb/frontmatter.py` already parses
      it, so records are searchable for free.
    - One file per Rig, holding its Connections table.
    - TOML for registries (vocabulary, as with `sources.toml`). **[Q7]**
-4. **Seed the inventory.**
+4. Seed the inventory.
    - Draft records from what the repo knows, and mark gaps for you to fill (mics, guitars,
      cables, what's plugged in where).
    - Read observable facts off the machine: audio/MIDI devices, installed plugins and versions,
      mounted volumes.
-5. **Seed emulations.**
+5. Seed emulations.
    - Build reference products and `emulates` links for the installed plugins and amp/effect
      models. The UAD manual's plugin histories are a good first source.
    - Extract Parameters from the Parameter Guides and MIDI Implementation docs, starting
      with the VE-500.
-6. **Anchor READMEs** in each top-level folder: what's here, what's canonical, who writes it.
-7. **`CLAUDE.md` rewrite**, including the "store precisely, talk naturally" vocabulary rule.
-8. **Formal schema, validation script, kb store, graph export, drift checks, workflow skills.**
-9. **Later extensions**, from the Studio Ontology:
+6. Write anchor READMEs in each top-level folder: what's here, what's canonical, who writes it.
+7. Rewrite `CLAUDE.md`, including the "store precisely, talk naturally" vocabulary rule.
+8. Build the formal schema, validation script, kb store, graph export, drift checks and
+   workflow skills.
+9. Add later extensions from the Studio Ontology:
    - mixer internals: channels, inserts, sends and returns, automation;
    - session internals: tracks, regions, takes, edits;
    - timelines: wall clock vs bars/beats vs position in the audio;
@@ -1427,48 +1435,51 @@ events: []                 # performances once it's played live
 
 Each question lists the current default, which this draft assumes until it's changed.
 
-- **[Q1] Project vs Artist.** *Default:* a Project *is an* Artist (so credits work the same for
-  everyone), plus studio context (members, storage, rig). Cover artists are plain Artists.
-- **[Q2] "Version" as the name for our take on a Work.** *Default:* Version, with `cover` as
-  the narrower concept for other people's Works.
-- **[Q3] Person records.** Do bandmates need records (for workflows like "send the bounce to
-  the band")? *Default:* yes, minimal.
-- **[Q4] Product / Unit split.** Keep it, or merge into one Device record until you own two of
-  something? *Default:* keep it. It solves planned-vs-owned and version drift, and reference
-  products need it.
-- **[Q5] Cable inventory.** Are physical cables things you own (length, count), or is "a TRS
-  connection exists here" enough? *Default:* connection-level only.
-- **[Q6] Rigs.** Is it `studio` and `live-one-man` only, or also rehearsal or portable rigs?
-  Is the VG-800 / MOTU M4 live plan current, or has the GM-800 / Apollo setup replaced it?
-- **[Q7] Record format.** *Default:* Markdown with frontmatter for entities, TOML for
-  registries.
-- **[Q8] Wiring granularity.** Port-to-port (Apollo INPUT 4 ← GM-800 OUT L), or chain-level?
-  *Default:* port-level for the studio rig, chain-level for anything planned.
-- **[Q9] Confidence on every property, or only on Connections and field-note claims?**
-  *Default:* only where it matters (Connections, capabilities, versions, emulation claims).
-- **[Q10] Vocabulary file.** One `model/vocabulary.toml`, or concepts split by domain (music,
-  signal, devices, effect types)? With two layers (§4.1a): reference concepts in one file,
-  and solution concepts next to each Product, or in per-product files? *Default:* one
+- **[Q1]** Is a Project the same as an Artist? *Default:* a Project *is an* Artist (so credits
+  work the same for everyone), plus studio context (members, storage, rig). Cover artists are
+  plain Artists.
+- **[Q2]** Should "Version" be the name for our take on a Work? *Default:* Version, with
+  `cover` as the narrower concept for other people's Works.
+- **[Q3]** Do bandmates need Person records (for workflows like "send the bounce to the band")?
+  *Default:* yes, minimal.
+- **[Q4]** Should the Product / Unit split stay, or merge into one Device record until you own
+  two of something? *Default:* keep it. It solves planned-vs-owned and version drift, and
+  reference products need it.
+- **[Q5]** Are physical cables things you own (length, count), or is "a TRS connection exists
+  here" enough? *Default:* connection-level only.
+- **[Q6]** Which rigs are there: `studio` and `live-one-man` only, or also rehearsal or
+  portable rigs? Is the VG-800 / MOTU M4 live plan current, or has the GM-800 / Apollo setup
+  replaced it?
+- **[Q7]** What format should records use? *Default:* Markdown with frontmatter for entities,
+  TOML for registries.
+- **[Q8]** How granular should wiring be: port-to-port (Apollo INPUT 4 ← GM-800 OUT L), or
+  chain-level? *Default:* port-level for the studio rig, chain-level for anything planned.
+- **[Q9]** Should confidence go on every property, or only on Connections and field-note
+  claims? *Default:* only where it matters (Connections, capabilities, versions, emulation
+  claims).
+- **[Q10]** Should the vocabulary be one `model/vocabulary.toml`, or concepts split by domain
+  (music, signal, devices, effect types)? With two layers (§4.1a): reference concepts in one
+  file, and solution concepts next to each Product, or in per-product files? *Default:* one
   reference file, plus one solution file per product family (UA, Logic, Boss…) once there are
   more than a handful.
-- **[Q11] External ontologies.** How far to align with the Studio Ontology / Music Ontology:
-  just borrow terms, or keep `match` links to their URIs? *Default:* borrow terms and
-  structure (done in v0.3); add `match` links where cheap.
-- **[Q12] Variants inside a Version.** Are `car-capo1` / `car-capo3` / `car-halfstepdown`
-  alternative charts within one Version, or separate Versions? *Default:* one Version with
-  alternative charts, until they diverge in a Session or a Recording.
-- **[Q13] Named signals.** Name every signal, or only the ones that matter for recording and
+- **[Q11]** How far should we align with the Studio Ontology / Music Ontology: just borrow
+  terms, or keep `match` links to their URIs? *Default:* borrow terms and structure (done in
+  v0.3); add `match` links where cheap.
+- **[Q12]** Are `car-capo1` / `car-capo3` / `car-halfstepdown` alternative charts within one
+  Version, or separate Versions? *Default:* one Version with alternative charts, until they
+  diverge in a Session or a Recording.
+- **[Q13]** Should we name every signal, or only the ones that matter for recording and
   troubleshooting (DI vs wet, vocal, IEM mix)? *Default:* only the ones that matter.
-- **[Q14] Capturing State.** How much to capture, and how: editor/SysEx dumps, plugin preset
-  files, Logic session plugin states, photos of the knobs? Per session, or only when a sound
-  is "the one"? *Default:* declared States for presets used in Versions; observed snapshots
-  at session start when a tool can read them automatically.
-- **[Q17] Techniques as a project.** Keep growing the seed log, or make Techniques
-  first-class records with realizations per rig? *Default:* seed log until a workflow needs
-  one ("set up NY compression on the drum bus").
-- **[Q16] Traits.** How to seed them: from the UAD Plug-Ins Manual's device histories,
-  from lookups, or only as you name them ("1176-style", "the Autotune effect")?
-  *Default:* only as they come up, with a source on each.
-- **[Q15] Depth of emulation chains.** Stop at the model (1176), or go to revisions (Rev A
-  blue stripe, Rev E, LN)? *Default:* go to the revision when a product claims one; otherwise
-  the model, or only the effect-type concept.
+- **[Q14]** How much State should we capture, and how: editor/SysEx dumps, plugin preset files,
+  Logic session plugin states, photos of the knobs? Per session, or only when a sound is "the
+  one"? *Default:* declared States for presets used in Versions; observed snapshots at session
+  start when a tool can read them automatically.
+- **[Q17]** Should we keep growing the Techniques seed log, or make Techniques first-class
+  records with realizations per rig? *Default:* seed log until a workflow needs one ("set up NY
+  compression on the drum bus").
+- **[Q16]** How should traits be seeded: from the UAD Plug-Ins Manual's device histories, from
+  lookups, or only as you name them ("1176-style", "the Autotune effect")? *Default:* only as
+  they come up, with a source on each.
+- **[Q15]** How deep should emulation chains go: stop at the model (1176), or go to revisions
+  (Rev A blue stripe, Rev E, LN)? *Default:* go to the revision when a product claims one;
+  otherwise the model, or only the effect-type concept.
