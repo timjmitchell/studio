@@ -8,13 +8,13 @@
 > | **This doc** | Rules: sources, derivation, conventions, what goes where, queries, execution |
 > | [inventory/](../../data/inventory/README.md) | The structured data (TOML): units, ports, connections, scenarios |
 > | [studio-overview.md](overview.md) | One-page human summary |
-> | [inventory-first-pass.md](inventory-first-pass.md) | Evidence and working notes: findings, live UA snapshot, vendor glossary, parking lot, open questions |
-> | [studio-model.md](model.md) | Theory: concepts, principles, entities, the cascade |
+> | [inventory-first-pass.md](inventory-first-pass.md) | Evidence and working notes: findings, live UA snapshot, parking lot, open questions |
+> | [model.md](../ontology/model.md) | Theory: concepts, principles, entities, the cascade |
 
 ## 1. What the inventory is for
 
 The inventory is the **query surface** for studio agents. It is the part of the
-[cascade](model.md#the-core-idea-cascading-semantic-input-into-execution) that turns
+[cascade](../ontology/model.md#the-core-idea-cascading-semantic-input-into-execution) that turns
 an intent ("route the in-ears") into a realization on *this* studio. It answers:
 
 - **What's here?** Units, their status, what they are and do.
@@ -34,8 +34,8 @@ output. It records **how to read** those things.
 | Intents and preferred realizations | `inventory/scenarios.toml` | `wedge-vocal-ideas`: CUE 3, mono, mirrored to Line 3-4 |
 | **Per-session patches** | scenario or session state, *not* connections | which mic is plugged into which snake channel |
 | **Mixer-internal routing** (sends, monitor mixes, mirrors, faders) | **live state**, read from the device on demand | x8 CUE 3 `OutputDestination = Line 3-4` |
-| Vendor terms (solution vocabulary) | glossary, with a manual citation | UA *Cue*, *Cue Mirror to* ([first pass §3.3](inventory-first-pass.md#33-monitor-mixes-on-the-ua-system)) |
-| Generic terms (reference vocabulary) | [model §4](model.md) | monitor mix, main mix, submix |
+| Vendor terms (solution vocabulary) | [glossary](../ontology/glossary.md), with a manual citation | UA *Cue*, *Cue Mirror to* |
+| Generic terms (reference vocabulary) | [model §4](../ontology/model.md) | monitor mix, main mix, submix |
 | Gear with no manual | Parking lot | Apollo x8 hardware manual (high priority) |
 | Human summary | [studio-overview.md](overview.md) | "UAD Console is the hub…" |
 
@@ -226,7 +226,7 @@ uv run scripts/inventory.py scenarios          # intents and preferred realizati
 ### Execution surfaces
 
 The ways an agent can *act on* the studio: the bottom stage of the cascade. Full detail,
-including the engine's command list, MIDI and key commands: [control.md](control.md).
+including the engine's command list, MIDI and key commands: [agents/control.md](../../agents/control.md).
 
 | Surface | Reaches | Read | Write | Notes |
 |---|---|---|---|---|
@@ -244,12 +244,12 @@ undo, and log an Event.
 
 1. **Tim's answers** to the open questions ([first pass §13](inventory-first-pass.md#13-questions-for-you)),
    then L2 wiring for the rest of the studio: pedalboard, MIDI, controllers.
-2. **Migrate the first-pass notes into `inventory/`**: remaining units, the vendor glossary
+2. **Migrate the first-pass notes into `inventory/`**: remaining units (done 2026-12-04), the vendor glossary (moved to [docs/ontology/](../ontology/README.md); format to follow the vocabulary work)
    (a solution-term TOML with sources), and the parking lot.
 3. **Probe script** (`scripts/probe_studio.py`): generate the 🏷 data: devices, apps,
    plugins, and a UA engine snapshot.
 4. **Live-state reader for the UA engine**, so `trace` can continue past the mixer into
-   monitor mixes and mirrors. `scripts/ua_snapshot.py` exists, throttled; its first run is
+   monitor mixes and mirrors. `agents/console/ua_snapshot.py` exists, throttled; its first run is
    waiting for Tim's go-ahead.
 4a. **Drift check:** compare each snapshot's Console input names (and signal present on the
    meters) with the inventory's connections, and list mismatches: stale labels, unlabelled

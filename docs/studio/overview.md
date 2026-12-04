@@ -41,8 +41,7 @@ The studio is a **basement room, about 20 × 14 ft**.
 | Vocal processor | **Boss VE-500** (connected over USB) |
 | Storage | ThunderBay 4 RAID, Samsung X5 (Logic projects) |
 
-Also owned but not part of the everyday routing: Boss GM-800, Roland TD-17 e-drums, Roland
-FP-30X piano, Akai MPK249 and Novation Launchkey controllers, and a pedal collection. See
+Also owned but not part of the everyday routing: Roland FP-30X piano, Akai MPK249 and Novation Launchkey controllers, and a pedal collection. See
 the [first-pass notes](inventory-first-pass.md).
 
 ## How signal moves

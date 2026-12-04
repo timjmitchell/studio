@@ -1,6 +1,6 @@
 # UA system: Apollo x8 + UAD-2 Satellite + Apollo Twin X, one Console system.
 # Port labels are UA's exact names (from the UA Mixer Engine and Console I/O presets).
-# Model: docs/studio/model.md §6 · Facts and sources: docs/studio/inventory-first-pass.md §3 · Rules: docs/studio/inventory.md
+# Model: docs/ontology/model.md §6 · Facts and sources: docs/studio/inventory-first-pass.md §3 · Rules: docs/studio/inventory.md
 
 [[unit]]
 id = "apollo-x8"

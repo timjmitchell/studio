@@ -1,6 +1,6 @@
 # Scenarios: an intent (who listens, on what, hearing what) plus Tim's PREFERRED realization.
 # Possible realizations are derived from the inventory; only preferred ones are recorded here.
-# Model: docs/studio/model.md §2 (intent vs realization), §4.7 (monitor mix).
+# Model: docs/ontology/model.md §2 (intent vs realization), §4.7 (monitor mix).
 # default = true: part of the studio's default setup. A snapshot that differs is drift from the default.
 
 [[scenario]]

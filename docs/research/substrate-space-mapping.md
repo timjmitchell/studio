@@ -2,7 +2,7 @@
 
 > **Status:** exercise, 2026-10-11 (issue #9). We're testing whether SemOps'
 > [substrate space](https://github.com/semops-ai/semops-core/blob/main/docs/SUBSTRATE_SPACE.md)
-> fits the [studio model](../studio/model.md). It may not fit fully, and that's fine. Nothing here
+> fits the [studio model](../ontology/model.md). It may not fit fully, and that's fine. Nothing here
 > changes the model yet.
 
 ## 1. The space in brief
@@ -69,7 +69,7 @@ bound at a place, emitting a table. Ours has levels, each with its own cost to c
 | Live | unsaved tweaks, mutes, meters | the engine only | constantly |
 | Code (the execution surface) | engine API, AppleScript, `scripts/*` | this repo | as we build |
 
-The code level also has a SemOps role. **`ua_snapshot.py` is a materialization pipeline**: the
+The code level also has a SemOps role. **`ua_snapshot.py` (agents/console/) is a materialization pipeline**: the
 solution object that emits the data plane. Each script that reads a device is one.
 
 Configuration, session and live are three records of one thing at different change costs, like

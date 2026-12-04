@@ -102,32 +102,10 @@ The non-obvious part is step 3. With the display on a preset (e.g. *Beats & Proj
 
 ---
 
-## 4. Scripting Logic from Claude Code
+## 4. Logic and the studio's audio setup
 
-- 🧪 Logic has almost no AppleScript dictionary of its own. Everything works through **System Events / Accessibility** (UI scripting). VS Code needs **Accessibility** permission, plus **Automation** permission for each app it controls.
-- 🧪 `open "<path>.logicx"` opens a project. It can't choose an alternative; that takes a File > Project Alternatives menu click.
-
-| Capability | Status | Method |
-|---|---|---|
-| Which project is open | 🧪 | window title, or `AXDocument` attribute of window 1 (file URL) |
-| Tempo / time sig / key / position | 🧪 | Control Bar: `Tempo` slider, `Time Signature` / `Key Signature` pop-ups, bar/beat sliders |
-| Transport state | 🧪 | Control Bar checkboxes (`Play`, `Record`, `Cycle`, `Metronome Click`, `Count In`…), value 0/1 |
-| Press transport buttons | 🧪 | `click` the checkbox. Metronome Click 0 → 1 → 0 worked with Logic in the background (2026-10-06) |
-| Track list + mute state | 🧪 | `AXLayoutItem` elements, description `Track N “Name”[, mute]`, in the Tracks split group |
-| Read bound shortcuts | 🧪 | menu items' `AXMenuItemCmdChar` / `AXMenuItemCmdModifiers` (bitmask: 0 = ⌘, +1 ⇧, +2 ⌥, +4 ⌃, +8 no ⌘) |
-| Set Varispeed | ❓ | Control Bar element, once the button is shown (see §1) |
-| Edit regions, plugins, routing | ⚠️ | possible by clicking through the UI but fragile; use templates/screensets instead |
-
-Order of preference for triggering commands:
-1. **Click the control bar button** (transport). Doesn't need focus, and the button reports its state afterwards.
-2. **Click the menu item by name**. Works regardless of key bindings or which pane has focus.
-3. **Keystroke**, only for commands that have neither. It goes to whichever pane has focus.
-4. **MIDI via IAC + Learn New Assignment**. Most robust, but needs setup.
-
-Gotchas:
-- 🧪 `entire contents` on the whole window is slow. Scope it to the Tracks split group.
-- 🧪 Submenus that Logic fills in when opened (e.g. File > Project Alternatives) read as empty until they're opened.
-- 🧪 Finder aliases to `.logicx` projects couldn't be resolved by script. Store real paths.
+How to script Logic (UI scripting, what's readable, gotchas) moved to
+[agents/control.md §3.1](../../../agents/control.md#31-accessibility-ui-scripting) (2026-12-04).
 
 ### 4.1 Reading Logic's audio setup (read-only, 2026-10-11 🧪)
 

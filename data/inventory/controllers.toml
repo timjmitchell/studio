@@ -29,3 +29,40 @@ manual = "data/manuals/controllers-interfaces/Akai-MPK249-User-Guide.md"
 ports = [
   { id = "usb", label = "USB", direction = "bidirectional", signal = "data", connector = "usb-b" },
 ]
+
+[[unit]]
+id = "roland-um-one"
+name = "Roland UM-ONE (USB ↔ 5-pin DIN MIDI)"
+kind = "midi-interface"
+status = "owned"
+product = { vendor = "Roland", model = "UM-ONE" }
+functions = ["convert"]
+place = "?"
+notes = "Observed in CoreMIDI (in + out) on the Mac's internal Apple USB hub, 2026-10-11. What's on the DIN end? [I8]"
+
+ports = [
+  { id = "usb", label = "USB", direction = "bidirectional", signal = "data", connector = "usb-a" },
+  { id = "midi-in", label = "MIDI IN (DIN)", direction = "in", signal = "midi", connector = "din-5" },
+  { id = "midi-out", label = "MIDI OUT (DIN)", direction = "out", signal = "midi", connector = "din-5" },
+]
+
+[[unit]]
+id = "elgato-stream-deck"
+name = "Elgato Stream Deck"
+kind = "controller"
+status = "owned"
+product = { vendor = "Elgato", model = "?" }
+functions = ["control"]
+place = "?"
+notes = "Stream Deck app 6.8.1 installed and an 'IAC Driver StreamDeck UAD' bus exists (Stream Deck → UA Midi Control → Console), but no device on USB 2026-10-11. Owned (Tim, 2026-12-04). Which model, still used? [I10]"
+
+[[unit]]
+id = "irig-hd-x"
+name = "IK Multimedia iRig HD X"
+kind = "interface"
+status = "owned"
+product = { vendor = "IK Multimedia", model = "iRig HD X" }
+functions = ["convert"]
+place = "?"
+notes = "Owned (Tim, 2026-12-04)."
+manual = "data/manuals/controllers-interfaces/IK-iRig-HD-X-User-Manual.md"

@@ -17,7 +17,7 @@ re-sent to slot 1. Not saved to a Novation account or exported.
    with its SD3 project.
 
 How to read a kit's notes and write a preset:
-[SD3 Field Notes](../../data/manuals/plugins/Superior-Drummer-3-Field-Notes.md) §2–4.
+[SD3 Field Notes](../../data/manuals/plugins/Superior-Drummer-3-Field-Notes.md) §2–3, and the [method](README.md#method-one-standard-kit-adapt-any-preset-to-it).
 Components and Launchkey details:
 [Launchkey Field Notes](../../data/manuals/controllers-interfaces/Novation-Launchkey-Mk4-Mini-25-Field-Notes.md).
 Manuals: [Launchkey User Guide](../../data/manuals/controllers-interfaces/Novation-Launchkey-Mk4-Mini-25-User-Guide.md)

@@ -31,6 +31,13 @@ stores:
     globs: ["**/*.md"]
     exclude: []
 
+  # Agents: what an agent can drive, and each capability's README and method.
+  - name: agents
+    kind: markdown
+    root: "agents"
+    globs: ["**/*.md"]
+    exclude: []
+
   # Music: one folder per project (hot-fog, one-man-band), one per song inside:
   # song doc (frontmatter), lyrics, chords/tabs, session notes.
   - name: music

@@ -1,20 +1,21 @@
 # inventory/: structured studio data
 
-The **query surface** for studio agents: what's here, its ports, and how it's wired. Theory is
-in [docs/studio/model.md](../../docs/studio/model.md). The rules for deriving this data are in
-[docs/studio/inventory.md](../../docs/studio/inventory.md); findings, the vendor glossary and open
-questions are in [docs/studio/inventory-first-pass.md](../../docs/studio/inventory-first-pass.md).
+The **query surface** for studio agents: what's here, its ports, and how it's wired. The rules
+for deriving this data are in [docs/studio/inventory.md](../../docs/studio/inventory.md); findings
+and open questions are in [docs/studio/inventory-first-pass.md](../../docs/studio/inventory-first-pass.md).
 
 | File | Holds |
 |---|---|
-| `ua-system.toml`, `monitoring.toml`, `sources.toml`, `software.toml` | **Units** with their **ports**, grouped by area of the studio |
+| `ua-system.toml`, `monitoring.toml`, `sources.toml`, `amps.toml`, `pedals.toml`, `instruments.toml`, `controllers.toml`, `computer.toml`, `software.toml` | **Units** with their **ports**, grouped by area of the studio |
+| `planned.toml` | Gear named in the live rig plan, not owned yet (`status = "planned"`) |
+| `places.toml` | **Places**: room → furniture, referenced by a unit's `place` |
 | `connections.<rig>.toml` | **Connections** for one rig (`studio` for now): fixed cables, RF links, standing virtual routes |
 | `scenarios.toml` | **Intents** (who listens, on what, hearing what) and Tim's **preferred realization** |
 
 ## Conventions
 
 - **Ids:** lowercase slugs. A port is referenced as `unit:port` (`apollo-x8:line-out-3`).
-- **Port labels** are the vendor's exact names (solution vocabulary), as read from the UA
+- **Port labels** are the vendor's exact names, as read from the UA
   engine, I/O presets or the manual.
 - **Ranges:** `{ id = "in-{n}", range = [1, 4] }` and `{ id = "monitor-{ch}", channels = ["L", "R"] }`
   expand to individual ports.

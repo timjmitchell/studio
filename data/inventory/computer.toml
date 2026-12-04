@@ -64,3 +64,21 @@ ports = [
   { id = "ethernet", label = "Gigabit Ethernet", direction = "bidirectional", signal = "data" },
   { id = "hdmi", label = "HDMI 2.0", direction = "out", signal = "video" },
 ]
+
+[[unit]]
+id = "ilok"
+name = "iLok USB key"
+kind = "license-key"
+status = "owned"
+product = { vendor = "PACE", model = "iLok" }
+place = "desk"
+notes = "On the Mac's internal Apple USB2 hub (observed 2026-10-11). iLok License Manager installed."
+
+[[unit]]
+id = "samsung-lc34g55t"
+name = "Samsung LC34G55T display"
+kind = "display"
+status = "owned"
+product = { vendor = "Samsung", model = "LC34G55T" }
+place = "?"
+notes = "DisplayPort, probably via a Cable Matters USB-C → DP adapter (USB billboard device seen). Also shows up as a 2-ch Core Audio output. LG Calibration Studio / OnScreen Control are installed too: is there an LG display? [I3]"

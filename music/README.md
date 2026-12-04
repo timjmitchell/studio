@@ -26,7 +26,7 @@ Every song folder has `<song>.md` with YAML frontmatter:
 | `title` | The song's title |
 | `artist` | Covers: the original artist. Originals: the project |
 | `project` | `hot-fog`, `one-man-band`, `club-business`, … |
-| `version` | `cover` or `original` (our take on the song; see the [model](../docs/studio/model.md) §5) |
+| `version` | `cover` or `original` (our take on the song) |
 | `status` | `idea` · `demo` · `arranging` · `tracking` · `mixing` · `done` |
 | `key`, `tuning`, `capo`, `tempo`, `time_signature` | The musical facts of *our* version |
 | `logic`, `luna`, `ableton`, `drive`, `lyrics` | Where the Logic project, the LUNA session, the Ableton set, the Drive folders and the canonical lyrics live |

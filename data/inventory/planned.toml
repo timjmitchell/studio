@@ -1,0 +1,63 @@
+# Planned gear: the GM-800, and the gear named in the one-man-band live rig plan
+# (docs/studio/rigs/). Not seen on the machine; no manual unless noted.
+# All planned, none owned yet (Tim, 2026-12-04).
+
+[[unit]]
+id = "boss-vg-800"
+name = "Boss VG-800"
+kind = "guitar-synth"
+status = "planned"
+product = { vendor = "Boss", model = "VG-800" }
+notes = "Live rig: guitar modelling, synth, FX, pitch-to-MIDI. The GM-800 (also planned) might stand in."
+
+[[unit]]
+id = "boss-gk-5"
+name = "Boss GK-5 divided pickup"
+kind = "divided-pickup"
+status = "planned"
+product = { vendor = "Boss", model = "GK-5" }
+notes = "Live rig: feeds the VG-800. Would also serve the planned GM-800."
+
+[[unit]]
+id = "nux-optima-air"
+name = "NUX Optima Air"
+kind = "preamp"
+status = "planned"
+product = { vendor = "NUX", model = "Optima Air" }
+notes = "Live rig: acoustic guitar IR + preamp, a separate chain from the VG-800."
+
+[[unit]]
+id = "motu-m4"
+name = "MOTU M4"
+kind = "interface"
+status = "planned"
+product = { vendor = "MOTU", model = "M4" }
+notes = "Live rig interface (4 in, 4 out, MIDI, USB-C). The Apollos may make it unnecessary."
+
+[[unit]]
+id = "live-foot-controller"
+name = "Foot controller (live rig)"
+kind = "controller"
+status = "planned"
+product = { vendor = "?", model = "?" }
+notes = "Ableton transport backup: stop, start, panic. Model not chosen."
+
+[[unit]]
+id = "ableset"
+name = "AbleSet"
+kind = "setlist-software"
+status = "planned"
+product = { vendor = "AbleSet", model = "AbleSet" }
+notes = "Setlist / song navigation for Ableton, on an iPad. Not installed (see rigs/one-man-band-ableton-ableset.md)."
+manual = "data/manuals/daw-video/AbleSet/"
+
+[[unit]]
+id = "boss-gm-800"
+name = "Boss GM-800 guitar synthesizer"
+kind = "guitar-synth"
+status = "planned"
+product = { vendor = "Boss", model = "GM-800" }
+functions = ["generate", "control"]
+place = "?"
+notes = "Planned, not owned (Tim, 2026-12-04). Needs a GK divided pickup (the planned GK-5): which guitar? [I11]"
+manual = "data/manuals/boss-roland/Boss-GM-800-Reference.md"

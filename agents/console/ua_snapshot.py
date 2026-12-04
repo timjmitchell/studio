@@ -16,7 +16,7 @@ Writes data/snapshots/ua-console/<YYYY-MM-DD_HHMM>.toml and .md, plus latest.tom
 UAD Console (or the UA Mixer Engine) must be running.
 
 Usage:
-    uv run scripts/ua_snapshot.py [--label "before tracking vocals"]
+    uv run agents/console/ua_snapshot.py [--label "before tracking vocals"]
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ from pathlib import Path
 
 import tomli_w
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data" / "snapshots" / "ua-console"
 HOST, PORT = "127.0.0.1", 4710
 THROTTLE_S = 0.03   # pause between queries; the engine crashed once under a burst (R15)
@@ -220,8 +220,8 @@ def markdown(data: dict) -> str:
     lines = [f"# UAD Console snapshot: {s['taken']}", ""]
     if s.get("label"):
         lines += [f"**Label:** {s['label']}", ""]
-    lines += [f"Read-only from the UA Mixer Engine by `scripts/ua_snapshot.py`. Data: `{s['file']}`.",
-              "Terms: *main mix* = MONITOR; a *monitor mix* = a UA cue (see docs/studio/model.md §4.7).", ""]
+    lines += [f"Read-only from the UA Mixer Engine by `agents/console/ua_snapshot.py`. Data: `{s['file']}`.",
+              "Terms: *main mix* = MONITOR; a *monitor mix* = a UA cue (see docs/ontology/model.md §4.7).", ""]
     drv = data.get("driver", {})
     n_strips = sum(len(d["inputs"]) for d in data["devices"])
     lines += [f"**Channels:** {n_strips} visible strips · driver (I/O Matrix) {drv.get('input_routes', '?')} in / "

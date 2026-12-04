@@ -4,9 +4,9 @@ Practical notes on where SD3 keeps its files, how to read kits, note mappings an
 out of them, and how the studio maps controllers to SD3. They fill in what the
 [SD3 manual](Superior-Drummer-3-Manual.md) leaves out.
 
-**Studio method:** one standard kit of note roles; `scripts/sd3.py adapt` rewrites any
-preset to it, so GM drum files and the Launchkey play on any kit. See [§4](#4-studio-method-one-standard-kit-adapt-any-preset-to-it) and
-[launchkey-sd3-drum-pads.md](../../../docs/studio/launchkey-sd3-drum-pads.md).
+**Studio method:** one standard kit of note roles; `agents/drums/sd3.py adapt` rewrites any
+preset to it, so GM drum files and the Launchkey play on any kit. The method, the roles and
+the Launchkey pad layout are in [agents/drums/](../../../agents/drums/README.md).
 
 **How much to trust each claim:** ✅ documented (manual) · 👁 observed in Tim's files ·
 🔶 inferred · 🧪 tested (with date) · ❓ to test. The file formats aren't documented by
@@ -57,7 +57,7 @@ A `.sd3p` project has one `instbox N { … }` block per instrument. Each block h
   e.g. `alias percFH 54 76` (the tambourine answers to 54 and 76). CCs appear as `CC4`.
 
 This is the mapping shown in the manual's MIDI Mapping view (Drums tab, §3.5.9). To list
-it: `uv run scripts/sd3.py kit <file>` (works on .sd3p, .aupreset and kit presets).
+it: `uv run agents/drums/sd3.py kit <file>` (works on .sd3p, .aupreset and kit presets).
 Results for basic-slinger are in the pad doc.
 
 **Kit presets (`S3Presets`) have the same `instbox` blocks with `alias` lines,** so a kit's
@@ -111,7 +111,7 @@ Events 4915600 0 0.195833 7087248 0 0.189167 …
 
 **What this makes possible:** list a groove's notes and velocities, show it as a step grid,
 compare grooves, check that a controller layout covers every note a groove uses, and export
-a groove to a standard `.mid` file: `uv run scripts/sd3.py grooves <file>` and `to-mid <file> <out.mid>`.
+a groove to a standard `.mid` file: `uv run agents/drums/sd3.py grooves <file>` and `to-mid <file> <out.mid>`.
 
 **Placement:** each `MidiLoop` has `Offset <beats>`, its position on the Song Track (👁 in
 `everthing.sd3p`, loops at 0, 12, 24, 36). `RealEndTime` is the groove's full length and
@@ -120,7 +120,7 @@ a groove to a standard `.mid` file: `uv run scripts/sd3.py grooves <file>` and `
 **Tempo:** the project stores a plain `TempoNode` list and an encoded `tempoMap` block. We
 don't write tempo; in Logic, SD3 follows the host tempo, and the events are in beats.
 
-**Tool:** `uv run scripts/sd3.py from-mid <template project> <song.mid> <out.sd3p> --track DRUMS --also <out.aupreset>`
+**Tool:** `uv run agents/drums/sd3.py from-mid <template project> <song.mid> <out.sd3p> --track DRUMS --also <out.aupreset>`
 copies the template's kit, mixer and MIDI In preset, puts the MIDI track on the Song Track at
 bar 1, and lists each note against the kit (flagging notes the kit has no alias for). Never
 overwrites. `unwrap` / `wrap` convert between .aupreset and .sd3p.
@@ -202,51 +202,8 @@ HatsPedalMode hhEDrum
 
 ## 4. Studio method: one standard kit, adapt any preset to it
 
-Decided 2026-11-30. Goal: **any drum MIDI file (General MIDI notes) and the Launchkey play
-correctly on any SD3 preset.**
-
-1. **The standard kit** is defined in [data/sd3/roles.toml](../../sd3/roles.toml): kick,
-   snare (+ sidestick, rimshot), hi-hat (closed, pedal, open), three toms (tom-hi, tom-mid,
-   tom-low), crash-1, crash-2, ride (+ bell), splash, China, and two percussion roles. Each
-   role lists the GM notes it answers to (e.g. kick 35 and 36; tom-hi 48 and 50).
-2. **Tom setups:** 2 rack + 1 floor → rack 1, rack 2, floor. 1 rack + 2 floor → rack, floor 1,
-   floor 2. 1 rack + 1 floor → tom-mid hits tom-hi.
-3. **Cymbals:** crash hits hit crashes, keeping the crashes the kit already plays on 49 / 57
-   (else cymbal positions 2 / 5). A splash or China the kit comes with stays on 55 / 52, so
-   library grooves keep them; without one, 55 / 52 hit crash-1 / crash-2. Ride: a Ride slot,
-   else position 4, else the crash the kit already rides on 51.
-4. **Percussion** comes from SD3's added instruments (one-shot, tambourine, shaker, ...):
-   perc-1 (GM 54) is the tambourine if added, else the first; perc-2 (note 1 from the
-   Launchkey pads 15–16, GM 56, 39) the next.
-5. **Principle:** whatever the kit comes with stays in it; `adapt` only changes which notes
-   play which piece. A role the kit has nothing for leaves its notes as they were.
-6. **Loading an adapted kit preset in SD3** (Tim, 2026-11-30): kit presets are per library.
-   First choose the preset's library in SD3's library menu (e.g. SL-INDIEPENDENT for
-   `PresetsEZX/SL-INDIEPENDENT/S3Presets/…`), then open the presets menu → User presets.
-   Loading a kit preset leaves the Song Track as it is.
-7. **Use:** `uv run scripts/sd3.py map <preset>` shows the binding and what changes;
-   `adapt <preset> [out]` writes `Studio - <name>` (kit preset, `.sd3p` or `.aupreset`; prefixed because SD3's preset menu cuts long names off).
-   Wrong choice for a kit → `data/sd3/kits/<preset name>.toml`, e.g. `crash-2 = "Cymbal3 crash3"`.
-
-**Tested 2026-11-30 (in files, 🧪 not yet in SD3):** four factory presets (SD3 core Ayotte
-Default and Small Ludwig, Legacy of Rock Silver Dry, Live Room 1970s LA Maple) and all 47 of
-Tim's kits bind every kit role; adapting twice changes nothing. Factory compound presets
-(Indiependent, CVMKII) have no aliases in the file: load one in SD3 and save it as a user
-preset, then adapt that.
-
-**🧪 2026-11-30 in SD3:** `Studio - Everything Round Badge` (adapted from Tim's Everything
-Round Badge) loaded from User presets with SL-INDIEPENDENT selected, and the rack tom's
-Center articulation listed 48, 45, 47 and 50: SD3 takes rewritten aliases from a user kit
-preset. Notes: SD3 shows the name on the preset's **first line** (`"<name>" {`), not the
-file name, so `adapt` rewrites it; and the MIDI Mapping view shows only an articulation's
-first note until you click the arrow before its name. ❓ Still to hear: 50 / 52 / 59 by ear,
-the pads, and the Seven Seas groove on this kit.
-
-**Trade-off** (✅ manual §3.5.9): the moved notes also change how SD3's library grooves play
-them (e.g. 50 is a tom, not a crash choke; 35 and 36 both the main kick).
-
-**Alternative, not used:** a MIDI In preset per kit (§3) only remaps live input, not the
-Song Track.
+Moved to the drums agent: [agents/drums/README.md](../../../agents/drums/README.md#method-one-standard-kit-adapt-any-preset-to-it)
+(2026-12-04). That's where the roles, `adapt` and the per-kit overrides live.
 
 ## 5. Open questions
 

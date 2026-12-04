@@ -13,7 +13,7 @@ Writes data/snapshots/ua-console/engine-schema.json: {"protocol", "version", "no
 values are left out, except on the root, where they show what is selected.
 
 Usage:
-    uv run scripts/ua_schema.py
+    uv run agents/console/ua_schema.py
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ import socket
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data" / "snapshots" / "ua-console" / "engine-schema.json"
 HOST, PORT = "127.0.0.1", 4710
 THROTTLE_S = 0.08   # one connection, paced: a burst crashed the engine once (inventory.md R15)

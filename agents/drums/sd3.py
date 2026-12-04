@@ -10,21 +10,21 @@ plist whose `jucePluginState` holds the same text as an .sd3p, so every command
 accepts .sd3p, .aupreset or a kit preset (S3Presets) as input.
 
 Usage:
-    uv run scripts/sd3.py kit FILE                  instruments, drums and note aliases
-    uv run scripts/sd3.py grooves FILE              Song Track grooves: notes, velocities
-    uv run scripts/sd3.py to-mid FILE OUT.mid       Song Track -> standard MIDI file
-    uv run scripts/sd3.py from-mid TEMPLATE MID OUT --track DRUMS [--name "Seven Seas"]
+    uv run agents/drums/sd3.py kit FILE                  instruments, drums and note aliases
+    uv run agents/drums/sd3.py grooves FILE              Song Track grooves: notes, velocities
+    uv run agents/drums/sd3.py to-mid FILE OUT.mid       Song Track -> standard MIDI file
+    uv run agents/drums/sd3.py from-mid TEMPLATE MID OUT --track DRUMS [--name "Seven Seas"]
         Copy TEMPLATE (a project or AU preset: its kit, mixer, MIDI In preset) and replace
         its Song Track with one groove built from a MIDI track, starting at bar 1.
         OUT ending in .sd3p writes a project, .aupreset an AU preset; use both by
         giving --also OTHER_OUT. No tempo is written: SD3 follows the host.
-    uv run scripts/sd3.py map FILE                  how each studio drum role resolves in this kit
-    uv run scripts/sd3.py adapt FILE [OUT]          copy of the preset with its note aliases
-        rewritten so the studio notes (data/sd3/roles.toml) play the right pieces. OUT
+    uv run agents/drums/sd3.py map FILE                  how each studio drum role resolves in this kit
+    uv run agents/drums/sd3.py adapt FILE [OUT]          copy of the preset with its note aliases
+        rewritten so the studio notes (agents/drums/roles.toml) play the right pieces. OUT
         defaults to "Studio - <name>" next to the input (prefix, so SD3's narrow menus show it). Per-kit choices:
-        data/sd3/kits/<name>.toml with lines like  crash-2 = "Cymbal3 crash3"
-    uv run scripts/sd3.py unwrap IN.aupreset OUT.sd3p
-    uv run scripts/sd3.py wrap IN.sd3p OUT.aupreset [--wrapper SOME.aupreset]
+        agents/drums/kits/<name>.toml with lines like  crash-2 = "Cymbal3 crash3"
+    uv run agents/drums/sd3.py unwrap IN.aupreset OUT.sd3p
+    uv run agents/drums/sd3.py wrap IN.sd3p OUT.aupreset [--wrapper SOME.aupreset]
 
 Never overwrites: every write refuses if the output exists.
 
@@ -48,9 +48,9 @@ import mido
 PROJECTS = Path.home() / "Music/Superior Drummer 3"
 AU_PRESETS = Path.home() / "Library/Audio/Presets/Toontrack/Superior Drummer 3"
 DEFAULT_WRAPPER = AU_PRESETS / "Oneman1.aupreset"
-ROOT = Path(__file__).resolve().parent.parent
-ROLES = ROOT / "data/sd3/roles.toml"
-KIT_OVERRIDES = ROOT / "data/sd3/kits"
+ROOT = Path(__file__).resolve().parents[2]
+ROLES = Path(__file__).resolve().parent / "roles.toml"
+KIT_OVERRIDES = Path(__file__).resolve().parent / "kits"
 ENC = "latin-1"  # byte-preserving
 
 
@@ -146,7 +146,7 @@ CORE = r"^(Kick|Snare|Hats|Racktom|Floortom|Tom|Octoban|Cymbal|Crash|Ride|China|
 
 
 def pick_pieces(boxes: list[dict], on_note: dict | None = None) -> dict[str, str | None]:
-    """Choose the loaded slot for each piece of the studio kit (rules in data/sd3/roles.toml)."""
+    """Choose the loaded slot for each piece of the studio kit (rules in roles.toml)."""
     on_note = on_note or {}
     live = [b for b in boxes if b["loaded"]]
     has = lambda b, rx: any(re.search(rx, a) for a in b["aliases"])
@@ -198,7 +198,7 @@ def pick_pieces(boxes: list[dict], on_note: dict | None = None) -> dict[str, str
 
 
 def resolve(state: str, name: str) -> list[dict]:
-    """Bind each studio role to (slot, articulation) in this kit. See data/sd3/roles.toml."""
+    """Bind each studio role to (slot, articulation) in this kit. See roles.toml."""
     roles = tomllib.loads(ROLES.read_text())["role"]
     ov_file = KIT_OVERRIDES / f"{name}.toml"
     overrides = tomllib.loads(ov_file.read_text()) if ov_file.exists() else {}

@@ -85,7 +85,7 @@ cascade.
 writing, a dry run that shows the planned operations, read-back to verify, undo (keep the
 prior State), and a descriptive Event for every run. The execution surfaces actually found on
 this studio, and how far each has been tested, are tracked in the
-[inventory](inventory.md#execution-surfaces).
+[inventory](../studio/inventory.md#execution-surfaces).
 
 ### What we intend to do with it
 
@@ -575,8 +575,7 @@ filter                      alt: wah, envelope filter
 ### 4.7 Starting concepts: mixing and monitoring
 
 These are reference-layer (SKOS) concepts, settled with Tim on 2026-10-11. The UA, Logic,
-Ableton and Boss terms that map onto them are in the solution glossary in the
-[first-pass notes](inventory-first-pass.md#33-monitor-mixes-on-the-ua-system).
+Ableton and Boss terms that map onto them are in the solution [glossary](glossary.md).
 
 | Concept | Definition | Everyday words (`alt`) |
 |---|---|---|
@@ -1388,7 +1387,7 @@ events: []                 # performances once it's played live
 | Format | `docs/research/music-formats/investigation.md` | Not tied to Products |
 | Technique | `docs/research/named-techniques.md` (seed log) | |
 | Tool | Each script's docstring, `kb/README.md`, `.claude/skills/` | No index |
-| Vocabulary | Model §4; the solution glossary in `docs/studio/inventory-first-pass.md` §3.3 | No vocabulary file yet |
+| Vocabulary | Model §4; the solution glossary in `docs/ontology/glossary.md` | Glossary is a Markdown table, not yet a vocabulary file (SKOS/SSSOM) |
 
 ---
 

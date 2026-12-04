@@ -6,7 +6,7 @@ links to Novation's online help. They fill in what the
 the hardware but not the Components editor.
 
 **Studio use:** the pads drive Superior Drummer 3 through the Custom mode **"SD3 Default"**
-(slot 1). Layout and method: [launchkey-sd3-drum-pads.md](../../../docs/studio/launchkey-sd3-drum-pads.md).
+(slot 1). Layout and method: [agents/drums/launchkey-pads.md](../../../agents/drums/launchkey-pads.md).
 
 **How much to trust each claim:** ✅ documented (manual or Novation help) · 🔶 inferred ·
 🧪 tested (with date) · ❓ to test.

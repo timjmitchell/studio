@@ -57,7 +57,7 @@ See [Field Notes §2](../../../data/manuals/daw-video/Logic-Pro-Field-Notes.md#2
 - All Logic projects live on the external drive `Samsung_X5` (`/Volumes/Samsung_X5/Hot Fog/`). Check it's mounted first.
 - Store real project paths in each song README. Finder aliases couldn't be resolved by script.
 - Opening `arbitrary-overlord.logicx` loads the last-used alternative. To get `arb-overlord-feb` for certain, pick it from File > Project Alternatives.
-- Scripting methods and snippets are in [Field Notes §4](../../../data/manuals/daw-video/Logic-Pro-Field-Notes.md#4-scripting-logic-from-claude-code) and the snippets below.
+- Scripting methods and snippets are in [agents/control.md §3.1](../../../agents/control.md#31-accessibility-ui-scripting) and the snippets below.
 
 ## Snippets
 

@@ -7,6 +7,12 @@
 > [inventory/](../../data/inventory/README.md), and the **one-page summary** in
 > [studio-overview.md](overview.md). Content here moves into `inventory/` as it's
 > structured.
+>
+> **Migrated 2026-12-04:** the units in §2 and §4–9 (computer, MIDI, controllers, instruments,
+> pedals, monitoring, software) are now in [inventory/](../../data/inventory/README.md), which
+> wins where the two disagree. §10 Connections and §11 Places are superseded by
+> `connections.studio.toml` and `places.toml`. Still only here: the UA live snapshot (§3.1),
+> the vendor glossary (now in [docs/ontology/](../ontology/README.md)), plugin families (§9.3), the parking lot and the open questions.
 
 ## How to read this
 
@@ -264,7 +270,7 @@ Two Console features matter most for routing:
 ### 3.3 Monitor mixes on the UA system
 
 Terms: **monitor mix**, **main mix**, **submix**, **virtual channel** and the rest are
-reference concepts defined in [model §4.7](model.md#47-starting-concepts-mixing-and-monitoring).
+reference concepts defined in [model §4.7](../ontology/model.md#47-starting-concepts-mixing-and-monitoring).
 UA calls monitor mixes **cues**. Below are the UA-specific terms, rules, Tim's practice, and
 the live configuration.
 
@@ -278,27 +284,8 @@ the live configuration.
    output carry the main mix instead of the cue bus (`MixInSource: mon` vs `cue`).
 4. **Cue monitoring:** the main monitors can be switched to listen to any cue.
 
-**Glossary: solution-layer terms** (exact, manual-grounded; mapped to the reference layer
-per [model §4.1a](model.md#41a-two-layers-reference-and-solution-architecture)):
-
-| Term | Product | Meaning there | Maps to (relation) | Source |
-|---|---|---|---|---|
-| **MONITOR** | UAD Console | Control-room outputs and their level / mute / dim | main mix (same) | [Monitor Column](../../data/manuals/controllers-interfaces/UAD-Console/22-monitor-column.md) |
-| **Cue** (CUE 1–4) | UAD Console | A cue mix bus plus its output assignment; 2–4 per system | monitor mix (close: with MIX on, the output carries the main mix) | [Cues](../../data/manuals/controllers-interfaces/UAD-Console/18-cues.md) |
-| **HP**, **LINE 3/4** (cue names) | UAD Console, Apollo Twin | The Twin's two fixed cue buses | monitor mix (close) | [Hardware Settings](../../data/manuals/controllers-interfaces/UAD-Console/33-hardware-settings-panel.md) |
-| **Cue Outputs** | UAD Console | Matrix routing cues to hardware outputs | monitor mix → output (implements) | [Cues](../../data/manuals/controllers-interfaces/UAD-Console/18-cues.md) |
-| **MIX** (switch) | UAD Console | Per cue output: main monitor mix (lit) or the cue bus (dim) | chooses main mix vs monitor mix | [Cues](../../data/manuals/controllers-interfaces/UAD-Console/18-cues.md) |
-| **MONO** (switch) | UAD Console | Per cue output: sums the cue to mono | mono sum (same, cue outputs only) | [Cues](../../data/manuals/controllers-interfaces/UAD-Console/18-cues.md) |
-| **Cue Mirror to** | UAD Console, rack models | Copies a cue to a line pair; that output is no longer available to the DAW | monitor mix delivery (implements) | [Cues](../../data/manuals/controllers-interfaces/UAD-Console/18-cues.md) |
-| **Digital Mirror** | Apollo / Console | Copies the monitor outputs to S/PDIF (AES on x16) | main mix (related) | [LUNA manual](../../data/manuals/plugins/LUNA-3.0-Manual.md#L10509) |
-| **Virtual** (VIRTUAL 1–8) | UAD Console | Input strips fed from the computer's software outputs | virtual channel (same) | [Input Channel Strips](../../data/manuals/controllers-interfaces/UAD-Console/06-input-channel-strips.md) |
-| **Aux** (AUX 1/2) | UAD Console | Two stereo aux buses; returns host plug-in inserts | submix (related: an effects return) | [Aux Returns](../../data/manuals/controllers-interfaces/UAD-Console/21-aux-returns.md) |
-| **Flex Routing** | UAD Console, rack models | Input channel → any hardware output; not a mix bus | direct out (related) | [Output Flex Routing](../../data/manuals/controllers-interfaces/UAD-Console/19-output-flex-routing.md) |
-| **ALT** (ALT 1/2) | UAD Console | Alt monitor outputs fixed to Line 1-2 / 3-4 | alt monitors (same) | [Hardware Settings](../../data/manuals/controllers-interfaces/UAD-Console/33-hardware-settings-panel.md) |
-| **Summing Stack** | Logic Pro | Subtracks routed to a bus whose aux "functions as an audio subgroup" | submix (narrower) | [UG L6115](../../data/manuals/daw-video/logic-pro-mac-user-guide.md#L6115) |
-| **Groups** | Logic Pro | Channel strips whose chosen parameters are "controlled for the entire group at once" | VCA group (close) | [UG L19865](../../data/manuals/daw-video/logic-pro-mac-user-guide.md#L19865) |
-| **Group Track** | Ableton Live | "Serves as a submixer for the selected tracks" | submix (same) | [Live 12 L1567](../../data/manuals/daw-video/Ableton-Live-12-Manual.md#L1567) |
-| **Patch** | Boss VE-500 (and other Boss units) | A saved set of effect settings, selected by number | preset (same) | [VE-500 Owner's Manual: Patch Structure](../../data/manuals/boss-roland/Boss-VE-500-Owners-Manual.md) |
+**Vendor terms** (UA *Cue*, *MONITOR*, *Cue Mirror to*…) and what they map to are in the
+[glossary](../ontology/glossary.md).
 
 **Rules from the Console manual that matter here** ✅:
 - **The MIX switch** sends the main monitor mix to an output; clearing it sends the
@@ -664,11 +651,10 @@ API. Re-run the script to pick up UA's edits.
 
 - ~~**[I1]** Apollo units~~ *Answered:* x8 + Twin X + Satellite in series; Twin X is the
   monitor controller.
-- **[I2]** Status of gear seen only in manuals or the rig plan:
-  - manuals only: GM-800, MPK249, iRig HD X, TD-17, FP-30X;
-  - rig plan only: VG-800, GK-5, NUX Optima Air, MOTU M4, AbleSet.
-
-  For each: owned, planned, or gone?
+- ~~**[I2]**~~ *Answered (2026-12-04):* manuals-only gear is owned (MPK249, iRig HD X,
+  FP-30X, all pedals), except the **GM-800 (planned)** and the **TD-17 (no longer owned)**.
+  The rig-plan gear (VG-800, GK-5, NUX Optima Air, MOTU M4, foot controller, AbleSet) is all
+  planned, none owned yet.
 - **[I3]** Is there an LG display in use?
 - ~~**[I4]** Generic USB devices on the Anker hub~~ *Resolved (inferred):* the dock's own SD card slot (Genesys reader) and its audio in/out jack, per the dock manual.
 - **[I5]** Is OneDrive used for anything music-related?
