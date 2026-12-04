@@ -11,8 +11,8 @@ This repository sits on the studio Mac Studio, and its purpose is to manage all 
 
 | Folder | What's in it |
 |---|---|
-| [`music/`](music/README.md) | My projects and songs: one folder per song |
-| [`docs/studio/`](docs/studio/overview.md) | How the studio is set up: start with the [overview](docs/studio/overview.md) |
+| [`music/`](music/README.md) | Contains my musical projects (bands, names) and songs belonging to those projects (one folder per song) |
+| [`docs/studio/`](docs/studio/overview.md) | Describes the studio space I work in, including physical and digital gear. Start with the [overview](docs/studio/overview.md). |
 | [`docs/research/`](docs/research/) | Research notes |
 | [`data/inventory/`](data/inventory/README.md) | Structured gear and wiring data |
 | [`data/manuals/`](data/manuals/INDEX.md) | Gear and software manuals (Markdown) |
