@@ -7,7 +7,8 @@ a README (what it does, its status, how to run it), its scripts and its config.
 | Folder / file | What |
 |---|---|
 | [control.md](control.md) | What an agent can drive (UAD Console, Logic, LUNA, MIDI gear, files), and how far each path is proven |
-| [drums/](drums/README.md) | Launchkey pads and GM drum MIDI on any Superior Drummer 3 kit |
+| [launchkey-pads/](launchkey-pads/README.md) | Design and document Launchkey Custom pad modes |
+| [sd3/](sd3/README.md) | Superior Drummer 3 kits and grooves: GM drum MIDI on any SD3 kit |
 | [console/](console/README.md) | Read live UAD Console state into snapshots |
 
 ## Conventions
@@ -20,7 +21,10 @@ a README (what it does, its status, how to run it), its scripts and its config.
   part of an agent's process (e.g. the SD3 adapt method, Logic UI-scripting recipes) live
   here.
 - Outputs go to `data/` (e.g. `data/snapshots/`). Config that belongs to the agent (e.g.
-  `drums/roles.toml`) lives in its folder.
+  `sd3/roles.toml`) lives in its folder.
+- Agents stay separate even when their outputs are used together. Each agent's docs say
+  which outputs of the other agent theirs work with (e.g. the Launchkey pad mode "SD3
+  Default" and the SD3 kits it plays), so kb finds the link from either side.
 - Run scripts from the repo root with `uv run agents/<name>/<script>.py`. Usage is in each
   script's docstring.
 - Later, a capability that's used often can get a Claude Code skill

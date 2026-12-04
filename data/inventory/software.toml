@@ -119,7 +119,7 @@ status = "owned"
 product = { vendor = "Toontrack", model = "Superior Drummer 3", version = "3.4.4" }
 functions = ["generate"]
 runs_on = "mac-studio"
-notes = "Kits, grooves and MIDI scripted by agents/drums/sd3.py. EZdrummer, EZbass, EZkeys 2 also installed."
+notes = "Kits, grooves and MIDI scripted by agents/sd3/sd3.py. EZdrummer, EZbass, EZkeys 2 also installed."
 manual = "data/manuals/plugins/Superior-Drummer-3-Manual.md"
 field_notes = "data/manuals/plugins/Superior-Drummer-3-Field-Notes.md"
 

@@ -1,12 +1,14 @@
 # Superior Drummer 3 field notes
 
+The studio uses one standard kit of note roles; `agents/sd3/sd3.py adapt` rewrites any
+preset to it, so GM drum files and controllers sending those notes play on any kit. The
+method and the roles are in [agents/sd3/](../../../agents/sd3/README.md). The Launchkey pad
+mode that plays these kits, and which presets it pairs with, is in
+[agents/launchkey-pads/sd3-default.md](../../../agents/launchkey-pads/sd3-default.md).
+
 These are practical notes on where SD3 keeps its files, how to read kits, note mappings and
 grooves out of them, and how the studio maps controllers to SD3. They fill in what the
 [SD3 manual](Superior-Drummer-3-Manual.md) leaves out.
-
-The studio uses one standard kit of note roles; `agents/drums/sd3.py adapt` rewrites any
-preset to it, so GM drum files and the Launchkey play on any kit. The method, the roles and
-the Launchkey pad layout are in [agents/drums/](../../../agents/drums/README.md).
 
 Claims are marked by how much to trust them: ✅ documented (manual) · 👁 observed in Tim's
 files · 🔶 inferred · 🧪 tested (with date) · ❓ to test. The file formats aren't documented by
@@ -57,7 +59,7 @@ A `.sd3p` project has one `instbox N { … }` block per instrument. Each block h
   e.g. `alias percFH 54 76` (the tambourine answers to 54 and 76). CCs appear as `CC4`.
 
 This is the mapping shown in the manual's MIDI Mapping view (Drums tab, §3.5.9). To list
-it: `uv run agents/drums/sd3.py kit <file>` (works on .sd3p, .aupreset and kit presets).
+it: `uv run agents/sd3/sd3.py kit <file>` (works on .sd3p, .aupreset and kit presets).
 Results for basic-slinger are in the pad doc.
 
 **Kit presets (`S3Presets`) have the same `instbox` blocks with `alias` lines,** so a kit's
@@ -111,7 +113,7 @@ Events 4915600 0 0.195833 7087248 0 0.189167 …
 
 With this you can list a groove's notes and velocities, show it as a step grid,
 compare grooves, check that a controller layout covers every note a groove uses, and export
-a groove to a standard `.mid` file: `uv run agents/drums/sd3.py grooves <file>` and `to-mid <file> <out.mid>`.
+a groove to a standard `.mid` file: `uv run agents/sd3/sd3.py grooves <file>` and `to-mid <file> <out.mid>`.
 
 Each `MidiLoop` has `Offset <beats>`, its position on the Song Track (👁 in
 `everthing.sd3p`, loops at 0, 12, 24, 36). `RealEndTime` is the groove's full length and
@@ -120,7 +122,7 @@ Each `MidiLoop` has `Offset <beats>`, its position on the Song Track (👁 in
 For tempo, the project stores a plain `TempoNode` list and an encoded `tempoMap` block. We
 don't write tempo; in Logic, SD3 follows the host tempo, and the events are in beats.
 
-The tool `uv run agents/drums/sd3.py from-mid <template project> <song.mid> <out.sd3p> --track DRUMS --also <out.aupreset>`
+The tool `uv run agents/sd3/sd3.py from-mid <template project> <song.mid> <out.sd3p> --track DRUMS --also <out.aupreset>`
 copies the template's kit, mixer and MIDI In preset, puts the MIDI track on the Song Track at
 bar 1, and lists each note against the kit (flagging notes the kit has no alias for). Never
 overwrites. `unwrap` / `wrap` convert between .aupreset and .sd3p.
@@ -202,7 +204,7 @@ HatsPedalMode hhEDrum
 
 ## 4. Adapting any preset to one standard kit
 
-This section moved to the drums agent: [agents/drums/README.md](../../../agents/drums/README.md#adapting-any-preset-to-one-standard-kit)
+This section moved to the SD3 agent: [agents/sd3/README.md](../../../agents/sd3/README.md#adapting-any-preset-to-one-standard-kit)
 (2026-12-04). That's where the roles, `adapt` and the per-kit overrides live.
 
 ## 5. Open questions

@@ -1,8 +1,8 @@
-# Studio drum roles: one simple kit that any drum MIDI file and the Launchkey play on any
-# SD3 preset. `uv run agents/drums/sd3.py adapt <preset>` binds each role to a piece that is
+# Studio drum roles: one simple kit that any drum MIDI file or controller plays on any
+# SD3 preset. `uv run agents/sd3/sd3.py adapt <preset>` binds each role to a piece that is
 # loaded in the kit and rewrites the preset's aliases so every note below plays it.
 #
-#   notes   General MIDI drum notes (plus studio notes, e.g. 1 for the Launchkey's perc-2 pads)
+#   notes   General MIDI drum notes (plus studio notes, e.g. 1 for perc-2)
 #   piece   which loaded piece plays the role; chosen in sd3.py (pick_pieces):
 #             snare, hats: the snare / hi-hat slot
 #             tom-hi   1st rack tom (floor 1 if the kit has no rack tom)
@@ -25,7 +25,7 @@
 # A role with no loaded piece (and no fallback) leaves its notes as the preset has them, so
 # library grooves are unchanged (e.g. GM 54 may still choke a cymbal). Notes not listed here
 # are always left alone.
-# Per-kit choices: agents/drums/kits/<preset name>.toml, e.g.  crash-2 = "Cymbal3 crash3"
+# Per-kit choices: agents/sd3/kits/<preset name>.toml, e.g.  crash-2 = "Cymbal3 crash3"
 # Background: data/manuals/plugins/Superior-Drummer-3-Field-Notes.md §2.4, §4.
 
 [role.kick]
@@ -116,6 +116,6 @@ piece = "perc-1"
 art = '^(?!.*(Ctrl|Trig)).'
 
 [role.perc-2]
-notes = [1, 56, 39]       # Launchkey perc-2 pads; GM cowbell, hand clap
+notes = [1, 56, 39]       # studio note 1; GM cowbell, hand clap
 piece = "perc-2"
 art = '^(?!.*(Ctrl|Trig)).'

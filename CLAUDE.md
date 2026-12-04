@@ -17,7 +17,7 @@ so keep the layout human-friendly.
 | `data/manuals/` | **Manuals** for owned gear and software, converted to Markdown, plus hand-written `*-Field-Notes.md` | Registry: `data/manuals/sources.toml`. Mirrors: UAD Console, MIDI Guitar 3, music21 |
 | `docs/research/` | Research notes, music-format investigation, named techniques, papers | |
 | `kb/` | Retrieval index over `data/manuals`, `docs` and `music` | Rebuild: `uv run kb/index.py` |
-| `agents/` | **Agents that act on the studio** (first pass): [control.md](agents/control.md) (what an agent can drive, how far each path is proven), `drums/` (Launchkey pads + `sd3.py`: SD3 kits, grooves, MIDI → project/AU preset), `console/` (`ua_snapshot.py`, `ua_schema.py`: live Console state). See [agents/README.md](agents/README.md) | Agent-specific notes live here; product field notes stay in `data/manuals` |
+| `agents/` | **Agents that act on the studio** (first pass): [control.md](agents/control.md) (what an agent can drive, how far each path is proven), `launchkey-pads/` (Launchkey Custom pad modes), `sd3/` (`sd3.py`: SD3 kits, grooves, MIDI → project/AU preset), `console/` (`ua_snapshot.py`, `ua_schema.py`: live Console state). See [agents/README.md](agents/README.md) | Agent-specific notes live here; product field notes stay in `data/manuals` |
 | `scripts/` | Converters, fetchers, `sync_bounces.py`, `inventory.py`, `midi_dump.py` | Each has usage in its docstring |
 
 Outside the repo, Logic projects live on `/Volumes/Samsung_X5/Hot Fog/` (check it's

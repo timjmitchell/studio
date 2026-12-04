@@ -10,21 +10,21 @@ plist whose `jucePluginState` holds the same text as an .sd3p, so every command
 accepts .sd3p, .aupreset or a kit preset (S3Presets) as input.
 
 Usage:
-    uv run agents/drums/sd3.py kit FILE                  instruments, drums and note aliases
-    uv run agents/drums/sd3.py grooves FILE              Song Track grooves: notes, velocities
-    uv run agents/drums/sd3.py to-mid FILE OUT.mid       Song Track -> standard MIDI file
-    uv run agents/drums/sd3.py from-mid TEMPLATE MID OUT --track DRUMS [--name "Seven Seas"]
+    uv run agents/sd3/sd3.py kit FILE                  instruments, drums and note aliases
+    uv run agents/sd3/sd3.py grooves FILE              Song Track grooves: notes, velocities
+    uv run agents/sd3/sd3.py to-mid FILE OUT.mid       Song Track -> standard MIDI file
+    uv run agents/sd3/sd3.py from-mid TEMPLATE MID OUT --track DRUMS [--name "Seven Seas"]
         Copy TEMPLATE (a project or AU preset: its kit, mixer, MIDI In preset) and replace
         its Song Track with one groove built from a MIDI track, starting at bar 1.
         OUT ending in .sd3p writes a project, .aupreset an AU preset; use both by
         giving --also OTHER_OUT. No tempo is written: SD3 follows the host.
-    uv run agents/drums/sd3.py map FILE                  how each studio drum role resolves in this kit
-    uv run agents/drums/sd3.py adapt FILE [OUT]          copy of the preset with its note aliases
-        rewritten so the studio notes (agents/drums/roles.toml) play the right pieces. OUT
+    uv run agents/sd3/sd3.py map FILE                  how each studio drum role resolves in this kit
+    uv run agents/sd3/sd3.py adapt FILE [OUT]          copy of the preset with its note aliases
+        rewritten so the studio notes (agents/sd3/roles.toml) play the right pieces. OUT
         defaults to "Studio - <name>" next to the input (prefix, so SD3's narrow menus show it). Per-kit choices:
-        agents/drums/kits/<name>.toml with lines like  crash-2 = "Cymbal3 crash3"
-    uv run agents/drums/sd3.py unwrap IN.aupreset OUT.sd3p
-    uv run agents/drums/sd3.py wrap IN.sd3p OUT.aupreset [--wrapper SOME.aupreset]
+        agents/sd3/kits/<name>.toml with lines like  crash-2 = "Cymbal3 crash3"
+    uv run agents/sd3/sd3.py unwrap IN.aupreset OUT.sd3p
+    uv run agents/sd3/sd3.py wrap IN.sd3p OUT.aupreset [--wrapper SOME.aupreset]
 
 Never overwrites: every write refuses if the output exists.
 

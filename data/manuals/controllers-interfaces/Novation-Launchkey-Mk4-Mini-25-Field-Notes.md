@@ -1,12 +1,14 @@
 # Novation Launchkey Mini MK4 25 field notes
 
+The pads drive Superior Drummer 3 through the Custom mode **"SD3 Default"** (slot 1). Its
+layout, and the SD3 projects and kit presets it pairs with, are in
+[agents/launchkey-pads/sd3-default.md](../../../agents/launchkey-pads/sd3-default.md). How to
+add a pad mode is in [agents/launchkey-pads/](../../../agents/launchkey-pads/README.md).
+
 These are practical notes on setting up the Launchkey with Novation Components and Custom
 modes, plus links to Novation's online help. They fill in what the
 [User Guide](Novation-Launchkey-Mk4-Mini-25-User-Guide.md) leaves out. The User Guide covers
 the hardware but not the Components editor.
-
-The pads drive Superior Drummer 3 through the Custom mode **"SD3 Default"** (slot 1). The
-layout and method are in [agents/drums/launchkey-pads.md](../../../agents/drums/launchkey-pads.md).
 
 Claims are marked by how much to trust them: ✅ documented (manual or Novation help) ·
 🔶 inferred · 🧪 tested (with date) · ❓ to test.

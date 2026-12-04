@@ -1,37 +1,38 @@
-# Launchkey pads and drum MIDI on any Superior Drummer 3 kit
+# Superior Drummer 3 kits, grooves and drum MIDI
 
-This agent makes the Launchkey's pads and any General MIDI drum file play the right
-drums on any SD3 kit. It reads and writes SD3's undocumented files: kits, projects, AU presets
+This agent makes any General MIDI drum file, or any controller that sends the studio drum
+notes, play the right drums on any SD3 kit. It reads and writes SD3's undocumented files: kits, projects, AU presets
 and Song Track grooves.
 
 This is a first pass (2026-11-30), tested in files and partly in SD3. Still to check by ear:
-the pads, and some of the moved notes (see the method below).
+some of the moved notes (see the method below).
 
 | File | What |
 |---|---|
-| [launchkey-pads.md](launchkey-pads.md) | The Launchkey Custom pad mode "SD3 Default" (slot 1): layout, notes, colours, how to edit it |
 | [roles.toml](roles.toml) | The studio's standard kit: drum roles and the notes each one answers to |
 | `kits/<preset name>.toml` | Per-kit overrides when `adapt` picks the wrong piece (none yet) |
 | [sd3.py](sd3.py) | The tool: `kit`, `grooves`, `to-mid`, `from-mid`, `map`, `adapt`, `wrap` / `unwrap`. Usage in its docstring |
 
 Product knowledge it relies on stays with the manuals:
 [SD3 Field Notes](../../data/manuals/plugins/Superior-Drummer-3-Field-Notes.md) (file formats,
-where things live) and
-[Launchkey Field Notes](../../data/manuals/controllers-interfaces/Novation-Launchkey-Mk4-Mini-25-Field-Notes.md)
-(Components, Custom modes).
+where things live).
 
-`sd3.py` never overwrites: every write refuses if the output exists. Sending a
-Custom mode to the Launchkey is done by Tim in Components.
+`sd3.py` never overwrites: every write refuses if the output exists.
+
+Controllers are a separate agent. The Launchkey pad modes are in
+[launchkey-pads](../launchkey-pads/README.md). The Launchkey Custom pad mode
+["SD3 Default"](../launchkey-pads/sd3-default.md) (slot 1) sends the studio drum notes, so
+it plays basic-slinger and any kit adapted here; its doc lists what it pairs with.
 
 ```bash
-uv run agents/drums/sd3.py map <preset>     # how each role resolves in this kit (read-only)
-uv run agents/drums/sd3.py adapt <preset>   # writes "Studio - <name>" next to it
+uv run agents/sd3/sd3.py map <preset>     # how each role resolves in this kit (read-only)
+uv run agents/sd3/sd3.py adapt <preset>   # writes "Studio - <name>" next to it
 ```
 
 ## Adapting any preset to one standard kit
 
 This was decided on 2026-11-30. The goal is that **any drum MIDI file (General MIDI notes) and
-the Launchkey play correctly on any SD3 preset.**
+any controller sending the same notes play correctly on any SD3 preset.**
 
 1. **The standard kit** is defined in [roles.toml](roles.toml): kick,
    snare (+ sidestick, rimshot), hi-hat (closed, pedal, open), three toms (tom-hi, tom-mid,
@@ -44,17 +45,16 @@ the Launchkey play correctly on any SD3 preset.**
    library grooves keep them; without one, 55 / 52 hit crash-1 / crash-2. Ride: a Ride slot,
    else position 4, else the crash the kit already rides on 51.
 4. **Percussion** comes from SD3's added instruments (one-shot, tambourine, shaker, ...):
-   perc-1 (GM 54) is the tambourine if added, else the first; perc-2 (note 1 from the
-   Launchkey pads 15–16, GM 56, 39) the next.
+   perc-1 (GM 54) is the tambourine if added, else the first; perc-2 (studio note 1, GM 56, 39) the next.
 5. The principle is that whatever the kit comes with stays in it; `adapt` only changes which notes
    play which piece. A role the kit has nothing for leaves its notes as they were.
 6. Kit presets are per library, so loading an adapted kit preset in SD3 takes two steps (Tim,
    2026-11-30). First choose the preset's library in SD3's library menu (e.g. SL-INDIEPENDENT for
    `PresetsEZX/SL-INDIEPENDENT/S3Presets/…`), then open the presets menu → User presets.
    Loading a kit preset leaves the Song Track as it is.
-7. In use, `uv run agents/drums/sd3.py map <preset>` shows the binding and what changes;
+7. In use, `uv run agents/sd3/sd3.py map <preset>` shows the binding and what changes;
    `adapt <preset> [out]` writes `Studio - <name>` (kit preset, `.sd3p` or `.aupreset`; prefixed because SD3's preset menu cuts long names off).
-   Wrong choice for a kit → `agents/drums/kits/<preset name>.toml`, e.g. `crash-2 = "Cymbal3 crash3"`.
+   Wrong choice for a kit → `agents/sd3/kits/<preset name>.toml`, e.g. `crash-2 = "Cymbal3 crash3"`.
 
 In file tests on 2026-11-30 (🧪 not yet in SD3), four factory presets (SD3 core Ayotte
 Default and Small Ludwig, Legacy of Rock Silver Dry, Live Room 1970s LA Maple) and all 47 of
@@ -68,7 +68,7 @@ Center articulation listed 48, 45, 47 and 50: SD3 takes rewritten aliases from a
 preset. Notes: SD3 shows the name on the preset's **first line** (`"<name>" {`), not the
 file name, so `adapt` rewrites it; and the MIDI Mapping view shows only an articulation's
 first note until you click the arrow before its name. ❓ Still to hear: 50 / 52 / 59 by ear,
-the pads, and the Seven Seas groove on this kit.
+and the Seven Seas groove on this kit.
 
 There's a trade-off (✅ [SD3 manual](../../data/manuals/plugins/Superior-Drummer-3-Manual.md) §3.5.9): the moved notes also change how SD3's library grooves play
 them (e.g. 50 is a tom, not a crash choke; 35 and 36 both the main kick).
@@ -76,3 +76,38 @@ them (e.g. 50 is a tom, not a crash choke; 35 and 36 both the main kick).
 An alternative, not used here, is a MIDI In preset per kit ([SD3 Field Notes §3](../../data/manuals/plugins/Superior-Drummer-3-Field-Notes.md#3-midi-in--e-drums-preset-files--format-)). It only remaps live input, not the
 Song Track.
 
+
+## basic-slinger
+
+The Launchkey pad mode ["SD3 Default"](../launchkey-pads/sd3-default.md) was laid out on
+this project.
+
+The SD3 project **basic-slinger** already uses SD3's standard notes, so it plays the studio
+notes with MIDI In / E-Drums left on **Default** (✅ read from
+`~/Music/Superior Drummer 3/basic-slinger.sd3p`, 2026-11-30: `EdrumPreset 0 "empty_id"`, no
+remapping, and `MidiInChannel -1`, i.e. any channel). On the studio notes it plays:
+
+| Note | Piece |
+|---|---|
+| 36 | Kick (28" Bomber) |
+| 38 / 37 | Snare / sidestick |
+| 42 / 46 | Hi-hat closed tip / open (level 2 of 5) |
+| 48, 47 | Rack tom (13" Bomber); 47 plays the same tom, as the kit has one rack tom |
+| 43 | Floor tom (16" Bomber) |
+| 49 / 57 | Crash 1 (19" Zildjian) / crash 2 (16" Zildjian) |
+| 51 | Ride bow (24" Zildjian) |
+| 54 | Tambourine (Toca) |
+| 1 | One-shot (TA33_01) |
+
+Notes 42 and 46 are fixed closed and open hits, so a controller doesn't need a hi-hat pedal.
+For a more open sound, use 26 or 60 (❓ to test by ear). Its other notes, for anyone changing a
+mapping (each articulation answers to the first note listed and a few others):
+
+- Hi-hat: closed edge 22, closed tip 42, pedal 44, open levels 24 / 46 / 26 / 60 / 17
+  (slightly open → fully open), splash 23, tight tip 63.
+- Snare: rimshot 40, rimshot edge 39, flam 69.
+- Rack tom rimshot 82, floor tom rimshot 75.
+- Ride: bell 53, edge 59. Crash 1 mute 50, crash 2 mute 58.
+
+The cymbals have `aftertouchrelay` (Mute Tail on aftertouch), so a controller that sends
+aftertouch on every hit chokes them.
