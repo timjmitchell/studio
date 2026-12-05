@@ -37,6 +37,12 @@ one-man-band.
 - [Echo & the Bunnymen - The Killing Moon (1).gpx](<Echo & the Bunnymen - The Killing Moon (1).gpx>)
   is a Guitar Pro 6 transcription with guitar, lead guitar, keyboard, bass and drum tracks.
   Read it with `uv run scripts/gp_read.py <file>`.
+- [scaler2/](<scaler2/>) holds the Scaler 2 presets: one tab per section, with chord timings.
+  `killing-moon2.aupreset` is the one to use, saved by Tim with the scale set to G major. See the
+  [Scaler 2 setup](../../../data/setup/scaler-2.md).
+- [progression.toml](<progression.toml>) holds the chords, voicings and timings per section, and
+  [scaler3/](<scaler3/>) the Scaler 3 preset written from it (`.s3p` for the standalone app,
+  `.aupreset` for Logic). See [agents/scaler/](../../../agents/scaler/README.md).
 - [lyrics.md](<lyrics.md>) holds the lyrics. [killing-moon-lyrics.md](<killing-moon-lyrics.md>)
   is the same text with "Fate" lines.
 

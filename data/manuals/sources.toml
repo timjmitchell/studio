@@ -121,15 +121,22 @@ developer = "Plugin Boutique"
 version = "2"
 url = ""
 
-# Scaler 3 plug-in, installed v3.3.1: Scaler 3.app (standalone) plus
+# Scaler 3 plug-in, installed v3.4.0 (updated 2026-12-04): Scaler 3.app (standalone) plus
 # Scaler 3 / Scaler 3 Audio as AU, VST and VST3, and Scaler 3 Control (AU).
-# The installer also drops this guide at /Users/Shared/Scaler Music/Scaler 3/.
+# The installer also drops a guide at /Users/Shared/Scaler Music/Scaler 3/.
 [[manual]]
 file = "plugins/Scaler-3-User-Guide.pdf"
 name = "Scaler 3 User Guide"
 developer = "Scaler Music"
-version = "3.3.1"
+version = "2026-11 (for 3.4.0)"
 url = "https://downloads.scalermusic.com/Scaler-3_User_Guide.pdf"
+
+[[manual]]
+file = "plugins/Scaler-3-User-Guide-2026-07.pdf"
+name = "Scaler 3 User Guide (2026-07, for 3.3.1, superseded)"
+developer = "Scaler Music"
+version = "2026-07"
+url = ""
 
 [[manual]]
 file = "plugins/Scaler-3-User-Guide-2025-03.pdf"

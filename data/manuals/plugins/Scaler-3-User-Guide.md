@@ -12,25 +12,27 @@
 
 ## Introduction 
 
-Disclaimer  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  6 Scaler 3: Empowering Creativity  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 7 Learning Resources � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  8 Installation & Registration � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  9 Quick Start� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  11 Quick Tips� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 13 Operating Modes � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 16 Plugin Operation                                                                                                                                     16 Standalone Operation                                                                                                                           17 Interface Overview � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 18 Recurring Features� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 19 Binding Chords                                                                                                                                         19 Keyswitches                                                                                                                                              20 Suggest Mode                                                                                                                                          20 Colors                                                                                                                                                          20 Live Sync                                                                                                                                                     21 Header Section About Menu� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  23 Navigation Tabs � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  24 Presets � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  25 Detection � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  27 Detect MIDI                                                                                                                                                28 Detect Audio                                                                                                                                              29 Detection History                                                                                                                                    30 Capture MIDI                                                                                                                                             31 Transport Controls   � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  32 DAW Sync                                                                                                                                                   32 Timing Indicators � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  33 Exporting � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  34 Misc� Header Features� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  35 Midi Panic                                                                                                                                                    35 Undo & Redo                                                                                                                                             35 Output Level                                                                                                                                             35 
+Disclaimer  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  6 Scaler 3: Empowering Creativity  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 7 Learning Resources � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  8 Installation & Registration � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  9 Quick Start� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  11 Quick Tips� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 13 Operating Modes � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 16 Plugin Operation                                                                                                                                     16 Standalone Operation                                                                                                                           17 Interface Overview � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 18 Recurring Features� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 19 Binding Chords                                                                                                                                         19 Keyswitches                                                                                                                                              20 Suggest Mode                                                                                                                                          20 Live Sync                                                                                                                                                     22 Header Section About Menu� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  24 Navigation Tabs � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  25 Presets � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  26 Detection � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  28 Detect MIDI                                                                                                                                                29 Detect Audio                                                                                                                                             30 Detection History                                                                                                                                     31 Capture MIDI                                                                                                                                             32 Transport Controls   � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  33 DAW Sync                                                                                                                                                   33 Timing Indicators � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  34 Exporting � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  35 Misc� Header Features� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  36 Midi Panic                                                                                                                                                    36 Undo & Redo                                                                                                                                             36 Output Level                                                                                                                                             36 
 
-Settings Menu� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  36 Quick Actions                                                                                                                                            36 Playback Menu                                                                                                                                         37 Preferences Menu                                                                                                                                   38 Browse Page 
-
-Overview  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  39 Section A  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  40 Browsing Scales                                                                                                                                       40 Browsing Chord Sets                                                                                                                             42 User Chord Set Management                                                                                                            43 Section A Header                                                                                                                                    45 Lock to Scale                                                                                                                                             45 Section B  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  46 Section B Header                                                                                                                                    46 Scale List                                                                                                                                                     47 Section C � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  48 Working with Chords                                                                                                                            48 Suggest Mode � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  50 Per Scale                                                                                                                                                     50 Tonal                                                                                                                                                             51 Additional Section C Features� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  52 Create Page Overview  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  53 Interactivity with Sections B & C � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  54 Circle of Fifths  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  55 Modulation  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  56 Progression                                                                                                                                                 56 Secondary Scale                                                                                                                                      58 Modal Interchange                                                                                                                                 59 Mediants                                                                                                                                                    60 Neo-Riemannian                                                                                                                                     61 Explore � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  62 Colors � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  64 Sketch � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  66 
+Settings Menu� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  37 Quick Actions                                                                                                                                            37 Playback Menu                                                                                                                                         38 Preferences Menu                                                                                                                                   39 Browse Page Overview  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  40 Section A  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 41 Browsing Scales                                                                                                                                        41 Browsing Chord Sets                                                                                                                              43 User Chord Set Management                                                                                                           44 Section A Header                                                                                                                                    46 Lock to Scale                                                                                                                                              47 Section B  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  48 Section B Header                                                                                                                                    48 Scale List                                                                                                                                                    49 Section C � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  50 Choosing What Section C Shows                                                                                                     50 Working with Chords                                                                                                                             51 Suggest Mode � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  53 The Discover page                                                                                                                                  54 The Variations page                                                                                                                               55 Additional Section C Features� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  57 Create Page Overview  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  58 Interactivity with Sections B & C � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  59 Circle of Fifths  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  60 Modulation  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 61 Progression                                                                                                                                                 61 Secondary Scale                                                                                                                                       63 Modal Interchange                                                                                                                                64 Mediants                                                                                                                                                     65 Neo-Riemannian                                                                                                                                    66 Explore � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  67 Colors � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  69 Sketch � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 71 
 
 ## Arrange Page 
 
-Overview  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  67 Main Track � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  68 Arrange Page Header � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  69 Motions� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  70 Motions Browser                                                                                                                                      71 Motion Tracks                                                                                                                                            72 Multitrack Bind                                                                                                                                        74 User Track                                                                                                                                                  75 Scenes� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  77 Multi-Channel MIDI Out� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  79 Working with MIDI � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  80 MIDI Modifier Controls                                                                                                                          81 MIDI Editor                                                                                                                                                 83 Mixer � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  84 Track Controls                                                                                                                                          84 Loading Sounds                                                                                                                                        85 Adjusting Sounds                                                                                                                                     87 Loading Effects                                                                                                                                      88 Adjusting Effects                                                                                                                                   89 Instrument Panel Keyboard Visualization� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 91 Fretboard Visualization  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  92 Chord Charts                                                                                                                                            93 Global Controls Main Track Motions � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  94 Humanize� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  95 Keys Lock � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  96 Voice Grouping � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  97 
+Overview  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  72 Main Track � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  73 Arrange Page Header � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  74 Motions� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  75 Motions Browser                                                                                                                                      76 Motion Tracks                                                                                                                                            77 Multitrack Bind                                                                                                                                        79 User Track                                                                                                                                                 80 Scenes� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  82 Multi-Channel MIDI Out� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  84 Working with MIDI � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  85 MIDI Modifier Controls                                                                                                                         86 MIDI Editor                                                                                                                                                88 Mixer � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  89 Track Controls                                                                                                                                          89 Loading Sounds                                                                                                                                       90 Adjusting Sounds                                                                                                                                    92 Loading Effects                                                                                                                                       93 Adjusting Effects                                                                                                                                   94 
 
 ## Instrument Panel 
+
+Keyboard Visualization� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  96 Fretboard Visualization  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  97 Chord Charts                                                                                                                                           98 Global Controls Global Motions � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  99 Humanize� � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  100 Keys Lock � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 101 Voice Grouping � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 102 
 
 ## Global Controls 
 
 ## Scaler 3 for iPad 
 
-Adjusting Parameters � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  98 Pop-up interaction                                                                                                                                 99 Direct numeric entry for broad-range parameters                                                                 99 Instrument Panel Controls � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  100 Resizing the Instrument Panel                                                                                                        100 Keyboard Display Settings                                                                                                                100 Right-Click Menus � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 101 Resizing Chords & MIDI Notes   � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 102 Moving & Copying Chords � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 103 Exporting iPad Presets  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  104 Appendix Color-Coding System  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 105 Musical Notation  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  106 Troubleshooting  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 107 Legal � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  108 
+Adjusting Parameters � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 103 Pop-up interaction                                                                                                                               104 Direct numeric entry for broad-range parameters                                                               104 Instrument Panel Controls � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 105 Resizing the Instrument Panel                                                                                                        105 Keyboard Display Settings                                                                                                                105 Right-Click Menus � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  106 Resizing Chords & MIDI Notes   � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 107 Moving & Copying Chords � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  108 Exporting iPad Presets  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  109 Appendix Color-Coding System  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 110 Musical Notation  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  111 Troubleshooting  � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  112 Legal � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � �  113 
 
-**Introduction > Disclaimer 6** 
+## Appendix 
+
+Introduction > Disclaimer 6 
 
 ## Introduction 
 
@@ -40,7 +42,7 @@ The information in this document is subject to change without notice and does no
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Introduction > Scaler 3: Empowering Creativity 7** 
+Introduction > Scaler 3: Empowering Creativity 7 
 
 ## Scaler 3: Empowering Creativity 
 
@@ -56,7 +58,7 @@ It also includes an extensive library of curated chord progressions and performa
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Introduction > Learning Resources 8** 
+Introduction > Learning Resources 8 
 
 ## Learning Resources 
 
@@ -88,7 +90,7 @@ You can also refer to the iPad-specifc section of this manual for detailed expla
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Introduction > Installation & Registration 9** 
+Introduction > Installation & Registration 9 
 
 ## Installation & Registration 
 
@@ -124,7 +126,7 @@ Scaler 3 allows you to specify up to three custom folders to be scanned for VST 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Introduction > Installation & Registration 10** 
+Introduction > Installation & Registration 10 
 
 ## **Plugin Scan Controls** 
 
@@ -162,11 +164,13 @@ For troubleshooting tips or help with activation, visit scalermusic.com/support.
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Introduction > Quick Start 11** 
+Introduction > Quick Start 11 
 
 ## Quick Start 
 
-Browse Page Find a pre-made chord set using the browser in **Section A** . 
+## Browse Page 
+
+Find a pre-made chord set using the browser in **Section A** . 
 
 Find chords belonging to a particular scale using **Section B** . 
 
@@ -182,7 +186,7 @@ A track will be created and named according to the **Motion** selected. This tra
 
 Use mixer channels to adjust each track’s volume, pan, mute, or solo. 
 
-**==> picture [289 x 163] intentionally omitted <==**
+**==> picture [289 x 164] intentionally omitted <==**
 
 **==> picture [289 x 43] intentionally omitted <==**
 
@@ -190,7 +194,9 @@ Use mixer channels to adjust each track’s volume, pan, mute, or solo.
 
 **==> picture [289 x 148] intentionally omitted <==**
 
-Header Use the tabs on the top left to select one of the three pages: **Browse** | **Create** | **Arrange** Global Controls For a variety of real-time chord voicing adjustments, activate a **Voice Grouping** profile. 
+Header Use the tabs on the top left to select one of the three pages: **Browse** | **Create** | **Arrange** 
+
+Global Controls For a variety of real-time chord voicing adjustments, activate a **Voice Grouping** profile. 
 
 To automatically tune incoming MIDI notes to your selected chord or scale, activate **Keys Lock** . 
 
@@ -200,45 +206,39 @@ Use insert slots to select an instrument sound, or a 3rd party instrument plugin
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Introduction > Quick Start 12** 
+Introduction > Quick Start 12 
 
-Create Page Circle of Fifths Use the Circle of Fifths page to find new chords or modify existing chords. 
+Create Page Circle of Fifths Use the Circle of Fifths page to find new chords. 
 
-For **chord** suggestions, select a **key** from the Circle of Fifths, or select **notes** on the keyboard. 
+For **chord** suggestions, select a **key** from the Circle of Fifths. 
 
 Create Page Explore Browse expansive chord constellations via **Genre** and **Mood** . 
 
-**Dynamic Scale** 
-
-automatically adjusts the color of all chords to show how closely they relate to the last played chord. 
+**Dynamic Scale** automatically adjusts the color of all chords to show how closely they relate to the last played chord. 
 
 Create Page Colors Quickly browse and audition **voicing variations and substitutions** for your selected scale’s diatonic chords. 
 
 Click the voicing name on the left to select an **alternate voicing** for that row of chords. 
 
-**==> picture [287 x 194] intentionally omitted <==**
+**==> picture [286 x 193] intentionally omitted <==**
 
-**==> picture [81 x 17] intentionally omitted <==**
+**==> picture [286 x 193] intentionally omitted <==**
 
-**----- Start of picture text -----**<br>
-Search  for any chord by<br>typing.<br>**----- End of picture text -----**<br>
+**==> picture [286 x 194] intentionally omitted <==**
 
+**Search** for any chord by typing. 
 
-Select a **chord** from **Section C** to edit notes via the keyboard, or via the controls at the top of the Circle of Fifths page. 
-
-**==> picture [287 x 194] intentionally omitted <==**
+To edit the notes of a **chord** in Section C, right-click it and choose **Edit Chord** . 
 
 Chords around the **inner circle** are safe and those around the **outer circle** are more adventurous. 
 
 Chords on the left tend to sound darker, whereas chords on the right sound brighter. 
 
-**==> picture [288 x 194] intentionally omitted <==**
-
-Then drag chords to **Section C** to add to your progression, or for further editing via the Circle of Fifths page. 
+Then drag chords to **Section C** to add them to your progression. To edit a chord’s notes, right-click it and choose **Edit Chord** . 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Introduction > Quick Tips 13** 
+Introduction > Quick Tips 13 
 
 ## Quick Tips 
 
@@ -264,11 +264,11 @@ _In the below image, a B dim chord is being dragged from Section B onto the Main
 
 **==> picture [23 x 20] intentionally omitted <==**
 
-When dragging chords to your Main Track in Section C, they default to a length of one bar, relative to your selected time signature. You can manually adjust chord lengths after adding them; however, you may need to adjust the division setting on the Arrange Page to accommodate finer changes, as the default division is set to one bar. 
+When dragging chords to your Main Track in Section C, they take the length set by Chord Duration, which is 1 Bar by default (relative to your selected time signature). You can manually adjust chord lengths after adding them; however, you may need to adjust the division setting on the Arrange Page to accommodate finer changes, as the default division is set to one bar. 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Introduction > Quick Tips 14** 
+Introduction > Quick Tips 14 
 
 **==> picture [23 x 20] intentionally omitted <==**
 
@@ -294,7 +294,7 @@ _In the above image, the E major chord has been muted. The motion clip below rem
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Introduction > Quick Tips 15** 
+Introduction > Quick Tips 15 
 
 **==> picture [23 x 20] intentionally omitted <==**
 
@@ -316,7 +316,7 @@ Quickly duplicate chord clips with a modifier-drag. Hold Option (Mac) or Alt (Wi
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Introduction > Operating Modes 16** 
+Introduction > Operating Modes 16 
 
 ## Operating Modes 
 
@@ -362,7 +362,7 @@ _*Not compatible with all DAWs. Refer to the manual of your DAW for more informa
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Introduction > Operating Modes 17** 
+Introduction > Operating Modes 17 
 
 ## Standalone Operation 
 
@@ -396,7 +396,7 @@ Select **Settings** at the top right of the interface, or click the menu icon in
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Introduction > Interface Overview 18** 
+Introduction > Interface Overview 18 
 
 ## Interface Overview 
 
@@ -414,7 +414,7 @@ Scaler 3 features a structured interface designed for both exploration and compo
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Introduction > Recurring Features 19** 
+Introduction > Recurring Features 19 
 
 ## Recurring Features 
 
@@ -436,13 +436,23 @@ Additionally, Scaler 3’s on-screen keyboard/piano will indicate the bind range
 
 By default, the bind range is mapped to the white keys from C2, but this can be adjusted in Settings > Playback Menu. 
 
-**==> picture [23 x 20] intentionally omitted <==**
+## **Binding the Main Track and Sketch Lanes** 
 
-It is possible to bind multiple tracks via Scaler 3’s Arrange page to trigger performance across multiple instruments. This functionality is described further in the Arrange Page > Motions section of this User Guide. 
+Section C has its own bind button. Clicking it binds whatever Section C is showing at that moment, either the Main Track or a Sketch Lane. Only one of the Main Track and the seven Sketch Lanes can be bound at a time, so binding one unbinds the other. 
+
+- Changing what Section C shows does not change what is bound. If you bind the Main Track and then switch Section C to Sketch 1, the Main Track chords stay bound, but Section C’s bind button is unlit, because the lane it is showing is not the one that is bound. 
+
+- You can also bind Sketch Lanes from the Sketch page, and the two stay linked. If Sketch 2 is showing in Section C, binding Section C also binds Sketch 2 on the Sketch page, and binding Sketch 2 on the Sketch page also binds it in Section C. 
+
+- If the Main Track is showing in Section C and you bind a Sketch Lane on the Sketch page, the Main Track is unbound. 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Introduction > Recurring Features 20** 
+Introduction > Recurring Features 20 
+
+**==> picture [23 x 20] intentionally omitted <==**
+
+It is possible to bind multiple tracks via Scaler 3’s Arrange page to trigger performance across multiple instruments. This functionality is described further in the Arrange Page > Motions section of this User Guide. 
 
 ## Keyswitches 
 
@@ -454,15 +464,19 @@ On Scaler’s on-screen keyboard, keyswitches are highlighted in green. By defau
 
 ## **How They Work** 
 
-Pressing a keyswitch triggers the corresponding bound area or lane, allowing you to switch between multiple bound rows or lanes on pages that feature more than one BIND button, for example, the Colors and Sketch pages. 
+Pressing a keyswitch triggers the corresponding bound area or lane, allowing you to switch between multiple bound rows or lanes on pages that feature more than one BIND button, for example, the Colors, Sketch and Modulation (Progression) pages. 
+
+Keyswitches start at C1, with one key for each section that can be bound. They toggle that section’s BIND button on or off. Section C’s own BIND button is not included. On the Variations page of Suggest Mode, keyswitches choose a voicing instead (see Browse Page > Suggest Mode). If you move the bind range down so that it overlaps the keyswitches, the bind keys take priority. Keyswitches can be turned off in Settings > Playback. 
 
 ## Suggest Mode 
 
-**==> picture [89 x 65] intentionally omitted <==**
+Suggest Mode helps you find chords to continue your progression and try alternatives to the chords you already have. Open it with the lightbulb button beside Section C, on any page that shows Section C. It has two pages: Discover, for finding chords that could come next, and Variations, for trying different versions of a selected chord. For a detailed explanation, see Browse Page > Suggest Mode. 
 
-Suggest Mode provides chord suggestions, generates entire patterns, or helps complete your existing progression. While it is primarily associated with Section C – Main Track, it is also accessible via Sketch on the Create Page, making it a recurring feature. 
+**==> picture [500 x 72] intentionally omitted <==**
 
-## For a detailed explanation, see **Section C - Main Track > Suggest Mode.** 
+**==> picture [41 x 42] intentionally omitted <==**
+
+Introduction > Recurring Features 21 
 
 ## Colors 
 
@@ -478,7 +492,7 @@ For a detailed explanation, see **Create > Colors** .
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Introduction > Recurring Features 21** 
+Introduction > Recurring Features 22 
 
 ## Live Sync 
 
@@ -514,7 +528,7 @@ If no Leader is active, the Follow option will appear grayed out in the menu wit
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Introduction > Recurring Features 22** 
+Introduction > Recurring Features 23 
 
 Once Live Sync is enabled, a label appears on the Main Track, indicating each instance’s current role. 
 
@@ -562,7 +576,7 @@ The Auto Sync feature determines whether a Scaler 3 instance will automatically 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Header Section > About Menu 23** 
+Header Section > About Menu 24 
 
 ## Header Section 
 
@@ -584,7 +598,7 @@ This section includes links to Check for Updates, the Onboarding Tutorial, Video
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Header Section > Navigation Tabs 24** 
+Header Section > Navigation Tabs 25 
 
 ## Navigation Tabs 
 
@@ -596,7 +610,7 @@ Each of these pages will be described in detail over the following chapters of t
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Header Section > Presets 25** 
+Header Section > Presets 26 
 
 ## Presets 
 
@@ -614,7 +628,7 @@ To import a preset into Scaler 3, select Import from the list on the left, then 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Header Section > Presets 26** 
+Header Section > Presets 27 
 
 To the left of the Preset Indicator is the Favourite button, which adds the current preset to your Favourites for quick access. 
 
@@ -632,7 +646,7 @@ Note: The currently selected preset can be exported to a location on your comput
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Header Section > Detection 27** 
+Header Section > Detection 28 
 
 ## Detection 
 
@@ -662,7 +676,7 @@ Detection is available in two modes: **Detect MIDI** and **Detect Audio** . Thes
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Header Section > Detection 28** 
+Header Section > Detection 29 
 
 ## Detect MIDI 
 
@@ -704,7 +718,7 @@ _Note: This method can be used with either the Scaler 3 Instrument plugin on a M
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Header Section > Detection 29** 
+Header Section > Detection 30 
 
 ## Detect Audio 
 
@@ -746,7 +760,7 @@ _Detected chord colors in Section A reflect their relationship to the currently 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Header Section > Detection 30** 
+Header Section > Detection 31 
 
 ## Detection History 
 
@@ -772,7 +786,7 @@ Hovering the mouse over any Detection History item reveals a three-dot menu with
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Header Section > Detection 31** 
+Header Section > Detection 32 
 
 ## Capture MIDI 
 
@@ -784,15 +798,19 @@ When Scaler 3’s Capture MIDI function is active, it continuously detects and r
 
 2. Trigger MIDI input by performing live on a connected MIDI controller, playing back MIDI from your DAW, or clicking on notes and chords directly within the Scaler 3 interface. 
 
-3. When finished, click the flashing Capture button inside the MIDI Capture window. The text updates to “MIDI captured.” 
+3. While capturing, the window displays “Capturing MIDI...” and the prompt “Click to stop”. When finished, click the flashing MIDI Capture icon in the MIDI Capture window. Capture stops and the icon stops flashing. If MIDI was captured, the text changes to “MIDI captured”. 
 
-4. Export the captured MIDI data by either: a. Clicking and dragging the Drag icon into your DAW or a desired computer location. b. Clicking the Save button to open a dialog box and save the captured MIDI data directly as a MIDI file. 
+4. If MIDI was captured, the Save and Drag icons appear where “Click to stop” was displayed. Export the captured MIDI data by either: 
 
-**==> picture [449 x 151] intentionally omitted <==**
+   - Dragging the Drag icon into your DAW or to a location on your computer. 
+
+   - Clicking the Save icon to save the captured MIDI data as a MIDI file. If nothing was captured, the text changes to “Click to Start”. 
+
+**==> picture [457 x 137] intentionally omitted <==**
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Header Section > Transport Controls 32** 
+Header Section > Transport Controls 33 
 
 ## Transport Controls 
 
@@ -826,7 +844,7 @@ The plugin version of Scaler 3 seamlessly integrates with your DAW, keeping ever
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Header Section > Timing Indicators 33** 
+Header Section > Timing Indicators 34 
 
 ## Timing Indicators 
 
@@ -842,9 +860,19 @@ These indicators and controls display key timing information for Scaler 3’s in
 
 2. Time Signature – Shows the time signature of the Arrange Page sequencer. 
 
-3. Metronome – Toggles an audible click to help keep time while playing or recording. 
+3. Metronome – Toggles an audible click to help keep time. Right-click the metronome to choose when the click plays and to adjust its volume. 
 
 4. Tempo – Displays and controls Scaler’s global tempo. 
+
+## **Metronome right-click menu options** 
+
+- Always: the click plays whenever the metronome is on. 
+
+- Recording Only: the click plays only while recording. 
+
+- Count-in Only: the click plays only during the count-in. 
+
+- Volume: a slider that sets the metronome volume. 
 
 ## **Standalone** 
 
@@ -852,15 +880,15 @@ When using Scaler 3 standalone, the time signature and tempo can be adjusted usi
 
 - To change the time signature, click and drag up/down on the numerator (first number) or denominator (second number). 
 
-- For tempo, click and drag up/down on the left side of the control to adjust in 
+- For tempo, click and drag up/down on the left side of the control to adjust in single BPM increments. Drag up/down on the right side to adjust in 0.1 BPM increments. 
 
-   - single BPM increments. Drag up/down on the right side to adjust in 0.1 BPM increments. 
+- Double-click the tempo control to type in a tempo. 
 
-- Double-click the tempo control to reset it to 120 BPM. 
+_When Scaler 3 runs as a plugin, you can change the tempo only while DAW Sync is off. With DAW Sync on, the tempo is locked to your DAW._ 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Header Section > Exporting 34** 
+Header Section > Exporting 35 
 
 ## Exporting 
 
@@ -880,7 +908,7 @@ Select the Export button to open the Export window.
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Header Section > Misc. Header Features 35** 
+Header Section > Misc� Header Features 36 
 
 ## Misc� Header Features 
 
@@ -908,7 +936,7 @@ Scaler 3 provides a visual indicator of its audio output level, allowing you to 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Header Section > Settings Menu 36** 
+Header Section > Settings Menu 37 
 
 ## Settings Menu 
 
@@ -938,19 +966,19 @@ To access the menu, click the menu icon in the top-right corner of the header. T
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Header Section > Settings Menu 37** 
+Header Section > Settings Menu 38 
 
 ## Playback Menu 
 
-## **Chord Preview Duration** 
+## **Chord Duration** 
 
-Sets the standard duration of a chord, which determines how long each chord will play for when previewing progressions other than the Main Track, such as Section B, Sketch Page, and Colors Page progressions. 
+Sets the standard length of a chord. It determines how long each chord plays when you preview chords other than those already on the Main Track, such as Section B, Sketch Lane and Colors page progressions. It also sets the length of chords when you add them to the Main Track, whether you create them with the + button or copy or move them from elsewhere. Chords already on the Main Track keep their length. You can also change this setting from the Section C 3-dot menu. Options are 1/2 beat up to 16 beats, or 1/4 bar up to 2 bars. The default is 1 Bar. 
 
 ## **Default Velocity** 
 
 The Default Velocity value determines the velocity at which all chords except those on the Main Track will be previewed when clicked on, or when played using their respective play buttons. This also determines the initial velocity of chords dragged to the Main Track. 
 
-Once added to the Main Track, each chord’s velocity can be edited per note via the Circle of Fifths page, or the Arrange page MIDI editor. Main Track chords with edited velocities will be previewed in accordance with their own velocity when clicked, ignoring the Default Velocity value. 
+Once added to the Main Track, each chord’s velocity can be edited per note in the Arrange page MIDI editor. Main Track chords with edited velocities will be previewed in accordance with their own velocity when clicked, ignoring the Default Velocity value. Notes you add to a chord with Edit Chord also use the Default Velocity value. The velocity of MIDI notes you play while editing is ignored. 
 
 When triggering bound chords using a velocity sensitive MIDI controller, the Default Velocity, or the edited velocity value determines the chord’s maximum triggered velocity. 
 
@@ -984,7 +1012,7 @@ Toggles whether motion patterns are applied exclusively to bound chords in your 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Header Section > Settings Menu 38** 
+Header Section > Settings Menu 39 
 
 ## Playback Menu (continued) 
 
@@ -1016,7 +1044,7 @@ When enabled (with Keys Lock active), Main Track chords are muted so that only m
 
 ## **Keyswitches** 
 
-Toggles whether keyswitches are active. When enabled, you can switch between bound areas by clicking a keyswitch or triggering it via MIDI. 
+Toggles whether keyswitches are active. When enabled, you can switch between bound areas by clicking a keyswitch or triggering it via MIDI. This also turns off the voicing keyswitches on the Variations page of Suggest Mode. 
 
 ## Preferences Menu 
 
@@ -1042,7 +1070,7 @@ Scaler 3 will rescan your plugin library to detect any newly installed or update
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Browse Page > Overview 39** 
+Browse Page > Overview 40 
 
 ## Browse Page 
 
@@ -1066,7 +1094,7 @@ You can adjust the layout by resizing Section B. Drag its upper border up or dow
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Browse Page > Section A 40** 
+Browse Page > Section A 41 
 
 ## Section A 
 
@@ -1090,7 +1118,7 @@ For details on working with selected scales, refer to **Browse > Section B.**
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Browse Page > Section A 41** 
+Browse Page > Section A 42 
 
 You can search for and filter scales in multiple ways: by selecting notes on the Section A keyboard, filtering by modes or moods, entering a scale name into into the Scale Selector in Section B, or using a combination of these methods. 
 
@@ -1122,7 +1150,7 @@ You can also search for scales directly from the Scale Selector in Section B. Cl
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Browse Page > Section A 42** 
+Browse Page > Section A 43 
 
 ## Browsing Chord Sets 
 
@@ -1134,9 +1162,7 @@ In Section A, you can browse various chord sets included with Scaler 3, as well 
 
 - Common Progressions – A list of widely used chord progressions, available with various voicings. 
 
-- Uncommon Progressions – A collection of uncommon progressions, available with 
-
-   - various voicings. 
+- Uncommon Progressions – A collection of uncommon progressions, available with various voicings. 
 
 - Genre Sets – Chord sets organized by musical genre. 
 
@@ -1154,7 +1180,7 @@ Tip: With multiple chords selected in Section C, right-click and choose ‘Save 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Browse Page > Section A 43** 
+Browse Page > Section A 44 
 
 ## User Chord Set Management 
 
@@ -1182,7 +1208,7 @@ To import a single chord set or an entire folder of sets:
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Browse Page > Section A 44** 
+Browse Page > Section A 45 
 
 _Note: The folder structure must exist on your computer before it can be displayed in Scaler 3. When chord sets are imported, Scaler 3 automatically creates the necessary files and folders in the following locations:_ 
 
@@ -1208,7 +1234,7 @@ _Note: Newly created folders will appear nested under the currently selected fol
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Browse Page > Section A 45** 
+Browse Page > Section A 46 
 
 ## Section A Header 
 
@@ -1220,20 +1246,26 @@ Once selected, chord sets appear in Section A’s header, where you can preview 
 
    - Left-click individual chords to preview them. Right-click chords for additional options: 
 
-- **Add to Main Track** – Appends the selected chord(s) to the end of the Main Track. 
+- **Add to Main Track** – Opens a submenu. Append adds the selected chord(s) to the end of the Main Track. Insert at Playhead Position inserts them at the current 
 
-- **Insert at Playhead** – Inserts the selected chord(s) into the Main Track at the current playhead position. 
+   - playhead position. Replace at Playhead Position replaces any chord at the current playhead position with them. 
 
-- **Replace at Playhead** – Replaces any chord at the current playhead position with the selected chord(s). 
+- **Add to Sketch –** Adds the selected chord(s) to one of the seven Sketch Lanes. See Section C below. 
 
-_Note: These right-click options are available for chords throughout Scaler 3, not just in Section A._ 
+_Note: These right-click options are available for chords throughout Scaler 3, not just in Section A. When Section A shows detected chords, the menu also includes Delete Chord, Save As User Chord Set and Remove Duplicate Chords. These are not available for chord sets, which cannot be edited._ 
 
 In Section A’s header, you can: 
 
-**==> picture [434 x 32] intentionally omitted <==**
+**==> picture [111 x 33] intentionally omitted <==**
 
 **----- Start of picture text -----**<br>
-1 2 3 4 5 6 7<br>**----- End of picture text -----**<br>
+1 2 3 4<br>**----- End of picture text -----**<br>
+
+
+**==> picture [74 x 32] intentionally omitted <==**
+
+**----- Start of picture text -----**<br>
+5 6 7<br>**----- End of picture text -----**<br>
 
 
 1. Select All, or Add to Main Track for any selected chords. 
@@ -1250,6 +1282,10 @@ In Section A’s header, you can:
 
 7. Bind chords from the selected chord set to MIDI trigger notes (highlighted in yellow on the keyboard). 
 
+**==> picture [41 x 42] intentionally omitted <==**
+
+Browse Page > Section A 47 
+
 **==> picture [37 x 26] intentionally omitted <==**
 
 ## Lock to Scale 
@@ -1260,7 +1296,7 @@ With Lock to Scale enabled, selected chord sets are automatically transposed to 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Browse Page > Section B 46** 
+Browse Page > Section B 48 
 
 ## Section B Current Scale 
 
@@ -1296,7 +1332,7 @@ In Section B’s header, you can:
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Browse Page > Section B 47** 
+Browse Page > Section B 49 
 
 ## Scale List 
 
@@ -1320,17 +1356,35 @@ Each scale is displayed under the following column headers:
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Browse Page > Section C 48** 
+Browse Page > Section C 50 
 
-## Section C Main Track 
+## Section C 
+
+## Main Track and Sketch Lanes 
 
 Section C is where you can build custom chord progressions, explore chord suggestions that complement your chords, preview your chord set with an instrument of your choosing, and save or export your chord set for future use. 
 
 **==> picture [368 x 223] intentionally omitted <==**
 
+## Choosing What Section C Shows 
+
+Section C shows either the Main Track or one of seven Sketch Lanes. Use the drop-down at the left of Section C to choose between Main Track and Sketch 1 to Sketch 7. The current choice has a check mark. 
+
+- The Main Track is a linear timeline. Add as many chords as you like, in any order, and drag the edge of a chord to change its length. Use it for longer arrangements and for the Arrange page. 
+
+- A Sketch Lane holds up to eight chords in fixed slots. Use Sketch Lanes to build short progressions, to bind to MIDI trigger notes, or to trigger from your DAW. Pressing a lane’s play button plays each chord in turn for the length set by Chord Duration. For serious sequencing, copy the chords to the Main Track and edit them on the Arrange page. 
+
+- Your choice stays the same on every page that shows Section C. The Arrange page always shows the Main Track. 
+
+- Switching only changes which chords you see. A chord that was selected stays selected in the background until you select another chord. 
+
+**==> picture [41 x 42] intentionally omitted <==**
+
+Browse Page > Section C 51 
+
 ## Working with Chords 
 
-Add Chords to the Main Track – Drag and drop chords from Section A or Section B into Section C to start building your progression. 
+Add Chords – Drag and drop chords from Section A or Section B into Section C. They are added to whatever Section C is showing, either the Main Track or a Sketch Lane. 
 
 To select multiple chords at once you can: 
 
@@ -1338,33 +1392,33 @@ To select multiple chords at once you can:
 
 - Hold Cmd (Mac) or Ctrl (Windows) and click individual chords. 
 
-- Click one chord, then hold Shift and click another chord to select all chords in 
-
-   - between. 
+- Click one chord, then hold Shift and click another chord to select all chords in between. 
 
 **==> picture [363 x 151] intentionally omitted <==**
 
 _In the above image, the D min chord is being dragged from Section B to Section C._ 
 
-**==> picture [41 x 42] intentionally omitted <==**
+**Edit Chords** – Modify any chord in Section C by right-clicking it and choosing Edit Chord. This opens Suggest Mode on the Variations page with editing switched on, so you can add or remove notes by clicking or playing them. For details, see Suggest Mode > Variations page. Only chords in Section C can be edited, not chords in Section A or Section B. You can also edit a chord’s notes, and their velocity, in the MIDI Editor on the Arrange page (see Arrange > Working with MIDI). 
 
-**Browse Page > Section C 49** 
-
-**Edit Chords** – Modify any chord in your progression by **right clicking** and selecting **Edit Chord** which takes you to the Circle of Fifths page for a variety of editing options. For more details on editing via the Circle of Fifths page, refer to Create > Circle of Fifths. 
-
-**Adjust Chord Length** – You can change the length of a chord by clicking and dragging the edge of its box. The length will snap to beats based on your chord duration settings. By default, chord duration is set to 4 beats 
+**Adjust Chord Length** (Main Track) – You can change the length of a chord by clicking and dragging the edge of its box. The length snaps to the value set by Snap Division, which you set in the Section C 3-dot menu or from the drop-down menu at the top right of the Arrange page. New chords are added with the length set by Chord Duration, which is 1 Bar by default. Changing Chord Duration does not change chords that are already on the Main Track. 
 
 To adjust these settings: 
 
-- Change default chord duration in Settings > Playback. 
+- Change Chord Duration in Settings > Playback or in the Section C 3-dot menu. 
 
 - Update the time signature in your DAW with DAW Sync enabled or, in standalone mode, by dragging the time signature values up or down. 
 
 - You can also right-click selected chord(s) and choose Double Length or Half Length for quick adjustments. 
 
+_Chords in a Sketch Lane do not have individual lengths. Each plays for the length set by Chord Duration._ 
+
+**==> picture [41 x 42] intentionally omitted <==**
+
+Browse Page > Section C 52 
+
 **Copy Chords** – Copy any chord by holding Option (Mac) or Alt (Windows) while dragging it to a new position. 
 
-You can also right-click selected chord(s) on the Main Track for these quick options: 
+To add chords to the Main Track from anywhere in Scaler 3, right-click the selected chord(s), choose Add to Main Track, then choose Append, Insert at Playhead Position or Replace at Playhead Position. Chords added from a Sketch Lane keep any gaps between them, so empty slots in the lane become gaps on the Main Track. 
 
 - **Insert at Playhead** – Inserts the selected chord(s) at the current playhead position. 
 
@@ -1372,9 +1426,9 @@ You can also right-click selected chord(s) on the Main Track for these quick opt
 
 **Rearrange Your Progression** – Reorder chords in your progression by dragging and dropping them into different positions. 
 
-**Add Rests** – Create rests by leaving blank spaces in your progression. You can also add rests from the Suggest window (explained in the following section). To remove empty spaces, lasso multiple chords, right-click one of them, and select Remove Empty Spaces. 
+**Add Rests** – Create rests by leaving blank spaces in your progression. You can also create a rest by clearing all the notes of a chord with Edit Chord > Clear Notes. Clicking the + button in Section C to create a new chord also adds a rest. To remove empty spaces, select multiple Main Track chords with a gap between them using the lasso tool, right-click one of the selected chords in Section C, and select Remove Empty Spaces. 
 
-**Add to Sketch** – Quickly add chords to one of the seven Sketch progressions by right-clicking a chord and selecting Add to Sketch: Progression 1-7. See Create > Sketch for details. 
+**Add to Sketch** – Quickly add chords to one of the seven Sketch Lanes by right-clicking a chord and choosing Add to Sketch, then the lane. If the lane already contains chords, a message asks whether to Replace them, Append the new chords after them, or Cancel. A lane holds eight chords, so only as many chords as fit are added, starting from the first, and the rest are left out. Section C does not switch to the lane you added to. See Create > Sketch for details. 
 
 **Delete Chords** – Hover over a chord and click the ‘X’ at the top right, or right-click and select Delete Chord. To delete multiple chords at once, lasso them first and apply either method to one of the selected chords 
 
@@ -1390,107 +1444,199 @@ _In the image above, the D dim chord has been lengthened, blank space has been u
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Browse Page > Suggest Mode 50** 
+Browse Page > Suggest Mode 53 
 
 ## Suggest Mode 
 
-**==> picture [89 x 66] intentionally omitted <==**
+Suggest Mode helps you find chords to continue your progression, and try different versions of the chords you already have. Click the lightbulb button beside Section C to open it, on any page that shows Section C. 
 
-Suggest Mode helps you discover new chords, complete your current pattern, or generate an entirely new progression. It offers an intuitive way to find chords beyond the standard diatonic chords of a scale. There are multiple suggestion methods, with the two primary modes being **Tonal** and **Per Scale** . 
+Suggest Mode fills most of the screen. Section B, showing the diatonic chords of your current scale, stays at the top. Section C stays at the bottom, showing the Main Track or Sketch Lane you chose. To close Suggest Mode and return to the page you came from, click the X at the top right. 
 
-Clicking the Suggest Mode button in Section C will open the Suggest Mode window. 
+**==> picture [400 x 241] intentionally omitted <==**
 
-**==> picture [490 x 42] intentionally omitted <==**
+Suggest Mode has two pages. Use the tabs at the top left to switch between them: 
 
-**==> picture [361 x 248] intentionally omitted <==**
+- **Discover** shows chords that could come next in your progression. 
 
-## Per Scale 
+- **Variations** shows different versions of a selected chord, for when you like a chord 
 
-Per Scale mode suggests chords that belong to your current scale. This mode is useful for expanding progressions with suspended and extended chords while maintaining harmonic consistency. It analyzes movement between chords based on their degrees within the selected scale. 
+- but want it to sound slightly different, for example C minor 7 in place of C minor. 
 
-For example, in the C Major scale, the relationship between G Major and C Major can be defined as V → I. Since both degrees exist in the selected scale, Scaler considers them harmonically linked. 
+Both pages work from the chord selected in Section B or Section C. Variations is empty until a chord is selected. 
+
+## **Adding chords to Section C** 
+
+Click any chord on either page to hear it. To add a chord, drag it into Section C. If you drop it onto the selected chord, it replaces that chord and becomes the selected chord, so the page updates to match. If you drop it anywhere else in Section C, the chord is added but your original chord stays selected. 
+
+## **Live** 
+
+Live is a single setting shared by both pages. With Live on and Section B or Section C bound to MIDI notes, playing a bound chord selects it, and the page updates to show chords based on it. With Live off, playing bound chords does not change the selection, so you select chords with the mouse. 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Browse Page > Suggest Mode 51** 
+Browse Page > Suggest Mode 54 
 
-## Tonal 
+## The Discover page 
 
-Tonal mode suggests chords that complement your progression but may lie outside your current scale. It analyzes chord sets curated by musicians and artists exclusively for Scaler, allowing you to find harmonies that may not fit conventional scale-based music theory. This mode helps you explore unique voicings and add richness to your chord sequences. 
+Discover shows 16 chord bubbles in a fixed layout of five large, five medium and six small bubbles. The filters on the left change which chords appear, but the layout never moves or resizes. Bubble colors follow the standard color-coding for your current scale (see Appendix > Color Coding). Click a bubble to hear the chord. 
 
-For example, the relationship between F Minor and C Major cannot be defined using the degrees of the C Major scale. However, F Minor is commonly played after C Major because of various harmonic connections: 
+## **What Discover is based on** 
 
-- Modal Interchange: F Minor exists in the C Phrygian, C Minor, and C Locrian modes. 
+If a chord is selected in Section B or C, Discover is based on that chord. If a scale is selected but no chord is selected, Discover is based on the tonic chord of the scale. 
 
-- Minor Subdominant: In harmonic analysis, F Minor functions as a minor subdominant (iv) of C Major. 
+## **Filters** 
 
-- Shared Scales: Both chords co-exist in C Harmonic Major, C Phrygian Dominant, and F Harmonic Minor. 
+- All shows a mix. The five large bubbles are the top Diatonic suggestions, the five 
 
-## **Auto-Detect** 
+- medium bubbles are the top Borrowed suggestions, and the six small bubbles are Adventurous suggestions. 
 
-With Auto-Detect enabled, Scaler continuously analyzes your progression and updates the detected scale when you make changes. This ensures that chord suggestions remain relevant, especially when switching between Per Scale and Tonal modes. 
+- Diatonic shows chords that belong to your current scale, ranked by how well they follow the selected chord. The top five are the large bubbles, the next five are medium and the rest are small. 
+
+- Borrowed shows chords from outside your scale that still follow common harmonic relationships, ranked and sized the same way. 
+
+- Adventurous shows more unusual chords. The large bubbles are chords that stray least from the scale, the medium bubbles are simpler chords that stray further, and the small bubbles are the most complex chords. 
+
+## **Dice** 
+
+Click the dice button above the filters for a fresh selection of chords that is not based on your selected chord. This deselects the selected chord. If a scale is selected, the chords take that scale into account. If no scale is selected, they do not. While the dice is active only the All filter is available. Click the dice again for a new selection. Select a chord in Section C to return to suggestions based on that chord, and the other filters become available again. If no scale and no chord are selected when you open Suggest Mode, Discover shows the same kind of selection. 
 
 ## **Minimize Movement** 
 
-The Minimize Movement option helps keep suggested chords closer together in terms of voice leading. Enabling this option ensures smoother progressions by reducing large jumps between chords, making transitions feel more natural and connected. This is especially useful when aiming for cohesive voicings that maintain a consistent harmonic flow. 
+When on, the suggested chords sit closer to the selected chord, so moving from your chord to a suggestion involves smaller jumps. This gives smoother voice leading. 
 
-## **Live Suggest Mode** 
+## **Bind** 
 
-Live Suggest Mode allows you to trigger suggested chords in real time when chord binding is enabled. Scaler 3 maps 8 suggested chords to MIDI keys starting from C4, letting you experiment with different harmonic options live as you play. 
+The Bind button at the right edge of Discover maps incoming MIDI notes to the chord bubbles, so you can play suggested chords from a keyboard. It works like the Bind button on the Explore page. While Bind is on, Live has no effect. 
 
-This feature is useful for improvisation, real-time composition, or quickly testing harmonic possibilities with your MIDI controller. 
+## **Replace All Chords and Fill Empty Chords** 
 
-## **Pattern Fill** 
-
-Clicking the Pattern Fill button generates a unique chord progression based on the selected suggestion mode (Tonal or Per Scale). This feature allows you to either extend your current pattern or create a fresh progression from scratch. 
+These two buttons are only available when a Sketch Lane is showing in Section C. Replace All Chords replaces every chord in the lane with a new progression built from Discover's chords. Fill Empty Chords fills the remaining empty slots in the lane and leaves your existing chords alone. 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Browse Page > Additional Section C Features 52** 
+Browse Page > Suggest Mode 55 
+
+## The Variations page 
+
+Variations shows 18 chords in three rows. The selected chord appears first in the bottom row, so you can try it in different voicings. The rest of the bottom row holds the most useful alternatives, in the largest boxes. The middle row adds color, tension and secondary extensions. The top row, in the smallest boxes, holds complex extensions, altered chords and slash chords. Which variations appear depends on the type of the selected chord (for example major, minor, dominant or suspended). 
+
+**==> picture [400 x 241] intentionally omitted <==**
+
+## **Find any Chord** 
+
+Type a chord name in the search field. The page fills in as you type, with the closest match first in the bottom row and its variations around it. Searching only changes the Variations page. Section C does not change, and the selected chord is ignored while you search. 
+
+## **Voicing** 
+
+The Voicing row has eight options: Dynamic, 1st Inv., 2nd Inv., Open 1, Open 2, Guitar, Drop 2 and Drop 3. The selected voicing applies to every chord on the page, including the first. With none selected, chords appear as basic chords such as triads. Click a voicing to select it, and click it again to deselect it. Only one voicing can be active at a time. Dynamic uses the same method as the Dynamic profile in Voice Grouping (see Global Controls > Voice Grouping). 
+
+The Voice Grouping setting in the Performance bar does not affect chords on the Variations page. Once you drag a chord into Section C, it follows the Voice Grouping setting, so it may sound different from how it did on the Variations page. 
+
+## **Voicing keyswitches** 
+
+The keys from C1 to G1 on the keyboard are keyswitches for the voicings, one key for each in the order shown, from Dynamic on C1 to Drop 3 on G1. Pressing a key turns that voicing on or off. They need Keyswitches to be enabled in Settings > Playback. If you move the bind range down so it overlaps these keys, the bind keys take priority. 
+
+**==> picture [41 x 42] intentionally omitted <==**
+
+Browse Page > Suggest Mode 56 
+
+## **Octaves and Semitones** 
+
+These controls transpose every chord on the page up or down by octaves or semitones. Changing either one deselects the selected chord in Section B or C, because the chords on the page no longer match its pitch. Click a chord in Section B or C to select it again, which resets both controls to 0. 
+
+## **Edit Chord** 
+
+Edit Chord lets you change the notes of a chord in Section C, whether it is on the Main Track or in a Sketch Lane. Chords in Section A or Section B cannot be edited. You can also reach it by right-clicking a chord in Section C or on the Arrange page and choosing Edit Chord, which opens Suggest Mode on the Variations page. Closing Suggest Mode returns you to the page you came from. 
+
+1. Select a chord in Section C, then click Edit Chord. The prompt "Edit the chord by playing or clicking notes" appears, and the chord's notes light up on the keyboard. 
+
+2. Click a lit note to remove it from the chord, or click an unlit note to add it. You can also play notes on a MIDI keyboard, which adds or removes them in the same way. The velocity of played notes is ignored. 
+
+3. The chord name and the variations update as you go. 
+
+4. Click Done to keep your changes. Clicking elsewhere, choosing another chord, or switching Section C to another lane also keeps them. Click Cancel to discard them. 
+
+**Clear Notes** removes every note from the chord. The chord becomes a Rest and the Variations page is empty. The Find any Chord field is hidden and the voicing keyswitches are switched off while you edit a chord, so the keys from C1 to G1 add or remove notes instead. 
+
+**==> picture [185 x 70] intentionally omitted <==**
+
+**==> picture [184 x 70] intentionally omitted <==**
+
+**==> picture [41 x 42] intentionally omitted <==**
+
+Browse Page > Additional Section C Features 57 
 
 ## Additional Section C Features 
 
 In Section C, you can also: 
 
-**==> picture [112 x 33] intentionally omitted <==**
+**==> picture [99 x 34] intentionally omitted <==**
 
 **----- Start of picture text -----**<br>
 1 2 3<br>**----- End of picture text -----**<br>
 
 
-**==> picture [46 x 33] intentionally omitted <==**
+**==> picture [483 x 81] intentionally omitted <==**
 
 **----- Start of picture text -----**<br>
-4 5<br>**----- End of picture text -----**<br>
+1 2 3 4 5 7<br>6<br>**----- End of picture text -----**<br>
 
 
-1. Use the 3-dot menu to: 
+1. Use the drop-down at the left of Section C to choose between Main Track and Sketch 1 to Sketch 7. 
 
-   - Clear Track 
-
-   - Select All 
-
-   - Set the MIDI Output Channel 
-
-   - Set the MIDI Output Device 
-
-   - Set the Snap Division 
-
-   - Manage Live Sync 
-
-2. Choose a sound for your Main Track chord progression. Click the Main Track Sounds Panel to open the Sounds Browser, and fine-tune your sound or instrument using 
+2. Choose a sound for the Main Track and all Sketch Lanes. Click the Sounds Panel to open the Sounds Browser, and fine-tune your sound or instrument using 
 
    - the Sounds Editor. For more details, see Create Page > Mixer > Loading & Adjusting Sounds. 
 
 3. Preview & play the currently selected Chord Set. 
 
-4. Drag your Main Track chords as MIDI into your DAW or onto a location on your computer. 
+4. Click the lightbulb button to open Suggest Mode. 
 
-5. Bind your chord progression to MIDI trigger notes (highlighted in yellow on the keyboard). For more details, see Recurring Features > Binding Chords. 
+5. Drag the chords shown in Section C, either the Main Track or a Sketch Lane, as MIDI into your DAW or onto a location on your computer. 
+
+6. Bind the chords shown in Section C, either the Main Track or a Sketch Lane, to MIDI trigger notes (highlighted in yellow on the keyboard). For more details, see Recurring Features > Binding Chords. 
+
+7. Use the 3-dot menu to: 
+
+   - Main Track 3-dot menu 
+
+   - Clear Track 
+
+   - Select All 
+
+   - MIDI Output Channel 
+
+   - MIDI Output Device 
+
+   - Chord Duration 
+
+   - Snap Division 
+
+   - Live Sync 
+
+   - Add to Sketch (adds the first eight Main Track chords to the lane you choose) Sketch Lane 3-dot menu 
+
+   - Clear Track 
+
+   - Select All 
+
+   - MIDI Output Channel 
+
+   - MIDI Output Device 
+
+   - Chord Duration 
+
+   - Add to Main Track 
+
+   - Add to Sketch (the other six lanes only) 
+
+_Snap Division and Manage Live Sync only apply to the Main Track, so they only appear when the Main Track is showing. You can also set the Snap Division from the drop-down menu at the top right of the Arrange page._ 
+
+_Chord Duration sets the length of chords for previewing and for adding chords to the Main Track. It is the same setting as in Settings > Playback._ 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Create Page > Overview 53** 
+Create Page > Overview 58 
 
 ## Create Page 
 
@@ -1502,7 +1648,7 @@ The Create Page offers a variety of compositional tools designed to help you exp
 
 The Create Page is divided into the following sub-pages, each offering unique ways to modify, and enhance your chord progressions: 
 
-**Circle of Fifths** – Find new chords or modify existing chords. 
+## **Circle of Fifths** – Find new chords. 
 
 **Modulation** – Explore harmonic relationships within your selected scale, borrow chords from relative modes, find secondary scales for modulation, and discover suggested progressions. 
 
@@ -1510,29 +1656,29 @@ The Create Page is divided into the following sub-pages, each offering unique wa
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Create Page > Interactivity with Sections B & C 54** 
+Create Page > Interactivity with Sections B & C 59 
 
 ## Interactivity with Sections B & C 
 
-While using the Create Page, Section B’s Header and Section C – Main Track remain visible at all times, ensuring a fluid and interactive workflow. 
+While using the Create Page, Section B’s Header and Section C remain visible at all times, ensuring a fluid and interactive workflow. 
 
-**==> picture [399 x 241] intentionally omitted <==**
+**==> picture [399 x 240] intentionally omitted <==**
 
 **Section B** displays the currently selected scale, which informs most Create Page tools by guiding suggestions and transformations, though some tools extend beyond the scale for broader harmonic exploration. 
 
 The ever-present **Section C** allows you to drag and drop chords to refine, rearrange, and build upon your chord progression in real time as you explore different compositional tools. 
 
+Section C shows either the Main Track or a Sketch Lane, whichever you have chosen. See Browse Page > Section C. 
+
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Create Page > Circle of Fifths 55** 
+Create Page > Circle of Fifths 60 
 
 ## Circle of Fifths 
 
-The Circle of Fifths page allows you to modify existing chords or find new ones. 
+The Circle of Fifths page helps you find new chords. 
 
 **==> picture [396 x 270] intentionally omitted <==**
-
-With a single chord selected, you can **modify** it: **Inversion** – Choose different inversions to modify the chord’s voicing. **Semitones** – Transpose the chord’s root up or down by a semitone. **Octaves** – Raise or lower all notes of the selected chord by an octave. 
 
 ## **Chord Suggestions** 
 
@@ -1548,37 +1694,31 @@ Search for any chord by typing its name.
 
 ## **Additional Controls** 
 
-- Enable/Disable Chord Preview when selecting chords from the Circle of Fifths. 
+- Enable/Disable Chord Preview when clicking notes on the Circle of Fifths. 
 
-- Display Notes or Velocity Values on your keyboard. 
-
-- Quick Reset – Use ‘Clear Notes’ to remove all selected notes instantly. 
+- To edit the notes of a chord, use Edit Chord in Suggest Mode. See Browse Page > Suggest Mode. 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Create Page > Modulation 56** 
+Create Page > Modulation 61 
 
 ## Modulation 
 
 Explore harmonic relationships within your selected scale, borrow chords from relative modes, find secondary scales for modulation, and discover suggested progressions. 
 
-**==> picture [406 x 247] intentionally omitted <==**
+**==> picture [406 x 246] intentionally omitted <==**
 
 Choose from five modulation presets to assist with your creative process. 
 
 ## Progression 
 
-This preset helps you modulate from the key of your Main Track progression (Section C). 
+This preset helps you modulate the progression shown in Section C into a new key. The top row shows the chords in Section C, labeled with what is showing: the Main Track, or a Sketch Lane such as Sketch 1. To modulate a section of your Main Track, copy those chords to a Sketch Lane, then select that Sketch Lane in Section C. 
 
-**==> picture [24 x 17] intentionally omitted <==**
-
-The top row represents your **Main Track Chords** . 
-
-**==> picture [406 x 246] intentionally omitted <==**
+**==> picture [406 x 245] intentionally omitted <==**
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Create Page > Modulation 57** 
+Create Page > Modulation 62 
 
 The **Circle of Fifths** on the left allows you to select a destination scale. Once a key has been selected, your progression is automatically transposed into the **Destination Scale** , allowing you to hear your chord progression in a new scale. 
 
@@ -1586,19 +1726,19 @@ The **Circle of Fifths** on the left allows you to select a destination scale. O
 
 You can change the scale type by clicking the **Destination Scale** type indicator bar. If sufficiently similar, Scaler 3 suggests a path from the original scale to the destination scale. 
 
-**==> picture [406 x 246] intentionally omitted <==**
+**==> picture [406 x 245] intentionally omitted <==**
 
 Scaler 3 suggests **Modulation Pathways** consisting of chords that share notes between the selected scale and the destination scale, creating a smoother and more musical transition. 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Create Page > Modulation 58** 
+Create Page > Modulation 63 
 
 ## Secondary Scale 
 
 This preset helps you modulate from your currently selected scale into a second scale. 
 
-**==> picture [406 x 246] intentionally omitted <==**
+**==> picture [406 x 245] intentionally omitted <==**
 
 The circle of fifths on the left allows you to select a destination scale. 
 
@@ -1610,13 +1750,13 @@ Above the destination scale, the secondary dominant path to the chord is display
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Create Page > Modulation 59** 
+Create Page > Modulation 64 
 
 ## Modal Interchange 
 
 This preset helps you find chords to borrow from a relative mode. 
 
-**==> picture [406 x 246] intentionally omitted <==**
+**==> picture [406 x 245] intentionally omitted <==**
 
 Your selected scale is displayed at the top of the Section B Header, with its related modes shown in rows below. 
 
@@ -1626,7 +1766,7 @@ You can quickly audition these chords with different extensions—7ths, 9ths, 11
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Create Page > Modulation 60** 
+Create Page > Modulation 65 
 
 ## Mediants 
 
@@ -1646,11 +1786,11 @@ For example, from a C chord, Scaler 3 will generate the following chords:
 
 - E Min / E Maj - One major third above C 
 
-You can stack up to three lines of mediants to keep moving further by thirds. The last chords played are shown at the bottom, allowing you to explore and copy your new chord progression to a new or existing pattern. 
+You can stack up to three lines of mediants to keep moving further by thirds. The last chords played are shown at the bottom, allowing you to explore and copy your new chord progression to the Main Track or a Sketch Lane by right-clicking the chords and choosing Add to Main Track or Add to Sketch. 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Create Page > Modulation 61** 
+Create Page > Modulation 66 
 
 ## Neo-Riemannian 
 
@@ -1668,13 +1808,13 @@ With **Select on Click** enabled, clicking on a chord from a previous row will a
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Create Page > Explore 62** 
+Create Page > Explore 67 
 
 ## Explore 
 
 The Explore page in Scaler 3 offers a fresh way to compose and explore chords, built around chord constellations based on specific genres and moods. It includes intuitive visual aids to help you navigate and create progressions. Unlike Chord Sets, which are pre-composed with a fixed order, duration, and scale, Explore provides a flexible palette of chords. Each constellation has a preset tonal center, with a dynamic scale that adapts to the last played chord, allowing for more creative and intuitive composition. 
 
-**==> picture [406 x 246] intentionally omitted <==**
+**==> picture [406 x 245] intentionally omitted <==**
 
 ## **Explore Presets** 
 
@@ -1702,7 +1842,7 @@ The top-center chord represents the relative minor or major of the root chord in
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Create Page > Explore 63** 
+Create Page > Explore 68 
 
 ## **Dynamic Scale** 
 
@@ -1724,7 +1864,7 @@ _In the above image, the current scale is D Major. The selected Explore genre pr
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Create Page > Colors 64** 
+Create Page > Colors 69 
 
 ## Colors 
 
@@ -1744,7 +1884,7 @@ _The image above displays the Colors Menu, which appears when clicking the Color
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Create Page > Colors 65** 
+Create Page > Colors 70 
 
 You can also: 
 
@@ -1754,7 +1894,7 @@ You can also:
 
 3. Bind incoming MIDI notes to any row. 
 
-**==> picture [406 x 246] intentionally omitted <==**
+**==> picture [406 x 245] intentionally omitted <==**
 
 **----- Start of picture text -----**<br>
 3<br>1<br>2<br>**----- End of picture text -----**<br>
@@ -1762,29 +1902,33 @@ You can also:
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Create Page > Sketch 66** 
+Create Page > Sketch 71 
 
 ## Sketch 
 
-The Sketch page lets you build, organize, and refine multiple chord progressions in one place. Experiment with up to seven different progressions, making it easy to sketch out and structure different sections of your composition. 
+The Sketch page lets you build, organize, and refine up to seven short chord progressions, called Sketch Lanes, in one place. Each lane holds up to eight chords, making it easy to sketch out and structure different sections of your composition. 
 
-**==> picture [406 x 246] intentionally omitted <==**
+**==> picture [406 x 245] intentionally omitted <==**
 
-**Drag and drop** chords onto a progression row. Tip: Right-click a chord or multiple chords anywhere in Scaler 3 to add it to one of the seven Sketch progressions. 
+**Drag and drop** chords onto a Sketch Lane. 
 
-Use **Suggest Mode** to generate a unique chord progression with the pattern fill feature. 
+**==> picture [23 x 20] intentionally omitted <==**
 
-Apply **Motions** to your progressions (See: Arrange > Motions for details). 
+Right-click a chord or multiple chords anywhere in Scaler 3 to add them to one of the seven Sketch Lanes. If the lane already has chords, you choose whether to Replace them or Append the new chords. 
 
-Audition progressions sequentially with the **Autoplay** button. 
+Use the Oct buttons beside a lane to move every chord currently in that lane down or up by an octave. This changes only the chords already in the lane. Chords you add later are not affected. 
 
-**Bind** incoming MIDI notes to any progression. 
+Press a lane’s play button to preview its chords in order. Each chord plays for the length set by Chord Duration. 
 
-Use **Keyswitches** to trigger different progressions on the fly. 
+Open Suggest Mode from the lightbulb button beside Section C, then use Replace All Chords or Fill Empty Chords to fill the lane. 
+
+**Bind** incoming MIDI notes to any Sketch Lane, and use Keyswitches to toggle the bind for each lane. A lane’s bind is linked to Section C: if the lane is showing in Section C, binding it in either place binds it in both. 
+
+Use the 3-dot menu beside a lane to Select All, Detect, Unselect All Chords, Delete All, add the lane’s chords to the Main Track or to another Sketch Lane, Apply Extracted Voicing, or Save As User Chord Set. 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Arrange Page > Overview 67** 
+Arrange Page > Overview 72 
 
 ## Arrange Page 
 
@@ -1812,7 +1956,7 @@ _In the image below, the Main Track is selected, so the Track Header displays �
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Arrange Page > Main Track 68** 
+Arrange Page > Main Track 73 
 
 ## Main Track 
 
@@ -1832,7 +1976,7 @@ _In the image below, the first chord of the Main Track is being replaced with a 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Arrange Page > Arrange Page Header 69** 
+Arrange Page > Arrange Page Header 74 
 
 ## Arrange Page Header 
 
@@ -1874,7 +2018,7 @@ _Note that in the image above, the track header has been dragged down to create 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Arrange Page > Motions 70** 
+Arrange Page > Motions 75 
 
 ## Motions 
 
@@ -1892,7 +2036,7 @@ Once added, Motion clips can be freely edited, rearranged, and customized to fit
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Arrange Page > Motions 71** 
+Arrange Page > Motions 76 
 
 ## Motions Browser 
 
@@ -1900,7 +2044,7 @@ The Motion Browser can be accessed by selecting the + button in the Arrange Page
 
 **==> picture [395 x 197] intentionally omitted <==**
 
-You can also access the Motion Browser via the Global Controls (see Global Controls > Main Track Motions) or the Sketch Page (see Create Page > Sketch). 
+You can also access the Motion Browser via the Global Controls (see Global Controls > Global Motions). 
 
 Browse motions by category or filter: 
 
@@ -1926,7 +2070,7 @@ Tip: Click and hold the MIDI note visualization to audition it before making a s
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Arrange Page > Motions 72** 
+Arrange Page > Motions 77 
 
 ## Motion Tracks 
 
@@ -1942,7 +2086,7 @@ _In the first image, the user clicks the + button to open the Motions browser an
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Arrange Page > Motions 73** 
+Arrange Page > Motions 78 
 
 New tracks are assigned a default name based on the category of the initially selected motion (e.g. Arpeggio). You can rename any track at any time by selecting **Rename Track** from the track’s three-dot menu, or by double-clicking the track name in the header. 
 
@@ -1976,7 +2120,7 @@ To change an existing motion:
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Arrange Page > Motions 74** 
+Arrange Page > Motions 79 
 
 ## Multitrack Bind 
 
@@ -1994,7 +2138,7 @@ By adding a User Track, you can play melodies, chords, or basslines over the top
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Arrange Page > Motions 75** 
+Arrange Page > Motions 80 
 
 ## User Track 
 
@@ -2028,9 +2172,7 @@ The User Track in Scaler 3 lets you capture your own musical ideas or program th
 
 5. During Recording 
 
-   - A 1-bar metronome count-in plays before recording. Enabling the metronome from 
-
-   - Scaler’s Header section keeps it playing throughout the recording. 
+   - A 1-bar metronome count-in plays before recording. Enabling the metronome from Scaler’s Header section keeps it playing throughout the recording. 
 
    - MIDI overdub is employed, so recording over an existing section won’t overwrite the notes; instead, new notes will be added to the existing recording. - Recorded MIDI clips automatically snap to a default 1/16 quantise, keeping your performance rhythmically aligned. You can adjust quantization and resolution settings via the MIDI Editor’s header when recording has stopped. 
 
@@ -2040,7 +2182,7 @@ The User Track in Scaler 3 lets you capture your own musical ideas or program th
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Arrange Page > Motions 76** 
+Arrange Page > Motions 81 
 
 ## **Programming User Track MIDI Clips** 
 
@@ -2066,7 +2208,7 @@ For more detailed MIDI editing instructions, see **Arrange Page > Working with M
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Arrange Page > Scenes 77** 
+Arrange Page > Scenes 82 
 
 ## Scenes 
 
@@ -2090,7 +2232,7 @@ Scenes in Scaler 3 let you group chords clips and MIDI clips into self-contained
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Arrange Page > Scenes 78** 
+Arrange Page > Scenes 83 
 
 ## **Managing Scenes** 
 
@@ -2124,7 +2266,7 @@ With Bind enabled, click a Scene’s BIND button to assign only the chords from 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Arrange Page > Multi-Channel MIDI Out 79** 
+Arrange Page > Multi-Channel MIDI Out 84 
 
 ## Multi-Channel MIDI Out 
 
@@ -2152,7 +2294,7 @@ Note : The process for configuring MIDI routing varies depending on your host DA
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Arrange Page > Working with MIDI 80** 
+Arrange Page > Working with MIDI 85 
 
 ## Working with MIDI 
 
@@ -2178,7 +2320,7 @@ Tip: quickly lock detached MIDI back to the key of your Main Track chords by sel
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Arrange Page > Working with MIDI 81** 
+Arrange Page > Working with MIDI 86 
 
 ## MIDI Modifier Controls 
 
@@ -2196,7 +2338,7 @@ Modifier Control Effect on MIDI Clip<br>Motion Indicator View current motion nam
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Arrange Page > Working with MIDI 82** 
+Arrange Page > Working with MIDI 87 
 
 ## **Motion-Specific Controls** 
 
@@ -2208,7 +2350,7 @@ Modifier  Effect on MIDI Clip Applicable Motion<br>Control Types<br>Octave Trans
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Arrange Page > Working with MIDI 83** 
+Arrange Page > Working with MIDI 88 
 
 ## MIDI Editor 
 
@@ -2250,13 +2392,13 @@ The MIDI Editor includes a range of tools and visual aids for intuitive MIDI edi
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Arrange Page > Mixer 84** 
+Arrange Page > Mixer 89 
 
 ## Mixer 
 
 The Mixer in Scaler 3 provides full control over your tracks, allowing you to balance, shape, and refine your arrangement. Each track features independent controls for volume, solo, mute, pan, and plugin assignments, supporting both internal instruments and third-party plugins. 
 
-**==> picture [414 x 278] intentionally omitted <==**
+**==> picture [414 x 279] intentionally omitted <==**
 
 ## Track Controls 
 
@@ -2276,9 +2418,11 @@ Each track in the Mixer includes:
 
 - Instrument and Effect Editors (dial icon) – Opens instrument or effect-specific parameters 
 
+- Peak Level (Master only) – The Master fader shows a peak indicator. The peak reading in dBFS appears as text beneath the fader. Click the reading to reset it to -INF dB. 
+
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Arrange Page > Mixer 85** 
+Arrange Page > Mixer 90 
 
 ## Loading Sounds 
 
@@ -2290,11 +2434,11 @@ _In the above image, a StrummedSequences Motion Track is selected with the Felt 
 
 **==> picture [358 x 245] intentionally omitted <==**
 
-_The second image shows the Sounds Browser, which pops up after clicking a sound slot on a channel strip or in the Main Track Sounds Panel in Section C._ 
+_The second image shows the Sounds Browser, which pops up after clicking a sound slot on a channel strip or in the Sounds Panel in Section C._ 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Arrange Page > Mixer 86** 
+Arrange Page > Mixer 91 
 
 The **Sounds Browser** organizes sounds and instruments into categories alongside filtering options: 
 
@@ -2318,7 +2462,7 @@ You can also use the **Search** field to quickly locate an instrument by typing 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Arrange Page > Mixer 87** 
+Arrange Page > Mixer 92 
 
 ## Adjusting Sounds 
 
@@ -2344,7 +2488,7 @@ For third-party sounds and instruments, the Sounds Editor opens the plugin in a 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Arrange Page > Mixer 88** 
+Arrange Page > Mixer 93 
 
 ## Loading Effects 
 
@@ -2374,7 +2518,7 @@ You can also use the **Search** field to quickly locate an effect by typing its 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Arrange Page > Mixer 89** 
+Arrange Page > Mixer 94 
 
 ## Adjusting Effects 
 
@@ -2390,7 +2534,7 @@ _The above image shows the Effects Editor open in a separate window, allowing fo
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Instrument Panel > Mixer 90** 
+Instrument Panel > Mixer 95 
 
 ## Instrument Panel 
 
@@ -2398,19 +2542,19 @@ The Instrument Panel in Scaler 3 provides an interactive way to visualize and pl
 
 **==> picture [414 x 280] intentionally omitted <==**
 
-**==> picture [415 x 280] intentionally omitted <==**
+**==> picture [414 x 280] intentionally omitted <==**
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**91** 
+96 
 
-**Instrument Panel > Keyboard Visualization** 
+Instrument Panel > Keyboard Visualization 
 
 ## Keyboard Visualization 
 
 The Keyboard is visible by default, but can be collapsed by selecting the Keyboard Display button. 
 
-**==> picture [498 x 99] intentionally omitted <==**
+**==> picture [498 x 92] intentionally omitted <==**
 
 It provides a visual reference for scale notes, chord voicings, and key mappings. It dynamically updates based on your selected scale and Bind MIDI settings. 
 
@@ -2424,7 +2568,7 @@ It provides a visual reference for scale notes, chord voicings, and key mappings
 
 - Bind Region – Highlighted in yellow, showing active chord binding areas 
 
-- Keyswitches – Shown in green, triggering specific functions or variations 
+- Keyswitches displayed on the keyboard– Shown in green, triggering specific functions or variations 
 
 - Feature-Specific Areas – Indicated in purple for contextual functionality 
 
@@ -2432,7 +2576,7 @@ You can adjust the visible range of the keyboard by scrolling with your mouse wh
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Instrument Panel > Fretboard Visualization 92** 
+Instrument Panel > Fretboard Visualization 97 
 
 ## Fretboard Visualization 
 
@@ -2454,7 +2598,7 @@ With the Fretboard Visualization open, select the gear icon to access Guitar Set
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Instrument Panel > Fretboard Visualization 93** 
+Instrument Panel > Fretboard Visualization 98 
 
 Within the Guitar Settings, you can choose from a variety of tunings, organized into categories such as: 
 
@@ -2504,21 +2648,21 @@ Vertical lines represent the guitar strings, with the lowest (bass) string on th
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Global Controls > Main Track Motions 94** 
+Global Controls > Global Motions 99 
 
 ## Global Controls 
 
-The Global Control panel includes tools to enhance your progression on the Main Track, offering controls for humanization, note mapping, voice grouping, and transposition, all designed to refine the performance and expressiveness of your composition. 
+The Global Control panel includes tools to enhance the chords you trigger in Scaler 3, offering controls for humanization, note mapping, voice grouping, and transposition, all designed to refine the performance and expressiveness of your composition. 
 
-**==> picture [414 x 280] intentionally omitted <==**
+**==> picture [413 x 280] intentionally omitted <==**
 
-## **Semi - +** 
+## Semi - + 
 
-Transpose your main track chord set up or down by semitones. 
+Transpose the chords currently displayed in Section C up or down by semitones. 
 
-## Main Track Motions 
+## Global Motions 
 
-Enable and browse Motions to add expressive movement to your Main Track chord progression. For a detailed explanation of Motions, see Arrange > Motions. 
+Enable and browse Motions to add expressive movement to the chords you trigger, including the Main Track and Sketch Lanes. This does not affect motion tracks added on the Arrange page. For a detailed explanation of Motions, see Arrange > Motions. 
 
 **==> picture [295 x 81] intentionally omitted <==**
 
@@ -2536,7 +2680,7 @@ Enable and browse Motions to add expressive movement to your Main Track chord pr
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Global Controls > Humanize 95** 
+Global Controls > Humanize 100 
 
 ## Humanize 
 
@@ -2574,7 +2718,7 @@ Add a natural feel to Motions by introducing slight variations in velocity and t
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Global Controls > Keys Lock 96** 
+Global Controls > Keys Lock 101 
 
 ## Keys Lock 
 
@@ -2612,7 +2756,7 @@ Map keyboard keys to the notes of any scale or chord, making it easy to play mel
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Global Controls > Voice Grouping 97** 
+Global Controls > Voice Grouping 102 
 
 ## Voice Grouping 
 
@@ -2626,9 +2770,7 @@ Group notes in a specific range to allow for smooth changes between chords.
 
 1. Toggle Voice Grouping on or off. 
 
-2. Click to open the Voice Grouping Profiles Menu and select from several 
-
-   - available profiles 
+2. Click to open the Voice Grouping Profiles Menu and select from several available profiles 
 
 ## Voice Grouping Profiles 
 
@@ -2662,7 +2804,7 @@ After extracting the voicing from a chord, you can use Voicing Lock to preview o
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Scaler 3 for iPad > Adjusting Parameters 98** 
+Scaler 3 for iPad > Adjusting Parameters 103 
 
 ## Scaler 3 for iPad 
 
@@ -2687,7 +2829,7 @@ If a parameter would normally require scrolling on the desktop (e.g. MIDI Modifi
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Scaler 3 for iPad > Adjusting Parameters 99** 
+Scaler 3 for iPad > Adjusting Parameters 104 
 
 ## Pop-up interaction 
 
@@ -2731,7 +2873,7 @@ Some parameters have a very wide numeric range (e.g., **Tempo** ). For these you
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Scaler 3 for iPad > Instrument Panel Controls 100** 
+Scaler 3 for iPad > Instrument Panel Controls 105 
 
 ## Instrument Panel Controls 
 
@@ -2787,7 +2929,7 @@ Note: The guitar icon works the same way – if the instrument panel is hidden, 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Scaler 3 for iPad > Right-Click Menus 101** 
+Scaler 3 for iPad > Right-Click Menus 106 
 
 ## Right-Click Menus Multi-Touch Gesture 
 
@@ -2805,11 +2947,11 @@ _In the image above, the E min7 chord is briefly pressed (indicated by the green
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Scaler 3 for iPad > Resizing Chords & MIDI Notes 102** 
+Scaler 3 for iPad > Resizing Chords & MIDI Notes 107 
 
 ## Resizing Chords & MIDI Notes 
 
-On the desktop you hover the mouse over the left or right edge of a clip or note; the cursor changes to a resize arrow and you drag to lengthen or shorten. The iPad replaces hover with a long‑press gesture. 
+On the desktop you hover the mouse over the left or right edge of a clip or note; the cursor changes to a resize arrow and you drag to lengthen or shorten. The iPad replaces hover with a long-press gesture. 
 
 1. Press and hold a chord or MIDI note for ≈1 second without moving it. 
 
@@ -2833,7 +2975,7 @@ _In the image above, the chord is long-pressed (indicated by the green circle), 
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Scaler 3 for iPad > Moving & Copying Chords 103** 
+Scaler 3 for iPad > Moving & Copying Chords 108 
 
 ## Moving & Copying Chords 
 
@@ -2851,7 +2993,7 @@ _In the image above, the chords and clips are dragged to a new location (indicat
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Scaler 3 for iPad > Exporting iPad Presets 104** 
+Scaler 3 for iPad > Exporting iPad Presets 109 
 
 ## Exporting iPad Presets 
 
@@ -2879,7 +3021,7 @@ Windows:The ProgramData folder is hidden by default. Press Windows + R, type %Pr
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Appendix > Color-Coding System 105** 
+Appendix > Color-Coding System 110 
 
 ## Appendix 
 
@@ -2925,7 +3067,7 @@ Scaler 3 uses a color-coding system to display chords and notes based on their r
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Appendix > Musical Notation 106** 
+Appendix > Musical Notation 111 
 
 ## Musical Notation 
 
@@ -2945,7 +3087,7 @@ For example, a min11(b5 #9) is a minor eleventh chord with two alterations on th
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Appendix > Troubleshooting 107** 
+Appendix > Troubleshooting 112 
 
 ## Troubleshooting 
 
@@ -2971,7 +3113,7 @@ See above Introduction > Learning Resources.
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Appendix > Legal 108** 
+Appendix > Legal 113 
 
 ## Legal 
 
@@ -3003,7 +3145,7 @@ This EULA extends to any accompanying documentation, materials and files includi
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Appendix > Legal 109** 
+Appendix > Legal 114 
 
 ## **4. Licensee’s Obligations** 
 
@@ -3057,7 +3199,7 @@ The Licensee undertakes the following obligations:
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Appendix > Legal 110** 
+Appendix > Legal 115 
 
 - (f) The Licensee acknowledges that: 
 
@@ -3109,7 +3251,7 @@ The Licensee undertakes the following obligations:
 
 (iv) if the Licensee uses the Software in any way that, in the reasonable opinion of 
 
-- Scaler, does or is likely to cause damage to Scaler or bring it into disrepute; or (v) if the Licensee destroys the Software for any reason. 
+Scaler, does or is likely to cause damage to Scaler or bring it into disrepute; or (v) if the Licensee destroys the Software for any reason. 
 
 (d) Upon termination, the Licensee or its representative will destroy any remaining copies of the Software and Additional Materials or otherwise dispose of such material in the manner directed by Scaler. 
 
@@ -3117,7 +3259,7 @@ The Licensee undertakes the following obligations:
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Appendix > Legal 111** 
+Appendix > Legal 116 
 
 ## **8. Limitation of Liability and Indemnity** 
 
@@ -3171,7 +3313,7 @@ VST is a trademark of Steinberg Media Technologies GmbH, registered in Europe an
 
 **==> picture [41 x 42] intentionally omitted <==**
 
-**Appendix > Legal 112** 
+Appendix > Legal 117 
 
 ## curl 
 

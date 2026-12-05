@@ -9,6 +9,7 @@ a README (what it does, its status, how to run it), its scripts and its config.
 | [control.md](control.md) | What an agent can drive (UAD Console, Logic, LUNA, MIDI gear, files), and how far each path is proven |
 | [launchkey-pads/](launchkey-pads/README.md) | Design and document Launchkey Custom pad modes |
 | [sd3/](sd3/README.md) | Superior Drummer 3 kits and grooves: GM drum MIDI on any SD3 kit |
+| [scaler/](scaler/README.md) | Scaler 3 presets: write a song's chords and timings from a progression TOML |
 | [console/](console/README.md) | Read UAD Console: live state into snapshots, and its saved sessions and presets |
 
 ## Conventions

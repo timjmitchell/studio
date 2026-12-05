@@ -139,10 +139,22 @@ id = "scaler-3"
 name = "Plugin Boutique Scaler 3"
 kind = "composition-tool"
 status = "owned"
-product = { developer = "Plugin Boutique", model = "Scaler 3", version = "3.3.1" }
+product = { developer = "Plugin Boutique", model = "Scaler 3", version = "3.4.0" }
 runs_on = "mac-studio"
-notes = "Scaler 2 (AU) also installed."
+notes = "Standalone Scaler 3.app plus AU/VST/VST3/AAX. Scaler 2 is its own unit (scaler-2)."
 manual = "data/manuals/plugins/Scaler-3-User-Guide.md"
+setup = "data/setup/scaler-3.md"
+
+[[unit]]
+id = "scaler-2"
+name = "Plugin Boutique Scaler 2"
+kind = "composition-tool"
+status = "owned"
+product = { developer = "Plugin Boutique", model = "Scaler 2", version = "2.9.1" }
+runs_on = "mac-studio"
+notes = "AU/VST3 in Logic. Presets (.aupreset) and chord sets are XML an agent can read and write; see the setup doc."
+manual = "data/manuals/plugins/Scaler-2-Manual.md"
+setup = "data/setup/scaler-2.md"
 
 [[unit]]
 id = "guitar-pro-8"

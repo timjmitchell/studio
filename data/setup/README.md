@@ -14,6 +14,8 @@ setup doc links to it.
 | [boss-ve-500.md](boss-ve-500.md) | Boss VE-500 Vocal Performer |
 | [midi-guitar-3.md](midi-guitar-3.md) | Jam Origin MIDI Guitar 3 |
 | [uad-console.md](uad-console.md) | Universal Audio UAD Console |
+| [scaler-2.md](scaler-2.md) | Plugin Boutique Scaler 2 |
+| [scaler-3.md](scaler-3.md) | Scaler Music Scaler 3 |
 
 ## Conventions
 
