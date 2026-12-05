@@ -135,7 +135,7 @@ this studio, and how far each has been tested, are tracked in the
   Everything else links to it. This follows the existing song-doc rule ("this doc wins over
   session notes and the Logic project").
 - One concept can have many words. Each concept has one precise preferred term, used in records
-  and queries, plus the everyday words you actually say and the words vendors use (§4). The
+  and queries, plus the everyday words you actually say and the words developers use (§4). The
   agent stores precisely and talks naturally.
 - Align with existing standards where they exist.
   - Music entities: MusicBrainz and DDEX/RIAA practice (Work vs Recording).
@@ -289,11 +289,11 @@ standard for controlled vocabularies. Each **concept** has:
 | `id` | stable key used in records | `headphones` |
 | `pref` | the precise preferred term, one per concept | headphones |
 | `alt` | everyday words you actually say | cans, phones |
-| `hidden` | misspellings and legacy spellings: matched in searches, never used in replies. Vendor terms go in the solution glossary (§4.1a), not here | hedphones, head phones |
+| `hidden` | misspellings and legacy spellings: matched in searches, never used in replies. Developer terms go in the solution glossary (§4.1a), not here | hedphones, head phones |
 | `definition` | one sentence | Over- or on-ear output transducer for a single listener |
 | `broader` / `narrower` | hierarchy | broader: `output-transducer` |
 | `related` | sideways links | `headphone-output` (the port that feeds them) |
-| `match` | the same concept in an external *standard* (MusicBrainz, DDEX, Music Ontology, Studio Ontology). Vendor terms are not standards: they go in the solution glossary (§4.1a) | |
+| `match` | the same concept in an external *standard* (MusicBrainz, DDEX, Music Ontology, Studio Ontology). Developer terms are not standards: they go in the solution glossary (§4.1a) | |
 | `scope_note` | when to use it and when not | "IEMs are a separate concept" |
 
 **How the agent uses it:**
@@ -318,7 +318,7 @@ The vocabulary has two layers (Tim's framing, from his work practice):
 
 | Layer | What it holds | Form | Grounding |
 |---|---|---|---|
-| **Reference layer** | Generic nouns and verbs of the domain, independent of any product: main mix, monitor mix, submix, preset, compressor, port, record, mix | **SKOS** concepts: one preferred term, *many* alternative and everyday terms, broader/narrower, related | A long history: studio practice, standards (MusicBrainz, the Studio Ontology), usage across vendors |
+| **Reference layer** | Generic nouns and verbs of the domain, independent of any product: main mix, monitor mix, submix, preset, compressor, port, record, mix | **SKOS** concepts: one preferred term, *many* alternative and everyday terms, broader/narrower, related | A long history: studio practice, standards (MusicBrainz, the Studio Ontology), usage across developers |
 | **Solution-architecture layer** | A specific device's or program's own terms: UA *Cue*, *MONITOR*, *Cue Mirror to*, *Virtual*; Logic *Summing Stack*, *Groups*; Ableton *Group Track*; Boss *Patch* | A plain **glossary**, *not* SKOS. Each term is **exact**: one term, one meaning, no synonyms | **The product's manual.** If it's in the manual, we know it's that product's vocabulary, so a citation is required |
 
 SKOS is used only at the reference layer, because it exists to manage fuzzy vocabularies:
@@ -360,11 +360,11 @@ comes from that product's manual. They map to the reference concept with the rel
   Mirror to* (implements) to reach the hardware outputs.
 - Searches expand both ways, to a reference concept's labels and to every solution term
   that maps to it.
-- Elevated terms live in both layers. Vendor words often become common language:
+- Elevated terms live in both layers. Developer words often become common language:
   "cue" for a monitor mix, "an 1176" for a FET compressor, "Auto-Tune" for pitch
   correction, "a Leslie" for a rotary speaker, "Pultec-style" for a passive EQ. That's fine,
   because the whole vocabulary is a **query surface**. The everyday usage becomes an `alt`
-  label on the reference concept, and the exact vendor term stays in the solution glossary
+  label on the reference concept, and the exact developer term stays in the solution glossary
   with its manual citation. A query for "1176" matches both: the concept (any FET
   compressor) and the product term (the UA 1176 emulations). The agent picks one from
   context, or offers both.
@@ -448,7 +448,7 @@ LUNA, Ableton, Boss and pedal manuals showed:
 - **"patch"** means three things: a Boss preset, a Logic channel-strip setting, and a cable
   connection.
 
-| Concept (`pref`) | Definition | `alt` (everyday) | `hidden` (vendor, ambiguous) |
+| Concept (`pref`) | Definition | `alt` (everyday) | `hidden` (developer, ambiguous) |
 |---|---|---|---|
 | **signal** | Something that flows in real time. A *named* Signal (§6.6) is one specific signal, such as "guitar DI". Types: `audio`, `midi`, `control`, `clock`, `video`, `data` | sound, feed | media |
 | **audio domain** | `analog` or `digital` | | |
@@ -793,7 +793,7 @@ Documents. What a Document holds is described by **facets**, not separate types.
 | `staff` | MusicXML, score |
 | `performance` | MIDI |
 | `structure` | section map |
-| `reference` | manual, field notes, research |
+| `reference` | manual, setup doc, research |
 
 | Property | Notes |
 |---|---|
@@ -801,7 +801,7 @@ Documents. What a Document holds is described by **facets**, not separate types.
 | `facets` | list from the table above |
 | `canonical` | `true` for the version that wins (e.g. the Google Doc lyrics) |
 | `file` or `url` | → File, or an external link (Google Doc, Obsidian) |
-| `confidence` | for reference docs: manual vs field notes |
+| `confidence` | for reference docs: manual (the developer's view) vs setup doc (Tim's view) |
 
 ### Session
 
@@ -822,15 +822,18 @@ regions, takes) are a later extension, following the Studio Ontology's multitrac
 
 ### 6.1 Product
 
-A Product is a *kind* of thing that exists in the world, hardware or software. Manuals,
-capabilities, parameters, supported formats and MIDI implementations belong here.
+A Product is a *kind* of thing that exists in the world, hardware or software, as its
+**developer** documents it. Manuals, capabilities, parameters, supported formats and MIDI
+implementations belong here. What Tim has observed, tested or decided about it belongs to the
+Unit's setup doc (§6.5), even when it would hold for every copy (e.g. SD3's undocumented file
+format).
 
 A Product doesn't have to be something you own. **Reference products**, the real devices that
 plugins and models emulate, are Products with no Units, such as the original 1176 (§6.3).
 
 | Property | Notes |
 |---|---|
-| `name`, `vendor`, `model`, `aliases` | |
+| `name`, `developer`, `model`, `aliases` | |
 | `year`, `revision`, `variant_of` | mostly for reference products: `ua-1176-rev-a` is a revision of `ua-1176` |
 | `embodiment` | `physical` or `software` |
 | `kind` | → device-kind concept (§4.5) and/or effect-type concept (§4.6) |
@@ -842,7 +845,7 @@ plugins and models emulate, are Products with no Units, such as the original 117
 | `reads` / `writes` | → Format |
 | `port_template` | the Ports every unit of this product has |
 | `control_surfaces` | how it can be controlled from outside: `midi-pc`, `midi-cc`, `sysex`, `mcu`, `hui`, `applescript-ui`, `websocket`, `cli`, `editor-app` |
-| `documents` | → Document (manuals, field notes) |
+| `documents` | → Document (the developer's manuals) |
 | `documented_version` | the version the manual describes |
 | `constraints` | fixed assignments and budgets the agent must respect, e.g. UA: ALT 1/2 → line 1-2 / 3-4; monitor mixes vs virtual channels share the driver's I/O channel count |
 
@@ -900,7 +903,7 @@ Its presets and settings sit in that device's terms.
 | `emulation_kind` | `licensed-model` (endorsed circuit model), `inspired-by` (unofficial, often oblique names), `capture` (a profile of one specific unit at one setting, e.g. ToneX), `impulse-response` (a cab or space), `sample-based` (a recorded instrument, e.g. Superior Drummer kits) |
 | `captured_state` | for captures: the State of the original unit when it was captured |
 | `parameter_map` | the emulation's Parameters → the reference device's controls |
-| `confidence` | vendor claim vs inferred |
+| `confidence` | developer claim vs inferred |
 
 **Traits** sit on the reference Product. They are the characteristics people mean by
 "X-style": what the device is known for, separate from what kind of device it is.
@@ -909,7 +912,7 @@ Its presets and settings sit in that device's terms.
 |---|---|
 | `traits` | Short, reusable descriptors: e.g. `ua-1176`: fast attack, fast release, aggressive / forward, "all buttons" mode; `teletronix-la-2a`: slow, smooth, program-dependent release; Auto-Tune (as a sound): fast retune, hard pitch quantize |
 | `known_for` | Classic uses or records (research context) |
-| `source` | Where each trait comes from: the vendor's emulation manual (e.g. the UAD Plug-Ins Manual's history sections), a lookup, or Tim |
+| `source` | Where each trait comes from: the developer's emulation manual (e.g. the UAD Plug-Ins Manual's history sections), a lookup, or Tim |
 
 Traits are themselves reference-layer concepts (`fast-attack`, `program-dependent-release`,
 `hard-tune`), so any product can share them. "Find me something 1176-style that isn't an
@@ -961,7 +964,7 @@ scope: a UA I/O preset saves configuration; a Console session saves session stat
 | `state` | → State |
 | `unit` or `product` | user preset vs factory preset |
 | `name`, `number` | `number` = program change number where relevant |
-| `vendor_term` | patch, program, scene, snapshot, rig, tone model |
+| `developer_term` | patch, program, scene, snapshot, rig, tone model |
 | `stored_in` | device slot, plugin preset file, editor backup → File |
 | `versions` | → Versions that use it |
 
@@ -1004,6 +1007,16 @@ attach to the **Unit**. For software, a Unit is an *install* on a computer. **[Q
 | `presets` | → Preset |
 | `current_state` | → State (declared or last observed) |
 | `nickname` | what you call it, if different ("the X5") |
+| `setup` | → the setup doc, `data/setup/<unit id>.md`: Tim's view of this Unit (see below) |
+
+A **setup doc** is a view, not an entity. It gathers everything about one Unit in one place:
+the Product and its manuals, how the Unit is configured, its sessions and presets, how to
+read its live state and control it, the agents that act on it, and what it pairs with. Each
+of those is its own concept (Product, State, Preset, Connection); nothing is stored *as* a
+setup. A setup doc is the entry point for an agent working with that Unit (decided
+2026-12-04). It covers exactly one Unit: a group of Units, such as "the drum setup", is a Rig
+or a Scenario, and its doc links to the setup docs. The Product is the developer's view and
+the setup is Tim's.
 
 ### 6.6 Signal
 
@@ -1031,7 +1044,7 @@ A Port is an endpoint on a Unit. The Studio Ontology calls it a *terminal*.
 
 | Property | Notes |
 |---|---|
-| `unit`, `name` | the vendor's label: "OUTPUT L", "INPUT 4", "MIDI IN" |
+| `unit`, `name` | the developer's label: "OUTPUT L", "INPUT 4", "MIDI IN" |
 | `direction` | `in`, `out`, `bidirectional` |
 | `connector` | the physical form (§4.3); `virtual` for software ports |
 | `protocols` | what it speaks over that connector: one or several (§4.3) |
@@ -1148,7 +1161,7 @@ Product can have several. Like every concept, each function has everyday words a
 | `host` | runs or contains other Units | run, load | Mac Studio, Logic, Apollo (Unison/DSP), MIDI Guitar 3 (hosts synths) |
 | `store` | holds files | save, back up | Samsung_X5, ThunderBay RAID, Google Drive, iCloud |
 | `author` | reads and writes song data | write, chart, tab out | Guitar Pro, Scaler, Google Docs, Logic score editor |
-| `document` | describes another thing | look it up | manuals, field notes |
+| `document` | describes another thing | look it up | manuals, setup docs |
 
 `emulate` is deliberately *not* a function. It's a relationship to a reference device
 (§6.3), and works alongside whatever the product does (`process`, `generate`).
@@ -1220,7 +1233,7 @@ embodiment: physical
 kind: effect-device        # vocal processor
 functions: [process, mix, convert, control]
 control_surfaces: [midi-pc, midi-cc, editor-app]
-components: [input-stage, vocal-fx (lead-fx, multi-fx, reverb, harmony…), mixer]   # field notes §1
+components: [input-stage, vocal-fx (lead-fx, multi-fx, reverb, harmony…), mixer]   # setup doc §1
 ports:                     # port names from the Owner's Manual panel diagram
   - { name: MIC IN,       direction: in,  connector: xlr,       protocols: [analog-balanced],   audio_level: mic }         # phantom power available
   - { name: INST INPUT,   direction: in,  connector: ts,        protocols: [analog-unbalanced], audio_level: instrument }  # drives HARMONY/VOCODER chord detection
@@ -1231,7 +1244,7 @@ ports:                     # port names from the Owner's Manual panel diagram
   - { name: MIDI IN,      direction: in,  connector: din5,      protocols: [midi-1] }                                     # program change + tempo sync
   - { name: CTL 1, 2/EXP, direction: in,  connector: trs,       protocols: [footswitch, expression] }
 internal_buses: [xlr-bus, usb-bus]   # the mixer stage builds both
-documents: [Boss-VE-500-Owners-Manual, Boss-VE-500-Parameter-Guide, Boss-VE-500-MIDI-Implementation, Boss-VE-500-Field-Notes]
+documents: [Boss-VE-500-Owners-Manual, Boss-VE-500-Parameter-Guide, Boss-VE-500-MIDI-Implementation]
 controlled_by: [boss-ve-500-editor]
 ```
 
@@ -1243,7 +1256,7 @@ installed when seeding.
 ```yaml
 # reference products (not owned)
 - product: ua-1176
-  vendor: Universal Audio
+  developer: Universal Audio
   year: 1967
   kind: fet-compressor
   parameters: [input, output, attack, release, ratio]   # ratio buttons 4/8/12/20
@@ -1389,7 +1402,7 @@ events: []                 # performances once it's played live
 | Parameter | Parameter Guides, MIDI Implementation docs (e.g. VE-500) | Not extracted |
 | State / Preset | UA engine (live), Console `.uadmix` files, VE-500 Editor, Logic sessions | Read on demand; not stored |
 | Emulation / reference products | UAD manual (plugin histories) | Missing |
-| Signal | MG3 and VE-500 field notes (prose) | Not named |
+| Signal | MG3 and VE-500 setup docs (prose) | Not named |
 | Place | `place` fields in `data/inventory/` | Mostly `"?"` |
 | Format | `docs/research/music-formats/investigation.md` | Not tied to Products |
 | Technique | `docs/research/named-techniques.md` (seed log) | |
@@ -1402,7 +1415,7 @@ events: []                 # performances once it's played live
 
 1. Use this document to agree on entities, properties and vocabulary.
 2. Create the vocabulary file: move §4's concepts into the registry, and grow it from the
-   manuals (vendor terms become `hidden` labels).
+   manuals (developer terms become `hidden` labels).
 3. Decide the record format and location.
    - Proposed format: Markdown with YAML frontmatter, one file per Product/Unit, Work,
      Version and Project. This matches the song docs, and `kb/frontmatter.py` already parses

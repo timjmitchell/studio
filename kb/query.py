@@ -69,7 +69,7 @@ def search(indexes: list[dict], query: str, limit: int) -> list[dict]:
     results = []
     for idx in indexes:
         for doc in idx.get("docs", []):
-            s = score_doc(doc, terms)
+            s = score_doc(doc, terms) * idx.get("boost", 1.0)
             if s > 0:
                 results.append({"score": s, "store": idx["store"], **doc})
     results.sort(key=lambda r: (-r["score"], r["store"], r["rel_path"]))

@@ -6,9 +6,10 @@ id = "logic-pro"
 name = "Logic Pro"
 kind = "daw"
 status = "owned"
-product = { vendor = "Apple", model = "Logic Pro", version = "11.2.2" }
+product = { developer = "Apple", model = "Logic Pro", version = "11.2.2" }
 functions = ["record", "play", "mix", "host"]
 runs_on = "mac-studio"
+setup = "data/setup/logic-pro.md"
 
 ports = [
   { id = "main-out", label = "Main output (Output 1-2)", direction = "out", signal = "audio", medium = "virtual" },
@@ -20,7 +21,7 @@ id = "ableton-live"
 name = "Ableton Live 12 Standard"
 kind = "daw"
 status = "owned"
-product = { vendor = "Ableton", model = "Live 12", variant = "Standard", version = "12.2.2" }
+product = { developer = "Ableton", model = "Live 12", variant = "Standard", version = "12.2.2" }
 functions = ["record", "play", "mix", "host"]
 runs_on = "mac-studio"
 notes = """Version from the app bundle (2026-10-11). Standard edition, so no Max for Live (Suite or
@@ -51,7 +52,7 @@ id = "soundid-reference"
 name = "Sonarworks SoundID Reference"
 kind = "monitor-correction"
 status = "owned"
-product = { vendor = "Sonarworks", model = "SoundID Reference", version = "5.13.5" }
+product = { developer = "Sonarworks", model = "SoundID Reference", version = "5.13.5" }
 functions = ["process", "measure"]
 runs_on = "mac-studio"
 notes = """Used to EQ the speakers and headphones toward a flat reference. Runs inside UAD Console as
@@ -65,7 +66,7 @@ id = "novation-components"
 name = "Novation Components"
 kind = "editor"
 status = "owned"
-product = { vendor = "Novation", model = "Components", variant = "Standalone", version = "1.70.2" }
+product = { developer = "Novation", model = "Components", variant = "Standalone", version = "1.70.2" }
 functions = ["control"]
 runs_on = "mac-studio"
 controls = ["launchkey-mini-mk4"]
@@ -85,7 +86,7 @@ id = "luna"
 name = "UA LUNA"
 kind = "daw"
 status = "owned"
-product = { vendor = "Universal Audio", model = "LUNA", version = "3.0.0" }
+product = { developer = "Universal Audio", model = "LUNA", version = "3.0.0" }
 functions = ["record", "play", "mix", "host"]
 runs_on = "mac-studio"
 notes = "Used for some Soul Originals / Club Business sessions (/Volumes/Samsung_X5/Soul Originals/)."
@@ -96,7 +97,7 @@ id = "garageband"
 name = "GarageBand"
 kind = "daw"
 status = "owned"
-product = { vendor = "Apple", model = "GarageBand", version = "10.4.12" }
+product = { developer = "Apple", model = "GarageBand", version = "10.4.12" }
 runs_on = "mac-studio"
 
 [[unit]]
@@ -104,31 +105,31 @@ id = "midi-guitar-3"
 name = "Jam Origin MIDI Guitar 3"
 kind = "audio-to-midi"
 status = "owned"
-product = { vendor = "Jam Origin", model = "MIDI Guitar", version = "3.0.74" }
+product = { developer = "Jam Origin", model = "MIDI Guitar", version = "3.0.74" }
 functions = ["convert", "host"]
 runs_on = "mac-studio"
 notes = "Polyphonic guitar → MIDI; hosts software instruments. Clean input: x8 input 4 (ES-8 TUNER → Peterson → JHS Clover → snake 4). MIDI Guitar 2 (2.2.1) also installed."
 manual = "data/manuals/plugins/MIDI-Guitar-3/"
-field_notes = "data/manuals/plugins/MIDI-Guitar-3/MIDI-Guitar-3-Field-Notes.md"
+setup = "data/setup/midi-guitar-3.md"
 
 [[unit]]
 id = "superior-drummer-3"
 name = "Toontrack Superior Drummer 3"
 kind = "software-instrument"
 status = "owned"
-product = { vendor = "Toontrack", model = "Superior Drummer 3", version = "3.4.4" }
+product = { developer = "Toontrack", model = "Superior Drummer 3", version = "3.4.4" }
 functions = ["generate"]
 runs_on = "mac-studio"
 notes = "Kits, grooves and MIDI scripted by agents/sd3/sd3.py. EZdrummer, EZbass, EZkeys 2 also installed."
 manual = "data/manuals/plugins/Superior-Drummer-3-Manual.md"
-field_notes = "data/manuals/plugins/Superior-Drummer-3-Field-Notes.md"
+setup = "data/setup/superior-drummer-3.md"
 
 [[unit]]
 id = "melodyne-5"
 name = "Celemony Melodyne 5 studio"
 kind = "audio-editor"
 status = "owned"
-product = { vendor = "Celemony", model = "Melodyne 5", variant = "studio", version = "5.4.2" }
+product = { developer = "Celemony", model = "Melodyne 5", variant = "studio", version = "5.4.2" }
 functions = ["process", "convert"]
 runs_on = "mac-studio"
 manual = "data/manuals/plugins/Melodyne-5-studio-Standalone.md"
@@ -138,7 +139,7 @@ id = "scaler-3"
 name = "Plugin Boutique Scaler 3"
 kind = "composition-tool"
 status = "owned"
-product = { vendor = "Plugin Boutique", model = "Scaler 3", version = "3.3.1" }
+product = { developer = "Plugin Boutique", model = "Scaler 3", version = "3.3.1" }
 runs_on = "mac-studio"
 notes = "Scaler 2 (AU) also installed."
 manual = "data/manuals/plugins/Scaler-3-User-Guide.md"
@@ -148,17 +149,33 @@ id = "guitar-pro-8"
 name = "Guitar Pro 8"
 kind = "notation"
 status = "owned"
-product = { vendor = "Arobas Music", model = "Guitar Pro 8", version = "8.1.5" }
+product = { developer = "Arobas Music", model = "Guitar Pro 8", version = "8.1.5" }
 runs_on = "mac-studio"
 notes = "Guitar Pro 7 also installed."
 manual = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md"
+
+[[unit]]
+id = "uad-console"
+name = "UAD Console"
+kind = "mixer-app"
+status = "owned"
+product = { developer = "Universal Audio", model = "UAD Console", version = "1.3.2" }
+functions = ["mix", "control", "host"]
+runs_on = "mac-studio"
+controls = ["apollo-x8", "apollo-twin-x"]
+notes = """The front end of the Apollos' DSP mixer: monitor mixes, inputs, Unison and inserts. Versions read
+2026-12-04: UAD Console app 1.3.2 (build 1173, com.uaudio.console3); UA Mixer Engine and UAD Meter & Control Panel
+11.9.0 (the UAD software); the engine's root `Version` property 12.0.0, protocol 1.0.0. State is read live from the
+engine (TCP 4710) and from its files in ~/Documents/Universal Audio/."""
+manual = "data/manuals/controllers-interfaces/UAD-Console/"
+setup = "data/setup/uad-console.md"
 
 [[unit]]
 id = "ua-midi-control"
 name = "UA Midi Control"
 kind = "editor"
 status = "owned"
-product = { vendor = "Universal Audio", model = "UA Midi Control", version = "5.11.1" }
+product = { developer = "Universal Audio", model = "UA Midi Control", version = "5.11.1" }
 functions = ["control"]
 runs_on = "mac-studio"
 notes = "MIDI → UAD Console. The Stream Deck path uses it over the 'IAC Driver StreamDeck UAD' bus (🔶)."
@@ -168,7 +185,7 @@ id = "stream-deck-app"
 name = "Elgato Stream Deck app"
 kind = "editor"
 status = "owned"
-product = { vendor = "Elgato", model = "Stream Deck", version = "6.8.1" }
+product = { developer = "Elgato", model = "Stream Deck", version = "6.8.1" }
 functions = ["control"]
 runs_on = "mac-studio"
 controls = ["elgato-stream-deck"]
@@ -178,7 +195,7 @@ id = "ve-500-editor"
 name = "Boss VE-500 Editor"
 kind = "editor"
 status = "owned"
-product = { vendor = "Boss", model = "VE-500 Editor", version = "1.00" }
+product = { developer = "Boss", model = "VE-500 Editor", version = "1.00" }
 functions = ["control"]
 runs_on = "mac-studio"
 controls = ["boss-ve-500"]
@@ -190,7 +207,7 @@ id = "es-8-editor"
 name = "Boss ES-8 Editor"
 kind = "editor"
 status = "owned"
-product = { vendor = "Boss", model = "ES-8 Editor", version = "1.01" }
+product = { developer = "Boss", model = "ES-8 Editor", version = "1.01" }
 functions = ["control"]
 runs_on = "mac-studio"
 controls = ["boss-es-8"]
@@ -201,7 +218,7 @@ id = "tonex-software"
 name = "IK TONEX (app, Editor, Modeler)"
 kind = "editor"
 status = "owned"
-product = { vendor = "IK Multimedia", model = "TONEX", version = "1.12.1" }
+product = { developer = "IK Multimedia", model = "TONEX", version = "1.12.1" }
 functions = ["control", "process"]
 runs_on = "mac-studio"
 controls = ["ik-tonex-pedal"]
@@ -212,7 +229,7 @@ id = "ox-app"
 name = "UA OX app"
 kind = "editor"
 status = "owned"
-product = { vendor = "Universal Audio", model = "OX app", version = "1.2.0" }
+product = { developer = "Universal Audio", model = "OX app", version = "1.2.0" }
 functions = ["control"]
 runs_on = "mac-studio"
 controls = ["ox-amp-top-box"]
@@ -222,7 +239,7 @@ id = "neuro-desktop"
 name = "Source Audio Neuro Desktop"
 kind = "editor"
 status = "owned"
-product = { vendor = "Source Audio", model = "Neuro Desktop" }
+product = { developer = "Source Audio", model = "Neuro Desktop" }
 functions = ["control"]
 runs_on = "mac-studio"
 controls = ["source-audio-vertigo"]
@@ -232,7 +249,7 @@ id = "toneprint-app"
 name = "TC Electronic TonePrint"
 kind = "editor"
 status = "owned"
-product = { vendor = "TC Electronic", model = "TonePrint", version = "4.2.0" }
+product = { developer = "TC Electronic", model = "TonePrint", version = "4.2.0" }
 functions = ["control"]
 runs_on = "mac-studio"
 controls = ["tc-electronic-pedal"]
@@ -242,7 +259,7 @@ id = "mod5-app"
 name = "MOD5 app"
 kind = "editor"
 status = "owned"
-product = { vendor = "?", model = "MOD5", version = "1.0.2" }
+product = { developer = "?", model = "MOD5", version = "1.0.2" }
 functions = ["control"]
 runs_on = "mac-studio"
 controls = ["mod5-device"]
@@ -252,7 +269,7 @@ id = "softraid"
 name = "SoftRAID"
 kind = "utility"
 status = "owned"
-product = { vendor = "OWC", model = "SoftRAID", version = "8.6.1" }
+product = { developer = "OWC", model = "SoftRAID", version = "8.6.1" }
 runs_on = "mac-studio"
 controls = ["thunderbay-raid"]
 
@@ -261,7 +278,7 @@ id = "davinci-resolve"
 name = "DaVinci Resolve"
 kind = "video-editor"
 status = "owned"
-product = { vendor = "Blackmagic Design", model = "DaVinci Resolve" }
+product = { developer = "Blackmagic Design", model = "DaVinci Resolve" }
 runs_on = "mac-studio"
 notes = "Versions 18 and 19 both installed."
 manual = "data/manuals/daw-video/DaVinci-Resolve.md"
@@ -271,7 +288,7 @@ id = "final-cut-pro"
 name = "Final Cut Pro"
 kind = "video-editor"
 status = "owned"
-product = { vendor = "Apple", model = "Final Cut Pro", version = "10.8.1" }
+product = { developer = "Apple", model = "Final Cut Pro", version = "10.8.1" }
 runs_on = "mac-studio"
 
 [[unit]]

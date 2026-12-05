@@ -9,13 +9,13 @@ name = "Boss VE-500 Vocal Performer"
 kind = "effect-device"
 effect_types = ["harmonizer", "vocal-multi-fx"]
 status = "owned"
-product = { vendor = "Boss", model = "VE-500" }
+product = { developer = "Boss", model = "VE-500" }
 functions = ["process", "control"]
 place = "?"
 notes = """Observed on USB (2026-10-11): USB audio 2x2 + MIDI ports 'VE-500' / 'VE-500 CTRL', through a
-hub not yet identified. Editor 1.00 and driver 1.0.3 installed. L2–L3 partly captured in the field notes."""
+hub not yet identified. Editor 1.00 and driver 1.0.3 installed. L2–L3 partly captured in its setup doc."""
 manual = "data/manuals/boss-roland/Boss-VE-500-Owners-Manual.md"
-field_notes = "data/manuals/boss-roland/Boss-VE-500-Field-Notes.md"
+setup = "data/setup/boss-ve-500.md"
 
 ports = [
   { id = "usb", label = "USB", direction = "bidirectional", signal = "data", connector = "usb" },
@@ -27,7 +27,7 @@ name = "Boss DD-200 Digital Delay"
 kind = "effect-device"
 effect_types = ["digital-delay"]
 status = "owned"
-product = { vendor = "Boss", model = "DD-200" }
+product = { developer = "Boss", model = "DD-200" }
 functions = ["process"]
 place = "?"
 notes = "Has MIDI."
@@ -39,7 +39,7 @@ name = "Boss CE-2W Chorus (Waza Craft)"
 kind = "effect-device"
 effect_types = ["chorus"]
 status = "owned"
-product = { vendor = "Boss", model = "CE-2W" }
+product = { developer = "Boss", model = "CE-2W" }
 functions = ["process"]
 place = "?"
 emulates = ["Boss CE-1", "Boss CE-2"]   # L4, per the manual
@@ -51,7 +51,7 @@ name = "Boss RC-1 Loop Station"
 kind = "effect-device"
 effect_types = ["looper"]
 status = "owned"
-product = { vendor = "Boss", model = "RC-1" }
+product = { developer = "Boss", model = "RC-1" }
 functions = ["record", "play"]
 place = "?"
 manual = "data/manuals/boss-roland/Boss-RC-1-Loop-Station.md"
@@ -62,7 +62,7 @@ name = "Boss SY-1 Synthesizer"
 kind = "effect-device"
 effect_types = ["guitar-synth"]
 status = "owned"
-product = { vendor = "Boss", model = "SY-1" }
+product = { developer = "Boss", model = "SY-1" }
 functions = ["process"]
 place = "?"
 manual = "data/manuals/boss-roland/Boss-SY-1-Synth.md"
@@ -73,7 +73,7 @@ name = "HeadRush Looperboard"
 kind = "effect-device"
 effect_types = ["looper"]
 status = "owned"
-product = { vendor = "HeadRush", model = "Looperboard" }
+product = { developer = "HeadRush", model = "Looperboard" }
 functions = ["record", "play"]
 place = "?"
 notes = "Has MIDI."
@@ -85,7 +85,7 @@ name = "Strymon Flint v2"
 kind = "effect-device"
 effect_types = ["tremolo", "reverb"]
 status = "owned"
-product = { vendor = "Strymon", model = "Flint", variant = "v2" }
+product = { developer = "Strymon", model = "Flint", variant = "v2" }
 functions = ["process"]
 place = "?"
 notes = "Has MIDI. Emulates '60s amp tremolo and spring / plate / hall reverbs (L4)."
@@ -97,7 +97,7 @@ name = "Chase Bliss MOOD"
 kind = "effect-device"
 effect_types = ["reverb", "looper"]
 status = "owned"
-product = { vendor = "Chase Bliss", model = "MOOD" }
+product = { developer = "Chase Bliss", model = "MOOD" }
 functions = ["process"]
 place = "?"
 notes = "Reverb / loop / micro-looper. Has MIDI."
@@ -109,7 +109,7 @@ name = "Meteore reverb"
 kind = "effect-device"
 effect_types = ["reverb"]
 status = "owned"
-product = { vendor = "Meteore", model = "Reverb" }
+product = { developer = "Meteore", model = "Reverb" }
 functions = ["process"]
 place = "?"
 manual = "data/manuals/pedals/Meteore-Reverb.md"
@@ -120,7 +120,7 @@ name = "Source Audio Vertigo Tremolo"
 kind = "effect-device"
 effect_types = ["tremolo"]
 status = "owned"
-product = { vendor = "Source Audio", model = "Vertigo Tremolo" }
+product = { developer = "Source Audio", model = "Vertigo Tremolo" }
 functions = ["process"]
 place = "?"
 notes = "Edited with Neuro Desktop (installed)."
@@ -132,7 +132,7 @@ name = "Catalinbread Naga Viper"
 kind = "effect-device"
 effect_types = ["boost"]
 status = "owned"
-product = { vendor = "Catalinbread", model = "Naga Viper" }
+product = { developer = "Catalinbread", model = "Naga Viper" }
 functions = ["process"]
 place = "?"
 notes = "Treble booster; emulates a Rangemaster-style booster (🔎, L4)."
@@ -144,7 +144,7 @@ name = "Vertex Boost MKII"
 kind = "effect-device"
 effect_types = ["boost"]
 status = "owned"
-product = { vendor = "Vertex", model = "Boost MKII" }
+product = { developer = "Vertex", model = "Boost MKII" }
 functions = ["process"]
 place = "?"
 manual = "data/manuals/pedals/Vertex-Boost-MKII.md"
@@ -155,7 +155,7 @@ name = "Dunlop Cry Baby 535Q"
 kind = "effect-device"
 effect_types = ["wah"]
 status = "owned"
-product = { vendor = "Dunlop", model = "Cry Baby 535Q" }
+product = { developer = "Dunlop", model = "Cry Baby 535Q" }
 functions = ["process"]
 place = "?"
 manual = "data/manuals/pedals/Dunlop-CryBaby-535Q.md"
@@ -166,7 +166,7 @@ name = "The Pinwheel (Rev B) + expression pedal"
 kind = "effect-device"
 effect_types = ["rotary?"]
 status = "owned"
-product = { vendor = "Pinwheel", model = "The Pinwheel", variant = "Rev B" }
+product = { developer = "Pinwheel", model = "The Pinwheel", variant = "Rev B" }
 place = "?"
 notes = "Controls (Drive, Tone, Ramp, Fast/Slow, brake footswitch) suggest a rotary-speaker effect 🔶. Confirm [I15]."
 manual = "data/manuals/pedals/Pinwheel-Rev-B.md"
@@ -176,7 +176,7 @@ id = "radial-extc-stereo"
 name = "Radial EXTC-Stereo"
 kind = "effects-interface"
 status = "owned"
-product = { vendor = "Radial", model = "EXTC-Stereo" }
+product = { developer = "Radial", model = "EXTC-Stereo" }
 functions = ["convert", "route"]   # line level ↔ pedal level, for pedals on line-level sources
 place = "?"
 manual = "data/manuals/pedals/Radial-EXTC-Stereo.md"
@@ -186,7 +186,7 @@ id = "tc-electronic-pedal"
 name = "TC Electronic pedal (TonePrint)"
 kind = "effect-device"
 status = "owned"
-product = { vendor = "TC Electronic", model = "?" }
+product = { developer = "TC Electronic", model = "?" }
 functions = ["process"]
 place = "?"
 notes = "Implied by the TonePrint 4.2.0 app. Which pedal? [I15]"
@@ -196,6 +196,6 @@ id = "mod5-device"
 name = "\"MOD5\" device"
 kind = "?"
 status = "owned"
-product = { vendor = "?", model = "?" }
+product = { developer = "?", model = "?" }
 place = "?"
 notes = "Implied by the MOD5 1.0.2 app and Console session names 'Mod5' / 'Mod5 IR'. What is it? [I15]"

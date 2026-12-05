@@ -16,7 +16,7 @@ and open questions are in [docs/studio/inventory-first-pass.md](../../docs/studi
 ## Conventions
 
 - **Ids:** lowercase slugs. A port is referenced as `unit:port` (`apollo-x8:line-out-3`).
-- **Port labels** are the vendor's exact names, as read from the UA
+- **Port labels** are the developer's exact names, as read from the UA
   engine, I/O presets or the manual.
 - Ranges such as `{ id = "in-{n}", range = [1, 4] }` and `{ id = "monitor-{ch}", channels = ["L", "R"] }`
   expand to individual ports.

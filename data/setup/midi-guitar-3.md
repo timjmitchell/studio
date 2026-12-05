@@ -1,16 +1,29 @@
-# MIDI Guitar 3 field notes
+---
+unit: midi-guitar-3
+apps: ["MIDI Guitar 3"]
+tags: [mg3, midi-guitar, guitar-to-midi]
+---
+
+# MIDI Guitar 3 setup
+
+This is Tim's setup of MIDI Guitar 3 (MG3), which turns guitar into MIDI and hosts synths,
+running in Logic or standalone. It is the starting point for an agent working with MG3.
+
+- **Unit:** `midi-guitar-3` ([inventory](../inventory/software.toml)), MG3 3.0.74 on the Mac Studio
+- **Product:** Jam Origin MIDI Guitar 3. Docs: the [jam.live mirror](../manuals/plugins/MIDI-Guitar-3/index.md), listed under Sources below
+- **Hosted by:** [Logic Pro](logic-pro.md) or standalone
 
 These are practical notes on how MIDI Guitar 3 (MG3) fits together in this studio with
 the Apollo, Logic and the synths hosted inside MG3. They fill in what the official docs
 leave out. MG3 is still in beta, and much of its documentation is marked "under
 construction". Several pages are stubs, and a few contradict themselves.
 
-**Sources** (same folder, mirrored from jam.live by `scripts/fetch_jamlive_docs.py`):
-- [Modules](modules/modules.md): the main reference, cited as **Mod L.N**
-- [Changelog](downloads/changelog.md), cited as **CL L.N**
-- [Patches](modules/patches.md), [Tutorial](modules/tutorial.md), [DAW Guides](modules/daw-guides.md)
-- [Legacy MG2 DAW guide](legacy/mg2-daw-guide.md), cited as **MG2 L.N**. The new site still links to it for DAW setup.
-- Logic side: [Logic Pro User Guide](../../daw-video/logic-pro-mac-user-guide.md), [Instruments guide](../../daw-video/logic-pro-mac-instruments-user-guide.md)
+**Sources** (in data/manuals, mirrored from jam.live by `scripts/fetch_jamlive_docs.py`):
+- [Modules](../manuals/plugins/MIDI-Guitar-3/modules/modules.md): the main reference, cited as **Mod L.N**
+- [Changelog](../manuals/plugins/MIDI-Guitar-3/downloads/changelog.md), cited as **CL L.N**
+- [Patches](../manuals/plugins/MIDI-Guitar-3/modules/patches.md), [Tutorial](../manuals/plugins/MIDI-Guitar-3/modules/tutorial.md), [DAW Guides](../manuals/plugins/MIDI-Guitar-3/modules/daw-guides.md)
+- [Legacy MG2 DAW guide](../manuals/plugins/MIDI-Guitar-3/legacy/mg2-daw-guide.md), cited as **MG2 L.N**. The new site still links to it for DAW setup.
+- Logic side: [Logic Pro User Guide](../manuals/daw-video/logic-pro-mac-user-guide.md), [Instruments guide](../manuals/daw-video/logic-pro-mac-instruments-user-guide.md)
 
 Each claim is marked with how much to trust it:
 - ✅ **Docs**: stated in the jam.live docs, the changelog or the Logic manual.
@@ -32,11 +45,11 @@ Changes after 3.0.55 that affect how you use it (✅ CL):
 | Version | Change | Why it matters |
 |---|---|---|
 | 3.0.66 | Sustainer works on dry guitar audio | Not in 3.0.55 |
-| 3.0.67 | **Experimental modules hidden by default** (Settings → Plugins) ([CL L241](downloads/changelog.md#L241)) | After upgrading, some modules may seem to vanish |
+| 3.0.67 | **Experimental modules hidden by default** (Settings → Plugins) ([CL L241](../manuals/plugins/MIDI-Guitar-3/downloads/changelog.md#L241)) | After upgrading, some modules may seem to vanish |
 | 3.0.67 | Hosts third-party **MIDI FX plugins**; MIDI 1.0 aftertouch fix; Patchbay can filter MIDI channel / program change; fretboard and scales views | Not in 3.0.55 |
-| 3.0.68 | **MIDI Machines run before instruments**, so Transposer no longer pitch-shifts a hosted synth's audio ([CL L227](downloads/changelog.md#L227)); Legato adds an 8 ms option | 🔶 A Transposer in 3.0.55 may behave oddly in front of a hosted synth |
-| 3.0.73/74 | **Per-string MIDI channels flipped**: now ch 2 = high E … ch 7 = low E. Before, ch 2 was low E ([CL L112](downloads/changelog.md#L112)) | Anything that relies on string→channel (Logic split, String Filter, recorded MIDI) reverses after upgrading |
-| 3.0.74 | **Data folder moves** from `~/Library/Group Containers/X6D2Q4W5A8.midiguitargroup/` to `~/Library/Application Support/JamOrigin/` ([CL L25](downloads/changelog.md#L25)) | See below |
+| 3.0.68 | **MIDI Machines run before instruments**, so Transposer no longer pitch-shifts a hosted synth's audio ([CL L227](../manuals/plugins/MIDI-Guitar-3/downloads/changelog.md#L227)); Legato adds an 8 ms option | 🔶 A Transposer in 3.0.55 may behave oddly in front of a hosted synth |
+| 3.0.73/74 | **Per-string MIDI channels flipped**: now ch 2 = high E … ch 7 = low E. Before, ch 2 was low E ([CL L112](../manuals/plugins/MIDI-Guitar-3/downloads/changelog.md#L112)) | Anything that relies on string→channel (Logic split, String Filter, recorded MIDI) reverses after upgrading |
+| 3.0.74 | **Data folder moves** from `~/Library/Group Containers/X6D2Q4W5A8.midiguitargroup/` to `~/Library/Application Support/JamOrigin/` ([CL L25](../manuals/plugins/MIDI-Guitar-3/downloads/changelog.md#L25)) | See below |
 
 **If you upgrade to 3.0.74** (✅ CL L25–27):
 1. Run the **standalone app once** before opening the AU in Logic. That migrates your patches.
@@ -53,10 +66,10 @@ MG2 and MG3 files to share that folder after the move.
 
 ## 1. Signal flow
 
-✅ A patch is a set of modules wired together ([Patches](modules/patches.md)). Modules
+✅ A patch is a set of modules wired together ([Patches](../manuals/plugins/MIDI-Guitar-3/modules/patches.md)). Modules
 come in three kinds: **Instruments** (synths), **Effects** (audio) and **MIDI Machines**
 (MIDI→MIDI, e.g. arpeggiator, note filters). ✅ "Audio flows through a Chain from top
-to bottom, and then from left to right: Chain → Mixer → Master Chain" ([Tutorial](modules/tutorial.md)).
+to bottom, and then from left to right: Chain → Mixer → Master Chain" ([Tutorial](../manuals/plugins/MIDI-Guitar-3/modules/tutorial.md)).
 
 ```
  Guitar (dry, Apollo input)
@@ -77,15 +90,15 @@ to bottom, and then from left to right: Chain → Mixer → Master Chain" ([Tuto
 - 🔶 The patch files show **three chains plus a master** feeding a Mixer with
   `chainA/B/C` gain and pan 🏷. So a patch is three parallel chains, not one long one.
 - ✅ The tracker extracts a **separate set of MPE envelopes for each note** in a chord. The
-  display only shows one note ([Patches](modules/patches.md)).
+  display only shows one note ([Patches](../manuals/plugins/MIDI-Guitar-3/modules/patches.md)).
 - ✅ Modulators are polyphonic. Each cable carries six control signals, one per note
-  ([Mod L128](modules/modules.md#L128)). So "Brightness → filter cutoff" works per
+  ([Mod L128](../manuals/plugins/MIDI-Guitar-3/modules/modules.md#L128)). So "Brightness → filter cutoff" works per
   note, not per chord.
 - 🔶 A chain carries guitar **audio** as well as MIDI. That's how audio effects, NAM
   and Guitar Mods can sit in the same chain as synths.
 
 ### Tracker controls
-✅ [Mod L21–37](modules/modules.md#L21):
+✅ [Mod L21–37](../manuals/plugins/MIDI-Guitar-3/modules/modules.md#L21):
 - Set **Tuning** to match the guitar. The standard tracker tracks down to **C2**.
 - Set the input level at the **interface preamp**, not with **Input gain**. "Only use the Input knob if your
   audio interface input gain pre-amp is not giving you a sufficiently strong signal."
@@ -105,7 +118,7 @@ which are also undocumented. 🧪 Test T5 for what `bends: no` does.
 - **Clean guitar** into the **Apollo x8, input 4**, through UAD Console.
 - **Console fader for input 4 down**, so you don't hear the direct guitar, only MG3's output.
 - ✅ The dry input matters: "Don't use any other effects before MIDI Guitar (as MIDI
-  Guitar needs a completely dry input)" ([MG2 L136](legacy/mg2-daw-guide.md#L136)).
+  Guitar needs a completely dry input)" ([MG2 L136](../manuals/plugins/MIDI-Guitar-3/legacy/mg2-daw-guide.md#L136)).
   🔶 Keep Console inserts off input 4, or set them to monitor only, so MG3 sees a clean signal.
 
 | | **Mode 1: Just playing** (standalone) | **Mode 2: Writing MIDI** (Logic, also LUNA) |
@@ -137,7 +150,7 @@ In Logic, turn on **Software Monitoring** and **Low Latency Mode**.
    - 🏷 `DAW` has one active chain with one module: **MIDI Output** (MPE, bend range 48).
    - The MIDI Output port should default to **MIDI Guitar Virtual Output**. If it shows
      anything else, select that port.
-   - ✅ Don't choose "Direct MIDI Output" with the AU ([Mod L157](modules/modules.md#L157)).
+   - ✅ Don't choose "Direct MIDI Output" with the AU ([Mod L157](../manuals/plugins/MIDI-Guitar-3/modules/modules.md#L157)).
 
 **Track 2** is the software instrument track (the sound and the recording):
 1. Create a **Software Instrument track** with any instrument.
@@ -156,14 +169,14 @@ monitoring, feeding an instrument track whose MIDI input is MIDI Guitar Virtual 
 
 ### Latency settings
 - ✅ Use **44.1 kHz at 128 or 256 samples**. Higher sample rates add CPU load and latency with
-  no tracking benefit ([MG2 L460](legacy/mg2-daw-guide.md#L460)). 🏷 Your Apollo setup is already
+  no tracking benefit ([MG2 L460](../manuals/plugins/MIDI-Guitar-3/legacy/mg2-daw-guide.md#L460)). 🏷 Your Apollo setup is already
   44.1 kHz / 128. Your logs also show sessions at 48 kHz, which is fine.
 - ✅ Set **Logic → Settings → Audio → Multithreading** to **Playback Tracks**, not "Playback &
   Live Tracks". Otherwise Logic uses the large buffer for the live track and adds latency
-  ([DAW Guides L13](modules/daw-guides.md#L13)).
-- ✅ Use Logic's **Low Latency Mode** while playing ([MG2 L128](legacy/mg2-daw-guide.md#L128)).
+  ([DAW Guides L13](../manuals/plugins/MIDI-Guitar-3/modules/daw-guides.md#L13)).
+- ✅ Use Logic's **Low Latency Mode** while playing ([MG2 L128](../manuals/plugins/MIDI-Guitar-3/legacy/mg2-daw-guide.md#L128)).
 - ✅ Using the **standalone app** with its virtual MIDI out also works, but adds "a bit of
-  latency" compared with the AU ([MG2 L147](legacy/mg2-daw-guide.md#L147)).
+  latency" compared with the AU ([MG2 L147](../manuals/plugins/MIDI-Guitar-3/legacy/mg2-daw-guide.md#L147)).
 
 ### Using an MG3 synth sound while still recording MIDI
 🔶 In Mode 2 you hear a Logic instrument. To play one of your MG3-hosted synth patches
@@ -174,14 +187,14 @@ notes (mute its instrument, or use it as a layer). 🧪 Untested.
 
 ### Keeping the DI
 ✅ MG3 will convert **dry recorded guitar** into MIDI after the fact, the same as live
-input ([MG2 L464](legacy/mg2-daw-guide.md#L464)). Record the dry guitar on its own track
+input ([MG2 L464](../manuals/plugins/MIDI-Guitar-3/legacy/mg2-daw-guide.md#L464)). Record the dry guitar on its own track
 every time and you can re-track the MIDI later with different settings or a newer version.
 
 ---
 
 ## 3. Matching MPE or MIDI 1.0 to the receiving synth
 
-✅ The MIDI Output module and every hosted Instrument have three modes ([Mod L167–189](modules/modules.md#L167)):
+✅ The MIDI Output module and every hosted Instrument have three modes ([Mod L167–189](../manuals/plugins/MIDI-Guitar-3/modules/modules.md#L167)):
 
 | Mode | Channels | Use for |
 |---|---|---|
@@ -191,25 +204,25 @@ every time and you can re-track the MIDI later with different settings or a newe
 
 Per mode you also set **pressure type** (channel pressure / aftertouch / none) and **bend
 range** (0, 1, 2, 4, 8, 12, 24, 36, 48). ✅ "Be sure to match these settings to the
-receiving synth's bend range!" ([Mod L165](modules/modules.md#L165)).
+receiving synth's bend range!" ([Mod L165](../manuals/plugins/MIDI-Guitar-3/modules/modules.md#L165)).
 
 The docs disagree about exactly which channels are used:
-- ✅ Modules page: MPE and Multichannel use "channels 2-9 (not 8) in a round-robin fashion" ([Mod L175](modules/modules.md#L175)).
-- ✅ Changelog: "notes on midi channel 2 (high E) .. channel 7 (low E)", i.e. one channel per string ([CL L112](downloads/changelog.md#L112)).
-- 🏷 Your prefs have `string channels : [7,6,5,4,3,2]`, which looks like per-string mapping (added in 3.0.55: "String-to-MIDI mapping", [CL L304](downloads/changelog.md#L304)).
+- ✅ Modules page: MPE and Multichannel use "channels 2-9 (not 8) in a round-robin fashion" ([Mod L175](../manuals/plugins/MIDI-Guitar-3/modules/modules.md#L175)).
+- ✅ Changelog: "notes on midi channel 2 (high E) .. channel 7 (low E)", i.e. one channel per string ([CL L112](../manuals/plugins/MIDI-Guitar-3/downloads/changelog.md#L112)).
+- 🏷 Your prefs have `string channels : [7,6,5,4,3,2]`, which looks like per-string mapping (added in 3.0.55: "String-to-MIDI mapping", [CL L304](../manuals/plugins/MIDI-Guitar-3/downloads/changelog.md#L304)).
 - 🔶 Probably per-string channels 2–7 on your version, in the **old** order (ch 2 = low E). 🧪 Test T1.
 
 Either way, channel 1 is left free as the MPE "common" channel, which is what Logic expects.
 
 ### Logic's MPE instruments
 ✅ Logic instruments become MPE receivers via **MIDI Mono Mode**
-([User Guide L20899+](../../daw-video/logic-pro-mac-user-guide.md#L20899)):
+([User Guide L20899+](../manuals/daw-video/logic-pro-mac-user-guide.md#L20899)):
 - Supported in: **Alchemy, EFM1, ES2, Quick Sampler, Retro Synth, Sampler, Sculpture, Vintage Clav**.
 - Set **MIDI Mono Mode = On (with common base channel 1)**.
 - Set **Mono Mode Bend Range** to match MG3. ✅ Logic's default is 48, and MG3's `DAW`
   patch sends **48** 🏷, so they already match.
 - ✅ The Logic manual says 24 "is the preferable setting" for MIDI guitars
-  ([Instruments guide L5572](../../daw-video/logic-pro-mac-instruments-user-guide.md#L5572)).
+  ([Instruments guide L5572](../manuals/daw-video/logic-pro-mac-instruments-user-guide.md#L5572)).
   That's generic advice for hardware converters that default to 24. What matters is that
   both sides match.
 
@@ -243,9 +256,9 @@ they document properly.
 
 The docs describe these two filters the wrong way round.
 ✅ The docs say Auto Bassist passes only notes **above** the limit and Auto Melody only
-notes **below** ([Mod L415](modules/modules.md#L415), [L432](modules/modules.md#L432)). That's the
+notes **below** ([Mod L415](../manuals/plugins/MIDI-Guitar-3/modules/modules.md#L415), [L432](../manuals/plugins/MIDI-Guitar-3/modules/modules.md#L432)). That's the
 opposite of what the names imply. The doc author's own hidden comment says Auto Bassist
-"will extract the lowest notes played at any time, as a bass line" ([Mod L417](modules/modules.md#L417)).
+"will extract the lowest notes played at any time, as a bass line" ([Mod L417](../manuals/plugins/MIDI-Guitar-3/modules/modules.md#L417)).
 
 🔶 Most likely, **Auto Bassist plays the lowest note** (below the limit), possibly with
 legato between notes, and **Auto Melody plays the highest**. 🧪 Test T2.
@@ -259,13 +272,13 @@ legato between notes, and **Auto Melody plays the highest**. 🧪 Test T2.
 | BrassnBass, Strings | 50 | D3 |
 
 ### Other doc problems
-- The **Gain** module is headed "Boost or cut input signal" but described as controlling MIDI velocity, −40 dB to +10 ([Mod L249](modules/modules.md#L249)). 🔶 Probably scales note velocity/level going into the chain, not the guitar input.
-- The **Dynamics** module uses the wrong term, "pressure (MIDI sustain)". Pressure is aftertouch, and sustain is CC64 ([Mod L225](modules/modules.md#L225)). Compress raises velocity, and Hold Press raises aftertouch.
-- **String Filter** and **Mute Open Strings** are listed as **Hex-only** ([Overview](modules.md)), but 🏷 your Auto-Bass, BrassnBass and Strings patches use String Filter with the standard tracker. 🔶 3.0.55 allowed it on per-string-mapped standard tracking. Its reliability on a normal pickup is unknown.
+- The **Gain** module is headed "Boost or cut input signal" but described as controlling MIDI velocity, −40 dB to +10 ([Mod L249](../manuals/plugins/MIDI-Guitar-3/modules/modules.md#L249)). 🔶 Probably scales note velocity/level going into the chain, not the guitar input.
+- The **Dynamics** module uses the wrong term, "pressure (MIDI sustain)". Pressure is aftertouch, and sustain is CC64 ([Mod L225](../manuals/plugins/MIDI-Guitar-3/modules/modules.md#L225)). Compress raises velocity, and Hold Press raises aftertouch.
+- **String Filter** and **Mute Open Strings** are listed as **Hex-only** ([Overview](../manuals/plugins/MIDI-Guitar-3/modules.md)), but 🏷 your Auto-Bass, BrassnBass and Strings patches use String Filter with the standard tracker. 🔶 3.0.55 allowed it on per-string-mapped standard tracking. Its reliability on a normal pickup is unknown.
 - **Pitch Filter, Scale Filter, Strike Filter, Sequencer, Cabinet, Reverb** are stubs with no real documentation. 🏷 `bellorgan` has a Pitch Filter with from = 71 (B4), to = 67 (G4). 🔶 from > to may mean an inverted (notch) range. 🧪 Test T6.
 
 ### Articulation modules
-✅ These modules are documented properly ([Mod L199–245](modules/modules.md#L199)):
+✅ These modules are documented properly ([Mod L199–245](../manuals/plugins/MIDI-Guitar-3/modules/modules.md#L199)):
 - **Sustainer** has three modes: *Infinite* (holds the last note until the next one),
   *Freeze Chord* (holds everything and blocks new notes until released), *Piano-like* (each
   note rings for a set release, 0 ms–10 s). Put Freeze on a footswitch CC for pads.
@@ -277,13 +290,13 @@ legato between notes, and **Auto Melody plays the highest**. 🧪 Test T2.
   notes. Use for piano/EP sounds. 🔶 Overlaps with the tracker's `bends: no`.
 - **Transposer** shifts by octaves −2…+2 (default −1), semitones ±12 and cents ±50. ✅ It shifts
   both MIDI and audio.
-- **Whammy** covers ±12 semitones, scaled to the synth's own bend range ([Mod L331](modules/modules.md#L331)).
+- **Whammy** covers ±12 semitones, scaled to the synth's own bend range ([Mod L331](../manuals/plugins/MIDI-Guitar-3/modules/modules.md#L331)).
 
 ---
 
 ## 5. MIDI control
 
-✅ [Mod L101–114](modules/modules.md#L101):
+✅ [Mod L101–114](../manuals/plugins/MIDI-Guitar-3/modules/modules.md#L101):
 - In the **MIDI Patchbay** (bottom left), pick the MIDI controller, then drag from a CC dial to
   any knob. Number keys **1–9** send 0/127 toggles in place of pedals, which is handy for testing.
 - The first two Patchbay slots step through patches (previous/next). 🏷 Your
@@ -294,7 +307,7 @@ legato between notes, and **Auto Melody plays the highest**. 🧪 Test T2.
   `80s Piano Weird`, `Auto-Bass`, `Blank-record`, `BrassnBass`, `DAW`, … 🧪 Test T7.
   Adding or renaming a patch shifts every number after it.
 - ✅ Hold the mouse button on a cable to disconnect it. In 3.0.73+ this also resets the knob
-  to its default ([CL L119](downloads/changelog.md#L119)).
+  to its default ([CL L119](../manuals/plugins/MIDI-Guitar-3/downloads/changelog.md#L119)).
 
 ---
 
@@ -302,8 +315,8 @@ legato between notes, and **Auto Melody plays the highest**. 🧪 Test T2.
 
 - **MG3 Hex** and hex pickups aren't part of the current setup.
 - ✅ **Guitar Mods** are "highly experimental", need Apple Silicon and aren't available for
-  download at the moment ([Guitar Mods](products/GM.md), [Downloads](downloads.md)).
-- The **Lua / WebSocket API** arrives in 3.0.80 ([Developers](developers.md)).
+  download at the moment ([Guitar Mods](../manuals/plugins/MIDI-Guitar-3/products/GM.md), [Downloads](../manuals/plugins/MIDI-Guitar-3/downloads.md)).
+- The **Lua / WebSocket API** arrives in 3.0.80 ([Developers](../manuals/plugins/MIDI-Guitar-3/developers.md)).
 
 ---
 

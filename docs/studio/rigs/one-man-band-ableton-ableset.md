@@ -2,7 +2,7 @@
 
 > These are research notes for the planned [live rig](one-man-band-live-rig.md). They cover
 > what's installed, what each layer of Ableton/AbleSet scripting needs, and how AbleSet can
-> drive the pedals. Checked against vendor docs on 2026-10-11.
+> drive the pedals. Checked against developer docs on 2026-10-11.
 
 ## What's installed
 

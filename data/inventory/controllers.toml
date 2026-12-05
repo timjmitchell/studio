@@ -5,11 +5,12 @@ id = "launchkey-mini-mk4"
 name = "Novation Launchkey Mini MK4 25"
 kind = "controller"
 status = "owned"
-product = { vendor = "Novation", model = "Launchkey Mini MK4", variant = "25" }
+product = { developer = "Novation", model = "Launchkey Mini MK4", variant = "25" }
 functions = ["control"]
 place = "desk"
 notes = "CoreMIDI ports: 'Launchkey Mini MK4 25 MIDI' (keys, pads) and '… DAW' (control-surface mode)."
 manual = "data/manuals/controllers-interfaces/Novation-Launchkey-Mk4-Mini-25-User-Guide.md"
+setup = "data/setup/launchkey-mini-mk4.md"
 
 ports = [
   { id = "usb", label = "USB-C", direction = "bidirectional", signal = "data", connector = "usb-c" },
@@ -20,7 +21,7 @@ id = "akai-mpk249"
 name = "Akai MPK249"
 kind = "controller"
 status = "owned"
-product = { vendor = "Akai Professional", model = "MPK249" }
+product = { developer = "Akai Professional", model = "MPK249" }
 functions = ["control"]
 place = "?"
 notes = "Optional: a USB cable is run for it and plugged in when needed. Where is it kept, and where does the cable land (Anker hub or Mac)?"
@@ -35,7 +36,7 @@ id = "roland-um-one"
 name = "Roland UM-ONE (USB ↔ 5-pin DIN MIDI)"
 kind = "midi-interface"
 status = "owned"
-product = { vendor = "Roland", model = "UM-ONE" }
+product = { developer = "Roland", model = "UM-ONE" }
 functions = ["convert"]
 place = "?"
 notes = "Observed in CoreMIDI (in + out) on the Mac's internal Apple USB hub, 2026-10-11. What's on the DIN end? [I8]"
@@ -51,7 +52,7 @@ id = "elgato-stream-deck"
 name = "Elgato Stream Deck"
 kind = "controller"
 status = "owned"
-product = { vendor = "Elgato", model = "?" }
+product = { developer = "Elgato", model = "?" }
 functions = ["control"]
 place = "?"
 notes = "Stream Deck app 6.8.1 installed and an 'IAC Driver StreamDeck UAD' bus exists (Stream Deck → UA Midi Control → Console), but no device on USB 2026-10-11. Owned (Tim, 2026-12-04). Which model, still used? [I10]"
@@ -61,7 +62,7 @@ id = "irig-hd-x"
 name = "IK Multimedia iRig HD X"
 kind = "interface"
 status = "owned"
-product = { vendor = "IK Multimedia", model = "iRig HD X" }
+product = { developer = "IK Multimedia", model = "iRig HD X" }
 functions = ["convert"]
 place = "?"
 notes = "Owned (Tim, 2026-12-04)."

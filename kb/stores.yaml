@@ -9,6 +9,7 @@
 #   root    : directory to scan. Relative to the repo root, or an absolute path.
 #   globs   : list of glob patterns under root (recursive ** supported)
 #   exclude : list of glob patterns (matched against the path relative to root) to skip
+#   boost   : optional score multiplier for the store's docs (default 1.0)
 #
 # Rebuild after editing:  uv run kb/index.py
 
@@ -23,6 +24,15 @@ stores:
     exclude:
       - "INDEX.md"
       - "**/INDEX.md"
+
+  # Setup docs: Tim's view of each device (one per inventory unit). The entry point
+  # for an agent working with a device.
+  - name: setup
+    kind: markdown
+    root: "data/setup"
+    boost: 2.0
+    globs: ["**/*.md"]
+    exclude: []
 
   # Authored docs: studio model / inventory rules / overview, research notes.
   - name: docs

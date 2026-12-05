@@ -12,9 +12,10 @@ so keep the layout human-friendly.
 |---|---|---|
 | `music/<project>/<song>/` | **Songs**: one folder per song, per project (`hot-fog`, `one-man-band`, `club-business`) | `<song>.md` is the song doc (frontmatter) and the **source of truth** for that song. See `music/README.md` |
 | `docs/studio/` | **Studio docs**: [overview](docs/studio/overview.md) (one page: devices and routing), [inventory](docs/studio/inventory.md) (rules for deriving the inventory), [first-pass notes](docs/studio/inventory-first-pass.md) (evidence, UA live snapshot, open questions), `rigs/` (planned rigs, e.g. the one-man-band live rig) | Start with the overview |
-| `docs/ontology/` | **Ontology (under construction)**: [model](docs/ontology/model.md) (concepts, vocabulary, entities, the cascade) and the vendor-term [glossary](docs/ontology/glossary.md). See its [README](docs/ontology/README.md) | Working material; keep it out of entry-point READMEs |
+| `docs/ontology/` | **Ontology (under construction)**: [model](docs/ontology/model.md) (concepts, vocabulary, entities, the cascade) and the developer-term [glossary](docs/ontology/glossary.md). See its [README](docs/ontology/README.md) | Working material; keep it out of entry-point READMEs |
 | `data/inventory/` | **Structured inventory** (TOML): units, ports, connections, scenarios | Query with `uv run scripts/inventory.py check / ports / trace / find / scenarios` |
-| `data/manuals/` | **Manuals** for owned gear and software, converted to Markdown, plus hand-written `*-Field-Notes.md` | Registry: `data/manuals/sources.toml`. Mirrors: UAD Console, MIDI Guitar 3, music21 |
+| `data/setup/` | **Setup docs**: Tim's view of each device (`<unit id>.md`): how it's set up, read and controlled, its presets, agents and pairings | The entry point for working with a device. See its [README](data/setup/README.md) |
+| `data/manuals/` | **Manuals** for owned gear and software, from the developer, converted to Markdown | Registry: `data/manuals/sources.toml`. Mirrors: UAD Console, MIDI Guitar 3, music21 |
 | `docs/research/` | Research notes, music-format investigation, named techniques, papers | |
 | `kb/` | Retrieval index over `data/manuals`, `docs` and `music` | Rebuild: `uv run kb/index.py` |
 | `agents/` | **Agents that act on the studio** (first pass): [control.md](agents/control.md) (what an agent can drive, how far each path is proven), `launchkey-pads/` (Launchkey Custom pad modes), `sd3/` (`sd3.py`: SD3 kits, grooves, MIDI → project/AU preset), `console/` (`ua_snapshot.py`, `ua_schema.py`: live Console state). See [agents/README.md](agents/README.md) | Agent-specific notes live here; product field notes stay in `data/manuals` |
@@ -29,11 +30,13 @@ Drive/Hot Fog/New- 3rd Album/Bounces`).
 
 - Look things up; don't guess. Use the `kb` skill for gear, manuals and songs, and
   `logichelp` for Logic Pro. Cite files as links. If the docs don't cover something, say so.
+- For a question about one device or app (Logic, SD3, the VE-500…), start at its setup doc in
+  `data/setup/`.
 - For studio questions (what's connected, why there's no sound, what can do X), read
   `docs/studio/overview.md`, then query `data/inventory/`, then read **live state** (below).
   Live state beats saved state, and saved state beats notes.
 - Store vocabulary precisely and talk about it naturally. Use the reference terms in
-  `docs/ontology/model.md` §4 (e.g. *monitor mix*, *main mix*, *submix*) and keep vendor terms
+  `docs/ontology/model.md` §4 (e.g. *monitor mix*, *main mix*, *submix*) and keep developer terms
   exact (UA *Cue*, Boss *Patch*). Tim says "monitor mix" for what UA calls a cue. Bare
   "monitor" means the main mix.
 - Unknowns stay unknown. Mark them `?` and ask. Never fill in wiring, locations or models
@@ -50,7 +53,7 @@ Drive/Hot Fog/New- 3rd Album/Bounces`).
   clock) are in `~/Library/Preferences/Universal Audio/UA Mixer Engine.ini` (XML).
 - **Logic Pro:** AppleScript via System Events (the `applescript` MCP server); snippets are in
   [agents/control.md](agents/control.md) §3 and the Arbitrary Overlord session notes.
-- **Machine probes:** `system_profiler`, `ioreg` (vendor device names), CoreMIDI, plugin
+- **Machine probes:** `system_profiler`, `ioreg` (developer device names), CoreMIDI, plugin
   folders.
 
 Everything is read-only by default. Before any write (UA engine `set`, AppleScript that changes

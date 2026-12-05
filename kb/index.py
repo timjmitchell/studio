@@ -151,6 +151,7 @@ def build_store(store: dict) -> dict:
     return {
         "store": name,
         "kind": store.get("kind", "markdown"),
+        "boost": float(store.get("boost", 1.0)),
         "root": str(root),
         "exists": root.is_dir(),
         "generated_at": datetime.now().isoformat(timespec="seconds"),

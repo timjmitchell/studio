@@ -9,15 +9,15 @@ a README (what it does, its status, how to run it), its scripts and its config.
 | [control.md](control.md) | What an agent can drive (UAD Console, Logic, LUNA, MIDI gear, files), and how far each path is proven |
 | [launchkey-pads/](launchkey-pads/README.md) | Design and document Launchkey Custom pad modes |
 | [sd3/](sd3/README.md) | Superior Drummer 3 kits and grooves: GM drum MIDI on any SD3 kit |
-| [console/](console/README.md) | Read live UAD Console state into snapshots |
+| [console/](console/README.md) | Read UAD Console: live state into snapshots, and its saved sessions and presets |
 
 ## Conventions
 
 - Agents are read-only by default. Before any write (Console `set`, AppleScript that changes Logic,
   MIDI to gear, files on the external drives): confirm with Tim, show a dry run, read back the
   result, and keep the prior state so it can be undone.
-- Product knowledge stays with the manuals. Field notes that explain how a product
-  behaves stay in `data/manuals/`. Notes on a specific manipulation that only makes sense as
+- Product knowledge from the developer stays with the manuals in `data/manuals/`. What Tim
+  has observed, tested or decided about a device stays in its setup doc in `data/setup/`. Notes on a specific manipulation that only makes sense as
   part of an agent's process (e.g. the SD3 adapt method, Logic UI-scripting recipes) live
   here.
 - Outputs go to `data/` (e.g. `data/snapshots/`). Config that belongs to the agent (e.g.

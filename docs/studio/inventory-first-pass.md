@@ -1,7 +1,7 @@
 # Inventory first pass (2026-10-11)
 
 > These are the working notes and evidence from the first inventory pass: findings, the live
-> UA snapshot, the vendor glossary, Tim's monitoring practice, the parking lot and open
+> UA snapshot, the developer glossary, Tim's monitoring practice, the parking lot and open
 > questions. The **rules** for deriving the inventory are in
 > [studio-inventory.md](inventory.md). The **structured data** is in
 > [inventory/](../../data/inventory/README.md), and the **one-page summary** in
@@ -12,7 +12,7 @@
 > monitoring, software) were migrated to [inventory/](../../data/inventory/README.md), which
 > wins where the two disagree. §10 Connections and §11 Places are superseded by
 > `connections.studio.toml` and `places.toml`. Still only here: the UA live snapshot (§3.1),
-> the vendor glossary (now in [docs/ontology/](../ontology/README.md)), plugin families (§9.3), the parking lot and the open questions.
+> the developer glossary (now in [docs/ontology/](../ontology/README.md)), plugin families (§9.3), the parking lot and the open questions.
 
 ## How to read this
 
@@ -22,8 +22,8 @@ Every fact is tagged with where it came from:
 |---|---|---|
 | 🏷 | **Probe**: read off this Mac on 2026-10-11 (`system_profiler`, CoreMIDI, plugin folders, app `Info.plist`, `df`) | Yes, by script |
 | 📘 | **Manual**: `data/manuals/` and [`sources.toml`](../../data/manuals/sources.toml) | Yes |
-| 📄 | **Repo note**: field notes, rig plan, song docs | Yes |
-| 🔎 | **Lookup**: vendor site or web | Mostly |
+| 📄 | **Repo note**: setup docs, rig plan, song docs | Yes |
+| 🔎 | **Lookup**: developer site or web | Mostly |
 | 👤 | **Tim**: only you know (wiring, location, status, unconnected gear) | No |
 | ❓ | Open: needs an answer (numbered **[I#]**, collected at the end) | |
 
@@ -32,7 +32,7 @@ The depth levels show how far each entity is filled in:
 | Level | Means | Typical source |
 |---|---|---|
 | **L0** exists | we know it's there | 🏷 📘 👤 |
-| **L1** identity | vendor, model, version or firmware | 🏷 📘 |
+| **L1** identity | developer, model, version or firmware | 🏷 📘 |
 | **L2** connected | ports, what it's wired to, where it sits | 📘 for ports; 👤 for wiring |
 | **L3** state | parameters, presets, current settings | 📘 for parameters; 🏷 / 👤 for state |
 | **L4** emulation | what it models (company, device, revision, year) | names + 🔎 |
@@ -50,9 +50,9 @@ These came out of comparing the probe, the manuals and the repo notes.
    - The UA driver names all three units 🏷 (`ioreg`): **Apollo x8 – HEXA**, **Apollo Twin X –
      QUAD**, **UAD-2 Satellite TB3 – QUAD**.
    - `system_profiler` lists the x8 only as "Thunderbolt 3 Option Card" (its Thunderbolt
-     module). The lesson is that the generic probe can misname devices; the vendor driver is
+     module). The lesson is that the generic probe can misname devices; the developer driver is
      more reliable.
-   - The [MIDI Guitar 3 field notes](../../data/manuals/plugins/MIDI-Guitar-3/MIDI-Guitar-3-Field-Notes.md)
+   - The [MIDI Guitar 3 setup](../../data/setup/midi-guitar-3.md)
      ("Apollo x8, input 4") were right.
 2. The MIDI Guitar 3 notes are out of date. They say 3.0.55 is installed (observed
    2026-10-03). 🏷 3.0.74 is installed now, which matches the docs. The "version drift" section
@@ -73,7 +73,7 @@ These came out of comparing the probe, the manuals and the repo notes.
    on Samsung_X5, so this is mostly a housekeeping note.
 8. Many software products have no manual. Arturia (41 instruments), Kontakt, iZotope,
    Auto-Tune, FabFilter, AmpliTube, TONEX software. That's fine: for software, the probe
-   plus a vendor lookup is usually enough. Manuals matter most for hardware. Everything
+   plus a developer lookup is usually enough. Manuals matter most for hardware. Everything
    without a manual is listed in the [Parking lot](#parking-lot).
 
 ---
@@ -119,7 +119,7 @@ USB topology and firmware.
 | **Apollo Twin X** | Universal Audio, **QUAD** DSP, fw 18.6 | via Console | 🏷 👤 | **Monitor controller**: main monitor level, speakers ↔ headphones switching 👤. No manual in repo **[I6]** |
 | *UA system total* | 3 units, one Console system | **14 SHARC DSP chips** (6 + 4 + 4) 🔶 | 🏷 | DSP budget for `UAD …` plugins and Unison preamps |
 | Core Audio **"Universal Audio Thunderbolt"** | | **44 in / 42 out**, 48 kHz; system default in and out | 🏷 | Console's combined virtual I/O across all three units |
-| Core Audio **"VE-500"** | BOSS, USB | 2 in / 2 out, 44.1 kHz | 🏷 📘 | VE-500 USB audio (field notes §1: USB bus skips OUTPUT EQ/MODE) |
+| Core Audio **"VE-500"** | BOSS, USB | 2 in / 2 out, 44.1 kHz | 🏷 📘 | VE-500 USB audio (VE-500 setup §1: USB bus skips OUTPUT EQ/MODE) |
 | Core Audio **"Multi-Output Device"** | Apple aggregate | | 🏷 | What's in it? **[I7]** |
 | Mac Studio Speakers | built-in | 2 out, 44.1 kHz | 🏷 | |
 | IK **iRig HD X** | | | 📘 | Not connected. Still used? **[I2]** |
@@ -284,7 +284,7 @@ the live configuration.
    output carry the main mix instead of the cue bus (`MixInSource: mon` vs `cue`).
 4. With **cue monitoring**, the main monitors can be switched to listen to any cue.
 
-**Vendor terms** (UA *Cue*, *MONITOR*, *Cue Mirror to*…) and what they map to are in the
+**Developer terms** (UA *Cue*, *MONITOR*, *Cue Mirror to*…) and what they map to are in the
 [glossary](../ontology/glossary.md).
 
 **Rules from the Console manual that matter here** ✅:
@@ -439,7 +439,7 @@ status, board position and wiring are all 👤 **[I14]**.
 
 | Unit | Kind (model §4.6) | Has MIDI / app? | Notes |
 |---|---|---|---|
-| **BOSS VE-500** | harmonizer, vocal multi-FX | USB MIDI + audio 🏷, Editor 1.00 🏷 | [Field notes](../../data/manuals/boss-roland/Boss-VE-500-Field-Notes.md): L2–L3 partly done |
+| **BOSS VE-500** | harmonizer, vocal multi-FX | USB MIDI + audio 🏷, Editor 1.00 🏷 | [Field notes](../../data/setup/boss-ve-500.md): L2–L3 partly done |
 | **BOSS ES-8** | switcher (`route`, `control`) | MIDI, Editor 🏷 | Defines the board's loops |
 | **BOSS DD-200** | digital-delay | MIDI | |
 | **BOSS CE-2W** | chorus | — | Emulates the CE-1 / CE-2 (L4) |
@@ -592,7 +592,7 @@ This lists gear and software that is owned or in use but has **no manual in
 **Priority** reflects what a manual would unlock:
 - **High**: hardware with ports, routing or MIDI the agent needs to reason about.
 - **Med**: hardware or software that's used often.
-- **Low**: software where the probe plus a vendor lookup is usually enough.
+- **Low**: software where the probe plus a developer lookup is usually enough.
 
 ### Hardware
 

@@ -1,15 +1,27 @@
-# Boss VE-500 field notes
+---
+unit: boss-ve-500
+apps: ["VE-500 Editor"]
+tags: [ve-500, boss, vocal, harmony]
+---
+
+# Boss VE-500 setup
+
+This is Tim's setup of the Boss VE-500 Vocal Performer, the vocal effects processor. It is
+the starting point for an agent working with its patches, outputs and MIDI control.
+
+- **Unit:** `boss-ve-500` ([inventory](../inventory/pedals.toml)); editor app `ve-500-editor`
+- **Product:** Boss VE-500. Manuals are listed under Sources below
 
 These are practical notes on how the VE-500's signal flow, output modes and level controls
 actually fit together. These fill in the gaps the official manuals leave out. They
 were written while working through the manuals with real use in mind (guitar +
 vocal, splitting outputs to a mixer/DAW, MIDI control).
 
-**Sources** (same folder):
-- [Owner's Manual](Boss-VE-500-Owners-Manual.md) — cited as **OM p.N**
-- [Parameter Guide](Boss-VE-500-Parameter-Guide.md) — cited as **PG p.N**
-- [Editor manual](Boss-VE-500-Editor.md), [MIDI Implementation](Boss-VE-500-MIDI-Implementation.md)
-- Routing diagrams, PG p.31: [Boss-VE-500-Routing-p31.png](Boss-VE-500-Routing-p31.png) (rendered from the PDF; the
+**Sources** (in data/manuals):
+- [Owner's Manual](../manuals/boss-roland/Boss-VE-500-Owners-Manual.md) — cited as **OM p.N**
+- [Parameter Guide](../manuals/boss-roland/Boss-VE-500-Parameter-Guide.md) — cited as **PG p.N**
+- [Editor manual](../manuals/boss-roland/Boss-VE-500-Editor.md), [MIDI Implementation](../manuals/boss-roland/Boss-VE-500-MIDI-Implementation.md)
+- Routing diagrams, PG p.31: [Boss-VE-500-Routing-p31.png](../manuals/boss-roland/Boss-VE-500-Routing-p31.png) (rendered from the PDF; the
   converted `.md` text of these diagrams is jumbled, so use the image)
 
 Each claim is marked with how much to trust it:
@@ -22,7 +34,7 @@ Each claim is marked with how much to trust it:
 
 ## 1. Signal flow (from the PG p.31 diagrams)
 
-![VE-500 System and FX routing (PG p.31)](Boss-VE-500-Routing-p31.png)
+![VE-500 System and FX routing (PG p.31)](../manuals/boss-roland/Boss-VE-500-Routing-p31.png)
 
 ### System routing
 
@@ -68,7 +80,7 @@ The mixer is where the **system** settings act. Everything in stage 2 is **patch
 
 | Input | Contents | Source |
 |---|---|---|
-| **USB** | Audio from the computer (when USB ROUTING = MIX) | 📐 + ✅ [PG USB](Boss-VE-500-Parameter-Guide.md#L2264) |
+| **USB** | Audio from the computer (when USB ROUTING = MIX) | 📐 + ✅ [PG USB](../manuals/boss-roland/Boss-VE-500-Parameter-Guide.md#L2264) |
 | **BYPASS** | Mic after **MIC SENS + INPUT EQ**, before ENHANCE. *Not* a raw mic: input EQ, the notch filter and low/high cuts still apply | 📐 |
 | **DRY** | Mic after ENHANCE (enhancer → comp → de-esser + EQ). **No pitch correction**, no FX, no reverb. Passes through the **DRY LEVEL** fader | 📐 + ✅ PG p.24 |
 | **LEAD** | Lead vocal leaving Lead FX: **pitch-corrected** (HARMONY type), **before** Multi-FX, no harmonies, no reverb | 📐 |
@@ -96,8 +108,8 @@ ENHANCE: EH ─► COMP ─► DEES ─┬────────────�
 What this settles:
 - 📐 "Pitch correction only when HRM is selected" means the LFX TYPE switch. The
   switch after ENHANCE sends the voice either through PITCH CORRECT (HARMONY type) or
-  around it (VOCODER type) ([OM p.11](Boss-VE-500-Owners-Manual.md), [PG p.5](Boss-VE-500-Parameter-Guide.md#L371)).
-  PITCH CORRECT has its own ON/OFF ✅ [PG p.5](Boss-VE-500-Parameter-Guide.md#L308).
+  around it (VOCODER type) ([OM p.11](../manuals/boss-roland/Boss-VE-500-Owners-Manual.md), [PG p.5](../manuals/boss-roland/Boss-VE-500-Parameter-Guide.md#L371)).
+  PITCH CORRECT has its own ON/OFF ✅ [PG p.5](../manuals/boss-roland/Boss-VE-500-Parameter-Guide.md#L308).
   - ✅ On the unit (tested 2026-10-02), it works with the [HARMONY] switch off. You can use pitch correction alone, with no harmony voices.
 - 📐 Pitch correction feeds the lead and all three HARMONY/DOUBLE blocks. Every voice
   in EFFECT and LEAD, and therefore the reverb, is built from the corrected voice.
@@ -113,13 +125,13 @@ What this settles:
 - 📐 The guitar never reaches the mixer. INST IN only feeds THRU and the chord
   detector / vocoder carrier ✅ OM p.3.
 - No FX STRUCTURE setting moves pitch correction downstream. Structures only change
-  what happens inside Multi-FX and Reverb ([OM p.12](Boss-VE-500-Owners-Manual.md), [PG p.16](Boss-VE-500-Parameter-Guide.md#L1059)).
+  what happens inside Multi-FX and Reverb ([OM p.12](../manuals/boss-roland/Boss-VE-500-Owners-Manual.md), [PG p.16](../manuals/boss-roland/Boss-VE-500-Parameter-Guide.md#L1059)).
 
 ---
 
 ## 2. OUTPUT → MODE (system setting)
 
-✅ [PG p.24](Boss-VE-500-Parameter-Guide.md#L1745). The first name in each mode is **L** and the second is **R**. The manual states this explicitly.
+✅ [PG p.24](../manuals/boss-roland/Boss-VE-500-Parameter-Guide.md#L1745). The first name in each mode is **L** and the second is **R**. The manual states this explicitly.
 
 | Mode | OUTPUT L | OUTPUT R | Use for |
 |---|---|---|---|
@@ -139,7 +151,7 @@ Notes:
   respectively". It's almost certainly the same summed signal on both. 🧪 Test T5. Don't feed
   both jacks into a stereo pair; that's the same signal twice (+6 dB, no width).
 - The R channel in FX/BYPASS still has the input EQ on it. For a truly flat safety
-  channel, set INPUT → EQ SET = OFF ([PG INPUT](Boss-VE-500-Parameter-Guide.md#L1700)). Doing this changes
+  channel, set INPUT → EQ SET = OFF ([PG INPUT](../manuals/boss-roland/Boss-VE-500-Parameter-Guide.md#L1700)). Doing this changes
   every signal, because the input EQ is upstream of everything.
 - Guitar is never on OUTPUT L/R.
 
@@ -150,7 +162,7 @@ Notes:
 This section shows which level control scales which signal.
 
 ### Mixer faders (system)
-✅ [PG p.24](Boss-VE-500-Parameter-Guide.md#L1745) and 📐
+✅ [PG p.24](../manuals/boss-roland/Boss-VE-500-Parameter-Guide.md#L1745) and 📐
 
 | Control | Range | Controls | Does **not** touch |
 |---|---|---|---|
@@ -167,7 +179,7 @@ This section shows which level control scales which signal.
 - 🔶 DRY LEVEL adds a second, *uncorrected* copy of your voice next to the
   corrected lead already in EFFECT. That thickens the vocal and blurs pitch correction.
   For a tight corrected sound, keep it low and set the lead volume with **harmony D.LEVEL**
-  ([PG p.6](Boss-VE-500-Parameter-Guide.md#L382)) instead. 🧪 Test T3.
+  ([PG p.6](../manuals/boss-roland/Boss-VE-500-Parameter-Guide.md#L382)) instead. 🧪 Test T3.
 
 ### Name collisions
 
@@ -176,7 +188,7 @@ Some parameter names mean different things in different places. Watch for these:
 - **D.LEVEL** on harmony and FX units is the direct (unprocessed by *that unit*)
   part of that block's own output. It is **not** the mixer's DRY LEVEL.
 - **"Reverb"** as a section name covers **REV1/REV2**, and each of those can be
-  AMBIENCE / ROOM / HALL / PLATE / MOD **or DELAY** ([PG REV TYPE](Boss-VE-500-Parameter-Guide.md#L938)).
+  AMBIENCE / ROOM / HALL / PLATE / MOD **or DELAY** ([PG REV TYPE](../manuals/boss-roland/Boss-VE-500-Parameter-Guide.md#L938)).
   That's why OM calls them "REVERB/DELAY units".
 - FX1–4 also offer REVERB and DELAY types. 📐 These sit inside Multi-FX, upstream of
   the reverb send, so they're part of EFFECT and **REVERB LEVEL doesn't affect them**.
@@ -186,7 +198,7 @@ Some parameter names mean different things in different places. Watch for these:
 | Control | Where | Range | Scope |
 |---|---|---|---|
 | **REV1 / REV2 LEVEL** (DELAY type: E.LEVEL 0–120) | Each REV unit | 0–100 | That unit, this patch |
-| **MASTER → REVERB LEVEL** | MST | 0–200 | Whole reverb section, this patch ✅ [PG p.16](Boss-VE-500-Parameter-Guide.md#L1059) |
+| **MASTER → REVERB LEVEL** | MST | 0–200 | Whole reverb section, this patch ✅ [PG p.16](../manuals/boss-roland/Boss-VE-500-Parameter-Guide.md#L1059) |
 | **OUTPUT → REV LEVEL** | MENU, mixer return fader 📐 | 0–200 | Reverb return, **all patches** ✅ PG p.24 |
 
 🔶 They combine like a chain of faders. MASTER REVERB LEVEL isn't drawn in the
@@ -199,7 +211,7 @@ REV2 LEVEL ┘
 ```
 
 - 🔶 On the 0–200 controls, **100 = unchanged** and above 100 boosts. The manual says
-  this for LOOP LEVEL ([PG LOOP](Boss-VE-500-Parameter-Guide.md#L1038)) but not for these. 🧪 Test T6.
+  this for LOOP LEVEL ([PG LOOP](../manuals/boss-roland/Boss-VE-500-Parameter-Guide.md#L1038)) but not for these. 🧪 Test T6.
 - 📐 In SERIES structure, REV/DLY1 feeds REV/DLY2. 🔶 REV1 LEVEL probably also changes
   how much signal REV2 receives.
 
@@ -212,8 +224,8 @@ REV2 LEVEL ┘
 
 ## 4. Controlling reverb from MIDI / pedal
 
-- ✅ ASSIGN 1–8 can take **CC#1–31 / 64–95** as a source ([PG ASSIGN](Boss-VE-500-Parameter-Guide.md#L1211)).
-- ✅ Available targets ([PG Target List p.20+](Boss-VE-500-Parameter-Guide.md#L2066)):
+- ✅ ASSIGN 1–8 can take **CC#1–31 / 64–95** as a source ([PG ASSIGN](../manuals/boss-roland/Boss-VE-500-Parameter-Guide.md#L1211)).
+- ✅ Available targets ([PG Target List p.20+](../manuals/boss-roland/Boss-VE-500-Parameter-Guide.md#L2066)):
   - `R1REV LV` / `R2REV LV`: unit levels
   - `R1DLY ELV` / `R2DLY ELV`: unit levels when set to DELAY
   - `MASTER REVERB LEV`
@@ -223,8 +235,8 @@ REV2 LEVEL ┘
   per patch**. A CC aimed at the global OUTPUT REV LEVEL still needs an ASSIGN slot in
   every patch, so choosing the global target saves no setup.
 - ✅ The simplest on-pedal option is CTL & ASSIGN → **EXP → FUNC = REV LEVEL** with MIN/MAX,
-  no ASSIGN slot needed ([PG EXP](Boss-VE-500-Parameter-Guide.md#L1188)).
-  **PREF → EXP = SYSTEM** shares that pedal setup across all patches ([PG p.28](Boss-VE-500-Parameter-Guide.md#L2150)).
+  no ASSIGN slot needed ([PG EXP](../manuals/boss-roland/Boss-VE-500-Parameter-Guide.md#L1188)).
+  **PREF → EXP = SYSTEM** shares that pedal setup across all patches ([PG p.28](../manuals/boss-roland/Boss-VE-500-Parameter-Guide.md#L2150)).
   🔶 The manual doesn't say which REV LEVEL this FUNC controls; probably MASTER.
 
 It's best to use MIDI or the pedal to move **MASTER REVERB LEV**, not OUTPUT REV LEVEL.
@@ -237,16 +249,16 @@ It's best to use MIDI or the pedal to move **MASTER REVERB LEV**, not OUTPUT REV
 
 To set it up, in the ASSIGN slot set **SOURCE = CC#**, **TARGET = MASTER REVERB LEV**, and
 **MIN/MAX** to the useful range (e.g. 0–150). Build it once, then copy it to the other
-patches with the [VE-500 Editor](Boss-VE-500-Editor.md).
+patches with the [VE-500 Editor](../manuals/boss-roland/Boss-VE-500-Editor.md).
 
 ✅ **PREF → REVERB = PATCH/SYSTEM** can make all patches share one reverb setup
-([PG p.28](Boss-VE-500-Parameter-Guide.md#L2150)). 🔶 The manual doesn't say whether MASTER REVERB LEVEL is included.
+([PG p.28](../manuals/boss-roland/Boss-VE-500-Parameter-Guide.md#L2150)). 🔶 The manual doesn't say whether MASTER REVERB LEVEL is included.
 
 ---
 
 ## 5. Harmony pitch behaviour (ACCURACY)
 
-✅ [PG p.6](Boss-VE-500-Parameter-Guide.md#L382). ACCURACY runs 0–10, and the guide says: *"Raising this value makes the pitch of the harmony
+✅ [PG p.6](../manuals/boss-roland/Boss-VE-500-Parameter-Guide.md#L382). ACCURACY runs 0–10, and the guide says: *"Raising this value makes the pitch of the harmony
 more closely match the pitch of the original vocal. With the higher value, the
 harmony is sounded at the precise pitch; this means that if the pitch of the
 original vocal is not precise, the result might not sound harmonious."*
@@ -266,7 +278,7 @@ from your real sung pitch even when PITCH CORRECT is on. The harmony audio, thou
 is shifted from the corrected voice. Turn PITCH CORRECT off when testing ACCURACY, so the
 two don't mask each other.
 
-Related settings ([PG p.6](Boss-VE-500-Parameter-Guide.md#L382)):
+Related settings ([PG p.6](../manuals/boss-roland/Boss-VE-500-Parameter-Guide.md#L382)):
 - **KEY / AUTO** (FULL / HYBRID / OFF) decide whether "+3rd" is major or minor at each scale degree. For a minor key, use the relative major (A minor → C) ✅ OM p.14.
 - **METHOD** (SCALE1–2 / CHORD1–2) biases the harmony toward the key or toward the chord you're playing.
 - With **VIBRATO** (-10…+10), negative values make the harmony steadier than your voice.
@@ -301,7 +313,7 @@ diagram doesn't draw it). 🧪 Test T3.
 
 ## 7. Recording raw over USB and reprocessing later
 
-✅ [PG USB](Boss-VE-500-Parameter-Guide.md#L2264) and 📐:
+✅ [PG USB](../manuals/boss-roland/Boss-VE-500-Parameter-Guide.md#L2264) and 📐:
 
 | Setting | Values | What it does |
 |---|---|---|
@@ -326,7 +338,7 @@ doesn't document a way to choose which inputs go to USB versus XLR.
 
 This section records what the manual says about the ENHANCE block and what it leaves out.
 
-✅ [PG p.4](Boss-VE-500-Parameter-Guide.md#L276). 📐 The order inside the block is **EH → COMP → DEES**.
+✅ [PG p.4](../manuals/boss-roland/Boss-VE-500-Parameter-Guide.md#L276). 📐 The order inside the block is **EH → COMP → DEES**.
 The EQ isn't drawn; 🔶 it's presumably at the end of the block.
 
 | Part | Controls | Frequency info in the manual |

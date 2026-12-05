@@ -1,7 +1,7 @@
 # Writing docs
 
 These rules apply to every hand-written doc in this repo: READMEs, studio docs, research notes,
-field notes, agent notes and song docs. They don't apply to converted manuals, generated
+setup docs, agent notes and song docs. They don't apply to converted manuals, generated
 snapshots, lyrics, chord charts or tabs.
 
 The goal is plain, clear sentences. Each rule below names a habit to avoid and shows the fix.
@@ -14,7 +14,7 @@ dash, and don't add commentary in parentheses.
 | Avoid | Write |
 |---|---|
 | `# Control surfaces: what an agent can drive` | `# What an agent can control` |
-| `# Boss VE-500 — Field Notes` | `# Boss VE-500 field notes` |
+| `# Boss VE-500 — Setup Notes` | `# Boss VE-500 setup` |
 | `### 2.1 UA Mixer Engine (TCP 127.0.0.1:4710) — the main path` | `### 2.1 UA Mixer Engine (TCP 127.0.0.1:4710)` |
 | `### Option A. Add a second control surface (cleanest)` | `### Option A. A second control surface` |
 | `## Guitar playing is highly constrained` (a claim) | `## Guitar playing constraints` |

@@ -3,7 +3,7 @@
 > 🚧 This page is under construction, like everything in [docs/ontology/](README.md). This will become
 > the **vocabulary**, with mappings in SSSOM terms (see the README).
 
-This page lists vendor terms, exact and manual-grounded, mapped to the reference concepts in
+This page lists developer terms, exact and manual-grounded, mapped to the reference concepts in
 [model §4](model.md#4-vocabulary-and-ontology-method) per
 [model §4.1a](model.md#41a-reference-and-solution-architecture-layers). Moved out of the
 [first-pass notes](../studio/inventory-first-pass.md#33-monitor-mixes-on-the-ua-system) §3.3

@@ -34,7 +34,7 @@ output. It records **how to read** those things.
 | Intents and preferred realizations | `inventory/scenarios.toml` | `wedge-vocal-ideas`: CUE 3, mono, mirrored to Line 3-4 |
 | **Per-session patches** | scenario or session state, *not* connections | which mic is plugged into which snake channel |
 | **Mixer-internal routing** (sends, monitor mixes, mirrors, faders) | **live state**, read from the device on demand | x8 CUE 3 `OutputDestination = Line 3-4` |
-| Vendor terms (solution vocabulary) | [glossary](../ontology/glossary.md), with a manual citation | UA *Cue*, *Cue Mirror to* |
+| Developer terms (solution vocabulary) | [glossary](../ontology/glossary.md), with a manual citation | UA *Cue*, *Cue Mirror to* |
 | Generic terms (reference vocabulary) | [model §4](../ontology/model.md) | monitor mix, main mix, submix |
 | Gear with no manual | Parking lot | Apollo x8 hardware manual (high priority) |
 | Human summary | [studio-overview.md](overview.md) | "UAD Console is the hub…" |
@@ -47,8 +47,8 @@ Every fact carries its source:
 |---|---|---|
 | 🏷 | **Probe**: read off the machine (`system_profiler`, `ioreg`, CoreMIDI, plugin folders, `Info.plist`, `df`, the UA engine, Console files) | Yes, by script |
 | 📘 | **Manual**: `data/manuals/` | Yes |
-| 📄 | **Repo note**: field notes, rig plan, song docs | Yes |
-| 🔎 | **Lookup**: vendor site or web | Mostly |
+| 📄 | **Repo note**: setup docs, rig plan, song docs | Yes |
+| 🔎 | **Lookup**: developer site or web | Mostly |
 | 👤 | **Tim**: only he knows | No |
 | ❓ | Open: needs an answer | |
 
@@ -65,7 +65,7 @@ Only go as deep as a workflow needs.
 | Level | Means | Example |
 |---|---|---|
 | **L0** exists | we know it's there | Akai MPK249 (manual only, not connected) |
-| **L1** identity | vendor, model, version | Apollo x8 **HEXA**, fw 29.3 |
+| **L1** identity | developer, model, version | Apollo x8 **HEXA**, fw 29.3 |
 | **L2** connected | ports, wiring, place | x8 MONITOR L/R → HR824s |
 | **L3** state | parameters, presets, live settings | CUE 3: own mix, mono, mirrored to Line 3-4 |
 | **L4** emulation | what it models | UAD 1176 Rev A → UA 1176 "blue stripe" |
@@ -80,18 +80,18 @@ from a script, not a hand-kept list.
 > *Example:* 380 AU, 144 VST3 and 58 VST2 plugins, with versions, came from the plugin
 > folders. A hand-written list would be stale within weeks.
 
-**R2.** Prefer the vendor's own source over generic probes.
+**R2.** Prefer the developer's own source over generic probes.
 > *Example:* `system_profiler` listed the x8 only as "Thunderbolt 3 Option Card". The UA
 > driver (`ioreg`) and the UA Mixer Engine named all three units exactly: Apollo x8 HEXA,
 > Twin X QUAD, Satellite QUAD.
 
 **R3.** Live state beats saved state, and saved state beats notes. Notes are dated
 observations, never the source of truth for current settings.
-> *Example:* the MIDI Guitar 3 field notes said version 3.0.55 was installed, but the app is
+> *Example:* the MIDI Guitar 3 notes (now its setup doc) said version 3.0.55 was installed, but the app is
 > now 3.0.74. They also said "guitar on x8 input 4", but the live Console names that input
 > "A4 Mic" and has the guitar DI on Twin X input 2.
 
-**R4.** Manuals are the catalogue of owned hardware, and they define vendor terms. Most gear
+**R4.** Manuals are the catalogue of owned hardware, and they define developer terms. Most gear
 isn't on USB, so a manual in `data/manuals/` is the strongest sign it's owned. Its terms
 enter the glossary with a citation.
 > *Example:* the GM-800, TD-17 and the pedals are known only from their manuals. UA's *Cue*,
@@ -129,7 +129,7 @@ batches, and record the answers as `declared`.
 > "mixed inside apollo-x8: check its live routing state". Cables can't say which monitor mix
 > feeds the in-ears; the UA engine can.
 
-**R9.** Port labels are the vendor's exact names; ids are slugs.
+**R9.** Port labels are the developer's exact names; ids are slugs.
 > *Example:* label `MONITOR L`, id `monitor-L`, referenced as `apollo-x8:monitor-L`. Labels
 > come from the UA engine, the I/O presets or the manual.
 
@@ -140,9 +140,9 @@ batches, and record the answers as `declared`.
 > became `"?"`.
 
 **R11.** Vocabulary follows the two layers.
-- Vendor terms are exact and need a manual citation.
+- Developer terms are exact and need a manual citation.
 - Reference terms are chosen with Tim; industry usage is evidence, not the rule.
-> *Example:* UA's *Cue* stays as the vendor term. The reference term is **monitor mix**,
+> *Example:* UA's *Cue* stays as the developer term. The reference term is **monitor mix**,
 > because that's Tim's word. "Playback submix" was rejected because nobody says it.
 
 **R12.** Record intents and preferred realizations, not every possible route. The gear can
@@ -177,7 +177,7 @@ send bursts. Live services can be fragile in ways a file isn't.
 |---|---|---|---|
 | Computer, OS, RAM | `system_profiler SPHardwareDataType` | ✅ | complete |
 | Thunderbolt / USB devices, firmware, topology | `system_profiler SPThunderboltDataType SPUSBDataType` | ✅ | L1 + the chain to the Mac |
-| Exact model of vendor hardware | vendor driver names in `ioreg` | ✅ | L1 (see R2) |
+| Exact model of developer hardware | developer driver names in `ioreg` | ✅ | L1 (see R2) |
 | Audio devices, channels, sample rates | `system_profiler SPAudioDataType` | ✅ | L1; not what's plugged in |
 | **UA live state**: device roles, input names, outputs, monitor mixes, mirrors, monitor section, correction profiles | **UA Mixer Engine**, TCP 127.0.0.1:4710, `get /devices/...` → JSON | ✅ | L2 (via labels) + L3. The best single source for studio I/O |
 | UA session history: names, Unison preamps, inserts, sends | `~/Documents/Universal Audio/Sessions/*.uadmix` (XML) | ✅ | L2–L3 per saved session |
@@ -187,7 +187,7 @@ send bursts. Live services can be fragile in ways a file isn't.
 | Apps and plugins, with versions | `/Applications`, plugin folders, `Info.plist` | ✅ | complete |
 | Emulation targets | plugin names (UAD, Arturia name the device) + UAD manual + 🔎 | partly | L4; revisions and years need lookup |
 | Ports, parameters, MIDI maps | manuals 📘 | by search | L2 ports, L3 parameters |
-| Device settings | editor apps, preset files, app prefs, Logic via AppleScript | partly | L3; one reader per vendor |
+| Device settings | editor apps, preset files, app prefs, Logic via AppleScript | partly | L3; one reader per developer |
 | Unconnected hardware, ownership | manuals (strong hint) + 👤 | ❌ | L0 |
 | Physical wiring, places, cables | 👤 (photos would help) | ❌ | L2 physical |
 | Guitars, mics, speakers, headphones | 👤, plus clues (UA correction profiles named the HR824 and MDR-7506) | ❌ | L0–L1 |
@@ -195,10 +195,10 @@ send bursts. Live services can be fragile in ways a file isn't.
 ## 7. Adding or changing gear
 
 1. Probe for it (R1, R2): is it visible to the machine? Take the model, firmware and port
-   names from the vendor's driver or software.
+   names from the developer's driver or software.
 2. Check for a manual (R4, R13): is it in `data/manuals/`? If not, add it to the parking lot,
    or mirror the manual.
-3. Add the unit to the right `inventory/<area>.toml`, with ports using the vendor's labels and
+3. Add the unit to the right `inventory/<area>.toml`, with ports using the developer's labels and
    ranges (R9). Mark unknowns `"?"` (R10).
 4. Add its fixed connections to `connections.<rig>.toml`, with `medium` (`physical`,
    `virtual`, `rf`), any `via` (passive gear such as a snake), and `confidence` (R5, R6).
@@ -235,7 +235,7 @@ detail, including the engine's command list, MIDI and key commands, is in
 |---|---|---|---|---|
 | **UA Mixer Engine**, TCP 127.0.0.1:4710, null-terminated `get <path>` → JSON | Console: devices, inputs, sends, monitor mixes, mirrors, monitor section | ✅ 2026-10-11 | ❓ `set` not tried | Paths: `/devices/N`, `/devices/N/inputs/M`, `/devices/N/outputs/M` |
 | **Console files**: `Sessions/*.uadmix`, `IOPresets/*.uadio` (XML) | Saved Console configurations | ✅ | as files, then load in Console | 33 saved sessions |
-| **Logic via AppleScript UI** | Control bar, transport, click, track list, project path | ✅ | ✅ click toggle (2026-10-06) | [Session notes](../../music/hot-fog/arbitrary-overlord/session-notes.md), [Logic Field Notes §4](../../data/manuals/daw-video/Logic-Pro-Field-Notes.md) |
+| **Logic via AppleScript UI** | Control bar, transport, click, track list, project path | ✅ | ✅ click toggle (2026-10-06) | [Session notes](../../music/hot-fog/arbitrary-overlord/session-notes.md), [Logic Field Notes §4](../../data/setup/logic-pro.md) |
 | **MCU** over the Network DAW Control Session | DAW faders, track names, transport | ❓ | ❓ | Console has it set as an MCU surface; see [uad-midi-ai](../research/uad-midi-ai.md) |
 | **MIDI PC / CC / SysEx** (VE-500, UM-ONE, Launchkey) | VE-500 patches and parameters; DIN gear | ❓ | ❓ | [VE-500 MIDI Implementation](../../data/manuals/boss-roland/Boss-VE-500-MIDI-Implementation.md) |
 | **Files** | Repo records, format conversions | ✅ | ✅ | `scripts/` |
@@ -249,7 +249,7 @@ State for undo, and log an Event.
    ([first pass §13](inventory-first-pass.md#13-questions-for-you)), then capture L2 wiring for
    the rest of the studio: pedalboard, MIDI, controllers.
 2. Migrate the first-pass notes into `inventory/`: the remaining units (done 2026-12-04), the
-   vendor glossary (moved to [docs/ontology/](../ontology/README.md); format to follow the
+   developer glossary (moved to [docs/ontology/](../ontology/README.md); format to follow the
    vocabulary work) (a solution-term TOML with sources), and the parking lot.
 3. Write a probe script (`scripts/probe_studio.py`) to generate the 🏷 data: devices, apps,
    plugins, and a UA engine snapshot.
@@ -259,7 +259,7 @@ State for undo, and log an Event.
 4a. Add a drift check that compares each snapshot's Console input names (and signal present
    on the meters) with the inventory's connections, and lists mismatches: stale labels,
    unlabelled inputs with signal, labelled inputs that are silent.
-5. Fix the stale notes: the MIDI Guitar 3 version and input in its field notes.
+5. Fix the stale notes: the MIDI Guitar 3 version and input in its setup doc.
 6. Make `sources.toml` the Product registry by adding mirrored HTML manuals and owned gear
    without manuals.
 7. Test a safe write on the UA engine, with Tim watching Console: `set` one harmless value,

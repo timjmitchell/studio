@@ -7,7 +7,7 @@ id = "apollo-x8"
 name = "Apollo x8"
 kind = "interface"
 status = "owned"
-product = { vendor = "Universal Audio", model = "Apollo x8", variant = "HEXA" }
+product = { developer = "Universal Audio", model = "Apollo x8", variant = "HEXA" }
 functions = ["convert", "route", "mix", "host"]
 place = "desk"
 notes = "First in the Thunderbolt chain. Main interface. MONITOR L/R → HR824s."
@@ -28,7 +28,7 @@ id = "uad2-satellite"
 name = "UAD-2 Satellite TB3"
 kind = "dsp-accelerator"
 status = "owned"
-product = { vendor = "Universal Audio", model = "UAD-2 Satellite Thunderbolt 3", variant = "QUAD" }
+product = { developer = "Universal Audio", model = "UAD-2 Satellite Thunderbolt 3", variant = "QUAD" }
 functions = ["host"]
 place = "desk"
 
@@ -41,7 +41,7 @@ id = "apollo-twin-x"
 name = "Apollo Twin X"
 kind = "interface"
 status = "owned"
-product = { vendor = "Universal Audio", model = "Apollo Twin X", variant = "QUAD" }
+product = { developer = "Universal Audio", model = "Apollo Twin X", variant = "QUAD" }
 functions = ["convert", "route", "mix", "host", "control"]
 place = "desk"
 notes = "Remote monitor controller for the system (RemoteMonitorController = true). Cues named HP and LINE 3/4. Input 2 is labelled 'B2 Guit Dir' in Console but is stale: the clean guitar moved to x8 input 4."

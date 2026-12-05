@@ -13,7 +13,7 @@ Line 3-4).
 | File | What it is |
 |---|---|
 | [model.md](model.md) | The conceptual model (draft v0.4). It sets out the principles, concepts and entities, and how intent cascades down to execution. |
-| [glossary.md](glossary.md) | Vendor terms (UA, Logic, Ableton, Boss), exact and cited to their manuals, each mapped to a reference concept |
+| [glossary.md](glossary.md) | Developer terms (UA, Logic, Ableton, Boss), exact and cited to their manuals, each mapped to a reference concept |
 
 Related research stays in [docs/research/](../research/):
 
@@ -28,7 +28,7 @@ Related research stays in [docs/research/](../research/):
   **solution** layer holds each product's exact terms (UA *Cue*, Boss *Patch*).
 - Reference concepts will be described with
   [SKOS](https://www.w3.org/TR/skos-reference/) (`prefLabel`, `altLabel`, `broader`, …). The
-  links from vendor terms to concepts will become [SSSOM](https://mapping-commons.github.io/sssom/)
+  links from developer terms to concepts will become [SSSOM](https://mapping-commons.github.io/sssom/)
   mappings with standard predicates. Today's relations would map roughly like this:
 
   | Today (`maps_to` relation) | SKOS mapping predicate |

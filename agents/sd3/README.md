@@ -14,7 +14,7 @@ some of the moved notes (see the method below).
 | [sd3.py](sd3.py) | The tool: `kit`, `grooves`, `to-mid`, `from-mid`, `map`, `adapt`, `wrap` / `unwrap`. Usage in its docstring |
 
 Product knowledge it relies on stays with the manuals:
-[SD3 Field Notes](../../data/manuals/plugins/Superior-Drummer-3-Field-Notes.md) (file formats,
+[SD3 setup](../../data/setup/superior-drummer-3.md) (file formats,
 where things live).
 
 `sd3.py` never overwrites: every write refuses if the output exists.
@@ -73,7 +73,7 @@ and the Seven Seas groove on this kit.
 There's a trade-off (✅ [SD3 manual](../../data/manuals/plugins/Superior-Drummer-3-Manual.md) §3.5.9): the moved notes also change how SD3's library grooves play
 them (e.g. 50 is a tom, not a crash choke; 35 and 36 both the main kick).
 
-An alternative, not used here, is a MIDI In preset per kit ([SD3 Field Notes §3](../../data/manuals/plugins/Superior-Drummer-3-Field-Notes.md#3-midi-in--e-drums-preset-files--format-)). It only remaps live input, not the
+An alternative, not used here, is a MIDI In preset per kit ([SD3 Field Notes §3](../../data/setup/superior-drummer-3.md#3-midi-in--e-drums-preset-files--format-)). It only remaps live input, not the
 Song Track.
 
 

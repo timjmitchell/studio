@@ -4,7 +4,7 @@
 
 ## [HR824 Studio Monitor Owner's Manual](Mackie-HR824-Owners-Manual.md)
 
-**Vendor:** Mackie · **Version:** Rev. A (12/00) · **PDF:** `Mackie-HR824-Owners-Manual.pdf` (1 MB) · **Download:** https://www.manualslib.com/manual/97201/Mackie-Hr824.html
+**Developer:** Mackie · **Version:** Rev. A (12/00) · **PDF:** `Mackie-HR824-Owners-Manual.pdf` (1 MB) · **Download:** https://www.manualslib.com/manual/97201/Mackie-Hr824.html
 
 <details>
 <summary>Table of contents</summary>
@@ -16,7 +16,7 @@
 
 ## [TFM-AN Floor Monitors](Turbosound-TFM-AN-Monitors.md)
 
-**Vendor:** Turbosound · **PDF:** `Turbosound-TFM-AN-Monitors.pdf` (12 MB) · **Download:** _(url TBD)_
+**Developer:** Turbosound · **PDF:** `Turbosound-TFM-AN-Monitors.pdf` (12 MB) · **Download:** _(url TBD)_
 
 <details>
 <summary>Table of contents</summary>
@@ -28,7 +28,7 @@ _(no embedded TOC in PDF)_
 
 ## [TFM-AN / TFX-AN Series Quick Start Guide](Turbosound-TFM-AN-Quick-Start.md)
 
-**Vendor:** Turbosound · **PDF:** `Turbosound-TFM-AN-Quick-Start.pdf` (2 MB) · **Download:** _(url TBD)_
+**Developer:** Turbosound · **PDF:** `Turbosound-TFM-AN-Quick-Start.pdf` (2 MB) · **Download:** _(url TBD)_
 
 <details>
 <summary>Table of contents</summary>

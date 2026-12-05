@@ -5,7 +5,7 @@
 """Read and write Superior Drummer 3 projects, kit presets and AU presets.
 
 SD3's files are undocumented plain text; the format notes are in
-data/manuals/plugins/Superior-Drummer-3-Field-Notes.md (§1-2). An .aupreset is an XML
+data/setup/superior-drummer-3.md (§1-2). An .aupreset is an XML
 plist whose `jucePluginState` holds the same text as an .sd3p, so every command
 accepts .sd3p, .aupreset or a kit preset (S3Presets) as input.
 

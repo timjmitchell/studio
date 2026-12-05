@@ -313,7 +313,7 @@ compressor ─► fet-compressor ─► 1176 (archetype: carries the traits)
   products in the solution layer that bind to it. The same pattern holds for LA-2A, Pultec
   and Leslie.
 
-Character also has a data layer, which is measurement. A trait is a claim (from the vendor,
+Character also has a data layer, which is measurement. A trait is a claim (from the developer,
 reputation or the manual). A measurement says what the device actually does, at a given setting
 and input level. That's the control plane vs data plane split again, applied to sound:
 

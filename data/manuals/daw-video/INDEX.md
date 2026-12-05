@@ -4,7 +4,7 @@
 
 ## [Ableton Live 12 Manual](Ableton-Live-12-Manual.md)
 
-**Vendor:** Ableton · **Version:** 12 · **PDF:** `Ableton-Live-12-Manual.pdf` (87 MB) · **Download:** https://www.ableton.com/en/manual/
+**Developer:** Ableton · **Version:** 12 · **PDF:** `Ableton-Live-12-Manual.pdf` (87 MB) · **Download:** https://www.ableton.com/en/manual/
 
 <details>
 <summary>Table of contents</summary>
@@ -909,7 +909,7 @@
 
 ## [DaVinci Resolve Reference Manual](DaVinci-Resolve.md)
 
-**Vendor:** Blackmagic Design · **PDF:** `DaVinci-Resolve.pdf` (174 MB) · **Download:** https://www.blackmagicdesign.com/support/family/davinci-resolve-and-fusion
+**Developer:** Blackmagic Design · **PDF:** `DaVinci-Resolve.pdf` (174 MB) · **Download:** https://www.blackmagicdesign.com/support/family/davinci-resolve-and-fusion
 
 <details>
 <summary>Table of contents</summary>
@@ -2730,7 +2730,7 @@ Scene Descriptor (USD) Files (p. 1205)
 
 ## [Guitar Pro 8 User Guide](Guitar-Pro-8-user-guide.md)
 
-**Vendor:** Arobas Music · **PDF:** `Guitar-Pro-8-user-guide.pdf` (11 MB) · **Download:** https://support.guitar-pro.com/hc/en-us/articles/5018404823069-GP8-Guitar-Pro-8-User-Guide
+**Developer:** Arobas Music · **PDF:** `Guitar-Pro-8-user-guide.pdf` (11 MB) · **Download:** https://support.guitar-pro.com/hc/en-us/articles/5018404823069-GP8-Guitar-Pro-8-User-Guide
 
 <details>
 <summary>Table of contents</summary>
@@ -2958,7 +2958,7 @@ Scene Descriptor (USD) Files (p. 1205)
 
 ## [Logic Pro Effects User Guide (Mac)](logic-pro-mac-effects-user-guide.md)
 
-**Vendor:** Apple · **PDF:** `logic-pro-mac-effects-user-guide.pdf` (11 MB) · **Download:** https://help.apple.com/pdf/logicpro-effects/en_US/logic-pro-mac-effects-user-guide.pdf
+**Developer:** Apple · **PDF:** `logic-pro-mac-effects-user-guide.pdf` (11 MB) · **Download:** https://help.apple.com/pdf/logicpro-effects/en_US/logic-pro-mac-effects-user-guide.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -3369,7 +3369,7 @@ Scene Descriptor (USD) Files (p. 1205)
 
 ## [Logic Pro Instruments User Guide (Mac)](logic-pro-mac-instruments-user-guide.md)
 
-**Vendor:** Apple · **PDF:** `logic-pro-mac-instruments-user-guide.pdf` (20 MB) · **Download:** https://help.apple.com/pdf/logicpro-instruments/en_US/logic-pro-mac-instruments-user-guide.pdf
+**Developer:** Apple · **PDF:** `logic-pro-mac-instruments-user-guide.pdf` (20 MB) · **Download:** https://help.apple.com/pdf/logicpro-instruments/en_US/logic-pro-mac-instruments-user-guide.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -3998,7 +3998,7 @@ Scene Descriptor (USD) Files (p. 1205)
 
 ## [Logic Pro User Guide (Mac)](logic-pro-mac-user-guide.md)
 
-**Vendor:** Apple · **PDF:** `logic-pro-mac-user-guide.pdf` (48 MB) · **Download:** https://help.apple.com/pdf/logicpro/en_US/logic-pro-mac-user-guide.pdf
+**Developer:** Apple · **PDF:** `logic-pro-mac-user-guide.pdf` (48 MB) · **Download:** https://help.apple.com/pdf/logicpro/en_US/logic-pro-mac-user-guide.pdf
 
 <details>
 <summary>Table of contents</summary>

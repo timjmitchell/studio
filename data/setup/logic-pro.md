@@ -1,13 +1,28 @@
-# Logic Pro field notes
+---
+unit: logic-pro
+apps: ["Logic Pro"]
+tags: [logic, logic-pro, daw]
+---
+
+# Logic Pro setup
+
+This is Tim's setup of Logic Pro, the main DAW in this studio. It is the starting point for an
+agent working in Logic: how Logic is set up here, how to read and drive it, and where its
+sessions and settings live.
+
+- **Unit:** `logic-pro` ([inventory](../inventory/software.toml)), Logic Pro 11.2.2 on the Mac Studio
+- **Product:** Apple Logic Pro. Manuals: [User Guide](../manuals/daw-video/logic-pro-mac-user-guide.md), [Instruments](../manuals/daw-video/logic-pro-mac-instruments-user-guide.md), [Effects](../manuals/daw-video/logic-pro-mac-effects-user-guide.md) (the `logichelp` skill searches them)
+- **Control:** [agents/control.md](../../agents/control.md) §3 (AppleScript, MIDI, control surface, OSC, key commands)
+- **Hosts:** [Superior Drummer 3](superior-drummer-3.md), [MIDI Guitar 3](midi-guitar-3.md), UAD plugins
 
 These are practical notes on Logic Pro. They cover what the manual says, how it plays out in
 this rig, and what can be scripted from Claude Code. These fill in the gaps the official
 guide leaves out. They were written while working on Hot Fog sessions (see
-[arbitrary-overlord session notes](../../../music/hot-fog/arbitrary-overlord/session-notes.md)).
+[arbitrary-overlord session notes](../../music/hot-fog/arbitrary-overlord/session-notes.md)).
 
-**Sources** (same folder):
-- [Logic Pro User Guide](logic-pro-mac-user-guide.md), cited as **UG § Heading (line N)**
-- [Effects](logic-pro-mac-effects-user-guide.md) and [Instruments](logic-pro-mac-instruments-user-guide.md) guides
+**Sources** (in data/manuals):
+- [Logic Pro User Guide](../manuals/daw-video/logic-pro-mac-user-guide.md), cited as **UG § Heading (line N)**
+- [Effects](../manuals/daw-video/logic-pro-mac-effects-user-guide.md) and [Instruments](../manuals/daw-video/logic-pro-mac-instruments-user-guide.md) guides
 
 Each claim is marked with how much to trust it:
 - ✅ **Manual**: stated in the manual text.
@@ -105,7 +120,7 @@ The non-obvious part is step 3. With the display on a preset (e.g. *Beats & Proj
 ## 4. Logic and the studio's audio setup
 
 How to script Logic (UI scripting, what's readable, gotchas) moved to
-[agents/control.md §3.1](../../../agents/control.md#31-accessibility-ui-scripting) (2026-12-04).
+[agents/control.md §3.1](../../agents/control.md#31-accessibility-ui-scripting) (2026-12-04).
 
 ### 4.1 Reading Logic's audio setup (read-only, 2026-10-11 🧪)
 

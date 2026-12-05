@@ -11,7 +11,7 @@ per-category INDEX.md plus a master INDEX.md.
 
 - Incremental: a PDF is skipped if its .md is already newer than the PDF.
   Pass --force to reconvert everything.
-- Metadata (name, vendor, version, source url) comes from data/manuals/sources.toml,
+- Metadata (name, developer, version, source url) comes from data/manuals/sources.toml,
   keyed by the file's path relative to data/manuals/.
 """
 from __future__ import annotations
@@ -52,10 +52,10 @@ def toc_to_markdown(toc: list[list], max_depth: int = 3) -> str:
 def source_line(meta: dict | None, pdf_name: str, size_mb: int) -> str:
     if not meta:
         return f"Source PDF: `{pdf_name}` ({size_mb} MB)"
-    vendor = meta.get("vendor", "")
+    developer = meta.get("developer", "")
     version = meta.get("version", "")
     url = meta.get("url", "")
-    bits = [f"**Vendor:** {vendor}" if vendor else ""]
+    bits = [f"**Developer:** {developer}" if developer else ""]
     if version:
         bits.append(f"**Version:** {version}")
     bits.append(f"**PDF:** `{pdf_name}` ({size_mb} MB)")

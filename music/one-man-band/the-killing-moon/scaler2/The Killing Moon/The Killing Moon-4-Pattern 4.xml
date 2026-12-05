@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CHORDSET version="2" uuid="7d41cbcb-b8c1-4df6-b679-3b9b652b6e24">
+  <CHORD>
+    <NOTE MIDI="47"/>
+    <NOTE MIDI="54"/>
+    <NOTE MIDI="59"/>
+    <NOTE MIDI="62"/>
+    <NOTE MIDI="66"/>
+  </CHORD>
+  <CHORD>
+    <NOTE MIDI="45"/>
+    <NOTE MIDI="54"/>
+    <NOTE MIDI="59"/>
+    <NOTE MIDI="62"/>
+    <NOTE MIDI="66"/>
+  </CHORD>
+  <CHORD>
+    <NOTE MIDI="43"/>
+    <NOTE MIDI="50"/>
+    <NOTE MIDI="55"/>
+    <NOTE MIDI="59"/>
+    <NOTE MIDI="62"/>
+    <NOTE MIDI="67"/>
+  </CHORD>
+  <CHORD>
+    <NOTE MIDI="40"/>
+    <NOTE MIDI="47"/>
+    <NOTE MIDI="52"/>
+    <NOTE MIDI="55"/>
+    <NOTE MIDI="59"/>
+    <NOTE MIDI="64"/>
+  </CHORD>
+</CHORDSET>

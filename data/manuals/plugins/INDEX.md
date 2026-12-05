@@ -4,7 +4,7 @@
 
 ## [VIP 3.0 User Guide](Akai-VIP-3.0-User-Guide.md)
 
-**Vendor:** Akai Professional · **Version:** 3.0 · **PDF:** `Akai-VIP-3.0-User-Guide.pdf` (10 MB) · **Download:** https://cdn.inmusicbrands.com/akai/VIP/VIP%203.0%20-%20User%20Guide.pdf
+**Developer:** Akai Professional · **Version:** 3.0 · **PDF:** `Akai-VIP-3.0-User-Guide.pdf` (10 MB) · **Download:** https://cdn.inmusicbrands.com/akai/VIP/VIP%203.0%20-%20User%20Guide.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -55,7 +55,7 @@
 
 ## [VUMT deluxe Manual](Klanghelm-VUMT-deluxe-Manual.md)
 
-**Vendor:** Klanghelm · **PDF:** `Klanghelm-VUMT-deluxe-Manual.pdf` (2 MB) · **Download:** https://klanghelm.com/docs/VUMTdeluxe-manual.pdf
+**Developer:** Klanghelm · **PDF:** `Klanghelm-VUMT-deluxe-Manual.pdf` (2 MB) · **Download:** https://klanghelm.com/docs/VUMTdeluxe-manual.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -82,7 +82,7 @@
 
 ## [LUNA Recording System Manual](LUNA-3.0-Manual.md)
 
-**Vendor:** Universal Audio · **Version:** 3.0 · **PDF:** `LUNA-3.0-Manual.pdf` (74 MB) · **Download:** https://help.uaudio.com/hc/en-us/articles/360041758592-Download-LUNA-Manual
+**Developer:** Universal Audio · **Version:** 3.0 · **PDF:** `LUNA-3.0-Manual.pdf` (74 MB) · **Download:** https://help.uaudio.com/hc/en-us/articles/360041758592-Download-LUNA-Manual
 
 <details>
 <summary>Table of contents</summary>
@@ -488,7 +488,7 @@
 
 ## [Melodyne 5 studio Reference Manual (Other DAW, no ARA)](Melodyne-5-studio-Other-DAW-no-ARA.md)
 
-**Vendor:** Celemony · **Version:** 5 · **PDF:** `Melodyne-5-studio-Other-DAW-no-ARA.pdf` (7 MB) · **Download:** https://helpcenter.celemony.com/M5/pdf/melodyneStudio5/en?env=dawsWithoutAra
+**Developer:** Celemony · **Version:** 5 · **PDF:** `Melodyne-5-studio-Other-DAW-no-ARA.pdf` (7 MB) · **Download:** https://helpcenter.celemony.com/M5/pdf/melodyneStudio5/en?env=dawsWithoutAra
 
 <details>
 <summary>Table of contents</summary>
@@ -778,7 +778,7 @@
 
 ## [Melodyne 5 studio Reference Manual (Stand-alone)](Melodyne-5-studio-Standalone.md)
 
-**Vendor:** Celemony · **Version:** 5 · **PDF:** `Melodyne-5-studio-Standalone.pdf` (8 MB) · **Download:** https://helpcenter.celemony.com/M5/pdf/melodyneStudio5/en?env=standAlone
+**Developer:** Celemony · **Version:** 5 · **PDF:** `Melodyne-5-studio-Standalone.pdf` (8 MB) · **Download:** https://helpcenter.celemony.com/M5/pdf/melodyneStudio5/en?env=standAlone
 
 <details>
 <summary>Table of contents</summary>
@@ -1109,7 +1109,7 @@
 
 ## [Scaler Manual](Scaler-1-Manual.md)
 
-**Vendor:** Plugin Boutique · **Version:** 1 · **PDF:** `Scaler-1-Manual.pdf` (0 MB) · **Download:** https://forum.scalermusic.com/uploads/short-url/rHEYlsPbqJeH5g0yhICXaft8AdR.pdf
+**Developer:** Plugin Boutique · **Version:** 1 · **PDF:** `Scaler-1-Manual.pdf` (0 MB) · **Download:** https://forum.scalermusic.com/uploads/short-url/rHEYlsPbqJeH5g0yhICXaft8AdR.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -1121,7 +1121,7 @@ _(no embedded TOC in PDF)_
 
 ## [Scaler 2 Manual](Scaler-2-Manual.md)
 
-**Vendor:** Plugin Boutique · **Version:** 2 · **PDF:** `Scaler-2-Manual.pdf` (13 MB) · **Download:** _(url TBD)_
+**Developer:** Plugin Boutique · **Version:** 2 · **PDF:** `Scaler-2-Manual.pdf` (13 MB) · **Download:** _(url TBD)_
 
 <details>
 <summary>Table of contents</summary>
@@ -1167,7 +1167,7 @@ _(no embedded TOC in PDF)_
 
 ## [Scaler 3 User Guide (2025-03, superseded)](Scaler-3-User-Guide-2025-03.md)
 
-**Vendor:** Plugin Boutique · **Version:** 2025-03 · **PDF:** `Scaler-3-User-Guide-2025-03.pdf` (32 MB) · **Download:** _(url TBD)_
+**Developer:** Plugin Boutique · **Version:** 2025-03 · **PDF:** `Scaler-3-User-Guide-2025-03.pdf` (32 MB) · **Download:** _(url TBD)_
 
 <details>
 <summary>Table of contents</summary>
@@ -1179,7 +1179,7 @@ _(no embedded TOC in PDF)_
 
 ## [Scaler 3 User Guide](Scaler-3-User-Guide.md)
 
-**Vendor:** Scaler Music · **Version:** 3.3.1 · **PDF:** `Scaler-3-User-Guide.pdf` (22 MB) · **Download:** https://downloads.scalermusic.com/Scaler-3_User_Guide.pdf
+**Developer:** Scaler Music · **Version:** 3.3.1 · **PDF:** `Scaler-3-User-Guide.pdf` (22 MB) · **Download:** https://downloads.scalermusic.com/Scaler-3_User_Guide.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -1303,7 +1303,7 @@ _(no embedded TOC in PDF)_
 
 ## [Oxford Limiter Manual](Sonnox-Limiter-Manual.md)
 
-**Vendor:** Sonnox · **PDF:** `Sonnox-Limiter-Manual.pdf` (3 MB) · **Download:** https://dload.sonnoxplugins.com/pub/plugins/manuals/SonnoxLimMan.pdf
+**Developer:** Sonnox · **PDF:** `Sonnox-Limiter-Manual.pdf` (3 MB) · **Download:** https://dload.sonnoxplugins.com/pub/plugins/manuals/SonnoxLimMan.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -1354,7 +1354,7 @@ _(no embedded TOC in PDF)_
 
 ## [Soundtoys User's Guide](Soundtoys-Users-Guide.md)
 
-**Vendor:** Soundtoys · **PDF:** `Soundtoys-Users-Guide.pdf` (2 MB) · **Download:** https://www.soundtoys.com/wp-content/uploads/Soundtoys-Users-Guide.pdf
+**Developer:** Soundtoys · **PDF:** `Soundtoys-Users-Guide.pdf` (2 MB) · **Download:** https://www.soundtoys.com/wp-content/uploads/Soundtoys-Users-Guide.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -1366,7 +1366,7 @@ _(no embedded TOC in PDF)_
 
 ## [Superior Drummer 3 Manual](Superior-Drummer-3-Manual.md)
 
-**Vendor:** Toontrack · **Version:** 3 · **PDF:** `Superior-Drummer-3-Manual.pdf` (38 MB) · **Download:** https://www.toontrack.com/manual/superior-drummer-3/
+**Developer:** Toontrack · **Version:** 3 · **PDF:** `Superior-Drummer-3-Manual.pdf` (38 MB) · **Download:** https://www.toontrack.com/manual/superior-drummer-3/
 
 <details>
 <summary>Table of contents</summary>
@@ -1378,7 +1378,7 @@ _(no embedded TOC in PDF)_
 
 ## [UAD Plug-Ins Manual](UAD-Plug-Ins-Manual.md)
 
-**Vendor:** Universal Audio · **PDF:** `UAD-Plug-Ins-Manual.pdf` (107 MB) · **Download:** https://help.uaudio.com/hc/en-us/articles/13443257772436-UAD-2-Plug-Ins-Manual-PDF
+**Developer:** Universal Audio · **PDF:** `UAD-Plug-Ins-Manual.pdf` (107 MB) · **Download:** https://help.uaudio.com/hc/en-us/articles/13443257772436-UAD-2-Plug-Ins-Manual-PDF
 
 <details>
 <summary>Table of contents</summary>
@@ -1483,7 +1483,7 @@ _(no embedded TOC in PDF)_
 
 ## [Youlean Loudness Meter 2 Manual](Youlean-Loudness-Meter-2-Manual.md)
 
-**Vendor:** Youlean · **PDF:** `Youlean-Loudness-Meter-2-Manual.pdf` (1 MB) · **Download:** https://youlean.co/wp-content/uploads/2021/02/Youlean-Loudness-Meter-2-MANUAL.pdf
+**Developer:** Youlean · **PDF:** `Youlean-Loudness-Meter-2-Manual.pdf` (1 MB) · **Download:** https://youlean.co/wp-content/uploads/2021/02/Youlean-Loudness-Meter-2-MANUAL.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -1495,7 +1495,7 @@ _(no embedded TOC in PDF)_
 
 ## [soothe2 User Manual](oeksound-soothe2-User-Manual.md)
 
-**Vendor:** oeksound · **PDF:** `oeksound-soothe2-User-Manual.pdf` (7 MB) · **Download:** https://storage.googleapis.com/oeksound-downloads/soothe2/soothe2_ManualFAQ.pdf
+**Developer:** oeksound · **PDF:** `oeksound-soothe2-User-Manual.pdf` (7 MB) · **Download:** https://storage.googleapis.com/oeksound-downloads/soothe2/soothe2_ManualFAQ.pdf
 
 <details>
 <summary>Table of contents</summary>

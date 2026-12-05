@@ -4,7 +4,7 @@
 
 ## [T-Bender Installation Guide](Certano-T-Bender.md)
 
-**Vendor:** Certano · **PDF:** `Certano-T-Bender.pdf` (2 MB) · **Download:** _(url TBD)_
+**Developer:** Certano · **PDF:** `Certano-T-Bender.pdf` (2 MB) · **Download:** _(url TBD)_
 
 <details>
 <summary>Table of contents</summary>
@@ -16,7 +16,7 @@ _(no embedded TOC in PDF)_
 
 ## [JMaster Pickup Set Installation](EMG-JMaster-Set.md)
 
-**Vendor:** EMG · **Version:** 0230-0378rA · **PDF:** `EMG-JMaster-Set.pdf` (0 MB) · **Download:** https://www.emgpickups.com/pub/media/Mageants/j/m/jmaster_set_0230-0378ra.pdf
+**Developer:** EMG · **Version:** 0230-0378rA · **PDF:** `EMG-JMaster-Set.pdf` (0 MB) · **Download:** https://www.emgpickups.com/pub/media/Mageants/j/m/jmaster_set_0230-0378ra.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -28,7 +28,7 @@ _(no embedded TOC in PDF)_
 
 ## [JMaster Pickguard System Installation](EMG-JMaster-System.md)
 
-**Vendor:** EMG · **Version:** 0230-0377rB · **PDF:** `EMG-JMaster-System.pdf` (0 MB) · **Download:** https://www.emgpickups.com/pub/media/Mageants/j/m/jmaster_system_0230-0377rb.pdf
+**Developer:** EMG · **Version:** 0230-0377rB · **PDF:** `EMG-JMaster-System.pdf` (0 MB) · **Download:** https://www.emgpickups.com/pub/media/Mageants/j/m/jmaster_system_0230-0377rb.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -40,7 +40,7 @@ _(no embedded TOC in PDF)_
 
 ## [OX Amp Top Box Manual](UAD-OX-Amp-Top-Box.md)
 
-**Vendor:** Universal Audio · **Version:** 210811 · **PDF:** `UAD-OX-Amp-Top-Box.pdf` (9 MB) · **Download:** https://media.uaudio.com/support/ox/OX+Amp+Top+Box+Manual+210811.pdf
+**Developer:** Universal Audio · **Version:** 210811 · **PDF:** `UAD-OX-Amp-Top-Box.pdf` (9 MB) · **Download:** https://media.uaudio.com/support/ox/OX+Amp+Top+Box+Manual+210811.pdf
 
 <details>
 <summary>Table of contents</summary>

@@ -5,7 +5,7 @@ id = "roland-fp-30x"
 name = "Roland FP-30X digital piano"
 kind = "physical-instrument"
 status = "owned"
-product = { vendor = "Roland", model = "FP-30X" }
+product = { developer = "Roland", model = "FP-30X" }
 functions = ["generate", "control"]
 place = "behind-desk-seat"
 notes = "Feeds the studio mono, through a DI into snake channel 5. Also USB-MIDI and Bluetooth (per manual)."
@@ -23,7 +23,7 @@ id = "di-box-piano"
 name = "Whirlwind Director DI (piano)"
 kind = "di-box"
 status = "owned"
-product = { vendor = "Whirlwind", model = "Director" }
+product = { developer = "Whirlwind", model = "Director" }
 functions = ["convert", "route"]   # line/instrument → balanced mic level
 place = "behind-desk-seat"
 
@@ -37,7 +37,7 @@ id = "roland-td-17"
 name = "Roland TD-17 electronic drums"
 kind = "physical-instrument"
 status = "retired"
-product = { vendor = "Roland", model = "TD-17" }
+product = { developer = "Roland", model = "TD-17" }
 functions = ["generate", "control"]
 place = "?"
 notes = "No longer owned (Tim, 2026-12-04). Was: USB audio/MIDI when connected (TD-17 Driver 1.0.2 installed). Not seen 2026-10-11."
@@ -48,7 +48,7 @@ id = "emg-jmaster"
 name = "EMG JMaster pickup set / pickguard system"
 kind = "magnetic-pickup"
 status = "owned"
-product = { vendor = "EMG", model = "JMaster" }
+product = { developer = "EMG", model = "JMaster" }
 functions = ["transduce"]
 part_of = "?"
 notes = "Owned (Tim, 2026-12-04). Which guitar? [I12]"
@@ -59,7 +59,7 @@ id = "certano-t-bender"
 name = "Certano T-Bender"
 kind = "b-bender"
 status = "owned"
-product = { vendor = "Certano", model = "T-Bender" }
+product = { developer = "Certano", model = "T-Bender" }
 part_of = "?"
 notes = "Owned (Tim, 2026-12-04). Which guitar? [I12]"
 manual = "data/manuals/guitar-gear/Certano-T-Bender.md"

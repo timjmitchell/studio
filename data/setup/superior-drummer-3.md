@@ -1,14 +1,24 @@
-# Superior Drummer 3 field notes
+---
+unit: superior-drummer-3
+apps: ["Superior Drummer 3"]
+tags: [sd3, superior-drummer, drums, kit]
+---
 
-The studio uses one standard kit of note roles; `agents/sd3/sd3.py adapt` rewrites any
-preset to it, so GM drum files and controllers sending those notes play on any kit. The
-method and the roles are in [agents/sd3/](../../../agents/sd3/README.md). The Launchkey pad
-mode that plays these kits, and which presets it pairs with, is in
-[agents/launchkey-pads/sd3-default.md](../../../agents/launchkey-pads/sd3-default.md).
+# Superior Drummer 3 setup
+
+This is Tim's setup of Superior Drummer 3 (SD3), the drum instrument in this studio, usually
+hosted in Logic. It is the starting point for an agent working with SD3 kits, projects,
+presets and grooves.
+
+- **Unit:** `superior-drummer-3` ([inventory](../inventory/software.toml)), SD3 3.4.4 on the Mac Studio
+- **Product:** Toontrack Superior Drummer 3. Manual: [SD3 manual](../manuals/plugins/Superior-Drummer-3-Manual.md)
+- **Agents:** [agents/sd3/](../../agents/sd3/README.md) (`sd3.py`: kits, grooves, MIDI ↔ project / AU preset, adapting any kit to the studio drum notes)
+- **Pairs with:** the Launchkey Custom pad mode ["SD3 Default"](../../agents/launchkey-pads/sd3-default.md), which plays basic-slinger and every kit adapted by `sd3.py` ([Launchkey setup](launchkey-mini-mk4.md))
+- **Hosted by:** [Logic Pro](logic-pro.md)
 
 These are practical notes on where SD3 keeps its files, how to read kits, note mappings and
 grooves out of them, and how the studio maps controllers to SD3. They fill in what the
-[SD3 manual](Superior-Drummer-3-Manual.md) leaves out.
+[SD3 manual](../manuals/plugins/Superior-Drummer-3-Manual.md) leaves out.
 
 Claims are marked by how much to trust them: ✅ documented (manual) · 👁 observed in Tim's
 files · 🔶 inferred · 🧪 tested (with date) · ❓ to test. The file formats aren't documented by
@@ -204,7 +214,7 @@ HatsPedalMode hhEDrum
 
 ## 4. Adapting any preset to one standard kit
 
-This section moved to the SD3 agent: [agents/sd3/README.md](../../../agents/sd3/README.md#adapting-any-preset-to-one-standard-kit)
+This section moved to the SD3 agent: [agents/sd3/README.md](../../agents/sd3/README.md#adapting-any-preset-to-one-standard-kit)
 (2026-12-04). That's where the roles, `adapt` and the per-kit overrides live.
 
 ## 5. Open questions

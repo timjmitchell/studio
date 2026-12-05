@@ -1,13 +1,24 @@
-# Novation Launchkey Mini MK4 25 field notes
+---
+unit: launchkey-mini-mk4
+apps: ["Components"]
+tags: [launchkey, novation, pads, controller, components]
+---
 
-The pads drive Superior Drummer 3 through the Custom mode **"SD3 Default"** (slot 1). Its
-layout, and the SD3 projects and kit presets it pairs with, are in
-[agents/launchkey-pads/sd3-default.md](../../../agents/launchkey-pads/sd3-default.md). How to
-add a pad mode is in [agents/launchkey-pads/](../../../agents/launchkey-pads/README.md).
+# Novation Launchkey Mini MK4 25 setup
+
+This is Tim's setup of the Novation Launchkey Mini MK4 25, the keyboard and pad controller on
+the desk, edited with Novation Components. It is the starting point for an agent working with
+its Custom modes and settings.
+
+- **Unit:** `launchkey-mini-mk4` ([inventory](../inventory/controllers.toml)); editor app `novation-components`
+- **Product:** Novation Launchkey Mini MK4 25. Manual: [User Guide](../manuals/controllers-interfaces/Novation-Launchkey-Mk4-Mini-25-User-Guide.md)
+- **Agents:** [agents/launchkey-pads/](../../agents/launchkey-pads/README.md) (designs and documents Custom pad modes)
+- **Presets:** Custom pad mode ["SD3 Default"](../../agents/launchkey-pads/sd3-default.md) in slot 1
+- **Pairs with:** [Superior Drummer 3](superior-drummer-3.md): "SD3 Default" plays basic-slinger and every kit adapted by `sd3.py`
 
 These are practical notes on setting up the Launchkey with Novation Components and Custom
 modes, plus links to Novation's online help. They fill in what the
-[User Guide](Novation-Launchkey-Mk4-Mini-25-User-Guide.md) leaves out. The User Guide covers
+[User Guide](../manuals/controllers-interfaces/Novation-Launchkey-Mk4-Mini-25-User-Guide.md) leaves out. The User Guide covers
 the hardware but not the Components editor.
 
 Claims are marked by how much to trust them: ✅ documented (manual or Novation help) ·

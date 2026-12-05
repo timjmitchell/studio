@@ -7,7 +7,7 @@ id = "fender-bassman-1965"
 name = "Fender Bassman (blackface, 50 W)"
 kind = "amplifier"
 status = "owned"
-product = { vendor = "Fender", model = "Bassman", variant = "blackface, 50 W", year = 1965 }
+product = { developer = "Fender", model = "Bassman", variant = "blackface, 50 W", year = 1965 }
 functions = ["process"]
 place = "amp-shelves"
 notes = "Not wired into the KHE at the moment. Its 4 Ω output needs the Weber impedance switcher to present 8 Ω (OX and Princeton speaker are 8 Ω)."
@@ -23,7 +23,7 @@ id = "hiwatt-dr103-1973"
 name = "Hiwatt DR103"
 kind = "amplifier"
 status = "owned"
-product = { vendor = "Hiwatt", model = "DR103", year = 1973 }
+product = { developer = "Hiwatt", model = "DR103", year = 1973 }
 functions = ["process"]
 place = "amp-shelves"
 notes = "Not wired into the KHE at the moment."
@@ -33,7 +33,7 @@ id = "dr-z-maz-18-jr"
 name = "Dr. Z Maz 18 Jr."
 kind = "amplifier"
 status = "owned"
-product = { vendor = "Dr. Z", model = "Maz 18 Jr.", year = 2023 }   # "~2023"
+product = { developer = "Dr. Z", model = "Maz 18 Jr.", year = 2023 }   # "~2023"
 functions = ["process"]
 place = "amp-shelves"
 notes = "KHE amp slot 3."
@@ -49,7 +49,7 @@ id = "orange-or15"
 name = "Orange OR15"
 kind = "amplifier"
 status = "owned"
-product = { vendor = "Orange", model = "OR15" }
+product = { developer = "Orange", model = "OR15" }
 functions = ["process"]
 place = "amp-shelves"
 notes = "KHE amp slot 4."
@@ -65,7 +65,7 @@ id = "fender-princeton-reverb-ii-1981"
 name = "Fender Princeton Reverb II"
 kind = "amplifier"
 status = "owned"
-product = { vendor = "Fender", model = "Princeton Reverb II", year = 1981 }
+product = { developer = "Fender", model = "Princeton Reverb II", year = 1981 }
 functions = ["process"]
 place = "amp-shelves"
 notes = "The only combo. Treated as a head: its speaker is wired out separately as KHE CABINET 1 (unit princeton-speaker), so any amp can use it. KHE amp slot 1."
@@ -95,7 +95,7 @@ id = "khe-acs-4x4"
 name = "KHE ACS 4x4 FX amp / cab / FX selector"
 kind = "switcher"
 status = "owned"
-product = { vendor = "KHE Audio Electronics", model = "ACS series (Amplifier Cabinet Selector)", variant = "4x4 FX" }
+product = { developer = "KHE Audio Electronics", model = "ACS series (Amplifier Cabinet Selector)", variant = "4x4 FX" }
 functions = ["route", "control"]
 place = "amp-shelves"
 notes = "Switches guitar amps, speaker cabinets and load boxes. Attenuator Insert (S-LINE SEND/RETURN) is used: the OX is always in the loop as the attenuator, whatever amp/cab is selected."
@@ -127,7 +127,7 @@ id = "weber-impedance-switcher"
 name = "Weber speaker impedance switcher"
 kind = "switcher"
 status = "owned"
-product = { vendor = "Weber", model = "?" }
+product = { developer = "Weber", model = "?" }
 functions = ["route"]
 place = "amp-shelves"
 notes = "Used with the Bassman: steps its 4 Ω output to an 8 Ω load (OX / Princeton speaker). Not in circuit at the moment (Bassman not wired)."
@@ -137,7 +137,7 @@ id = "boss-es-8"
 name = "Boss ES-8 Effects Switching System"
 kind = "switcher"
 status = "owned"
-product = { vendor = "Boss", model = "ES-8" }
+product = { developer = "Boss", model = "ES-8" }
 functions = ["route", "control"]
 place = "floor-under-amp-shelves"
 part_of = "pedalboard"
@@ -165,7 +165,7 @@ id = "ik-tonex-pedal"
 name = "IK Multimedia TONEX Pedal"
 kind = "amp-simulation"
 status = "owned"
-product = { vendor = "IK Multimedia", model = "TONEX Pedal" }
+product = { developer = "IK Multimedia", model = "TONEX Pedal" }
 functions = ["process"]
 place = "floor-under-amp-shelves"
 part_of = "pedalboard"
@@ -182,7 +182,7 @@ id = "peterson-strobostomp-hd"
 name = "Peterson StroboStomp HD (tuner)"
 kind = "tuner"
 status = "owned"
-product = { vendor = "Peterson", model = "StroboStomp HD" }
+product = { developer = "Peterson", model = "StroboStomp HD" }
 functions = ["measure", "route"]
 place = "floor-under-amp-shelves"
 part_of = "pedalboard"
@@ -199,7 +199,7 @@ id = "jhs-clover"
 name = "JHS Clover (preamp / DI)"
 kind = "di-box"
 status = "owned"
-product = { vendor = "JHS", model = "Clover" }
+product = { developer = "JHS", model = "Clover" }
 functions = ["process", "convert"]
 place = "floor-under-amp-shelves"
 part_of = "pedalboard"
