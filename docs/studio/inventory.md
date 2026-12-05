@@ -8,7 +8,8 @@
 > | **This doc** | Rules for sources, derivation, conventions, what goes where, queries and execution |
 > | [inventory/](../../data/inventory/README.md) | The structured data (TOML) for units, ports, connections and scenarios |
 > | [studio-overview.md](overview.md) | One-page human summary |
-> | [inventory-first-pass.md](inventory-first-pass.md) | Evidence and working notes (findings, live UA snapshot, parking lot, open questions) |
+> | [UAD Console setup](../../data/setup/uad-console.md) | How Console and the monitor mixes are set up, from the live engine and Tim |
+> | [Manuals to add](../../data/manuals/to-add.md) | Owned gear and software with no manual yet |
 > | [model.md](../ontology/model.md) | Theory (concepts, principles, entities, the cascade) |
 
 ## 1. What the inventory is for
@@ -245,12 +246,14 @@ State for undo, and log an Event.
 
 ## 9. Roadmap
 
-1. Get Tim's answers to the open questions
-   ([first pass §13](inventory-first-pass.md#13-questions-for-you)), then capture L2 wiring for
+1. Get Tim's answers to the [open questions](#10-open-questions), then capture L2 wiring for
    the rest of the studio: pedalboard, MIDI, controllers.
-2. Migrate the first-pass notes into `inventory/`: the remaining units (done 2026-12-04), the
-   developer glossary (moved to [docs/ontology/](../ontology/README.md); format to follow the
-   vocabulary work) (a solution-term TOML with sources), and the parking lot.
+2. The first-pass notes (2026-10-11) were retired on 2026-12-04. Units went to `inventory/`,
+   the developer glossary to [docs/ontology/](../ontology/README.md), the Console and
+   monitor-mix notes to the [UAD Console setup](../../data/setup/uad-console.md), plugin
+   families to [plugins.md](plugins.md), the parking lot to
+   [manuals to add](../../data/manuals/to-add.md), and the open questions to §10 below. The
+   old notes are in git history before that date.
 3. Write a probe script (`scripts/probe_studio.py`) to generate the 🏷 data: devices, apps,
    plugins, and a UA engine snapshot.
 4. Build a live-state reader for the UA engine, so `trace` can continue past the mixer into
@@ -268,3 +271,37 @@ State for undo, and log an Event.
    dry run → set → read back → log.
 9. Build the music layer: Projects, Works, Versions and Recordings from `music/hot-fog/` and
    `music/one-man-band/` (now one folder per song).
+
+## 10. Open questions
+
+These questions came out of the first inventory pass (2026-10-11), and the inventory TOML
+cites them by id. The ids missing from the list were answered.
+
+- **[I3]** Is an LG display in use? LG Calibration Studio and OnScreen Control are installed.
+- **[I5]** Is OneDrive used for anything music-related?
+- **[I6]** Should the Apollo x8 and Twin X hardware manuals be added? The Console manual is
+  mirrored already; see [manuals to add](../../data/manuals/to-add.md).
+- **[I7]** What's in the Multi-Output Device, and what is it for?
+- **[I8]** What's plugged into the DIN end of the UM-ONE?
+- **[I9]** What is IAC Bus 1 for? Console's preferences set up the "Network DAW Control
+  Session" as a two-way MCU control surface 🏷. Is that the DAW-voice-agent work?
+- **[I10]** Which Stream Deck model is it, and is it in use?
+- **[I11]** Which GK pickup is on which guitar?
+- **[I12]** Which guitars have the EMG JMaster and the T-Bender?
+- **[I13]** What models are the studio monitors (HR824 or HR824mk2), the IEM bodypack and
+  earphones, and the Turbosound wedge, and how many wedges are there? The mics on snake 1 and
+  3 are answered in the [overview](overview.md).
+- **[I14]** What is the pedal order on the pedalboard, and how is the ES-8 looped? The board's
+  main units are in [sources.toml](../../data/inventory/sources.toml).
+- **[I15]** What are the Pinwheel, the TonePrint pedal, the MOD5 device and "O2"?
+- **[I16]** Which version is the Logic manual, and is Akai VIP still used?
+- **[I17]** Where does the VE-500 sit in the vocal path (mic → VE-500 → ?)? The guitar paths and
+  the outputs are answered in the [overview](overview.md).
+- **[I18]** Where do the wedge, mics, guitars, headphones and the Anker dock live? The rest of
+  the room is placed in the [overview](overview.md).
+- **[I19]** Is anything plugged into the x8's front HP 1/2 jacks or its alt monitor outputs?
+  Nothing is cabled to the Twin X LINE 3/4 outputs.
+- **[I23]** What is snake channel 6 for, and does the snake have returns? Channel 5 is the
+  piano DI.
+- **[I24]** Is the PSM300 set to stereo or to mono (mixed) mode? The in-ears use CUE 2,
+  mirrored to Line 7-8 (🧪 2026-10-11).

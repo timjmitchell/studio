@@ -1,8 +1,10 @@
 # Studio Overview
 
 This page summarizes the studio: where things are, what's in it, and how signal moves
-through it. For detail, see the [first-pass notes](inventory-first-pass.md) (findings, settings, open
-questions) and [inventory/](../../data/inventory/README.md) (structured data).
+through it. The structured data is in [inventory/](../../data/inventory/README.md), and the open
+questions are at the end of the [inventory rules](inventory.md#10-open-questions). How UAD
+Console and the monitor mixes are set up is in the
+[UAD Console setup](../../data/setup/uad-console.md).
 
 *Last updated 2026-10-11.*
 
@@ -41,8 +43,8 @@ The studio is a **basement room, about 20 × 14 ft**.
 | Vocal processor | **Boss VE-500** (connected over USB) |
 | Storage | ThunderBay 4 RAID, Samsung X5 (Logic projects) |
 
-Also owned but not part of the everyday routing: Roland FP-30X piano, Akai MPK249 and Novation Launchkey controllers, and a pedal collection. See
-the [first-pass notes](inventory-first-pass.md).
+Also owned but not part of the everyday routing: Roland FP-30X piano, Akai MPK249 and Novation Launchkey controllers, and a pedal collection. They're
+all in [inventory/](../../data/inventory/README.md).
 
 ## How signal moves
 

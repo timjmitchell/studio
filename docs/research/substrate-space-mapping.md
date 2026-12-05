@@ -35,7 +35,7 @@ and is read at the same addresses as the present.
 | Assumed value | declared, and the data can't reach it | A6 "pad on" (line inputs don't report a pad) |
 | "Never true, or true then changed?" | needs history: dated snapshots | was the wedge mirror ever set? |
 | Projection | a planned rig; a dry run before a `set` | [one-man-band live rig](../studio/rigs/one-man-band-live-rig.md); "in-ears routed" |
-| Standing projection (finding out what we have) | the open-questions list | issue #9 gaps, ❓ items, first-pass §13 |
+| Standing projection (finding out what we have) | the open-questions list | issue #9 gaps, ❓ items, the [inventory open questions](../studio/inventory.md#10-open-questions) |
 | Realization depth: *solution named, nothing held* | gear known only from a manual | GM-800, TD-17 |
 | Data with no reference address → the reference is missing an address | how our reference grows (§4) | |
 

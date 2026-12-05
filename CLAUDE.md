@@ -11,7 +11,7 @@ so keep the layout human-friendly.
 | Path | What | Notes |
 |---|---|---|
 | `music/<project>/<song>/` | **Songs**: one folder per song, per project (`hot-fog`, `one-man-band`, `club-business`) | `<song>.md` is the song doc (frontmatter) and the **source of truth** for that song. See `music/README.md` |
-| `docs/studio/` | **Studio docs**: [overview](docs/studio/overview.md) (one page: devices and routing), [inventory](docs/studio/inventory.md) (rules for deriving the inventory), [first-pass notes](docs/studio/inventory-first-pass.md) (evidence, UA live snapshot, open questions), `rigs/` (planned rigs, e.g. the one-man-band live rig) | Start with the overview |
+| `docs/studio/` | **Studio docs**: [overview](docs/studio/overview.md) (one page: devices and routing), [inventory](docs/studio/inventory.md) (rules for deriving the inventory, and the open questions), [plugins](docs/studio/plugins.md) (families and what they emulate), `rigs/` (planned rigs, e.g. the one-man-band live rig) | Start with the overview |
 | `docs/ontology/` | **Ontology (under construction)**: [model](docs/ontology/model.md) (concepts, vocabulary, entities, the cascade) and the developer-term [glossary](docs/ontology/glossary.md). See its [README](docs/ontology/README.md) | Working material; keep it out of entry-point READMEs |
 | `data/inventory/` | **Structured inventory** (TOML): units, ports, connections, scenarios | Query with `uv run scripts/inventory.py check / ports / trace / find / scenarios` |
 | `data/setup/` | **Setup docs**: Tim's view of each device (`<unit id>.md`): how it's set up, read and controlled, its presets, agents and pairings | The entry point for working with a device. See its [README](data/setup/README.md) |

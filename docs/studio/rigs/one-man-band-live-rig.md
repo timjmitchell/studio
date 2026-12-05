@@ -3,7 +3,7 @@
 > This is a planned, potential future rig for live one-man-band shows. It is not the
 > current studio setup; that's in the [overview](../overview.md) and
 > [`data/inventory/`](../../../data/inventory/README.md). Before building it, check the gear
-> against what's owned ([first-pass notes](../inventory-first-pass.md), finding 4):
+> against what's owned ([planned.toml](../../../data/inventory/planned.toml)):
 > - The VG-800, GK-5, NUX Optima Air, MOTU M4 and AbleSet don't appear in the manuals or on
 >   the machine.
 > - The **GM-800** (planned, not owned) and the owned **Apollo** interfaces might stand in for the VG-800 and the

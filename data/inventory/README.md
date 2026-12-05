@@ -2,8 +2,8 @@
 
 This is the **query surface** for studio agents. It records what's here, its ports, and how
 it's wired. The rules
-for deriving this data are in [docs/studio/inventory.md](../../docs/studio/inventory.md); findings
-and open questions are in [docs/studio/inventory-first-pass.md](../../docs/studio/inventory-first-pass.md).
+for deriving this data are in [docs/studio/inventory.md](../../docs/studio/inventory.md); the open
+questions are at its end ([§10](../../docs/studio/inventory.md#10-open-questions)).
 
 | File | Holds |
 |---|---|

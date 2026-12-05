@@ -79,7 +79,7 @@ manual = "data/manuals/controllers-interfaces/Novation-Launchkey-Mk4-Mini-25-Use
 
 # ---- Migrated from the first-pass notes §9 (2026-12-04). Versions 🏷 from app bundles,
 # 2026-10-11. Plugins are not listed one by one: a hand-written list goes stale, so the
-# probe script (roadmap item 3) should generate them. Families are in the first-pass notes.
+# probe script (roadmap item 3) should generate them. Families are in docs/studio/plugins.md.
 
 [[unit]]
 id = "luna"
@@ -187,7 +187,7 @@ id = "ua-midi-control"
 name = "UA Midi Control"
 kind = "editor"
 status = "owned"
-product = { developer = "Universal Audio", model = "UA Midi Control", version = "5.11.1" }
+product = { developer = "Radu Varga", model = "UA Midi Control", version = "5.11.1" }
 functions = ["control"]
 runs_on = "mac-studio"
 notes = "MIDI → UAD Console. The Stream Deck path uses it over the 'IAC Driver StreamDeck UAD' bus (🔶)."

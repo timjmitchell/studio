@@ -5,9 +5,8 @@
 
 This page lists developer terms, exact and manual-grounded, mapped to the reference concepts in
 [model §4](model.md#4-vocabulary-and-ontology-method) per
-[model §4.1a](model.md#41a-reference-and-solution-architecture-layers). Moved out of the
-[first-pass notes](../studio/inventory-first-pass.md#33-monitor-mixes-on-the-ua-system) §3.3
-on 2026-12-04; the UA cue rules and Tim's monitoring practice stay there.
+[model §4.1a](model.md#41a-reference-and-solution-architecture-layers). The terms were moved here from the first-pass notes on 2026-12-04. The UA cue rules and Tim's
+monitoring practice are in the [UAD Console setup §2](../../data/setup/uad-console.md#2-monitor-mixes).
 
 | Term | Product | Meaning there | Maps to (relation) | Source |
 |---|---|---|---|---|
