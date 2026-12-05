@@ -165,6 +165,7 @@ product = { developer = "Arobas Music", model = "Guitar Pro 8", version = "8.1.5
 runs_on = "mac-studio"
 notes = "Guitar Pro 7 also installed."
 manual = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md"
+setup = "data/setup/guitar-pro-8.md"
 
 [[unit]]
 id = "uad-console"

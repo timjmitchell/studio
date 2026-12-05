@@ -1,0 +1,80 @@
+# Key signatures, for spelling notes correctly (G# minor, not Ab minor, on a half-step-down chart).
+#
+# accidentals   + sharps / − flats in the signature
+# Each major key's relative minor shares its signature. Where two spellings exist (F#/Gb,
+# C#/Db, B/Cb), prefer the one with fewer accidentals unless a chart already uses the other.
+
+[[key]]
+major = "C"
+minor = "A"
+accidentals = 0
+
+[[key]]
+major = "G"
+minor = "E"
+accidentals = 1
+
+[[key]]
+major = "D"
+minor = "B"
+accidentals = 2
+
+[[key]]
+major = "A"
+minor = "F#"
+accidentals = 3
+
+[[key]]
+major = "E"
+minor = "C#"
+accidentals = 4
+
+[[key]]
+major = "B"
+minor = "G#"
+accidentals = 5
+
+[[key]]
+major = "F#"
+minor = "D#"
+accidentals = 6
+
+[[key]]
+major = "C#"
+minor = "A#"
+accidentals = 7
+
+[[key]]
+major = "F"
+minor = "D"
+accidentals = -1
+
+[[key]]
+major = "Bb"
+minor = "G"
+accidentals = -2
+
+[[key]]
+major = "Eb"
+minor = "C"
+accidentals = -3
+
+[[key]]
+major = "Ab"
+minor = "F"
+accidentals = -4
+
+[[key]]
+major = "Db"
+minor = "Bb"
+accidentals = -5
+
+[[key]]
+major = "Gb"
+minor = "Eb"
+accidentals = -6
+
+[[key]]
+major = "Cb"
+minor = "Ab"
+accidentals = -7

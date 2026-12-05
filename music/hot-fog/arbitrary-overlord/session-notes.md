@@ -57,7 +57,7 @@ See [Logic Pro setup §2](../../../data/setup/logic-pro.md#2-project-alternative
 - All Logic projects live on the external drive `Samsung_X5` (`/Volumes/Samsung_X5/Hot Fog/`). Check it's mounted first.
 - Store real project paths in each song README. Finder aliases couldn't be resolved by script.
 - Opening `arbitrary-overlord.logicx` loads the last-used alternative. To get `arb-overlord-feb` for certain, pick it from File > Project Alternatives.
-- Scripting methods and snippets are in [agents/control.md §3.1](../../../agents/control.md#31-accessibility-ui-scripting) and the snippets below.
+- Scripting methods and snippets are in [Logic Pro setup §6.1](../../../data/setup/logic-pro.md#61-accessibility-ui-scripting) and the snippets below.
 
 ## Snippets
 

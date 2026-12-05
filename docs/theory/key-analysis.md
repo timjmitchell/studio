@@ -20,6 +20,51 @@ notation view: what a score would say, before any advice about shapes or positio
   on Em–C in a G major song does, is often still described as the same key; say which chord it
   centres on.
 
+## Levels
+
+A key can describe three levels of a song, and each level needs its own answer.
+
+- The song key is the song's home, the `key` in its song doc. The chords decide it (Tim,
+  2026-12-04).
+- A section can sit somewhere other than home without changing the song key: a verse on the
+  relative minor, a chorus that leans on IV, a tonicization. Name what a section centres on
+  only when it differs from the song key ("verse centres on Em").
+- A part (a bass line, a riff, a solo) has its own centre and mode, read against the song key
+  and the chords under it. In a G major song the rhythm parts are in G major, but a solo that
+  circles D over the D chord is D Mixolydian. Same notes, different centre. A part's mode
+  is advice-relevant: Tim plays it through the parent major or relative minor
+  ([player profile](player-profile.md)).
+
+Keep the levels apart when reporting: "song in G major; chorus leans on IV; solo in D
+Mixolydian".
+
+## Sources
+
+Use the best source available for the song key, and say which one you used.
+
+1. **A document that names the chords.** This means a chord chart, a lead sheet or an official
+   PDF with chords over lyrics, or chord names in a Guitar Pro file. The song PDFs here are
+   scanned images without text, so transcribe one to `<song>-chords.md` next to it first (see
+   [The Killing Moon](../../music/one-man-band/the-killing-moon/the-killing-moon-chords.md)).
+   The script reads the `.md`.
+2. **A Guitar Pro or MIDI file without chord names.** The bass gives the easiest read of the
+   scale, or a piano or keys part if there is one. The script reads the scale from those parts
+   and infers the chords, half a bar at a time, from all the tracks to find home. When those
+   parts use fewer than five notes (the Dreams bass plays only F and G), it reads the scale from
+   the inferred chords instead. Check an inferred chord by ear before relying on it.
+3. **Note weights over all tracks** (`key FILE --notes`) are a last resort. Solos and fills
+   skew them, as in the Def Leppard example below.
+
+To see where the sources agree, run `theory.py sources <song folder>`. It lines up the sections
+of the chart, GP and MIDI files, by name and then by chords, and marks each agreement (✓) or
+disagreement (✗). Report the disagreements; they are what Tim needs to check by ear.
+
+The song doc's `key` is the answer once Tim has confirmed it, not a source. A score's key
+signature is evidence (test 5), and a Guitar Pro key signature is weak evidence.
+
+The script's verdict leans to major or relative minor. It names a mode only when a modal tonic
+clearly wins the votes, and chords from outside the scale (borrowed ones) don't vote for home.
+
 ## Tests
 
 Apply these tests in order, and report which ones point which way. No single test decides it.
@@ -63,3 +108,29 @@ The reading is G major with a borrowed iv 🔶. The C minor reading would change
 A♭; the GP lead uses F♯ and A, so it follows the G major reading. For playing, both readings
 agree on the chord tones and on E♭ over Cm; they only disagree on F♯ vs F and A vs A♭. The listening question
 is whether "Fate" on G sounds like arriving home or like a question waiting for Cm.
+
+## Example: sources that disagree
+
+[Bringin' On the Heartbreak](../../music/hot-fog/def-lepard-heartbreak/bringin-on-the-heartbreak-chords.md)
+shows why chords come first. The note weights over all tracks read G Mixolydian, because the
+bass holds G for whole bars in the chorus. The official chart (source 1) and the chords inferred
+from the GP file (source 2) both read A minor. Each verse line ends B° → E7 → Am, the minor
+ii–V–i, and that is the only real cadence in the song. The chorus vamps Am–F–G (i–♭VI–♭VII) and
+ends on G without returning home. The chart and the GP file disagree on the pre-chorus: the
+chart has Dm and B, and the GP plays D and Bm ❓.
+
+Some Might Say shows how a long section on IV pulls a file reading off course. Its chart
+says D, and Tim hears the whole song in D major except the pre-chorus (Em G D · Em C G), which is
+in E minor ✅. The GP and MIDI files read G major for two reasons. The chorus and the 42-bar
+outro (D–G–Em–G) have the bass leaning on G, walking G D F♯ E. And every D→G move counted as
+a V–I onto G, when it is I–IV in D. Three lessons, now built into the script (2026-12-04):
+
+- Read a section against the song key first. Against G, the bass's F♯ looked like a 7th and
+  raised a false "G major or G Lydian" question. Against D, F♯ is the 3rd: every note is in
+  D major and there is nothing to decide.
+- The chord that starts each phrase matters more than the bass note held longest. Each
+  pre-chorus line starts on Em, and the ear follows it.
+- The chart (source 1) was right, as the order of sources predicts. Where a file reading
+  disagrees with a chart's Key line, report both and ask.
+
+See [the song doc](../../music/one-man-band/some-might-say/some-might-say.md#key-and-harmony).

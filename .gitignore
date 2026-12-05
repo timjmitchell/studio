@@ -15,3 +15,6 @@ docs/research/**/*.pdf
 # copyrighted. Kept locally in music/_pdfs/<project>/<song>/, not tracked.
 music/_pdfs/*
 !music/_pdfs/README.md
+
+# Python bytecode
+__pycache__/

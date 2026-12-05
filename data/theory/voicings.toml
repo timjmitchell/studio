@@ -1,0 +1,270 @@
+# Common guitar voicings, standard tuning, frets low E string first ("x" = not played).
+#
+# chord     the chart symbol: root + a symbol from chords.toml, optionally "/bass"
+# frets     one character per string; frets above 9 use dashes ("x-10-12-12-12-10")
+# caged     the CAGED shape this voicing is, if it is one ("C", "A", "G", "E", "D"). A CAGED
+#           voicing moves up the neck: add n to every fret (open strings become a barre at n)
+#           to get the chord n semitones higher
+# rare      true for shapes that exist but are awkward and seldom played
+#
+# Every voicing is checked by script: its notes must be the chord's formula (optional degrees may
+# be missing) and its lowest note must be the root, or the bass after "/".
+
+# ---- Open major (CAGED reference shapes) ----
+[[voicing]]
+chord = "C"
+frets = "x32010"
+caged = "C"
+
+[[voicing]]
+chord = "A"
+frets = "x02220"
+caged = "A"
+
+[[voicing]]
+chord = "G"
+frets = "320003"
+caged = "G"
+
+[[voicing]]
+chord = "E"
+frets = "022100"
+caged = "E"
+
+[[voicing]]
+chord = "D"
+frets = "xx0232"
+caged = "D"
+
+# ---- Open minor (CAGED reference shapes) ----
+[[voicing]]
+chord = "Am"
+frets = "x02210"
+caged = "A"
+
+[[voicing]]
+chord = "Em"
+frets = "022000"
+caged = "E"
+
+[[voicing]]
+chord = "Dm"
+frets = "xx0231"
+caged = "D"
+
+[[voicing]]
+chord = "Cm"
+frets = "x31013"
+caged = "C"
+rare = true
+
+[[voicing]]
+chord = "Gm"
+frets = "310033"
+caged = "G"
+rare = true
+
+# ---- Common barre chords (moved CAGED shapes) ----
+[[voicing]]
+chord = "F"
+frets = "133211"
+caged = "E"
+
+[[voicing]]
+chord = "G"
+frets = "355433"
+caged = "E"
+
+[[voicing]]
+chord = "B"
+frets = "x24442"
+caged = "A"
+
+[[voicing]]
+chord = "C"
+frets = "x35553"
+caged = "A"
+
+[[voicing]]
+chord = "Bm"
+frets = "x24432"
+caged = "A"
+
+[[voicing]]
+chord = "Cm"
+frets = "x35543"
+caged = "A"
+
+[[voicing]]
+chord = "F#m"
+frets = "244222"
+caged = "E"
+
+[[voicing]]
+chord = "Gm"
+frets = "355333"
+caged = "E"
+
+# ---- Dominant 7 ----
+[[voicing]]
+chord = "C7"
+frets = "x32310"
+caged = "C"
+
+[[voicing]]
+chord = "A7"
+frets = "x02020"
+caged = "A"
+
+[[voicing]]
+chord = "G7"
+frets = "320001"
+caged = "G"
+
+[[voicing]]
+chord = "E7"
+frets = "020100"
+caged = "E"
+
+[[voicing]]
+chord = "D7"
+frets = "xx0212"
+caged = "D"
+
+[[voicing]]
+chord = "B7"
+frets = "x21202"
+
+# ---- Minor 7 ----
+[[voicing]]
+chord = "Am7"
+frets = "x02010"
+caged = "A"
+
+[[voicing]]
+chord = "Em7"
+frets = "020000"
+caged = "E"
+
+[[voicing]]
+chord = "Em7"
+frets = "022030"
+
+[[voicing]]
+chord = "Dm7"
+frets = "xx0211"
+caged = "D"
+
+[[voicing]]
+chord = "Bm7"
+frets = "x20202"
+
+# ---- Major 7 ----
+[[voicing]]
+chord = "Cmaj7"
+frets = "x32000"
+caged = "C"
+
+[[voicing]]
+chord = "Amaj7"
+frets = "x02120"
+caged = "A"
+
+[[voicing]]
+chord = "Gmaj7"
+frets = "320002"
+caged = "G"
+
+[[voicing]]
+chord = "Emaj7"
+frets = "021100"
+caged = "E"
+
+[[voicing]]
+chord = "Dmaj7"
+frets = "xx0222"
+caged = "D"
+
+[[voicing]]
+chord = "Fmaj7"
+frets = "xx3210"
+
+# ---- Sus and add9 ----
+[[voicing]]
+chord = "Asus2"
+frets = "x02200"
+caged = "A"
+
+[[voicing]]
+chord = "Asus4"
+frets = "x02230"
+caged = "A"
+
+[[voicing]]
+chord = "Dsus2"
+frets = "xx0230"
+caged = "D"
+
+[[voicing]]
+chord = "Dsus4"
+frets = "xx0233"
+caged = "D"
+
+[[voicing]]
+chord = "Esus4"
+frets = "022200"
+caged = "E"
+
+[[voicing]]
+chord = "Cadd9"
+frets = "x32030"
+
+[[voicing]]
+chord = "Gadd9"
+frets = "320203"
+
+[[voicing]]
+chord = "Emadd9"
+frets = "024000"
+
+# ---- Power chords ----
+[[voicing]]
+chord = "E5"
+frets = "022xxx"
+
+[[voicing]]
+chord = "A5"
+frets = "x022xx"
+
+[[voicing]]
+chord = "D5"
+frets = "xx023x"
+
+[[voicing]]
+chord = "G5"
+frets = "355xxx"
+
+# ---- Common slash chords ----
+[[voicing]]
+chord = "G/B"
+frets = "x20003"
+
+[[voicing]]
+chord = "C/G"
+frets = "332010"
+
+[[voicing]]
+chord = "C/E"
+frets = "032010"
+
+[[voicing]]
+chord = "D/F#"
+frets = "200232"
+
+[[voicing]]
+chord = "Am/G"
+frets = "302210"
+
+[[voicing]]
+chord = "Bm/A"
+frets = "x04432"

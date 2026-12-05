@@ -16,6 +16,7 @@ setup doc links to it.
 | [uad-console.md](uad-console.md) | Universal Audio UAD Console |
 | [scaler-2.md](scaler-2.md) | Plugin Boutique Scaler 2 |
 | [scaler-3.md](scaler-3.md) | Scaler Music Scaler 3 |
+| [guitar-pro-8.md](guitar-pro-8.md) | Arobas Music Guitar Pro 8 |
 
 ## Conventions
 

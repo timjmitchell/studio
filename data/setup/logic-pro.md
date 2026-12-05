@@ -12,7 +12,7 @@ sessions and settings live.
 
 - **Unit:** `logic-pro` ([inventory](../inventory/software.toml)), Logic Pro 11.2.2 on the Mac Studio
 - **Product:** Apple Logic Pro. Manuals: [User Guide](../manuals/daw-video/logic-pro-mac-user-guide.md), [Instruments](../manuals/daw-video/logic-pro-mac-instruments-user-guide.md), [Effects](../manuals/daw-video/logic-pro-mac-effects-user-guide.md) (the `logichelp` skill searches them)
-- **Control:** [agents/control.md](../../agents/control.md) §3 (AppleScript, MIDI, control surface, OSC, key commands)
+- **Control:** §6 (UI scripting, MIDI, control surface, OSC, key commands, project files). Summary of every control path: [agents/control.md](../../agents/control.md)
 - **Hosts:** [Superior Drummer 3](superior-drummer-3.md), [MIDI Guitar 3](midi-guitar-3.md), UAD plugins
 
 These are practical notes on Logic Pro. They cover what the manual says, how it plays out in
@@ -119,8 +119,7 @@ The non-obvious part is step 3. With the display on a preset (e.g. *Beats & Proj
 
 ## 4. Logic and the studio's audio setup
 
-How to script Logic (UI scripting, what's readable, gotchas) moved to
-[agents/control.md §3.1](../../agents/control.md#31-accessibility-ui-scripting) (2026-12-04).
+How to script Logic (UI scripting, what's readable, gotchas) is in §6.1.
 
 ### 4.1 Reading Logic's audio setup (read-only, 2026-10-11 🧪)
 
@@ -185,6 +184,85 @@ Tempo project settings, line 38843):
 - ❓ Untested: whether marker events in an *imported* SMF become Logic markers.
 
 ---
+
+## 6. Control from an agent
+
+🧪 Probed on Logic 11.2.2. It has no AppleScript dictionary (no `OSAScriptingDefinition`). No project was open at probe time.
+
+### 6.1 Accessibility (UI scripting)
+
+🧪 UI scripting is proven for the control bar and track list. It reads back state, so it closes the loop for
+transport. What was read from Logic's audio setup and the Console Recall test are in §4.1.
+
+- 🧪 Logic has almost no AppleScript dictionary of its own. Everything works through **System Events / Accessibility** (UI scripting). VS Code needs **Accessibility** permission, plus **Automation** permission for each app it controls.
+- 🧪 `open "<path>.logicx"` opens a project. It can't choose an alternative; that takes a File > Project Alternatives menu click.
+
+| Capability | Status | Method |
+|---|---|---|
+| Which project is open | 🧪 | window title, or `AXDocument` attribute of window 1 (file URL) |
+| Tempo / time sig / key / position | 🧪 | Control Bar: `Tempo` slider, `Time Signature` / `Key Signature` pop-ups, bar/beat sliders |
+| Transport state | 🧪 | Control Bar checkboxes (`Play`, `Record`, `Cycle`, `Metronome Click`, `Count In`…), value 0/1 |
+| Press transport buttons | 🧪 | `click` the checkbox. Metronome Click 0 → 1 → 0 worked with Logic in the background (2026-10-06) |
+| Track list + mute state | 🧪 | `AXLayoutItem` elements, description `Track N “Name”[, mute]`, in the Tracks split group |
+| Read bound shortcuts | 🧪 | menu items' `AXMenuItemCmdChar` / `AXMenuItemCmdModifiers` (bitmask: 0 = ⌘, +1 ⇧, +2 ⌥, +4 ⌃, +8 no ⌘) |
+| Set Varispeed | ❓ | Control Bar element, once the button is shown (see the summary in agents/control.md) |
+| Edit regions, plugins, routing | ⚠️ | possible by clicking through the UI but fragile; use templates/screensets instead |
+
+Order of preference for triggering commands:
+1. Click the control bar button (transport). This doesn't need focus, and the button reports its state afterwards.
+2. Click the menu item by name. This works regardless of key bindings or which pane has focus.
+3. Use a keystroke only for commands that have neither. It goes to whichever pane has focus.
+4. Use MIDI via IAC + Learn New Assignment. It's the most robust, but needs setup.
+
+Gotchas:
+- 🧪 `entire contents` on the whole window is slow. Scope it to the Tracks split group.
+- 🧪 Submenus that Logic fills in when opened (e.g. File > Project Alternatives) read as empty until they're opened.
+- 🧪 Finder aliases to `.logicx` projects couldn't be resolved by script. Store real paths.
+
+### 6.2 MIDI in → Controller Assignments
+
+🧪 MIDI ports present: **`Logic Pro Virtual In`** (Logic's own virtual input, no IAC needed),
+`IAC Driver Bus 1`, `IAC Driver StreamDeck UAD`. 🧪 Logic's controller file
+`~/Library/Preferences/com.apple.logic.pro.cs` (binary, 75 KB, updated 2026-10-12) has
+~380 assignment records and names: VE-500, Launchkey Mini MK4 25, IAC Driver, StreamDeck
+UAD, UM-ONE, MPK249, iPad, Network DAW Control Session, plus control surfaces **HUI**,
+**TouchOSC**, **Logic Remote**. ❓ What each assignment does: read it in Logic's Controller
+Assignments window (Expert view), since the file isn't parsed.
+
+With Learn, any key command can be bound to a note or CC on `Logic Pro Virtual In` and
+triggered without focus. It's one-way: there's no confirmation that it fired.
+
+### 6.3 Key commands
+
+🧪 Active set: the stock **U.S.** set, untouched (`lastSelectedKeyCommandsPath`,
+`lastSelectedKeyCommandsTouched = 0`). The 856 live bindings are in `com.apple.logic10.plist` →
+`KeyCommands`, keyed by numeric command ID (`{Modifier, Key, CharCode}`). The plist has no
+command names. To get names: Key Commands window > *Copy Key Commands to Clipboard*, or read
+menu items' `AXMenuItemCmdChar` (§6.1). Keystrokes go to the focused pane, so prefer
+menu clicks or MIDI.
+
+### 6.4 Control surface protocols and OSC
+
+🧪 Logic listens on **UDP 7000** (OSC, used by Logic Remote / TouchOSC) and TCP 49828, and
+Bonjour advertises `_osc._udp`. MCU/HUI emulation over a virtual port would give **track
+names, fader positions, transport state as feedback**. See [uad-midi-ai](../../docs/research/uad-midi-ai.md).
+
+- 🔶 OSC is fragile. Logic accepts it only from Bonjour-advertised TouchOSC/Lemur surfaces,
+  and OSC learn reportedly broke years ago ([cycling74 thread](https://cycling74.com/forums/controlling-logic-pro-x-through-osc)).
+  Logic Remote uses Apple's private Multipeer protocol. Neither is a practical API.
+- ✅ **Scripter** (JavaScript MIDI FX) sees only its track's MIDI stream and plug-in parameters. It has no project or mixer access.
+- ✅ No CLI. Logic 12 (Jan 2026) added no scripting API.
+- An existing MCP, [MongLong0214/logic-pro-mcp](https://github.com/MongLong0214/logic-pro-mcp),
+  combines CoreMIDI, Accessibility, CGEvent, a registered MCU surface (faders), a Scripter insert
+  (plug-in params) and MIDI key commands, and reports each action as confirmed / uncertain / failed. It targets Logic
+  12.3, but we're on 11.2.2. Worth reading for its layering even if we don't install it (its install uses Homebrew).
+
+### 6.5 Project files
+
+🧪 `.logicx` bundles: `Alternatives/NNN/MetaData.plist` (sample rate; ✅ also tempo, key,
+time signature, track count, audio files), `ProjectData` (binary; `strings` finds plugin names;
+[logicx-analyzer](https://github.com/geoffmyers/logicx-analyzer) decodes ~60%). Read-only:
+never write into a bundle.
 
 ## Tests to run
 

@@ -52,7 +52,7 @@ Drive/Hot Fog/New- 3rd Album/Bounces`).
   (XML). Global settings that sessions don't save (cue mirrors, cue count, sample rate,
   clock) are in `~/Library/Preferences/Universal Audio/UA Mixer Engine.ini` (XML).
 - **Logic Pro:** AppleScript via System Events (the `applescript` MCP server); snippets are in
-  [agents/control.md](agents/control.md) §3 and the Arbitrary Overlord session notes.
+  the [Logic Pro setup §6](data/setup/logic-pro.md#6-control-from-an-agent) and the Arbitrary Overlord session notes.
 - **Machine probes:** `system_profiler`, `ioreg` (developer device names), CoreMIDI, plugin
   folders.
 

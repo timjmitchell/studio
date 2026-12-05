@@ -1,0 +1,49 @@
+# Tunings, low string first, as MIDI note numbers (E2 = 40) with names for reading.
+#
+# offset_from_standard   semitones each string sits from the instrument's standard tuning.
+#                        A shape key is the sounding key minus capo minus this offset, when
+#                        every string has the same offset. Drop D counts as standard for
+#                        shape keys (Tim, 2026-12-04). Open tunings are out of scope for now.
+
+[[tuning]]
+id = "guitar-standard"
+instrument = "guitar"
+names = ["E", "A", "D", "G", "B", "E"]
+midi = [40, 45, 50, 55, 59, 64]
+offset_from_standard = 0
+
+[[tuning]]
+id = "guitar-half-step-down"
+instrument = "guitar"
+names = ["Eb", "Ab", "Db", "Gb", "Bb", "Eb"]
+midi = [39, 44, 49, 54, 58, 63]
+offset_from_standard = -1
+
+[[tuning]]
+id = "guitar-whole-step-down"
+instrument = "guitar"
+names = ["D", "G", "C", "F", "A", "D"]
+midi = [38, 43, 48, 53, 57, 62]
+offset_from_standard = -2
+
+[[tuning]]
+id = "guitar-drop-d"
+instrument = "guitar"
+names = ["D", "A", "D", "G", "B", "E"]
+midi = [38, 45, 50, 55, 59, 64]
+offset_from_standard = 0
+note = "Only the low string is lowered (by 2); shapes on the other five strings are standard."
+
+[[tuning]]
+id = "bass-standard"
+instrument = "bass"
+names = ["E", "A", "D", "G"]
+midi = [28, 33, 38, 43]
+offset_from_standard = 0
+
+[[tuning]]
+id = "bass-half-step-down"
+instrument = "bass"
+names = ["Eb", "Ab", "Db", "Gb"]
+midi = [27, 32, 37, 42]
+offset_from_standard = -1

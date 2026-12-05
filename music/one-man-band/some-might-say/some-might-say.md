@@ -60,13 +60,29 @@ This is a cover of **Some Might Say** by Oasis (*(What's the Story) Morning Glor
 
 The GP file has the same sections (it calls the outro a Coda) over 150 bars.
 
+## Key and harmony
+
+The song is in D major, with the pre-chorus in E minor. Keys here are as charted, in D. The notation view
+comes first; advice follows the [player profile](../../../docs/theory/player-profile.md).
+
+| Section | Chords (chart) | Key | Advice |
+|---|---|---|---|
+| Intro, verses, solo | D Bsus2 G D A | D major ✅ (Tim, 2026-12-04) | D major / B minor shapes |
+| Pre-chorus | Em G D · Em C G | E minor ✅ (Tim, 2026-12-04); C natural, not C♯ | E minor / G major shapes |
+| Chorus, outro | D G Em G | D major ✅ (Tim, 2026-12-04). The bass leans on G (IV) and walks G D F♯ E, all D major notes; F♯ (the 3rd of D) passes between G and E | D major / B minor shapes |
+| Bridge | F♯m F C A ✅ (one chord a bar, arpeggiated) | chromatic: the bass falls F♯ F, then C A. The chart's F♯ is F♯m (A natural in the MIDI). The C is in root position: MIDI, GP and Tim agree ✅ (2026-12-04) | |
+
+The solo (GP Lead Guitar 1, bars 61–68) goes over the verse chords. It plays D E F♯ G A B,
+lands on F♯ and D, and never plays the 7th. It's D major pentatonic (= B minor pentatonic) plus
+G 🧪 (`theory.py part`, 2026-12-04).
+
 ## Files
 
 | File | What | Notes |
 |---|---|---|
 | [some might say.mid](<some might say.mid>) | Full-band MIDI: rhythm and lead guitar, bass, drums, tambourine, claps | 109 bpm, section markers, no lyrics |
 | [midi/some-might-say_no-tempo.mid](midi/some-might-say_no-tempo.mid) | The same with its tempo events removed, for importing onto a tempo map | [text dump](midi/some-might-say_no-tempo.txt) |
-| [Oasis - Some Might Say (ver 7 by fguzramm).gp](<Oasis - Some Might Say (ver 7 by fguzramm).gp>) | Guitar Pro 7: 13 tracks incl. vocal melody and 2 harmonies | The richest source. No lyrics |
+| [Oasis - Some Might Say (ver 7 by fguzramm).gp](<Oasis - Some Might Say (ver 7 by fguzramm).gp>) | 13 tracks incl. vocal melody and 2 harmonies. Re-saved in Guitar Pro 8 format by Tim on 2026-12-04 | The richest source. Tim added test lyrics to the Vocals track (2026-12-04); the original had none |
 | [some might say chords.pdf](<../../_pdfs/one-man-band/some-might-say/some might say chords.pdf>) (local, untracked) | Ultimate Guitar chords and lyrics (image-only PDF) | The only source with lyrics |
 | [some might say tab.pdf](<../../_pdfs/one-man-band/some-might-say/some might say tab.pdf>) (local, untracked) | Ultimate Guitar ASCII tab by wuggle15 (image-only PDF) | |
 

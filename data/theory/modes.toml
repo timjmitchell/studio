@@ -1,0 +1,95 @@
+# The seven modes of the major scale (notation view), with Tim's parent-scale model (advice view).
+#
+# degrees               scale degrees from the mode's own tonic ("b3" = minor third)
+# brightness            1 = brightest (Lydian) … 7 = darkest (Locrian). One step darker lowers
+#                       exactly one degree: the one in `lowered_from_brighter`
+# parent_major          semitones UP from the mode's tonic to its parent major's tonic
+# relative_minor        semitones UP from the mode's tonic to the parent's relative minor
+# characteristic        the degree that makes the mode sound like itself: the note to lean on
+# tim                   Tim's own wording of the parent-scale move (docs/theory, 2026-12-04)
+#
+# Example: D Mixolydian → parent_major 5 → G major; relative_minor 2 → E minor.
+
+[[mode]]
+id = "lydian"
+name = "Lydian"
+degrees = ["1", "2", "3", "#4", "5", "6", "7"]
+brightness = 1
+parent_major = 7
+relative_minor = 4
+characteristic = "#4"
+lowered_from_brighter = ""
+tim = "5th up to the major scale; emphasize the raised 4th (the 7th of the parent major)"
+example = "F Lydian = C major = A minor; emphasize B"
+
+[[mode]]
+id = "ionian"
+name = "Ionian (major)"
+degrees = ["1", "2", "3", "4", "5", "6", "7"]
+brightness = 2
+parent_major = 0
+relative_minor = 9
+characteristic = "4"
+lowered_from_brighter = "4"
+tim = "the major scale itself"
+example = "G Ionian = G major = E minor"
+
+[[mode]]
+id = "mixolydian"
+name = "Mixolydian"
+degrees = ["1", "2", "3", "4", "5", "6", "b7"]
+brightness = 3
+parent_major = 5
+relative_minor = 2
+characteristic = "b7"
+lowered_from_brighter = "7"
+tim = "5th down to the major scale, 2nd up to the minor"
+example = "D Mixolydian = G major = E minor; E Mixolydian = A major = F# minor"
+
+[[mode]]
+id = "dorian"
+name = "Dorian"
+degrees = ["1", "2", "b3", "4", "5", "6", "b7"]
+brightness = 4
+parent_major = 10
+relative_minor = 7
+characteristic = "6"
+lowered_from_brighter = "3"
+tim = "2nd down to the major scale, 4th down to the minor; emphasize the 6th"
+example = "A Dorian = G major = E minor; C Dorian = Bb major = G minor; E Dorian = D major = B minor"
+
+[[mode]]
+id = "aeolian"
+name = "Aeolian (natural minor)"
+degrees = ["1", "2", "b3", "4", "5", "b6", "b7"]
+brightness = 5
+parent_major = 3
+relative_minor = 0
+characteristic = "b6"
+lowered_from_brighter = "6"
+tim = "3rd up to the major scale (or just the minor scale)"
+example = "E Aeolian = G major = E minor"
+
+[[mode]]
+id = "phrygian"
+name = "Phrygian"
+degrees = ["1", "b2", "b3", "4", "5", "b6", "b7"]
+brightness = 6
+parent_major = 8
+relative_minor = 5
+characteristic = "b2"
+lowered_from_brighter = "2"
+tim = "3rd down to the major scale, 4th up to the minor"
+example = "B Phrygian = G major = E minor; E Phrygian = C major = A minor; D Phrygian = Bb major = G minor"
+
+[[mode]]
+id = "locrian"
+name = "Locrian"
+degrees = ["1", "b2", "b3", "4", "b5", "b6", "b7"]
+brightness = 7
+parent_major = 1
+relative_minor = 10
+characteristic = "b5"
+lowered_from_brighter = "5"
+tim = "half step up to the major scale, whole step down to the minor"
+example = "B Locrian = C major = A minor"

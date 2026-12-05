@@ -1,0 +1,54 @@
+# Scales other than the seven modes (those are in modes.toml).
+#
+# degrees      scale degrees from the tonic
+# aliases      other names an agent may meet in charts, books or Scaler
+# parent       how Tim maps it to shapes he already knows, where there is a simple mapping
+
+[[scale]]
+id = "major-pentatonic"
+name = "Major pentatonic"
+degrees = ["1", "2", "3", "5", "6"]
+aliases = ["pentatonic major"]
+parent = "the minor pentatonic a minor 3rd down (G major pentatonic = E minor pentatonic)"
+
+[[scale]]
+id = "minor-pentatonic"
+name = "Minor pentatonic"
+degrees = ["1", "b3", "4", "5", "b7"]
+aliases = ["pentatonic minor"]
+parent = "the major pentatonic a minor 3rd up (E minor pentatonic = G major pentatonic)"
+
+[[scale]]
+id = "blues"
+name = "Blues (minor blues)"
+degrees = ["1", "b3", "4", "b5", "5", "b7"]
+aliases = ["minor blues", "blues scale"]
+parent = "minor pentatonic plus the b5"
+
+[[scale]]
+id = "major-blues"
+name = "Major blues"
+degrees = ["1", "2", "b3", "3", "5", "6"]
+aliases = []
+parent = "major pentatonic plus the b3"
+
+[[scale]]
+id = "harmonic-minor"
+name = "Harmonic minor"
+degrees = ["1", "2", "b3", "4", "5", "b6", "7"]
+aliases = []
+parent = "natural minor with a raised 7th"
+
+[[scale]]
+id = "melodic-minor"
+name = "Melodic minor (ascending, jazz minor)"
+degrees = ["1", "2", "b3", "4", "5", "6", "7"]
+aliases = ["jazz minor"]
+parent = "major with a lowered 3rd"
+
+[[scale]]
+id = "harmonic-major"
+name = "Harmonic major"
+degrees = ["1", "2", "3", "4", "5", "b6", "7"]
+aliases = []
+parent = "major with a lowered 6th (covers a borrowed iv, e.g. The Killing Moon chorus)"

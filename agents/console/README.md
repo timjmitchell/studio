@@ -18,7 +18,7 @@ What Console is, where its files live and what's in them are in the
 [UAD Console setup](../../data/setup/uad-console.md).
 
 The snapshots stay in [data/snapshots/ua-console/](../../data/snapshots/ua-console/), with the
-other data. The engine protocol and what's settable are in [control.md §2](../control.md#2-uad-console).
+other data. The engine protocol and what's settable are in [UAD Console setup §5](../../data/setup/uad-console.md#5-control).
 
 ⚠️ Use one connection, and throttle it. A burst of new connections crashed the engine (and Console)
 once ([inventory.md R15](../../docs/studio/inventory.md)). Both scripts reuse one connection.

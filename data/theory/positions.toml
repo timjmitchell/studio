@@ -1,0 +1,47 @@
+# Scale position systems. Positions are generated from the scale and tuning, not stored.
+#
+# Rules that hold for every system (Tim, 2026-12-04):
+# - Position 1 has the tonic of the scale being named on the lowest string. Position n starts on
+#   that scale's degree n.
+# - In the notation view, a mode's positions are named from the mode's own tonic
+#   ("D Mixolydian position 2"). In the advice view, the same hand position is named from the
+#   parent major or relative minor ("E minor position 1"); see docs/theory.
+# - Frets are counted from the capo.
+# - Text diagrams put the high e string on top, as in tab, and mark the index-finger fret.
+
+[[system]]
+id = "3nps"
+name = "Three notes per string"
+notes_per_string = 3
+strings = "all"
+positions = 7
+rule = "Start on degree n on the lowest string; play three consecutive scale notes on each string, moving up a string after each three."
+span = "about 5-6 frets; stays in one area of the neck"
+
+[[system]]
+id = "4nps"
+name = "Four notes per string"
+notes_per_string = 4
+strings = "all"
+positions = 7
+rule = "As 3NPS with four notes on each string, over all six strings (Tim, 2026-12-04)."
+span = "5-6 frets per string; runs diagonally about 16 frets and covers more than three octaves"
+use = "soloing and stretchier playing"
+
+[[system]]
+id = "caged"
+name = "CAGED"
+positions = 5
+shapes_up_the_neck = ["C", "A", "G", "E", "D"]
+rule = "Each position is built around one CAGED chord shape of the tonic chord (voicings.toml, `caged`). The shapes follow each other up the neck in C-A-G-E-D order, wrapping around."
+span = "about 4 frets, with stretches"
+use = "mostly chord shapes (Tim, 2026-12-04)"
+
+[[system]]
+id = "pentatonic-box"
+name = "Pentatonic boxes"
+notes_per_string = 2
+strings = "all"
+positions = 5
+rule = "Two notes per string; box 1 has the tonic of the pentatonic being named on the lowest string."
+span = "about 4 frets"
