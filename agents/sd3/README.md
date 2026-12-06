@@ -10,8 +10,9 @@ some of the moved notes (see the method below).
 | File | What |
 |---|---|
 | [roles.toml](roles.toml) | The studio's standard kit: drum roles and the notes each one answers to |
+| [midi-maps/](midi-maps/) | Note maps for `remap-mid` (GM drum MIDI → a kit), e.g. yamaha-for-midi |
 | `kits/<preset name>.toml` | Per-kit overrides when `adapt` picks the wrong piece (none yet) |
-| [sd3.py](sd3.py) | The tool: `kit`, `grooves`, `to-mid`, `from-mid`, `map`, `adapt`, `wrap` / `unwrap`. Usage in its docstring |
+| [sd3.py](sd3.py) | The tool: `kit`, `grooves`, `to-mid`, `from-mid`, `map`, `adapt`, `remap-mid`, `wrap` / `unwrap`. Usage in its docstring |
 
 Product knowledge it relies on stays with the manuals:
 [SD3 setup](../../data/setup/superior-drummer-3.md) (file formats,
@@ -72,6 +73,29 @@ and the Seven Seas groove on this kit.
 
 There's a trade-off (✅ [SD3 manual](../../data/manuals/plugins/Superior-Drummer-3-Manual.md) §3.5.9): the moved notes also change how SD3's library grooves play
 them (e.g. 50 is a tom, not a crash choke; 35 and 36 both the main kick).
+
+The other route is to leave the kit alone and rewrite the MIDI file's drum notes to fit it.
+This is the quick conversion (Tim, 2026-12-05). Its kit is the user kit preset
+**Yamaha for midi** (SD3 core library): Kick4, Snare4, Hats3, toms on 47 (rack 1), 45 (rack 2)
+and 43 (floor), crashes on 49 and 57, ride on 51 with the bell on 53.
+
+```bash
+uv run agents/sd3/sd3.py remap-mid IN.mid             # report: each note, its hits, what it plays
+uv run agents/sd3/sd3.py remap-mid IN.mid OUT.mid     # write the remapped copy
+```
+
+The map is [midi-maps/yamaha-for-midi.toml](midi-maps/yamaha-for-midi.toml):
+- 36 → 35, the main kick `kickR`; 36 is the `kickO` variant in this kit.
+- China 52 → 57 and splash 55 → 49, because the crashes are 49 and 57.
+- GM rack toms the file uses (50, 48, 47, 45) go highest first onto 47, then 45; floor toms
+  (43, 41) go onto 43.
+
+The report flags a note that lands on an empty slot or a cymbal choke. In SD3 core kits, 50 is
+the crash 1 choke (`crash2M`), so an unconverted GM high tom chokes the crash. 🧪 Mama, I'm
+Coming Home's drums convert with every note on a loaded piece. A Logic project's plugin state
+can be read by cutting the AU preset plist that holds `jucePluginState` out of
+`Alternatives/000/ProjectData`. This route rewrites each file; adapting the kit (above) covers
+every file at once.
 
 An alternative, not used here, is a MIDI In preset per kit ([SD3 Field Notes §3](../../data/setup/superior-drummer-3.md#3-midi-in--e-drums-preset-files--format-)). It only remaps live input, not the
 Song Track.

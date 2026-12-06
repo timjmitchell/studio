@@ -38,11 +38,20 @@ HEADER = b"SCLR30000001.001"
 NAMES = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"]
 STD_GUITAR = [40, 45, 50, 55, 59, 64]  # E2 A2 D3 G3 B3 E4
 
-# Scale ids are shared with Scaler 2 (🧪 2026-12-04). Pair = "<root id>,<type id>" (🔶 order).
-SCALES = {
-    "G major": "2e88c13b77fd4677a5aaab3b891467ed,92345c1c9f7049c7b65fbd1f80e30451",
-    "E phrygian": "e9e30a0e2d8b43f08801f8ac9e202093,8cb35132182f4ce493924a17efb99801",
+# Scale ids are shared with Scaler 2 (🧪 2026-12-04). Pair = "<root id>,<type id>".
+# Root ids are from the note table built into the Scaler 3 binary (👁 2026-12-05); it lists
+# E as e9e30a0e…, the root of the E phrygian pair, and G as 2e88c13b…, of the G major pair.
+ROOTS = {
+    "C": "ad72b5cb571e401ba882a686c8bdaec6", "Db": "d7e9a48fe82d4e1993a45123578431ca",
+    "D": "cea7d06c355e40898945b2b5091824f8", "Eb": "43540aa426e74d4d81e643405d2e4b28",
+    "E": "e9e30a0e2d8b43f08801f8ac9e202093", "F": "2a1ee224831947238f154e83eb21f3c4",
+    "Gb": "992a4689fcbe4823bc03b011f4734aa9", "G": "2e88c13b77fd4677a5aaab3b891467ed",
+    "Ab": "44ecbf63c6de405c8386b33b8eb6a115", "A": "86cbd097512843ebb0776bb6bcc9c99d",
+    "Bb": "3fc5a0657e114800ae45124b141bccac", "B": "dfd64d32792744aa8da1f2a3858a3a1d",
 }
+MAJOR = "92345c1c9f7049c7b65fbd1f80e30451"  # "MAJOR", alt name Ionian mode, in the binary's scale table
+SCALES = {f"{r} major": f"{i},{MAJOR}" for r, i in ROOTS.items()}
+SCALES["E phrygian"] = "e9e30a0e2d8b43f08801f8ac9e202093,8cb35132182f4ce493924a17efb99801"
 
 
 # ---------- outer layer: JUCE ValueTree, binary ----------------------------------------------
@@ -279,19 +288,44 @@ def voicing_notes(shape: str, tuning=STD_GUITAR):
     return [tuning[i] + int(f) for i, f in enumerate(frets) if f.lower() != "x"]
 
 
+PITCH = {"C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4, "F": 5, "F#": 6, "Gb": 6,
+         "G": 7, "G#": 8, "Ab": 8, "A": 9, "A#": 10, "Bb": 10, "B": 11}
+
+
+def tuning_notes(names):
+    """["Eb", "Ab", ...] low string first -> open-string MIDI notes, each the nearest to standard."""
+    if len(names) != len(STD_GUITAR):
+        sys.exit(f"tuning {names} needs {len(STD_GUITAR)} strings")
+    out = []
+    for std, name in zip(STD_GUITAR, names):
+        d = (PITCH[name] - std) % 12
+        out.append(std + (d - 12 if d > 6 else d))
+    return out
+
+
 def load_spec(path: Path):
+    """Returns spec, sections [(name, [(notes, beats)], lane)], timeline.
+    lane: None = derive the Sketch Lane from the chords; [] = no lane; else a list of notes."""
     spec = tomllib.loads(path.read_text())
-    voicings = {k: voicing_notes(v) for k, v in spec["voicings"].items()}
+    tuning = tuning_notes(spec["tuning"]) if "tuning" in spec else STD_GUITAR
+    voicings = {k: voicing_notes(v, tuning) for k, v in spec["voicings"].items()}
+
+    def chord(name):
+        if name not in voicings:
+            sys.exit(f"no voicing for {name!r} in {path}")
+        return voicings[name]
+
     sections = []
     for s in spec["sections"]:
         chords = []
         for item in s["chords"]:  # "Bm:4" = chord Bm for 4 beats
             name, _, beats = item.rpartition(":")
-            if name not in voicings:
-                sys.exit(f"no voicing for {name!r} in {path}")
-            chords.append((voicings[name], float(beats)))
-        sections.append((s["name"], chords))
-    timeline = spec.get("timeline") or [n for n, _ in sections]
+            chords.append((chord(name), float(beats)))
+        lane = s.get("lane")  # false = no lane; ["Ab", "Eb"] = one chord per Chord Duration
+        if lane is not None:
+            lane = [chord(n) for n in lane] if lane else []
+        sections.append((s["name"], chords, lane))
+    timeline = spec.get("timeline") or [n for n, _, _ in sections]
     return spec, sections, timeline
 
 
@@ -367,8 +401,9 @@ class Builder:
 
 def cmd_write(a):
     spec, sections, timeline = load_spec(a.spec)
-    if len(sections) > 7:
-        sys.exit("Scaler 3 has 7 progression tabs; the spec has more sections")
+    lanes = [(n, c, l) for n, c, l in sections if l != []]
+    if len(lanes) > 7:
+        sys.exit(f"Scaler 3 has 7 Sketch Lanes; the spec has {len(lanes)} (set lane = false on some)")
     state, wrapper = load(a.template)
     if a.wrapper:
         _, wrapper = load(a.wrapper)
@@ -379,7 +414,7 @@ def cmd_write(a):
     for ident in ["arrange"] + [f"Sketch {i}" for i in range(1, 8)]:
         b.clear(b.arrs[ident])
 
-    by_name = dict(sections)
+    by_name = {n: c for n, c, _ in sections}
     pos = 0.0
     for name in timeline:
         if name not in by_name:
@@ -389,12 +424,13 @@ def cmd_write(a):
             pos += beats
     # A Sketch Lane plays each chord for the Chord Duration, so a longer chord is repeated.
     unit = float(spec.get("lane_beats", 4))
-    for i, (name, chords) in enumerate(sections, 1):
-        lane = []
-        for notes, beats in chords:
+    for i, (name, chords, given) in enumerate(lanes, 1):
+        lane = given or []
+        for notes, beats in ([] if given else chords):
             n = beats / unit
             if n != int(n) or n < 1:
-                sys.exit(f"{name}: a {beats:g}-beat chord doesn't fit lanes of {unit:g}-beat chords")
+                sys.exit(f"{name}: a {beats:g}-beat chord doesn't fit lanes of {unit:g}-beat chords; "
+                         "give the section a lane list")
             lane += [notes] * int(n)
         if len(lane) > 8:
             sys.exit(f"{name}: {len(lane)} chords at {unit:g} beats each; a Sketch Lane holds 8")
@@ -408,7 +444,7 @@ def cmd_write(a):
             sys.exit(f"scale {scale!r} has no known id; add it to SCALES or give scale_id")
         project["properties"].v["scaleId"].v = sid
         _set_str(_child(root, "AdditionalBrowseParameters"), "SelectedScaleUuid", sid)
-    labels = [n for n, _ in sections] + [f"Progression {i}" for i in range(len(sections) + 1, 8)]
+    labels = [n for n, _, _ in lanes] + [f"Progression {i}" for i in range(len(lanes) + 1, 8)]
     _set_str(_child(root, "AdditionalCreateParameters"), "SketchLabels", ",".join(labels))
     _set_str(seq, "Project", blob_write(project))
     out_state = state_write(root)
@@ -417,7 +453,7 @@ def cmd_write(a):
     check = blob_read(_get_str(_child(state_read(out_state), "Sequencer"), "Project"))
     main = track_chords(arrangements(check)["arrange"])
     print(f"{spec.get('title', a.spec.stem)}: Main Track {len(main)} chords, "
-          f"{main[-1][0] + main[-1][1]:g} beats; tabs: {', '.join(n for n, _ in sections)}; scale: {scale or 'unchanged'}")
+          f"{main[-1][0] + main[-1][1]:g} beats; lanes: {', '.join(n for n, _, _ in lanes)}; scale: {scale or 'unchanged'}")
     if a.dry_run:
         return
     for out in [a.out] + ([a.also] if a.also else []):

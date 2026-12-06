@@ -1,6 +1,6 @@
 # Theory data
 
-This folder holds the music theory an agent needs to work out keys, shape keys, modes, scale
+This folder holds the music theory an agent needs to work out keys, written keys, modes, scale
 positions and chord shapes, as TOML. It is the notation view: what is theoretically correct.
 How Tim thinks about it (the advice view) and the concepts behind both are in
 [docs/theory/](../../docs/theory/).
@@ -12,7 +12,7 @@ How Tim thinks about it (the advice view) and the concepts behind both are in
 | [chords.toml](chords.toml) | Chord qualities: formula, optional degrees, chart symbols |
 | [voicings.toml](voicings.toml) | Common guitar voicings (open, CAGED, barre, 7ths, sus, add9, power, slash), low string first |
 | [positions.toml](positions.toml) | The position systems (3NPS, 4NPS, CAGED, pentatonic boxes) and the rules for naming positions |
-| [tunings.toml](tunings.toml) | Guitar and bass tunings, with their offset from standard for shape keys |
+| [tunings.toml](tunings.toml) | Guitar and bass tunings, with their offset from standard for written keys |
 | [keys.toml](keys.toml) | Key signatures, for spelling notes correctly |
 
 ## Conventions
@@ -30,7 +30,7 @@ How Tim thinks about it (the advice view) and the concepts behind both are in
 
 The [theory script](../../agents/theory/README.md) uses it to:
 
-- move between sounding key and shape key for a given capo and tuning;
+- move between concert key and written key for a given capo and tuning;
 - draw scale positions (3NPS, 4NPS, pentatonic boxes; CAGED to come) as text fretboards, under every
   name each position goes by;
 - name a voicing such as `xx0232` and draw its chord box, or list voicings for a chord;

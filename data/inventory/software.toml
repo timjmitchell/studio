@@ -231,11 +231,12 @@ id = "tonex-software"
 name = "IK TONEX (app, Editor, Modeler)"
 kind = "editor"
 status = "owned"
-product = { developer = "IK Multimedia", model = "TONEX", version = "1.12.1" }
+product = { developer = "IK Multimedia", model = "TONEX", version = "2.3.1" }
 functions = ["control", "process"]
 runs_on = "mac-studio"
 controls = ["ik-tonex-pedal"]
-notes = "Also a plugin. AmpliTube 5 (5.10.9) and MODO BASS 2 (2.0.4) installed."
+notes = "Also a plugin. AmpliTube 5 (5.10.9) and MODO BASS 2 (2.0.4) installed. Manuals for the Editor and Modeler are alongside this one in data/manuals/plugins/ (IK-TONEX-*)."
+manual = "data/manuals/plugins/IK-TONEX-User-Manual.md"
 
 [[unit]]
 id = "ox-app"

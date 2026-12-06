@@ -1,0 +1,19 @@
+# Note map for quick GM drum MIDI conversion onto the SD3 user kit preset "Yamaha for midi"
+# (Tim, 2026-12-05). Used by: uv run agents/sd3/sd3.py remap-mid IN.mid OUT.mid --map yamaha-for-midi
+#
+# The kit: Kick4, Snare4, Hats3, three toms (Tom2 rack 1 on 47, Tom3 rack 2 on 45, Tom4 floor
+# on 43), crash on 49 (Cymbal2), crash on 57 (cymbal5_6), ride on 51 / bell 53 (Cymbal4).
+
+kit = "~/Library/Application Support/Toontrack/Superior3/PresetsEZX/SL-SUPERIOR_DRUMMER_3/S3Presets/Yamaha for midi"
+
+[toms]
+# GM rack toms the file uses (50, 48, 47, 45), highest first: the first goes on rack[0], the
+# rest on rack[1]. GM floor toms (43, 41) all go on floor. Tim: rack 1 47, rack 2 45, floor 43.
+rack = [47, 45]
+floor = 43
+
+[notes]
+# Fixed moves, incoming GM note = note to play.
+36 = 35   # GM bass drum 1 -> kickR, the main kick (36 is the kickO variant in this kit)
+52 = 57   # GM China -> crash 2 (Tim: crashes are 49 and 57)
+55 = 49   # GM splash -> crash 1

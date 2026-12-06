@@ -12,6 +12,8 @@ setup doc links to it.
 | [superior-drummer-3.md](superior-drummer-3.md) | Toontrack Superior Drummer 3 |
 | [launchkey-mini-mk4.md](launchkey-mini-mk4.md) | Novation Launchkey Mini MK4 25 |
 | [boss-ve-500.md](boss-ve-500.md) | Boss VE-500 Vocal Performer |
+| [boss-es-8.md](boss-es-8.md) | Boss ES-8 Effects Switching System |
+| [ik-tonex-pedal.md](ik-tonex-pedal.md) | IK Multimedia TONEX Pedal |
 | [midi-guitar-3.md](midi-guitar-3.md) | Jam Origin MIDI Guitar 3 |
 | [uad-console.md](uad-console.md) | Universal Audio UAD Console |
 | [scaler-2.md](scaler-2.md) | Plugin Boutique Scaler 2 |

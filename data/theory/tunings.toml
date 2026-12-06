@@ -1,9 +1,9 @@
 # Tunings, low string first, as MIDI note numbers (E2 = 40) with names for reading.
 #
 # offset_from_standard   semitones each string sits from the instrument's standard tuning.
-#                        A shape key is the sounding key minus capo minus this offset, when
+#                        A written key is the concert key minus capo minus this offset, when
 #                        every string has the same offset. Drop D counts as standard for
-#                        shape keys (Tim, 2026-12-04). Open tunings are out of scope for now.
+#                        written keys (Tim, 2026-12-04). Open tunings are out of scope for now.
 
 [[tuning]]
 id = "guitar-standard"

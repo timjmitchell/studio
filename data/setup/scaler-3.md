@@ -99,8 +99,20 @@ sections that can be moved, duplicated and looped. The writer doesn't create the
 ## 4. Scales
 
 Scaler 3 uses the same scale id pairs as Scaler 2: a preset written with Scaler 2's G major
-pair loaded as G major 🧪 2026-12-04. The known pairs are listed in the
-[Scaler 2 setup](scaler-2.md) §4 and in `SCALES` in `agents/scaler/scaler3.py`.
+pair loaded as G major 🧪 2026-12-04. A pair is `<root id>,<scale type id>`.
+
+The Scaler 3 binary (`Scaler 3.app/Contents/MacOS/Scaler 3`) embeds JSON tables 👁 2026-12-05:
+the 12 roots (`pitch`, `name`, `uuid`) and the scale types (`MAJOR` = `92345c1c…`, with its
+modes). Its E and G uuids match the E phrygian and G major pairs, and the E♭ major pair built
+from it loaded as "D#/Eb Major" 🧪 2026-12-05. `ROOTS` and `SCALES` in
+`agents/scaler/scaler3.py` hold all 12 major keys; other scale types are still to read from the
+binary ❓.
+
+Global Controls **Semi − +** transposes the Main Track and Sketch Lanes by semitones, and the
+chord names follow: one step down turned E♭maj into Dmaj 🧪 2026-12-05. So it can't show
+written-key names while sounding concert pitch. For a half-step-down song, the fretboard's tuning
+(Guitar Settings) may show the written shapes instead ❓. Where Semi is saved is still to find:
+the per-chord `semitonesModifierTransform` exists in the preset, but no global one was seen at 0 ❓.
 
 ## 5. Writing a song (🧪 2026-12-04)
 
@@ -108,6 +120,9 @@ pair loaded as G major 🧪 2026-12-04. The known pairs are listed in the
 by Scaler 3, clears its Main Track and Sketch Lanes, and writes the song from a progression TOML
 (format in [agents/scaler/README.md](../../agents/scaler/README.md)). The template needs at least
 one chord on its Main Track, because new chords are built from it.
+
+Mama, I'm Coming Home followed on 2026-12-05 (E♭ major, half-step-down shapes, 102 chords
+over 290 beats, 7 lanes); it loaded in Logic on the Sections track.
 
 The first song done this way is The Killing Moon
 ([song doc](../../music/one-man-band/the-killing-moon/the-killing-moon.md),

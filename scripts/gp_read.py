@@ -1,17 +1,21 @@
 # /// script
 # requires-python = ">=3.11"
+# dependencies = ["pyguitarpro"]
 # ///
-"""Read a Guitar Pro file (.gpx = GP6, .gp = GP7/8) and print what an agent needs to work
+"""Read a Guitar Pro file (.gp3–.gp5 = GP3–5, .gpx = GP6, .gp = GP7/8) and print what an agent needs to work
 out keys and shapes: tracks, tuning, capo, key signature, tempo, sections, the pitch classes
 each track plays (weighted by duration), and the fret shapes each guitar track uses per section.
 
 Usage:
-    uv run scripts/gp_read.py <file.gpx|file.gp>            # summary
+    uv run scripts/gp_read.py <file.gp5|file.gpx|file.gp>   # summary
     uv run scripts/gp_read.py <file> --track "guitar solo"  # also list (string, fret) per section
-    uv run scripts/gp_read.py <file> --extract <dir>        # write the container's files (score.gpif, …)
+    uv run scripts/gp_read.py <file> --extract <dir>        # write the container's files (score.gpif, …);
+                                                            # .gpx and .gp only
 
 Shapes are written low string → high string, x = not played, frets counted from the nut
-(not from a capo). .gp3–.gp5 files need PyGuitarPro instead; this script doesn't read them.
+(not from a capo). .gp3–.gp5 are binary and are read with PyGuitarPro into the same data as
+score.gpif gives; their chord names (from chord diagrams) are printed too. Other modules should
+call collect_file() and events_file(), which take any of these formats.
 """
 
 import argparse
@@ -95,7 +99,97 @@ def open_container(path: Path) -> dict[str, bytes]:
     if raw[:2] == b"PK":
         with zipfile.ZipFile(io.BytesIO(raw)) as z:
             return {Path(n).name: z.read(n) for n in z.namelist() if not n.endswith("/")}
-    sys.exit(f"{path}: not a .gpx or .gp file (gp3–gp5 need PyGuitarPro)")
+    sys.exit(f"{path}: not a .gpx or .gp file (.gp3–.gp5 go through collect_file / events_file)")
+
+
+GP345 = (".gp3", ".gp4", ".gp5")
+
+
+def collect_file(path: Path) -> dict:
+    """collect() for any Guitar Pro file: .gp3–.gp5 through PyGuitarPro, .gpx and .gp through score.gpif."""
+    if path.suffix.lower() in GP345:
+        return _gp345(path)[0]
+    return collect(open_container(path)["score.gpif"])
+
+
+def events_file(path: Path) -> dict:
+    """events() for any Guitar Pro file (see collect_file)."""
+    if path.suffix.lower() in GP345:
+        return _gp345(path)[1]
+    return events(open_container(path)["score.gpif"])
+
+
+def _gp345(path: Path) -> tuple[dict, dict]:
+    """Read a .gp3–.gp5 file with PyGuitarPro into the dicts collect() and events() return.
+    PyGuitarPro numbers strings from the highest (1); here index 0 is the lowest, as in gpif."""
+    import guitarpro
+
+    song = guitarpro.parse(str(path))
+    headers = song.measureHeaders
+    t0 = headers[0].start  # ticks; a quarter note is guitarpro.Duration.quarterTime (960)
+    q = guitarpro.Duration.quarterTime
+    sec, cur, starts = [], "?", []
+    for h in headers:
+        if h.marker:
+            cur = (h.marker.title or "").strip() or f"section@{h.number}"
+            starts.append((h.number, cur))
+        sec.append(cur)
+    tempos, chords = [(1, str(song.tempo))], []
+    g = {
+        "title": (song.title or "").strip(),
+        "artist": (song.artist or "").strip(),
+        "bars": len(headers),
+        "key_signatures": Counter(
+            (h.keySignature.value[0], "Minor" if h.keySignature.value[1] else "Major") for h in headers),
+        "time_signatures": Counter(
+            f"{h.timeSignature.numerator}/{h.timeSignature.denominator.value}" for h in headers),
+        "tempos": tempos,
+        "sections": starts,
+        "chords": chords,
+    }
+    infos, ev_tracks, notes_out = [], [], []
+    bars_out = [((h.start - t0) / q, h.length / q, sec[i]) for i, h in enumerate(headers)]
+    for ti, tr in enumerate(song.tracks):
+        tuning = None if tr.isPercussionTrack else [st.value for st in reversed(tr.strings)]
+        info = {"name": (tr.name or "").strip(), "tuning": tuning, "capo": tr.offset or 0,
+                "hist": Counter(), "shapes": defaultdict(Counter), "cells": defaultdict(Counter)}
+        infos.append(info)
+        ev_tracks.append({"name": info["name"], "tuning": tuning, "capo": info["capo"],
+                          "bass": tuning is not None and ("bass" in info["name"].lower() or min(tuning) < 36),
+                          "keys": any(k in info["name"].lower() for k in KEYS_WORDS)})
+        open_ties = {}
+        for bi, m in enumerate(tr.measures):
+            for v in m.voices:
+                for b in v.beats:
+                    if ti == 0 and b.effect.mixTableChange and b.effect.mixTableChange.tempo:
+                        tempos.append((bi + 1, str(b.effect.mixTableChange.tempo.value)))
+                    if b.effect.chord and b.effect.chord.name:
+                        chords.append((bi + 1, round(b.startInMeasure / q, 2), info["name"],
+                                       b.effect.chord.name.strip()))
+                    if tuning is None:
+                        continue
+                    at, d = (b.start - t0) / q, b.duration.time / q
+                    shape = {}
+                    for n in b.notes:
+                        if n.type == guitarpro.NoteType.dead or n.type == guitarpro.NoteType.rest:
+                            continue
+                        s = len(tuning) - n.string
+                        pitch = tuning[s] + info["capo"] + n.value
+                        if n.type == guitarpro.NoteType.tie and (ti, s) in open_ties:
+                            k = open_ties[(ti, s)]
+                            tr_, st, du, mi = notes_out[k]
+                            notes_out[k] = (tr_, st, at + d - st, mi)
+                        else:
+                            notes_out.append((ti, at, d, pitch))
+                            open_ties[(ti, s)] = len(notes_out) - 1
+                        info["hist"][pitch % 12] += d
+                        shape[s] = n.value
+                        info["cells"][sec[bi]][(s + 1, n.value, NAMES[pitch % 12])] += 1
+                    if len(shape) >= 3:
+                        info["shapes"][sec[bi]][
+                            "-".join(str(shape[s]) if s in shape else "x" for s in range(len(tuning)))] += 1
+    g["tracks"] = infos
+    return g, {"tracks": ev_tracks, "bars": bars_out, "notes": notes_out}
 
 
 # --- score.gpif ---------------------------------------------------------------------------
@@ -243,8 +337,7 @@ def events(gpif: bytes) -> dict:
     return {"tracks": tracks, "bars": out_bars, "notes": out}
 
 
-def analyse(gpif: bytes, detail_track: str | None) -> None:
-    g = collect(gpif)
+def analyse(g: dict, detail_track: str | None) -> None:
     print(f"title: {g['title']}  artist: {g['artist']}")
     print(f"bars: {g['bars']}")
     print("key signature (sharps+/flats−, mode) → bars:", dict(g["key_signatures"]),
@@ -253,6 +346,8 @@ def analyse(gpif: bytes, detail_track: str | None) -> None:
     for bar, bpm in g["tempos"]:
         print(f"tempo: bar {bar}: {bpm} bpm")
     print("sections (bar, name):", g["sections"])
+    if g.get("chords"):
+        print("chord names (bar, beat, track, name):", g["chords"])
     for info in g["tracks"]:
         if info["tuning"] is None:
             print(f"\n== {info['name']}: no tuning (drums or other)")
@@ -274,6 +369,11 @@ def main() -> None:
     ap.add_argument("--track", help="also list (string, fret) cells per section for this track")
     ap.add_argument("--extract", type=Path, help="write the container's files to this folder")
     a = ap.parse_args()
+    if a.file.suffix.lower() in GP345:
+        if a.extract:
+            sys.exit(f"{a.file}: --extract is for .gpx and .gp containers; .gp3–.gp5 are a single binary file")
+        analyse(collect_file(a.file), a.track)
+        return
     files = open_container(a.file)
     if a.extract:
         a.extract.mkdir(parents=True, exist_ok=True)
@@ -283,7 +383,7 @@ def main() -> None:
         return
     if "score.gpif" not in files:
         sys.exit(f"no score.gpif in {a.file}; files: {list(files)}")
-    analyse(files["score.gpif"], a.track)
+    analyse(collect(files["score.gpif"]), a.track)
 
 
 if __name__ == "__main__":

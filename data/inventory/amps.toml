@@ -145,6 +145,7 @@ notes = """Everything on the pedalboard routes through the ES-8. One input used.
 OUT 1/L → KHE (amps, OX); OUT 2/R → loop 6 only (TONEX), destination?; TUNER → Peterson → JHS Clover → snake ch 4 (clean DI).
 Output selection is per patch (Output Sel 1 / 2 / 1&2). The TUNER output bypasses all effect loops (the input signal, before loops)."""
 manual = "data/manuals/boss-roland/Boss-ES-8-Switcher.md"
+setup = "data/setup/boss-es-8.md"
 
 ports = [
   { id = "in-{n}", range = [1, 2], label = "IN {n}", direction = "in", signal = "audio", level = "instrument" },
@@ -158,6 +159,8 @@ ports = [
   { id = "send-vol", label = "SEND VOL", direction = "out", signal = "audio" },
   { id = "rtn-vol", label = "RTN VOL", direction = "in", signal = "audio" },
   { id = "tuner", label = "TUNER", direction = "out", signal = "audio" },
+  { id = "midi-in", label = "MIDI IN", direction = "in", signal = "midi", connector = "din-5" },
+  { id = "midi-out", label = "MIDI OUT/THRU", direction = "out", signal = "midi", connector = "din-5" },
 ]
 
 [[unit]]
@@ -171,6 +174,7 @@ place = "floor-under-amp-shelves"
 part_of = "pedalboard"
 notes = "In ES-8 loop 6. Patches that route 'loop 6 only → OUT 2/R' send just the TONEX amp model to output 2."
 manual = "data/manuals/pedals/IK-TONEX-Pedal-User-Manual.md"
+setup = "data/setup/ik-tonex-pedal.md"
 
 ports = [
   { id = "input", label = "INPUT (mono, unbalanced)", direction = "in", signal = "audio", level = "instrument" },

@@ -18,9 +18,11 @@ has its own folder. Each folder has a song doc (`<song>.md`), plus lyrics and ch
 | [Common People](common-people/common-people.md) | Pulp |
 | [Deep Red Bells](deep-red-bells/deep-red-bells.md) | Neko Case |
 | [I Am the Cosmos](i-am-the-cosmos/i-am-the-cosmos.md) | Chris Bell |
+| [(I'm Not Your) Steppin' Stone](im-not-your-steppin-stone/im-not-your-steppin-stone.md) | The Monkees |
 | [In the Morning](in-the-morning/in-the-morning.md) | Built to Spill |
 | [Jane of the Waking Universe](jane-of-the-waking-universe/jane-of-the-waking-universe.md) | Guided by Voices |
 | [Love Will Tear Us Apart](love-will-tear-us-apart/love-will-tear-us-apart.md) | Joy Division |
+| [Mama, I'm Coming Home](mama-im-coming-home/mama-im-coming-home.md) | Ozzy Osbourne |
 | [Plumb Line](plumb-line/plumb-line.md) | Archers of Loaf |
 | [Sauget Wind](sauget-wind/sauget-wind.md) | Uncle Tupelo |
 | [Seven Seas](seven-seas/seven-seas.md) | Echo & the Bunnymen |

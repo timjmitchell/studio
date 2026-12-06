@@ -53,6 +53,170 @@
 </details>
 
 
+## [TONEX Editor User Manual](IK-TONEX-Editor-User-Manual.md)
+
+**Developer:** IK Multimedia · **PDF:** `IK-TONEX-Editor-User-Manual.pdf` (5 MB) · **Download:** _(url TBD)_
+
+<details>
+<summary>Table of contents</summary>
+
+- Table of Contents (p. 2)
+- 1 - Introduction (p. 4)
+  - 1.1 - Features (p. 5)
+  - 1.2 - Installing (p. 8)
+    - 1.2.1 - Tone.NET (p. 9)
+- 2 - Quick Start (p. 10)
+  - 2.1 - TONEX Pedal (p. 11)
+  - 2.2 - TONEX ONE/TONEX ONE+ (p. 12)
+  - 2.3 - TONEX Plug (p. 13)
+- 3 - Top Bar (p. 14)
+- 4 - Editor (p. 15)
+  - 4.1 - Control bar (p. 16)
+  - 4.2 - Chain (p. 17)
+    - 4.2.1 - Noise Gate (p. 17)
+    - 4.2.2 - Tone Model Amp (p. 18)
+    - 4.2.3 - Tone Model Cab (p. 20)
+    - 4.2.4 - Compressor (p. 23)
+    - 4.2.5 - Modulation (p. 24)
+    - 4.2.6 - Delay (p. 25)
+    - 4.2.7 - Reverb (p. 25)
+  - 4.3 - Tone Model Browser (p. 26)
+  - 4.4 - Hardware Library (p. 28)
+    - 4.4.1 - Highlight (p. 29)
+    - 4.4.2 - Preset Swap & Overwrite (p. 30)
+- 5 - Librarian (p. 32)
+  - 5.1 - Hardware library (p. 33)
+  - 5.2 - Software library (p. 34)
+    - 5.2.1 - Highlight (p. 34)
+    - 5.2.2 - Auto Load (p. 35)
+    - 5.2.3 - Software library organization (p. 35)
+  - 5.3 - Transferring presets… (p. 36)
+    - 5.3.1 - …from hardware library to software library (p. 36)
+    - 5.3.2 - …from software library to hardware library (p. 38)
+- 6 - Setup (p. 40)
+  - 6.1 - Tempo setup (p. 40)
+  - 6.2 - Global setup (p. 41)
+    - 6.2.1 - TONEX Pedal (p. 41)
+    - 6.2.2 - TONEX ONE/TONEX ONE+ (p. 43)
+    - 6.2.3 - TONEX Plug (p. 44)
+  - 6.3 - Library (p. 45)
+    - 6.3.1 - Export library (p. 45)
+    - 6.3.2 - Import library (p. 45)
+    - 6.3.3 - Import Default Library (p. 45)
+    - 6.3.4 - Auto Library Backup (p. 45)
+- System requirements (p. 46)
+- Support (p. 46)
+  - IK Product Manager (p. 46)
+- License Agreement (p. 47)
+
+</details>
+
+
+## [AmpliTube TONEX Modeler User Manual](IK-TONEX-Modeler-User-Manual.md)
+
+**Developer:** IK Multimedia · **PDF:** `IK-TONEX-Modeler-User-Manual.pdf` (2 MB) · **Download:** _(url TBD)_
+
+<details>
+<summary>Table of contents</summary>
+
+- TONEX Modeler (p. 3)
+  - Welcome (p. 3)
+- Start a New Capture (p. 6)
+  - Main View (p. 6)
+- Select Instrument and Tone Model type (p. 6)
+- Audio Setup and Rig Connections (p. 8)
+  - Amp and Cab (p. 8)
+- Complex Rig (p. 9)
+- Stomp (p. 11)
+- Amp (p. 12)
+  - Amp from PREAMP OUT/LINE OUT (p. 12)
+- Stomp and Amp (p. 13)
+  - Stomp and Amp from Preamp Out/Line Out (p. 13)
+- Stomp and Amp from Speaker Out/Power Out (p. 15)
+- Check (p. 16)
+  - Send to rig check (p. 16)
+  - Return from rig check (p. 17)
+  - Capture (p. 19)
+  - Save (p. 21)
+  - Training a Capture (p. 21)
+  - Compare (p. 24)
+  - Review - Metadata (p. 24)
+  - Retrain (p. 26)
+  - Export / Import / Archive (p. 26)
+- License Agreement (p. 27)
+
+</details>
+
+
+## [TONEX for Mac/PC User Manual](IK-TONEX-User-Manual.md)
+
+**Developer:** IK Multimedia · **Version:** 2.1 (manual v1.1) · **PDF:** `IK-TONEX-User-Manual.pdf` (3 MB) · **Download:** _(url TBD)_
+
+<details>
+<summary>Table of contents</summary>
+
+- Table of Contents (p. 2)
+- Introduction (p. 4)
+  - The TONEX ecosystem (p. 4)
+  - But what’s a Tone Model? (p. 5)
+  - What if I have no amplifier to capture? (p. 5)
+  - Presets (p. 5)
+- TONEX for Mac/PC (p. 6)
+  - Standalone and Plug-in (p. 6)
+    - Automation (p. 6)
+  - Installation and authorization (p. 7)
+- The Home Page (p. 8)
+  - Layout at a glance (p. 8)
+  - Photorealistic gear (p. 9)
+  - Noise Gate (p. 10)
+  - Compressor (p. 11)
+  - Modulation (p. 11)
+  - Delay (p. 12)
+  - Reverb (p. 14)
+  - Tone Models (p. 15)
+  - Tone EQ and Advanced Parameters (p. 15)
+  - Tone Model — CAB (p. 16)
+  - Input, Tempo, Tuner and Output (p. 18)
+- TONEX RIG (p. 18)
+  - Effects (p. 19)
+  - Signal Chain and routing (p. 20)
+    - Input and Output Blocks (p. 20)
+    - Utilities (p. 21)
+    - Splitter (p. 21)
+    - Mixer (p. 22)
+- Navigation & Workflow (p. 22)
+  - Context Menus (p. 22)
+  - Smart Search (p. 23)
+- The Gear Browsers (p. 25)
+  - A shared layout (p. 25)
+  - Amps, Stomps and Cabs browsers (p. 27)
+    - Amp/Stomp Browser (p. 27)
+    - Cab Browser (p. 28)
+    - Custom IR browser (p. 29)
+  - Presets Browser (p. 29)
+- Collection Browser (p. 31)
+  - Trying and buying a collection (p. 31)
+- ToneNET (p. 33)
+  - Tone NET and TONEX RIG (p. 34)
+  - Discover, download and publish (p. 34)
+- Library Management (p. 35)
+  - User folders (p. 35)
+  - Saving a Preset (p. 35)
+- Settings (p. 37)
+  - Audio Settings (p. 37)
+  - Preferences (p. 37)
+  - Info (p. 38)
+  - Account (p. 39)
+- TONEX Plug-in (p. 40)
+- Included Content (p. 40)
+- System Requirements (p. 40)
+- Support (p. 40)
+  - IK Product Manager (p. 40)
+- License Agreement (p. 41)
+
+</details>
+
+
 ## [VUMT deluxe Manual](Klanghelm-VUMT-deluxe-Manual.md)
 
 **Developer:** Klanghelm · **PDF:** `Klanghelm-VUMT-deluxe-Manual.pdf` (2 MB) · **Download:** https://klanghelm.com/docs/VUMTdeluxe-manual.pdf

@@ -23,6 +23,10 @@ Usage:
         rewritten so the studio notes (agents/sd3/roles.toml) play the right pieces. OUT
         defaults to "Studio - <name>" next to the input (prefix, so SD3's narrow menus show it). Per-kit choices:
         agents/sd3/kits/<name>.toml with lines like  crash-2 = "Cymbal3 crash3"
+    uv run agents/sd3/sd3.py remap-mid IN.mid [OUT.mid] [--map yamaha-for-midi] [--track Drums]
+        Rewrite a GM drum track's notes for a kit, from agents/sd3/midi-maps/<map>.toml (fixed
+        moves plus a tom rule), and show what each note plays in that kit; flags notes that
+        land on an empty slot or a choke. Without OUT it only reports.
     uv run agents/sd3/sd3.py unwrap IN.aupreset OUT.sd3p
     uv run agents/sd3/sd3.py wrap IN.sd3p OUT.aupreset [--wrapper SOME.aupreset]
 
@@ -446,6 +450,76 @@ def cmd_wrap(a):
     save_new(out, wrap(load_state(Path(a.file)), out.stem, Path(a.wrapper)))
 
 
+
+# ---------------------------------------------------------------- GM drum MIDI -> a kit's notes
+
+MIDI_MAPS = Path(__file__).resolve().parent / "midi-maps"
+GM_RACK, GM_FLOOR = [50, 48, 47, 45], [43, 41]
+
+
+def remap_table(cfg: dict, used: set[int]) -> dict[int, int]:
+    """Incoming note -> outgoing note from a midi-maps TOML and the notes the file uses."""
+    table = {int(k): int(v) for k, v in cfg.get("notes", {}).items()}
+    toms = cfg.get("toms")
+    if toms:
+        rack = [n for n in GM_RACK if n in used]
+        for i, n in enumerate(rack):
+            table[n] = toms["rack"][min(i, len(toms["rack"]) - 1)]
+        for n in GM_FLOOR:
+            if n in used:
+                table[n] = toms["floor"]
+    return {k: v for k, v in table.items() if k != v}
+
+
+def kit_notes(state: str) -> dict[int, str]:
+    """Note -> 'Instrument articulation (drum)' for every alias in the kit."""
+    out = {}
+    for box in kit(state):
+        for art, notes in box["aliases"].items():
+            for n in notes:
+                if n.isdigit() and int(n) not in out:
+                    out[int(n)] = f"{art} ({box['drum']})"
+    return out
+
+
+def cmd_remap_mid(a):
+    mp = Path(a.map) if a.map.endswith(".toml") else MIDI_MAPS / f"{a.map}.toml"
+    cfg = tomllib.loads(mp.read_text())
+    mid = mido.MidiFile(a.file)
+    tracks = [t for t in mid.tracks if "".join(m.name for m in t if m.type == "track_name") == a.track]
+    if not tracks:
+        tracks = [t for t in mid.tracks if any(m.type == "note_on" and m.channel == 9 for m in t)]
+    if not tracks:
+        sys.exit(f"no track named {a.track!r} and no channel-10 notes")
+    used = Counter(m.note for t in tracks for m in t if m.type == "note_on" and m.velocity)
+    table = remap_table(cfg, set(used))
+    after = Counter()
+    for t in tracks:
+        for i, m in enumerate(t):
+            if m.type in ("note_on", "note_off"):
+                t[i] = m.copy(note=table.get(m.note, m.note))
+    for n, c in used.items():
+        after[table.get(n, n)] += c
+    knotes = kit_notes(load_state(Path(cfg["kit"]).expanduser())) if cfg.get("kit") else {}
+    print(f"map {mp.name}; {len(tracks)} drum track(s)")
+    print("  in   hits  out  plays")
+    for n in sorted(used):
+        out = table.get(n, n)
+        plays = knotes.get(out, "!! no alias in the kit") if knotes else ""
+        flag = ""
+        if knotes and ("(empty)" in plays or plays.startswith("!!")):
+            flag = "  !! empty"
+        elif knotes and re.match(r"crash\d+M ", plays):
+            flag = "  !! choke"
+        print(f"  {n:>3} {used[n]:>5}  {out:>3}  {plays}{flag}")
+    if a.out:
+        if Path(a.out).exists():
+            sys.exit(f"refusing to overwrite {a.out}")
+        with open(a.out, "xb") as f:
+            mid.save(file=f)
+        print(f"wrote {a.out}")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(required=True)
@@ -460,6 +534,9 @@ def main():
     s.add_argument("--wrapper", default=str(DEFAULT_WRAPPER), help="existing .aupreset to copy the plist from")
     s.set_defaults(fn=cmd_from_mid)
     s = sub.add_parser("map"); s.add_argument("file"); s.set_defaults(fn=cmd_map)
+    s = sub.add_parser("remap-mid"); s.add_argument("file"); s.add_argument("out", nargs="?")
+    s.add_argument("--map", default="yamaha-for-midi"); s.add_argument("--track", default="Drums")
+    s.set_defaults(fn=cmd_remap_mid)
     s = sub.add_parser("adapt"); s.add_argument("file"); s.add_argument("out", nargs="?"); s.set_defaults(fn=cmd_adapt)
     s = sub.add_parser("unwrap"); s.add_argument("file"); s.add_argument("out"); s.set_defaults(fn=cmd_unwrap)
     s = sub.add_parser("wrap"); s.add_argument("file"); s.add_argument("out")

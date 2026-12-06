@@ -17,7 +17,7 @@ On 2026-10-11 there were 380 AU, 144 VST3, 58 VST2 and 6 AAX plugins, all in
 | Soundtoys | EchoBoy, Decapitator, PrimalTap, Little Plate… | 5.5.3 | Soundtoys guide | Some do, such as EchoBoy's echo styles and PrimalTap |
 | Toontrack | Superior Drummer 3, EZdrummer, EZbass, EZkeys 2 | SD3 3.4.4 | SD3 manual | They play samples of real kits and instruments |
 | Native Instruments | Kontakt 8 | 8.13.1 | | Sample libraries |
-| IK Multimedia | AmpliTube 5, TONEX, MODO BASS 2 | 5.10.9 / 1.12.1 / 2.0.4 | | Amp models, captures of real amps, and a physically modelled bass |
+| IK Multimedia | AmpliTube 5, TONEX, MODO BASS 2 | 5.10.9 / 2.3.1 / 2.0.4 | | Amp models, captures of real amps, and a physically modelled bass |
 | Antares | Auto-Tune Pro / Artist / Access / EFX+ / Slice / Vocodist, AVOX, Harmony Engine | | | |
 | iZotope | Ozone 12 (and Elements), Neutron 5 Elements, Nectar 4 Elements, Audiolens | | | |
 | Celemony | Melodyne | 5.4.2 | ✓ | |

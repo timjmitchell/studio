@@ -5,22 +5,22 @@ artist: "Echo & the Bunnymen"                # original artist (the Work's credi
 project: one-man-band
 version: cover
 status:                           # idea | demo | arranging | tracking | mixing | done
-key: G major                      # sounding key; verses sit on the relative E minor, the chorus borrows Cm from G minor
+key: G major                      # concert key; verses sit on the relative E minor, the chorus borrows Cm from G minor
 tuning: [E, A, D, G, B, E]        # low → high
 capo:
 tempo: { chart: 124, gp: 123 }
 time_signature: 4/4
-adaptations:                      # draft field: one entry per way of playing it; shape_key = the key the hand plays
+adaptations:                      # draft field: one entry per way of playing it; written_key = the key the hand plays
   - id: guitar-standard
     instrument: guitar
     tuning: [E, A, D, G, B, E]
     capo:
-    shape_key: G major
+    written_key: G major
     chart: the-killing-moon-chords.md
   - id: bass-standard
     instrument: bass
     tuning: [E, A, D, G]
-    shape_key: G major
+    written_key: G major
 ---
 
 # The Killing Moon
@@ -77,7 +77,7 @@ the album audio before playing along with the record.
 ## Playing it
 
 This section is the advice view: what to think about playing. Standard tuning with no capo
-means the shape key is the sounding key, so the hand thinks in G major / E minor throughout.
+means the written key is the concert key, so the hand thinks in G major / E minor throughout.
 
 - For the intro and Solo 1, the chart plays Bm as an A-shape barre at fret 2 (`x24432`),
   Bm/A as the same shape with the open A string in the bass (`x04432`), and G as an E-shape

@@ -10,7 +10,8 @@ a README (what it does, its status, how to run it), its scripts and its config.
 | [launchkey-pads/](launchkey-pads/README.md) | Design and document Launchkey Custom pad modes |
 | [sd3/](sd3/README.md) | Superior Drummer 3 kits and grooves: GM drum MIDI on any SD3 kit |
 | [scaler/](scaler/README.md) | Scaler 3 presets: write a song's chords and timings from a progression TOML |
-| [theory/](theory/README.md) | Keys, shape keys, modes, scale positions, voicings; convert charts between capos and tunings; estimate keys from charts, GP and MIDI |
+| [theory/](theory/README.md) | Keys, written keys, modes, scale positions, voicings; convert charts between capos and tunings; estimate keys from charts, GP and MIDI |
+| [es-8/](es-8/README.md) | Boss ES-8: list patches, chains, loops and outputs from an Editor export |
 | [console/](console/README.md) | Read UAD Console: live state into snapshots, and its saved sessions and presets |
 
 ## Conventions

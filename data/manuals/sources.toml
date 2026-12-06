@@ -166,6 +166,29 @@ developer = "Akai Professional"
 version = "3.0"
 url = "https://cdn.inmusicbrands.com/akai/VIP/VIP%203.0%20-%20User%20Guide.pdf"
 
+# TONEX software manuals come from IK Product Manager's Manuals tab (no public URL;
+# IK's server refuses scripted downloads). Downloaded 2026-12-05; installed TONEX was 1.12.1, updated to 2.3.1 the same day.
+[[manual]]
+file = "plugins/IK-TONEX-User-Manual.pdf"
+name = "TONEX for Mac/PC User Manual"
+developer = "IK Multimedia"
+version = "2.1 (manual v1.1)"
+url = ""
+
+[[manual]]
+file = "plugins/IK-TONEX-Editor-User-Manual.pdf"
+name = "TONEX Editor User Manual"
+developer = "IK Multimedia"
+version = ""
+url = ""
+
+[[manual]]
+file = "plugins/IK-TONEX-Modeler-User-Manual.pdf"
+name = "AmpliTube TONEX Modeler User Manual"
+developer = "IK Multimedia"
+version = ""
+url = ""
+
 # ======================== controllers-interfaces ========================
 
 [[manual]]

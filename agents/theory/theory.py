@@ -1,16 +1,16 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["mido"]
+# dependencies = ["mido", "pyguitarpro"]
 # ///
-"""Music theory for the studio: keys, shape keys, modes, scale positions, voicings and charts.
+"""Music theory for the studio: concert and written keys, modes, scale positions, voicings and charts.
 
 Everything here is the notation view (what is theoretically correct). The data is in
 data/theory/*.toml; the concepts and Tim's advice view are in docs/theory/. Keys are written
 like "G", "Gm", "G minor", "D mixolydian", "E minor-pentatonic".
 
 Usage:
-    uv run agents/theory/theory.py shape-key KEY [--capo N] [--tuning T] [--from-shape]
-        Sounding key -> the key the hand plays (or back, with --from-shape). T is a tuning id
+    uv run agents/theory/theory.py written-key KEY [--capo N] [--tuning T] [--from-written]
+        Concert key -> written key, the key the hand plays (or back, with --from-written). T is a tuning id
         from tunings.toml (guitar-half-step-down) or note names low to high ("Eb Ab Db Gb Bb Eb").
     uv run agents/theory/theory.py mode KEY
         Notes, degrees, the note to lean on, parent major / relative minor, brighter and darker.
@@ -27,7 +27,7 @@ Usage:
     uv run agents/theory/theory.py chart-compare CHART CHART...
         Check that charts for different capos and tunings sound the same chords.
     uv run agents/theory/theory.py key FILE [--notes]
-        Estimate the song key from its chords: a chart (.md, source 1), or a Guitar Pro (.gp, .gpx)
+        Estimate the song key from its chords: a chart (.md, source 1), or a Guitar Pro (.gp, .gpx, .gp3–.gp5)
         or MIDI file (source 2: scale from the bass or keys part, chords inferred per half bar
         for home). --notes uses note weights over all tracks instead (source 3, last resort).
     uv run agents/theory/theory.py part FILE [--track NAME] [--section NAME] [--key KEY]
@@ -49,6 +49,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "theory"
+GP_SUFFIXES = (".gp", ".gpx", ".gp3", ".gp4", ".gp5")  # .gp3–.gp5 are read with PyGuitarPro
 
 
 def _load(name):
@@ -156,7 +157,7 @@ def key_label(pc, kind, sid) -> str:
 
 
 # ---------------------------------------------------------------------------------------------
-# Tunings and shape keys
+# Tunings and written keys
 
 def tuning_for(spec: str | None, instrument="guitar"):
     """-> (midi list, offset from standard, note). Accepts an id or note names low to high."""
@@ -181,18 +182,18 @@ def tuning_for(spec: str | None, instrument="guitar"):
     sys.exit(f"tuning {spec!r} isn't a uniform shift of standard; open tunings aren't supported yet")
 
 
-def cmd_shape_key(a):
+def cmd_written_key(a):
     pc, kind, sid = parse_key(a.key)
     _, off, note = tuning_for(a.tuning, a.instrument)
     shift = a.capo + off
-    if a.from_shape:
-        sounding = (pc + shift) % 12
-        print(f"Shape key {key_label(pc, kind, sid)} with capo {a.capo or 'none'}, tuning offset {off:+d}"
-              f" sounds in {key_label(sounding, kind, sid)}.")
+    if a.from_written:
+        concert = (pc + shift) % 12
+        print(f"Written key {key_label(pc, kind, sid)} with capo {a.capo or 'none'}, tuning offset {off:+d}"
+              f" → concert key {key_label(concert, kind, sid)}.")
     else:
-        shape = (pc - shift) % 12
-        print(f"Sounding {key_label(pc, kind, sid)}; capo {a.capo or 'none'}, tuning offset {off:+d}"
-              f" → the hand plays {key_label(shape, kind, sid)} shapes.")
+        written = (pc - shift) % 12
+        print(f"Concert key {key_label(pc, kind, sid)}; capo {a.capo or 'none'}, tuning offset {off:+d}"
+              f" → written key {key_label(written, kind, sid)} (the shapes the hand plays).")
     if note:
         print(f"({note})")
 
@@ -286,9 +287,9 @@ def cmd_positions(a):
         sys.exit(f"{a.system} positions are for seven-note scales; use --system box for pentatonics")
     tn = tonic_name(shape_pc, kind, sid)
     names = spell_scale(tn, s["degrees"])
-    head = f"Sounding {key_label(pc, kind, sid)}"
+    head = f"Concert key {key_label(pc, kind, sid)}"
     if a.capo or off:
-        head += f"; capo {a.capo or 'none'}, tuning offset {off:+d} → the hand plays {key_label(shape_pc, kind, sid)} shapes; frets from the capo"
+        head += f"; capo {a.capo or 'none'}, tuning offset {off:+d} → written key {key_label(shape_pc, kind, sid)}; frets from the capo"
     print(head + "\n")
     char = s.get("characteristic")
     positions = [a.position] if a.position else range(1, len(semis) + 1)
@@ -552,7 +553,7 @@ def transpose_text(text, n, key_pc, minor):
 def cmd_chart_transpose(a):
     c = read_chart(a.chart)
     if not c["key"]:
-        sys.exit("the chart has no 'Key:' line; add the sounding key first")
+        sys.exit("the chart has no 'Key:' line; add the concert key first")
     k_pc, k_minor = pc_of(c["key"].rstrip("m")), c["key"].endswith("m")
     old_shift = c["capo"] + c["offset"]
     if a.semitones is not None:
@@ -566,12 +567,12 @@ def cmd_chart_transpose(a):
             TUNINGS[a.to_tuning]["names"] if a.to_tuning else c["tuning"])
     sounding = k_pc if a.semitones is None else (k_pc + n) % 12
     shape_pc = (sounding - new_capo - new_off) % 12
-    body = "\n".join(l for l in c["text"].splitlines() if not re.match(r"\s*(Tuning|Key|Capo|Shape key|Source|Voicings|Strumming):", l))
+    body = "\n".join(l for l in c["text"].splitlines() if not re.match(r"\s*(Tuning|Key|Capo|Written key|Shape key|Source|Voicings|Strumming):", l))
     sk = key_tonic(shape_pc, k_minor) + ("m" if k_minor else "")
     head = [f"Tuning: {' '.join(new_names) if new_names else 'E A D G B E'}",
             f"Key: {key_tonic(sounding, k_minor)}{'m' if k_minor else ''}",
             f"Capo: {new_capo if new_capo else 'none'}",
-            f"Shape key: {sk} (chords below are shapes; transposed {n:+d} from {a.chart.name})"]
+            f"Written key: {sk} (chords below are shapes; transposed {n:+d} from {a.chart.name})"]
     result = "\n".join(head) + "\n\n" + transpose_text(body.lstrip("\n"), n, shape_pc, k_minor)
     if a.out:
         with a.out.open("x") as f:
@@ -717,11 +718,10 @@ INFER_QUALITIES = ["major", "minor", "power", "diminished", "sus4", "sus2",
 def load_notes(path):
     """Timed notes from a GP or MIDI file: {"tracks", "bars", "notes"} as gp_read.events()."""
     suf = path.suffix.lower()
-    if suf in (".gp", ".gpx"):
+    if suf in GP_SUFFIXES:
         sys.path.insert(0, str(ROOT / "scripts"))
         import gp_read
-        files = gp_read.open_container(path)
-        return gp_read.events(files["score.gpif"])
+        return gp_read.events_file(path)
     import mido
     mid = mido.MidiFile(str(path))
     tpb = mid.ticks_per_beat
@@ -761,6 +761,8 @@ def load_notes(path):
         tr["keys"] = (any(k in tr["name"].lower() for k in ("piano", "keys", "keyboard", "organ", "rhodes", "synth"))
                       or (prog is not None and prog <= 23 and not tr["bass"]))
     notes = [(order.index(k), s, d, m) for k, s, d, m in notes]
+    if any(t == 0 for t, _, _ in sigs[1:]):  # the file's own signature at tick 0 replaces the 4/4 default
+        sigs = sigs[1:]
     sigs = sorted(set(sigs))
     bars, pos, end = [], 0.0, last / tpb
     while pos < end:
@@ -906,7 +908,7 @@ def cmd_key(a):
         _, votes, cad = chord_evidence(chords, dia_of(best_parent(hist)), chart_line_starts(c))
         src = f"chord chart {path.name} ({len(seq)} chords, sounding) — source 1, best"
         header = c["key"]
-    elif suf in (".gp", ".gpx", ".mid", ".midi"):
+    elif suf in GP_SUFFIXES + (".mid", ".midi"):
         nd = load_notes(path)
         if not nd["notes"]:
             sys.exit("no pitched notes found")
@@ -942,14 +944,14 @@ def cmd_key(a):
             src += f" (the {', '.join(t['name'] for t in clean)} part uses too few notes to fix the scale)"
         _, votes, cad = chord_evidence(chords, dia_of(best_parent(hist)), phrase_starts(inferred, nd))
         header = None
-        if suf in (".gp", ".gpx"):
+        if suf in GP_SUFFIXES:
             sys.path.insert(0, str(ROOT / "scripts"))
             import gp_read
-            g = gp_read.collect(gp_read.open_container(path)["score.gpif"])
+            g = gp_read.collect_file(path)
             ks = g["key_signatures"].most_common(1)[0][0]
             header = f"GP key signature {ks[0]:+d} accidentals, {ks[1]} (often left at the default)"
     else:
-        sys.exit("give a chart (.md), Guitar Pro file (.gp, .gpx) or MIDI file (.mid)")
+        sys.exit("give a chart (.md), Guitar Pro file (.gp, .gpx, .gp3–.gp5) or MIDI file (.mid)")
     if cad:
         print("V–I resolutions onto: " + ", ".join(f"{DEFAULT_NAMES[t]} ×{n}" for t, n in cad.most_common(4)))
     estimate(hist, votes, src, header)
@@ -1260,7 +1262,7 @@ def cmd_sources(a):
     for p in a.paths:
         if p.is_dir():
             paths += sorted(x for x in p.iterdir() if x.suffix.lower() == ".md" and "chord" in x.name.lower())
-            paths += sorted(x for x in p.iterdir() if x.suffix.lower() in (".gp", ".gpx"))
+            paths += sorted(x for x in p.iterdir() if x.suffix.lower() in GP_SUFFIXES)
             paths += sorted(x for x in p.iterdir() if x.suffix.lower() in (".mid", ".midi"))
         else:
             paths.append(p)
@@ -1373,10 +1375,11 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    s = sub.add_parser("shape-key")
+    s = sub.add_parser("written-key", aliases=["shape-key"])
     s.add_argument("key"); s.add_argument("--capo", type=int, default=0); s.add_argument("--tuning")
-    s.add_argument("--instrument", default="guitar"); s.add_argument("--from-shape", action="store_true")
-    s.set_defaults(fn=cmd_shape_key)
+    s.add_argument("--instrument", default="guitar")
+    s.add_argument("--from-written", "--from-shape", dest="from_written", action="store_true")
+    s.set_defaults(fn=cmd_written_key)
 
     s = sub.add_parser("mode"); s.add_argument("key"); s.set_defaults(fn=cmd_mode)
 

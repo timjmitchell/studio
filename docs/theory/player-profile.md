@@ -7,11 +7,11 @@ an answer, labeled.
 
 ## Two views
 
-The notation view is what is theoretically correct: the sounding key, the mode, degrees counted
+The notation view is what is theoretically correct: the concert key, the mode, degrees counted
 from the mode's tonic, correct spelling, and scale positions named from the mode ("D Mixolydian
 position 2"). This is how a method book or a score would put it.
 
-The advice view is how Tim would think about playing it: the shape key, the parent major or
+The advice view is how Tim would think about playing it: the written key, the parent major or
 relative minor, the position he would reach for, and the CAGED chord shape. It is not a
 different analysis, just the same notes named the way his hands know them.
 
@@ -25,13 +25,13 @@ An answer gives the notation view first, then the advice, for example:
 
 Tim reads every key relative to his hand when a capo or tuning is in play. These rules hold:
 
-- The song's `key` is the sounding key. The shape key is what the hand plays as if the capo were
+- The song's `key` is the concert key. The written key is what the hand plays as if the capo were
   the nut and the guitar were in standard tuning. Give both when they differ: "sounds G minor;
   capo 3, play E minor shapes".
-- The shape key belongs to an instrument or adaptation, not the song. Guitar may use a capo
-  while bass plays in the sounding key.
+- The written key belongs to an instrument or adaptation, not the song. Guitar may use a capo
+  while bass plays in the concert key.
 - Drop D counts as standard for shapes. Open tunings are out of scope for now; say so rather than
-  forcing a shape key.
+  forcing a written key.
 - Frets are counted from the capo.
 
 ## Modes

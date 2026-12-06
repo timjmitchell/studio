@@ -489,6 +489,8 @@ LUNA, Ableton, Boss and pedal manuals showed:
 | **artist** | Who is credited: as writer of a Work, or performer of a Recording / Performance | band, act, songwriter | MusicBrainz Artist |
 | **project** (narrower of artist) | An Artist that is *you*, alone or with others | band, project | — |
 | **event** | Something that happened, or is planned, at a time: an occasion (gig, rehearsal, session day) or an activity (tracking, mixing, bouncing) | gig, session, take, mix pass | MusicBrainz Event; MO / Event Ontology Event |
+| **concert key** | The key a Version sounds in, the one you hear on the record. A song doc's `key` | sounding key, real key, the key it's in | — (transposing-instrument usage) |
+| **written key** (related: concert key) | The key an instrument's player reads or fingers, as if a capo were the nut and the tuning standard. It belongs to one instrument's adaptation, not the song | shape key, the shapes, "played in E" | — (transposing-instrument usage) |
 
 > "Arrangement" isn't the per-project entity, because in industry and copyright usage an
 > arrangement creates new musical material, which makes it a derivative work. A cover keeps the

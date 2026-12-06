@@ -13,7 +13,7 @@ and can open a file in the app and play from a section.
 - **Unit:** `guitar-pro-8` ([inventory](../inventory/software.toml)), Guitar Pro 8.1.5 (build 31) on the Mac Studio. Guitar Pro 7 is also installed
 - **Product:** Arobas Music Guitar Pro 8. Manual: [Guitar Pro 8 User Guide](../manuals/daw-video/Guitar-Pro-8-user-guide.md)
 - **Control:** UI scripting of its menus (§3); it has no AppleScript dictionary. Summary of every control path: [agents/control.md](../../agents/control.md)
-- **Agents:** [scripts/gp_read.py](../../scripts/gp_read.py) reads `.gp` and `.gpx` files; [agents/theory/](../../agents/theory/README.md) (`key`, `part`, `sources`) works out keys, chords and parts from them
+- **Agents:** [scripts/gp_read.py](../../scripts/gp_read.py) reads `.gp`, `.gpx` and `.gp3`–`.gp5` files; [agents/theory/](../../agents/theory/README.md) (`key`, `part`, `sources`) works out keys, chords and parts from them
 - **Related:** [Scaler 2 setup](scaler-2.md) (chords from a GP file into Scaler)
 
 Claims are marked by how much to trust them: ✅ documented (manual) · 👁 observed · 🔶 inferred ·
@@ -30,7 +30,7 @@ transcription. Check them against the chart and by ear (see
 |---|---|---|
 | `.gp` | Guitar Pro 7 and 8 (a zip holding `Content/score.gpif`, XML) | 🧪 `gp_read.py` |
 | `.gpx` | Guitar Pro 6 (a compressed container holding `score.gpif`) | 🧪 `gp_read.py` |
-| `.gp3`–`.gp5` | Guitar Pro 3–5 (binary) | ✗ not yet; open in GP8 and save as `.gp`, or use PyGuitarPro |
+| `.gp3`–`.gp5` | Guitar Pro 3–5 (binary) | 🧪 `gp_read.py`, through the PyGuitarPro library (2026-12-04, I'm Not Your Steppin' Stone). It also prints the file's chord names |
 
 Opening a file in GP8 doesn't change it. Once Tim edits a file and saves it, GP8 writes it in its
 own format, even if it came from Guitar Pro 7 (👁 2026-12-04: Some Might Say, after Tim added
@@ -48,6 +48,9 @@ The things in a file that matter most to an agent:
   chart section by section. Some files have none (Bringin' On the Heartbreak).
 - **The key signature** is weak evidence. Tabbers often leave it at the default.
 - **Chord names** are rare in these files. When present, they rank with a chart (source 1).
+- **A MIDI file can be an export of the GP file.** The Steppin' Stone MIDI has the same French
+  track names, markers, pickup bar and tempo as its GP5, so it's the same transcription, not a
+  second opinion 🧪 2026-12-04. Compare track names and markers before counting two sources.
 
 ## 2. Playing a file from an agent
 
@@ -70,7 +73,7 @@ out. Element numbers depend on the track count, so find an element by its descri
 |---|---|---|
 | Open a file | 🧪 | `open -a "Guitar Pro 8" "<file>.gp"`; the window title is the file name |
 | List tracks | 🧪 | names of the items in the **Track** menu (`1 Drums`, `2 Bass`…), or the mixer rows' static texts |
-| List sections | 🧪 | names of the items in the **Section** menu (`[A] Intro` … `[J] Coda`) |
+| List sections | 🧪 | names of the items in the **Section** menu (`[A] Intro` … `[J] Coda`). A `.gp5` file's items have no letters and can repeat (`Chorus` three times in Steppin' Stone, 2026-12-04); click a repeated one by its index, not its name |
 | Go to a section | 🧪 | click its item in the **Section** menu (jumped to `[E] Bridge`, bar 57) |
 | Play and stop | 🧪 | click **Sound > Play**, or the toolbar checkbox "Play (Space)". Its `value` says whether it's playing (1) or stopped (0). The Sound menu label doesn't refresh |
 | Solo or mute a track | 🧪 | each track's mixer row has checkboxes **Mute** and **Solo** after its name; `value` reads back. Bass solo 0 → 1, then **Reset solo** → 0 |

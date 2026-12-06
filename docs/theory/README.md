@@ -1,6 +1,6 @@
 # Theory
 
-These docs explain the music theory agents use to work out keys, shape keys, modes, scale
+These docs explain the music theory agents use to work out keys, written keys, modes, scale
 positions and chord shapes for Tim's songs. The data is in [data/theory/](../../data/theory/README.md)
 and the script that uses it is in [agents/theory/](../../agents/theory/README.md).
 
@@ -9,15 +9,18 @@ and the script that uses it is in [agents/theory/](../../agents/theory/README.md
 | [player-profile.md](player-profile.md) | How Tim thinks on the guitar: the rules for turning a correct analysis into advice |
 | [key-analysis.md](key-analysis.md) | How to decide a key: borrowed chords, tonicization and key changes, with the Killing Moon as an example |
 
-## Sounding key and shape key
+## Concert key and written key
 
-A song's `key` in its song doc is the sounding key, the key you hear on the record. The shape
+A song's `key` in its song doc is the concert key, the key you hear on the record. The written
 key is the key the hand plays, as if the capo were the nut and the guitar were in standard
-tuning. For Car in G minor with a capo at the 3rd fret, the hand plays E minor shapes.
+tuning. For Car in G minor with a capo at the 3rd fret, the written key is E minor. For Mama,
+I'm Coming Home, in E♭ major on a guitar tuned a half step down, it's E major. The terms come
+from transposing instruments, where the concert key is what sounds and the written key is
+what the player reads (Tim's choice, 2026-12-05; earlier notes said sounding key and shape key).
 
-The shape key belongs to an adaptation, because each instrument can adapt differently: a guitar
-part may use a capo while the bass plays in the sounding key. The song doc's draft
-`adaptations` list gives each one its instrument, capo, tuning and shape key (see
+The written key belongs to an adaptation, because each instrument can adapt differently: a guitar
+part may use a capo while the bass plays in the concert key. The song doc's draft
+`adaptations` list gives each one its instrument, capo, tuning and written key (see
 [the-killing-moon.md](../../music/one-man-band/the-killing-moon/the-killing-moon.md)).
 
 ## Notation view and advice view
