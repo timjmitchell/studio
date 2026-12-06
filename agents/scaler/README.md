@@ -20,6 +20,7 @@ Scaler 2, Scaler 3 or a chart later. Voicings are written low string first, as o
 title = "The Killing Moon"
 scale = "G major"                 # must be in SCALES in scaler3.py, or give scale_id = "<id>,<id>"
 lane_beats = 4                    # Scaler 3 Chord Duration; lane chords longer than this repeat
+# start_bar = 11                  # the DAW bar of the song's bar 1; the Main Track starts there
 # tuning = ["Eb", "Ab", "Db", "Gb", "Bb", "Eb"]  # low → high; voicings are then shapes on this tuning
 
 [voicings]                        # standard tuning; "x-10-12-12-12-10" for frets above 9
@@ -30,7 +31,9 @@ lane_beats = 4                    # Scaler 3 Chord Duration; lane chords longer 
 name = "Intro"
 chords = ["Bm:4", "G:8"]          # chord:beats, as played on the Main Track
 # lane = ["Bm", "G"]              # the Sketch Lane: one chord per Chord Duration (default: from chords)
+# lane = ["Bm:2", "G:2"]          # a timed loop: each chord for its beats, repeated per Chord Duration
 # lane = false                    # no Sketch Lane (Scaler 3 has 7); the section is still on the Main Track
+# voicings = { "F" = "1332xx" }   # this section's own shapes, overriding [voicings]
 
 # timeline = ["Intro", "Verse", "Chorus", "Verse"]   # Main Track order; default: each section once
 ```
@@ -49,5 +52,11 @@ uv run agents/scaler/scaler3.py write music/one-man-band/the-killing-moon/progre
   --also "$HOME/Library/Audio/Presets/Scaler Music/Scaler 3/The Killing Moon.aupreset" --dry-run
 uv run agents/scaler/scaler3.py dump "$HOME/Library/Scaler Music/Scaler 3/Presets/User/The Killing Moon.s3p"
 ```
+
+Presets are written in the concert key, and Tim transposes in Scaler with Semi if needed
+(2026-12-06, see the [setup doc](../../data/setup/scaler-3.md) §4). `--capo N` still writes a
+written key: every note and the scale move down N semitones, and Scaler names the chords from
+the notes (Car in G minor with `--capo 1` shows F♯ minor). The progression TOML stays in concert
+pitch.
 
 Writes refuse to overwrite. Run with `--dry-run` first, then without it, then `dump` the result.

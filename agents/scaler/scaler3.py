@@ -11,11 +11,15 @@ Usage:
     uv run agents/scaler/scaler3.py dump FILE
         Scale, progression tab names, and the chords on the Main Track and each Sketch
         (start and length in beats).
-    uv run agents/scaler/scaler3.py write SPEC TEMPLATE OUT [--also OUT2] [--dry-run]
+    uv run agents/scaler/scaler3.py write SPEC TEMPLATE OUT [--also OUT2] [--capo N] [--dry-run]
         Copy TEMPLATE (an .s3p or .aupreset saved by Scaler 3) and replace its Main Track and
         Sketches with the song in SPEC (a progression TOML, see agents/scaler/README.md).
         OUT ending in .s3p writes the raw state; .aupreset writes a plist, which needs an
         .aupreset TEMPLATE (or --wrapper SOME.aupreset) for its outer keys.
+        --capo N writes the written key for a capo at fret N: every note and the scale move down
+        N semitones, so Scaler shows the capo's chord names (Gm with --capo 1 shows F#m). Scaler
+        names chords from their notes, so nothing else changes. Transpose the instruments in the
+        host to sound in the concert key.
     uv run agents/scaler/scaler3.py unwrap IN.aupreset OUT.s3p
     uv run agents/scaler/scaler3.py wrap IN.s3p OUT.aupreset --wrapper SOME.aupreset
 
@@ -50,7 +54,12 @@ ROOTS = {
     "Bb": "3fc5a0657e114800ae45124b141bccac", "B": "dfd64d32792744aa8da1f2a3858a3a1d",
 }
 MAJOR = "92345c1c9f7049c7b65fbd1f80e30451"  # "MAJOR", alt name Ionian mode, in the binary's scale table
+MINOR = "b9bb825f0df4416f876992677abfdc94"  # "Minor scale", alt names Natural Minor, Aeolian mode (👁 2026-12-05)
 SCALES = {f"{r} major": f"{i},{MAJOR}" for r, i in ROOTS.items()}
+SCALES |= {f"{r} minor": f"{i},{MINOR}" for r, i in ROOTS.items()}
+for _sharp, _flat in [("C#", "Db"), ("D#", "Eb"), ("F#", "Gb"), ("G#", "Ab"), ("A#", "Bb")]:
+    for _kind in ("major", "minor"):
+        SCALES[f"{_sharp} {_kind}"] = SCALES[f"{_flat} {_kind}"]
 SCALES["E phrygian"] = "e9e30a0e2d8b43f08801f8ac9e202093,8cb35132182f4ce493924a17efb99801"
 
 
@@ -310,20 +319,35 @@ def load_spec(path: Path):
     tuning = tuning_notes(spec["tuning"]) if "tuning" in spec else STD_GUITAR
     voicings = {k: voicing_notes(v, tuning) for k, v in spec["voicings"].items()}
 
-    def chord(name):
-        if name not in voicings:
-            sys.exit(f"no voicing for {name!r} in {path}")
-        return voicings[name]
-
     sections = []
     for s in spec["sections"]:
+        # A section's own voicings override the song's: the same chord can change shape.
+        own = {k: voicing_notes(v, tuning) for k, v in s.get("voicings", {}).items()}
+
+        def chord(name):
+            if name in own:
+                return own[name]
+            if name not in voicings:
+                sys.exit(f"no voicing for {name!r} in {path} (section {s['name']!r})")
+            return voicings[name]
+
         chords = []
         for item in s["chords"]:  # "Bm:4" = chord Bm for 4 beats
             name, _, beats = item.rpartition(":")
             chords.append((chord(name), float(beats)))
-        lane = s.get("lane")  # false = no lane; ["Ab", "Eb"] = one chord per Chord Duration
+        # false = no lane; ["Ab", "Eb"] = one chord per Chord Duration; "Ab:2" = Ab for 2 beats,
+        # written once per Chord Duration (a timed loop shorter than the section)
+        lane = s.get("lane")
         if lane is not None:
-            lane = [chord(n) for n in lane] if lane else []
+            unit = float(spec.get("lane_beats", 4))
+            out = []
+            for item in lane or []:
+                name, _, beats = item.rpartition(":") if ":" in item else (item, "", "")
+                n = float(beats) / unit if beats else 1
+                if n != int(n) or n < 1:
+                    sys.exit(f"{s['name']}: lane chord {item!r} doesn't fit {unit:g}-beat lane chords")
+                out += [chord(name)] * int(n)
+            lane = out
         sections.append((s["name"], chords, lane))
     timeline = spec.get("timeline") or [n for n, _, _ in sections]
     return spec, sections, timeline
@@ -401,6 +425,13 @@ class Builder:
 
 def cmd_write(a):
     spec, sections, timeline = load_spec(a.spec)
+    if a.capo:
+        shift = lambda ns: [n - a.capo for n in ns]
+        sections = [(n, [(shift(ns), b) for ns, b in c], None if l is None else [shift(ns) for ns in l])
+                    for n, c, l in sections]
+        if spec.get("scale"):
+            root, _, kind = spec["scale"].partition(" ")
+            spec["scale"] = f"{NAMES[(PITCH[root] - a.capo) % 12]} {kind}"
     lanes = [(n, c, l) for n, c, l in sections if l != []]
     if len(lanes) > 7:
         sys.exit(f"Scaler 3 has 7 Sketch Lanes; the spec has {len(lanes)} (set lane = false on some)")
@@ -415,7 +446,9 @@ def cmd_write(a):
         b.clear(b.arrs[ident])
 
     by_name = {n: c for n, c, _ in sections}
-    pos = 0.0
+    # With DAW Sync, Scaler's Main Track follows the host's bar position, so the song starts at
+    # start_bar (the host bar of the song's bar 1); 4/4 assumed.
+    pos = (int(spec.get("start_bar", 1)) - 1) * 4.0
     for name in timeline:
         if name not in by_name:
             sys.exit(f"timeline names unknown section {name!r}")
@@ -491,6 +524,7 @@ def main():
     w = sub.add_parser("write")
     w.add_argument("spec", type=Path); w.add_argument("template", type=Path); w.add_argument("out", type=Path)
     w.add_argument("--also", type=Path); w.add_argument("--wrapper", type=Path)
+    w.add_argument("--capo", type=int, default=0)
     w.add_argument("--dry-run", action="store_true"); w.set_defaults(fn=cmd_write)
     u = sub.add_parser("unwrap"); u.add_argument("input", type=Path); u.add_argument("out", type=Path); u.set_defaults(fn=cmd_unwrap)
     r = sub.add_parser("wrap"); r.add_argument("input", type=Path); r.add_argument("out", type=Path)

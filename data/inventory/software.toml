@@ -120,9 +120,21 @@ status = "owned"
 product = { developer = "Toontrack", model = "Superior Drummer 3", version = "3.4.4" }
 functions = ["generate"]
 runs_on = "mac-studio"
-notes = "Kits, grooves and MIDI scripted by agents/sd3/sd3.py. EZdrummer, EZbass, EZkeys 2 also installed."
+notes = "Kits, grooves and MIDI scripted by agents/sd3/sd3.py. EZdrummer and EZbass also installed; EZkeys 2 has its own unit."
 manual = "data/manuals/plugins/Superior-Drummer-3-Manual.md"
 setup = "data/setup/superior-drummer-3.md"
+
+[[unit]]
+id = "ezkeys-2"
+name = "Toontrack EZkeys 2"
+kind = "software-instrument"
+status = "owned"
+product = { developer = "Toontrack", model = "EZkeys 2", version = "2.1.5" }
+functions = ["generate"]
+runs_on = "mac-studio"
+notes = "Keys instrument (pianos, Rhodes, organs…) with a Song Track of MIDI and chords. AU and VST3, plus standalone app. Same plain-text state format as SD3."
+manual = "data/manuals/plugins/EZkeys-2-Operation-Manual.md"
+setup = "data/setup/ezkeys-2.md"
 
 [[unit]]
 id = "melodyne-5"

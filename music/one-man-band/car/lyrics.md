@@ -15,7 +15,7 @@ At best I'll be asleep when you get back
 I wanna see it
 When you find out what comets, stars, and moons are all about I wanna see
 their
-Faces turn their backs and head to slowly get smaller
+Faces turn to backs of heads and slowly get smaller
 I wanna see it
 Now
 I wanna see it
@@ -23,7 +23,7 @@ Now
 
 I want specifics on the general idea
 I want to think  what I should know
-Want you to do me what you show
+Want you to do to me what you showed
 
 I wanna see
 Movies of my dreams
@@ -37,7 +37,7 @@ Movies of my dreams
 I wanna see it
 When you get stoned on the cloudy breezy desert afternoon I wanna see
 it
-Untame itself and break  its own earth
+Untame itself and break its owner
 I wanna see it
 Now
 I wanna see it

@@ -14,6 +14,7 @@ Line 3-4).
 |---|---|
 | [model.md](model.md) | The conceptual model (draft v0.4). It sets out the principles, concepts and entities, and how intent cascades down to execution. |
 | [glossary.md](glossary.md) | Developer terms (UA, Logic, Ableton, Boss), exact and cited to their manuals, each mapped to a reference concept |
+| [song-model.md](song-model.md) | A proposal (2026-12-06) for a song's master records (song doc, lead sheet, transcriptions), the line between notation and realization, and how Scaler, EZkeys, SD3, Logic, Guitar Pro and the charts get their data from them |
 
 Related research stays in [docs/research/](../research/):
 

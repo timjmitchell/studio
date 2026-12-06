@@ -30,7 +30,7 @@ B5/F#           F#
 When you find out what comets, stars, and moons are all about I wanna see
 their
 G#m                                E/G#
-Faces turn their backs and head to slowly get smaller
+Faces turn to backs of heads and slowly get smaller
 B5/F#           F#
      I wanna see it
    G#m E/G#
@@ -52,7 +52,7 @@ B             B/A#            G#m
 E                G#m                 F#
   I want to think  what I should know
 C#m             F#                G#m
-  Want you to do me what you show
+  Want you to do to me what you showed
  
  
 [Pre-Chorus]
@@ -81,7 +81,7 @@ B            F#
 When you get stoned on the cloudy breezy desert afternoon I wanna see
 it
   G#m                  E
-Untame itself and break  its own earth
+Untame itself and break its owner
 B               F#
   I wanna see it
    E
@@ -127,14 +127,14 @@ D|-------------------------------------------------------------------------|
 A|-----10p7------10p7------------------------------------------------------|
 E|-7-7------10-7-------10--------------------------------------------------|
  
-Solo over this using Gm pentatonic (frets +4 from the open box, no capo);
+Solo over this using G# minor pentatonic box 1 shapes at the 4th fret. On the half-step-down guitar it sounds as G minor pentatonic box 1:
  
-e|---------------------5-7-------------------------------------------------|
-B|-----------------5-7-----------------------------------------------------|
-G|-------------4-7---------------------------------------------------------|
-D|---------4-7-------------------------------------------------------------|
-A|-----5-7-----------------------------------------------------------------|
-E|-5-7---------------------------------------------------------------------|
+e|---------------------4-7--------------------------------------------------|
+B|-----------------4-7------------------------------------------------------|
+G|-------------4-6----------------------------------------------------------|
+D|---------4-6--------------------------------------------------------------|
+A|-----4-6------------------------------------------------------------------|
+E|-4-7----------------------------------------------------------------------|
  
 The verse chord structure ( “you get the car” ) is:
  

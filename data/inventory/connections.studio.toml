@@ -81,6 +81,6 @@ connections = [
   { from = "logic-pro:main-out", to = "apollo-twin-x:virtual-1", medium = "virtual", confidence = "observed", notes = "stereo pair with virtual-2. Logic pref StereoOutputPair = 19 (0-based pair) = driver outputs 39-40 = B VIRTUAL 1/2 (2026-10-11)" },
   { from = "macos-audio:out", to = "apollo-x8:virtual-1", medium = "virtual", confidence = "declared", notes = "stereo pair with virtual-2; set in Audio MIDI Setup" },
   # ES-8 MIDI ↔ UM-ONE: the ES-8 Editor was connected through the UM-ONE (2026-12-04), the only DIN interface on the Mac [I8]
-  { from = "roland-um-one:midi-out", to = "boss-es-8:midi-in", medium = "physical", connector = "din-5", confidence = "inferred" },
-  { from = "boss-es-8:midi-out", to = "roland-um-one:midi-in", medium = "physical", connector = "din-5", confidence = "inferred" },
+  { from = "roland-um-one:midi-out", to = "boss-es-8:midi-in", medium = "physical", connector = "din-5", confidence = "observed", notes = "Editor requests answered by the ES-8 (capture 2026-12-06)" },
+  { from = "boss-es-8:midi-out", to = "roland-um-one:midi-in", medium = "physical", connector = "din-5", confidence = "observed", notes = "ES-8 clock, SysEx replies and PC 3 arrive on UM-ONE input (capture 2026-12-06)" },
 ]

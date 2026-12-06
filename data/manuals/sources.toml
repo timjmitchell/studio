@@ -160,6 +160,13 @@ version = "3"
 url = "https://www.toontrack.com/manual/superior-drummer-3/"
 
 [[manual]]
+file = "plugins/EZkeys-2-Operation-Manual.pdf"
+name = "EZkeys 2 Operation Manual"
+developer = "Toontrack"
+version = "2"
+url = "https://www.toontrack.com/manual/ezkeys-2/"   # copied from /Applications/Toontrack/Documentation (2026-12-05)
+
+[[manual]]
 file = "plugins/Akai-VIP-3.0-User-Guide.pdf"
 name = "VIP 3.0 User Guide"
 developer = "Akai Professional"

@@ -441,6 +441,20 @@ Piano Roll focused.
 - Deep Accessibility walks are very slow with the Piano Roll open (one timed out at 240 s).
   Skip `AXLayoutItem`, `AXLayoutArea`, `AXRow` and `AXCell` children when searching.
 
+🧪 Sections and markers in the Car project (2026-12-06):
+- The sections file was imported (File > Import > MIDI File) at bar 11, the song's bar 1 on
+  Tim's tempo map, with the LCD on Keep Tempo. The tempo map didn't change. This replaces the
+  12-05 route of opening the file as a new project and moving its regions across, which
+  ended with Delete Unused Tracks, a step that also removes a template's empty tracks.
+- The Project Tempo pop-up has no Accessibility value; a screenshot read "Keep Tempo".
+- With the Marker List window in front, the main Edit menu had no Select submenu. Closing the
+  list fixed it. The list's own Edit menu button is found by description, not by name.
+- With the Mixer open, the track list showed only a few tracks, so a header click on track 20
+  missed. ↓ from a visible track reached it, scrolling the view. A header click gave the
+  Tracks area focus even with the Mixer open, and Paste at Original Position then worked.
+- Navigate > Other listed "Create Marker for Region Selection" with 8 regions selected. It made
+  8 markers with the regions' names and lengths.
+
 #### 6.4 Control surface protocols and OSC
 
 🧪 Logic listens on **UDP 7000** (OSC, used by Logic Remote / TouchOSC) and TCP 49828, and

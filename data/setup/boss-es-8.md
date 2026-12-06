@@ -32,12 +32,39 @@ the Editor was open and showing patches read from the unit.
   ([Editor manual](../manuals/boss-roland/Boss-ES-8-Editor.md#L93)).
 - 👁 On 2026-12-04, the ES-8 didn't appear on USB or in CoreMIDI. The only DIN MIDI interface
   on the Mac was the Roland UM-ONE (CoreMIDI ports `UM-ONE` in and out).
-- 🔶 So the UM-ONE's DIN end is wired to the ES-8, in both directions. That answers inventory
-  question I8, pending Tim's confirmation.
+- 🧪 The UM-ONE's DIN end is wired to the ES-8 in both directions (capture 2026-12-06). That answers inventory
+  question I8.
 - 👁 The Editor keeps its MIDI device choice somewhere other than its preferences file
   (`~/Library/Preferences/jp.co.roland.ES-8Editor.plist` holds only window positions).
 - ✅ The Editor's own edits stay in the Editor until **[WRITE]**. Changing patch or using the
   Librarian without writing discards them ([Editor manual](../manuals/boss-roland/Boss-ES-8-Editor.md#L229)).
+
+### When the Editor won't connect
+
+The Editor sometimes fails with "MIDI Connection error." or "checksum error" (👁 2026-12-06).
+The Mac side was fine both times: the UM-ONE was on USB and online in CoreMIDI.
+
+- 🧪 On 2026-12-06, a passive capture of the UM-ONE input showed nothing from the ES-8 for a
+  minute, not even the MIDI clock it sends all the time. Unplugging and replugging the UM-ONE's
+  USB brought the link back, and the Editor connected and pulled everything.
+- 🧪 A second capture the same day had all 140 data blocks with correct checksums and no stray
+  bytes, so clean data does arrive when the link is up. The checksum error itself wasn't
+  captured. ❓ Its cause is unknown.
+- 🔶 The UM-ONE uses Roland's driver (`RDUSB012AMidi` 1.0.4, 2020), not Apple's built-in driver,
+  and the Editor is an Intel-only 2016-era build running under Rosetta. Either could be why the
+  link needs a replug.
+
+Recover in this order, cheapest first:
+1. Close the error and click **CONNECT** again.
+2. Quit and relaunch the Editor.
+3. Unplug and replug the UM-ONE's USB, then relaunch the Editor.
+4. Reseat both MIDI plugs at the ES-8. The UM-ONE's plug marked IN goes into the ES-8's MIDI
+   OUT.
+5. Power-cycle the ES-8.
+
+If it keeps happening, try another USB port (the UM-ONE shares Apple's internal USB2 hub with
+the ToneX and iLok), or removing the Roland driver so Apple's driver takes over. Removing the
+driver is a system change, so confirm first.
 
 ## 2. Patch naming code
 

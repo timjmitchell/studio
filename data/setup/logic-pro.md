@@ -49,8 +49,8 @@ These are two different tools, so pick one by intent:
 - ✅ Each audio region has a Flex & Follow setting in the Region inspector (UG line 16010). With
   **Off**, the region doesn't follow tempo changes. **On** follows them, and the Align Bars and
   Align Bars and Beats options also conform the region at each downbeat or beat.
-- 🔶 MIDI always follows the tempo; audio only follows with Flex & Follow on. Check every audio
-  region before changing the tempo or the tempo map.
+- ✅ MIDI always follows the tempo (UG line 27794); audio only follows with Flex & Follow on.
+  Check every audio region before changing the tempo or the tempo map.
 - ✅ The defaults for new recordings and imported audio are in the Smart Tempo project settings
   (UG line 38827).
 
@@ -132,11 +132,13 @@ These settings were read from Logic's preferences and project files (🧪 2026-1
 
 ### 5.1 Prepare the MIDI file
 
-A MIDI file carries a song's order, key, markers and region names into Logic, but not its
-instruments or track names. Prepare a copy before importing (🧪 2026-12-04):
+A MIDI file carries a song's order, key and region names into Logic, but not its instruments
+or track names. Its markers come in only when the file is opened as a project (§5.2); in a
+session, markers are made from section regions (§6.3). Prepare a copy before importing (🧪
+2026-12-04):
 
-- Put the tracks in Tim's order (Drums, Bass, Guitars, Keys/other, Vox), name them, name the
-  markers, and add the key signature.
+- Put the tracks in Tim's order (Drums, Bass, Guitars, Keys/other, Vox), name them, and add
+  the key signature.
 - Convert the drum track for SD3 with `sd3.py remap-mid` (§5.3).
 - Expect Logic to transpose a General MIDI bass region up an octave on import ("Bass (+12)").
   Reset the region's Transpose to 0 afterwards.
@@ -172,13 +174,14 @@ opens at 110 bpm in C major, so set the tempo and key for the song.
 4. Move each part onto its template track: select the region, ⌘X, move the track focus to the
    target with ↑/↓, then Edit > Paste at Original Position (§6.3).
 5. Import doesn't bring in the file's tempo, time signatures or markers, even in Adapt mode.
-   Set the tempo, add each signature change in the Signature List, and create the markers
-   (§6.3).
+   Set the tempo, add each signature change in the Signature List, and make the markers from
+   the section regions (§6.3).
 6. Reset the bass region's Transpose to 0, then delete the empty GarageBand tracks one by one
    (focus the track, ⌘⌫). Track > Delete Unused Tracks would also delete the template's empty
    instrument tracks.
 
-Opening a MIDI file (`open -a "Logic Pro" file.mid`) makes a new project with the file's tempo,
+Opening a MIDI file (File > Open, or `open -a "Logic Pro" file.mid`; answer **Don’t Close** to
+keep the current project open) makes a new project with the file's tempo,
 signatures, markers and track order, but only on GarageBand patches; Logic picks them from the
 file's General MIDI programs and offers no choice. Use it to check what a file holds, not to
 build the session.
@@ -208,8 +211,8 @@ the map.
 1. In File > Project Settings > Smart Tempo, set **Set Imported Files To = On** and tick **Trim
    start of new regions**, so the imported stem starts at its first downbeat.
 2. Put the playhead on the bar where the song's bar 1 should be, and import the stem.
-3. Set the LCD to **Keep Project Tempo**, then import a copy of the MIDI file with its tempo
-   events stripped. Adapt mode would overwrite the drum map (UG line 27894).
+3. Set the LCD's Project Tempo pop-up to **Keep** (it reads "Keep Tempo"), then import a copy
+   of the MIDI file with its tempo events stripped (`scripts/sections_mid.py` writes none). Adapt mode would overwrite the drum map (UG line 27894).
 4. Import at the bar of the band's first full downbeat, not at bar 1, because intros are often
    free-time: `import bar = (Logic bar of that downbeat) − (MIDI bar of that downbeat − 1)`.
 
@@ -235,7 +238,9 @@ An agent acts on Logic in this order of preference (Tim, 2026-12-05):
    frontmost app, its main window is the only window open (no plug-in, list or float windows),
    and the right pane has focus. When Tim types in VS Code, keystrokes land there instead.
 2. A **menu click** by name, when there's no key command or the focus can't be confirmed. Menus
-   follow the focused pane: with the Mixer open, the Edit menu is the Mixer's.
+   follow the focused pane or window: with the Mixer or a list window (the Marker List)
+   focused, the Edit menu is its own. A click on a track header gives the Tracks area focus
+   again, even with the Mixer open (🧪 2026-12-06).
 3. **Setting an Accessibility value** for sliders and fields: tempo, playhead, region transpose,
    a signature numerator, the Go to Folder path.
 4. **Typing text**, only after a screenshot shows the right field open. Logic's inline editors
@@ -265,12 +270,12 @@ These are the traps found so far:
 
 ### 6.2 Where things are
 
-These paths hold in Logic 11.2.2 (🧪 2026-12-04 and 2026-12-05). `tw` is
+These paths hold in Logic 11.2.2 (🧪 2026-12-04 to 2026-12-06). `tw` is
 `first window whose name ends with "Tracks"`.
 
 | Element | Path | What it gives |
 |---|---|---|
-| Control Bar display | `group of tw whose description is "Control Bar"` > `group 1` | Tim's custom display (2026-12-05), in order: Display Mode pop-up; `Playhead Position` (bar, beat, division, tick); a second `Playhead Position` (hour, minute, second, frame, sub frame); the left and right locators (groups described by their position, `0001  1  1  001`, with bar … tick sliders); Sample Rate and I/O Buffer Size pop-ups; Varispeed mode pop-up, `Varispeed` group (three sliders) and unit pop-up; `Tempo` slider; Project Tempo pop-up (KEEP / ADAPT / AUTO); `Time Signature`, `Key Signature` and Division pop-ups |
+| Control Bar display | `group of tw whose description is "Control Bar"` > `group 1` | Tim's custom display (2026-12-05), in order: Display Mode pop-up; `Playhead Position` (bar, beat, division, tick); a second `Playhead Position` (hour, minute, second, frame, sub frame); the left and right locators (groups described by their position, `0001  1  1  001`, with bar … tick sliders); Sample Rate and I/O Buffer Size pop-ups; Varispeed mode pop-up, `Varispeed` group (three sliders) and unit pop-up; `Tempo` slider; Project Tempo pop-up (KEEP / ADAPT / AUTO; it has no Accessibility value, so read it from a screenshot); `Time Signature`, `Key Signature` and Division pop-ups |
 | Control Bar buttons | the Control Bar group's own buttons and checkboxes | each `help` starts with the name and shortcut ("Cycle   C", "Metronome Click   K", "Count In   ⇧K"); find them with `whose help starts with`. Transport (Play, Record, Cycle, Go to Beginning, Forward, Rewind, Play from Left Locator, Go to Selection Start, Go to Left / Right Locator, Go to Position), Replace, Autopunch, Set Punch In / Out Locator, Software Monitoring, Low Latency Monitoring, **Set Left / Right Locator by Playhead**, Set Left / Right Locator Numerically, Varispeed on/off, Solo, Count In, Metronome Click, Master Volume |
 | Track headers | `group of tw whose description is "group"` > `group 2` > `UI element 1` > `UI element 2` > `UI element 1` > `UI element 1` | one `AXLayoutItem` per track (`Track 1 “Drums”`); its `UI element 1` is the Has Focus radio (value 1 = focused), plus Mute and Solo checkboxes |
 | Regions | same group 2 > `UI element 1` > `UI element 2` > `scroll area 2` > `UI element 1` | one `AXLayoutArea` per track, holding an `AXLayoutItem` per region (description = name, ", muted" when muted); `AXSelected` is settable; `position` x gives the start |
@@ -279,7 +284,7 @@ These paths hold in Logic 11.2.2 (🧪 2026-12-04 and 2026-12-05). `tw` is
 | Piano Roll menus | `UI element 9 of tw` > `UI element 2` > `UI element 1` (when the editor is open) | `AXMenuButton`s Edit, Functions and View; click one, then its `menu 1` items. Its note-count label ("699 Notes") is read from a screenshot |
 | Mixer | with X on, the `AXLayoutArea` "Mixer" in `tw` | one strip per track: name, mute, solo, fader, pan, automation, and an `AXGroup` per plug-in, named after it, with a "bypass" checkbox |
 | Signature List | Window > Open Signature List: `group "Signature"` | button "Create new Time/Key Signature Change"; table rows with the position in cell 1's group description and the numerator in `slider 1` of cell 3 |
-| Marker List | Navigate > Open Marker List | table rows: cell 2's group description = position, cell 3 = name; "Number of Items" text |
+| Marker List | Navigate > Open Marker List: `group "Marker"` | its own `AXMenuButton`s Edit, Options and View (find them by description); table rows with the position, name and length (`12 0 0 0`); "Number of Items" text ("8 Markers") |
 
 ### 6.3 Recipes
 
@@ -288,17 +293,17 @@ Each recipe was run and read back on the dates given.
 | Task | Method |
 |---|---|
 | Select one region (🧪 12-04) | Set `AXSelected` true on its `AXLayoutItem`, then check it's the only selected region |
-| Jump to a track by name (🧪 12-05) | Read the track headers, find the name (e.g. "Bass" → `Track 2 “Bass”`), take its header's `position`, and post a **real** mouse click (Quartz `CGEventPost`, via `uv run --with pyobjc-framework-Quartz`) at the header's left edge (x + 9, y + 28), on the track number, away from the name field. Read Has Focus back. It adds no undo step and leaves the region selection alone. The header must be on screen; check its position is inside the window first. A System Events `click at` there does nothing |
-| Move the track focus one step (🧪 12-04) | ↑ / ↓ (key codes 126 / 125), reading Has Focus after each press |
-| Move a region to another track (🧪 12-04, 12-05) | Edit > Select > Deselect All, select the one region and check it is the only one selected, ⌘X, focus the target track, Edit > Paste at Original Position (Mixer closed). The region keeps its bar. Move regions **one at a time**: a cut from several tracks pastes back onto their own tracks. Setting `AXSelected` false doesn't reliably deselect, so use Deselect All |
+| Jump to a track by name (🧪 12-05) | Read the track headers, find the name (e.g. "Bass" → `Track 2 “Bass”`), take its header's `position`, and post a **real** mouse click (Quartz `CGEventPost`, via `uv run --with pyobjc-framework-Quartz`) at the header's left edge (x + 9, y + 28), on the track number, away from the name field. Read Has Focus back. It adds no undo step and leaves the region selection alone. The header must be on screen: check its position is inside the visible track list, which the Mixer shortens. If it isn't, focus a visible track and step with ↑ / ↓ (below). A System Events `click at` there does nothing |
+| Move the track focus one step (🧪 12-04, 12-06) | ↑ / ↓ (key codes 126 / 125), reading Has Focus after each press. The view scrolls to follow, so this reaches tracks out of view |
+| Move a region to another track (🧪 12-04 to 12-06) | Edit > Select > Deselect All, select the one region and check it is the only one selected, ⌘X, focus the target track with a header click, Edit > Paste at Original Position. The header click keeps the Edit menu the Tracks area's, even with the Mixer open. The region keeps its bar. Move regions **one at a time**: a cut from several tracks pastes back onto their own tracks. Setting `AXSelected` false doesn't reliably deselect, so use Deselect All |
 | Delete a region (🧪 12-05) | Editor closed, region selected, Edit > Delete; check the track's region count |
-| Delete a track (🧪 12-05) | Check it has no regions, focus it, ⌘⌫ |
+| Delete a track (🧪 12-05, 12-06) | Check it has no regions, focus it, ⌘⌫ |
 | Set the tempo (🧪 12-05) | `set value` on the Tempo slider moves 1 bpm per call; loop until it reads the target |
 | Set the playhead (🧪 12-05) | Loop `set value` on the bar, beat, division and tick sliders until each reads back (tick can take ~240 calls) |
 | Add a time signature change (🧪 12-05) | Set the playhead to the bar, open the Signature List, press Create new Time/Key Signature Change with the type pop-up on Time, then set the new row's numerator slider |
-| Create a marker (🧪 12-05) | Set the playhead, then Navigate > Create Marker (⌥'). Markers are named Marker 1, 2…; naming them means typing, so prepare names in the MIDI file instead |
-| Bring in named sections (🧪 12-05) | Open a sections MIDI file (File > Open, or `open -a "Logic Pro" file.mid`; answer **Don’t Close** to keep the current project). Marker meta events become named markers; each MIDI track becomes one region, named after the track, on its own track and at its own bars. To get one Sections track, move the regions onto track 1 (above), then Track > Delete Unused Tracks |
-| Markers from section regions (🧪 12-05) | Clear old markers with the Marker List's own **Edit** menu button (Select All, then Delete; read "Number of Items"). Give the Tracks area focus (click a track header; the main Edit menu changes with the focused area), select the section regions, then Navigate > Other > **Create Marker for Region/Marquee Selection**. Each region becomes a marker with its name and real length |
+| Create a marker (🧪 12-05) | Set the playhead, then Navigate > Create Marker (⌥'). Markers are named Marker 1, 2…; naming them means typing, so make named markers from section regions instead (below) |
+| Bring in named sections (🧪 12-06, Car) | Write the file with `scripts/sections_mid.py` (one MIDI track per section, no tempo events). With a tempo map, check the LCD reads Keep Tempo (§5.4). Set the playhead to the bar of the song's bar 1, then File > Import > MIDI File (§5.2). Each section lands as one region, named after it, on its own new track. Move the regions onto the Song track one at a time, delete the empty tracks one by one, then make the markers from the regions (below). The tempo map is untouched |
+| Markers from section regions (🧪 12-05, 12-06) | Clear old markers with the Marker List's own **Edit** menu button (`first menu button … whose description is "Edit"`: Select All, then Delete; read "Number of Items"). Close the Marker List, give the Tracks area focus (click a visible track header; the main Edit menu changes with the focused area), select the section regions, then Navigate > Other > **Create Marker for Region Selection** (its name on 12-06; the 12-05 run recorded "Region/Marquee Selection"). Each region becomes a marker with its name and real length |
 | Set the key signature (🧪 12-05) | Signature List: row 2's Key pop-up (`pop up button 1` of the row's third cell) takes `AXPress`, and its menu items are readable and clickable (`E♭ Major`) |
 | Load an instrument plug-in (🧪 12-05) | Focus the track; in the Inspector's left channel strip (`AXLayoutItem` named after the channel), press the instrument slot group's **list** button. The plug-in menu isn't in Accessibility and typing only type-selects, so walk it with real mouse moves (AU Instruments > developer > plug-in > Stereo), screenshotting each level, and click the last item. A new Software Instrument Track may come with the previous instrument (SD3 here), on its own new channel; check the Channel row before replacing it |
 | Load a plug-in preset (🧪 12-05) | Click the plug-in window's header preset field; `.aupreset` files in `~/Library/Audio/Presets/<developer>/<plug-in>/` are listed by name. The track takes the preset's name. Close the window with its close button, not ⌘W |
@@ -331,4 +336,4 @@ These paths exist but aren't used yet. The research is in the log.
 - [ ] Set the Varispeed value through its Control Bar sliders (they read 0.0 with Speed Only and Percentage, 2026-12-05).
 - [ ] D as Delete Duplicated Events with the Piano Roll focused.
 - [ ] Copy Key Commands to Clipboard and save the output as the full key map.
-- [ ] A Logic marker track: one region per section, named, looped with U and carried to Ableton or LUNA as MIDI (Tim's idea, 2026-12-04).
+- [ ] Carry a Song track's section regions to Ableton or LUNA as MIDI (Tim's idea, 2026-12-04). The regions and their markers work in Logic (Car, 2026-12-06), and U loops a section (§6.3).

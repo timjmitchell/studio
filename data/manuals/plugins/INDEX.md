@@ -53,6 +53,18 @@
 </details>
 
 
+## [EZkeys 2 Operation Manual](EZkeys-2-Operation-Manual.md)
+
+**Developer:** Toontrack · **Version:** 2 · **PDF:** `EZkeys-2-Operation-Manual.pdf` (0 MB) · **Download:** https://www.toontrack.com/manual/ezkeys-2/
+
+<details>
+<summary>Table of contents</summary>
+
+_(no embedded TOC in PDF)_
+
+</details>
+
+
 ## [TONEX Editor User Manual](IK-TONEX-Editor-User-Manual.md)
 
 **Developer:** IK Multimedia · **PDF:** `IK-TONEX-Editor-User-Manual.pdf` (5 MB) · **Download:** _(url TBD)_

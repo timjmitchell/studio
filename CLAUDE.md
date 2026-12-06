@@ -23,7 +23,9 @@ so keep the layout human-friendly.
 
 Outside the repo, Logic projects live on `/Volumes/Samsung_X5/Hot Fog/` (check it's
 mounted). Club Business and other soul/originals sessions (Logic, LUNA and Ableton) are in
-`/Volumes/Samsung_X5/Soul Originals/`. Rehearsal recordings are on `/Volumes/RAID/`. Bounces are in Google Drive (`My
+`/Volumes/Samsung_X5/Soul Originals/`. One-man-band sessions are in
+`/Volumes/Samsung_X5/Oneman Band/`, mostly one folder per song (`Car-built-to-spill/`), with some
+`.logicx` projects at the top level and Guitar Pro files alongside. Rehearsal recordings are on `/Volumes/RAID/`. Bounces are in Google Drive (`My
 Drive/Hot Fog/New- 3rd Album/Bounces`).
 
 ## How to answer and act

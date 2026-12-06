@@ -80,15 +80,35 @@ Scaler 3 follows the host, or its own transport in the standalone app.
 The Main Track on the Arrange Page is a full timeline: chords sit at any start and length ✅
 (guide, "Arrange Page"). Dragged-in chords take the Chord Duration, 1 bar by default ✅.
 
+With DAW Sync on, Scaler follows the host's transport and bar position ✅ (guide, "DAW Sync"),
+so Main Track bar 1 plays at Logic bar 1. When a song starts later on a project's tempo map, its
+Main Track has to start at that bar too. The progression's `start_bar` does this: Car's Main
+Track starts at bar 11 (beat 40), where the song starts on Tim's tempo map (2026-12-06). A loop
+region set in Scaler maps the host's timeline onto the loop instead ✅; Car's preset has none.
+Sketch Lanes have no timeline position. Whether a lane played with DAW Sync starts on the
+host's bar grid is still to test ❓; Car's sections all start on odd bars, so its 2-bar lane
+loops line up with them if it does.
+
 The Sketch page has seven Sketch Lanes of up to eight chords each, meant for the sections of a
 song ✅ (guide, "Sketch"). Section C's selector lists "Main Track" and then each lane by its
 name (Intro, Verse, Chorus, …), so a named lane works like a pattern tab in Scaler 2 🧪
 2026-12-04.
 
 A lane plays each chord for the Chord Duration ✅, which is 4 beats (1 bar) by default (Tim,
-2026-12-04). So a chord that lasts longer is written into the lane more than once: in The Killing
-Moon's Verse lane, Em for 8 beats is Em, Em. `scaler3.py` does this from `lane_beats` in the
-progression TOML, and refuses chords that don't divide evenly or lanes over 8 chords.
+2026-12-04). Tim set it to 1 beat on 2026-12-05. It's a global setting, saved as
+`globalPlayback_chordDuration` (a double, in beats) in `settings.pref` 👁, and a song's
+`lane_beats` should match it. A lane chord has no length of its own ✅ (guide, "Working with
+Chords"), so a chord that lasts longer is written into the lane more than once: in The Killing
+Moon's Verse lane (at 4 beats), Em for 8 beats is Em, Em. `scaler3.py` does this from
+`lane_beats` in the progression TOML, and refuses chords that don't divide evenly or lanes over 8
+chords.
+
+At 1 beat a lane's 8 slots last 2 bars, so a lane holds a section's loop only when it fits in 2
+bars. A lane can instead list each chord once, as a palette for binding and triggering; pressed
+Play, it runs through the chords at 1 beat each, not in the song's rhythm. For Car, Tim chose
+loops where they fit and palettes for the rest (2026-12-06). Chord Duration also sets the length
+of chords added to the Main Track, but chords already there keep their own lengths ✅ (guide,
+"Chord Duration").
 
 Tim's layout for a song (2026-12-04): the whole song in order on the Main Track with real chord
 lengths, and each section's chord loop in its own Sketch Lane, named after the section.
@@ -104,15 +124,23 @@ pair loaded as G major 🧪 2026-12-04. A pair is `<root id>,<scale type id>`.
 The Scaler 3 binary (`Scaler 3.app/Contents/MacOS/Scaler 3`) embeds JSON tables 👁 2026-12-05:
 the 12 roots (`pitch`, `name`, `uuid`) and the scale types (`MAJOR` = `92345c1c…`, with its
 modes). Its E and G uuids match the E phrygian and G major pairs, and the E♭ major pair built
-from it loaded as "D#/Eb Major" 🧪 2026-12-05. `ROOTS` and `SCALES` in
-`agents/scaler/scaler3.py` hold all 12 major keys; other scale types are still to read from the
+from it loaded as "D#/Eb Major" 🧪 2026-12-05. The natural minor type is `Minor scale` (`b9bb825f…`, alternative names Aeolian mode and
+Natural Minor) 👁 2026-12-05. `ROOTS` and `SCALES` in `agents/scaler/scaler3.py` hold all 12
+major and minor keys; other scale types are still to read from the
 binary ❓.
 
-Global Controls **Semi − +** transposes the Main Track and Sketch Lanes by semitones, and the
-chord names follow: one step down turned E♭maj into Dmaj 🧪 2026-12-05. So it can't show
-written-key names while sounding concert pitch. For a half-step-down song, the fretboard's tuning
-(Guitar Settings) may show the written shapes instead ❓. Where Semi is saved is still to find:
-the per-chord `semitonesModifierTransform` exists in the preset, but no global one was seen at 0 ❓.
+Global Controls **Semi − +** transposes the chords shown in Section C (the Main Track or a
+Sketch Lane) by semitones ✅ (guide, "Semi - +"), and the chord names follow: one step down
+turned E♭maj into Dmaj 🧪 2026-12-05. So the sound and the names always move together.
+
+Scaler presets stay in the song's concert key, and any transposition is done in Scaler with
+Semi, not by transposing the instruments it plays (Tim, 2026-12-06). For Car, Semi stays at 0.
+This replaces the written-key presets of 2026-12-05 (`scaler3.py write --capo N`, with the
+instruments transposed up N in Logic), such as `Car capo 1`; `--capo` stays in the script but
+isn't the method. Whether Semi applies to each lane separately is still to test ❓, and so is
+where it's saved: the per-chord `semitonesModifierTransform` exists in the preset, but no global
+one was seen at 0 ❓. For a half-step-down song, the fretboard's tuning (Guitar Settings) may show
+the written shapes ❓.
 
 ## 5. Writing a song (🧪 2026-12-04)
 
@@ -121,8 +149,12 @@ by Scaler 3, clears its Main Track and Sketch Lanes, and writes the song from a 
 (format in [agents/scaler/README.md](../../agents/scaler/README.md)). The template needs at least
 one chord on its Main Track, because new chords are built from it.
 
+Car followed on 2026-12-05 (G minor, Tim's low inversions, lanes at 1 beat per chord) and
+loaded in Logic 🧪 2026-12-05 (the `Car capo 1` version). `Car` was rewritten on 2026-12-06 in
+concert G minor with timed loops in its lanes (§3).
+
 Mama, I'm Coming Home followed on 2026-12-05 (E♭ major, half-step-down shapes, 102 chords
-over 290 beats, 7 lanes); it loaded in Logic on the Sections track.
+over 290 beats, 7 lanes); it loaded in Logic on the Sections track (the template calls it the Song track now).
 
 The first song done this way is The Killing Moon
 ([song doc](../../music/one-man-band/the-killing-moon/the-killing-moon.md),

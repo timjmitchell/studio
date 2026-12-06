@@ -16,6 +16,7 @@ setup doc links to it.
 | [ik-tonex-pedal.md](ik-tonex-pedal.md) | IK Multimedia TONEX Pedal |
 | [midi-guitar-3.md](midi-guitar-3.md) | Jam Origin MIDI Guitar 3 |
 | [uad-console.md](uad-console.md) | Universal Audio UAD Console |
+| [ezkeys-2.md](ezkeys-2.md) | Toontrack EZkeys 2 |
 | [scaler-2.md](scaler-2.md) | Plugin Boutique Scaler 2 |
 | [scaler-3.md](scaler-3.md) | Scaler Music Scaler 3 |
 | [guitar-pro-8.md](guitar-pro-8.md) | Arobas Music Guitar Pro 8 |

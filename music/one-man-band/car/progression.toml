@@ -1,0 +1,78 @@
+# Car: chords, durations and voicings for Scaler 3 and EZkeys 2 (agents/scaler/README.md).
+# Chords and durations are read bar by bar from the UG Official tab's bass-string shapes
+# (car.md, Files), 2026-12-05: 59 bars of 4/4. Chord changes are on the half bar; the tab
+# anticipates a few by an eighth or a sixteenth, written here on the beat.
+# Tempo isn't stored (Scaler and EZkeys follow the host). The tab has 67 bpm for Verse 1,
+# 78 Chorus, 86 Interlude, 87 from the second Chorus; Logic has its own tempo map.
+# Verse 1 uses Tim's low shapes (car.md, Voicings); the first Chorus their 4-string versions; from
+# Verse 2 on the tab switches to barre chords, so those sections override the voicings.
+# 🔶 The Interlude is a single-note riff (G … Bb); Gm and Bb are the chart's chords for it.
+
+title = "Car"
+scale = "G minor"
+start_bar = 11    # Logic bar of the song's bar 1, on Tim's tempo map; Scaler's Main Track starts here
+lane_beats = 1    # Scaler 3 Chord Duration, set to 1 beat by Tim (2026-12-05)
+# Lanes hold 8 chords, so 2 bars at 1 beat. Each lane is the section's loop where it fits in 2
+# bars (Tim, 2026-12-06); the 6-bar verse phrase doesn't, so the Verse lanes list its chords once.
+timeline = ["Verse 1", "Chorus", "Interlude", "Verse 2", "Pre-Chorus", "Chorus 2", "Outro", "End"]
+
+[voicings]        # standard tuning, low string first
+"Bb5/F" = "113xxx"   # Tim: Bb in 2nd inversion, no 3rd
+"F" = "103xxx"       # Tim: F root position, no 5th (heard as Bbmaj7/F)
+"Gm" = "310xxx"      # Tim: Gm root position
+"Eb/G" = "311xxx"    # Tim: Eb in 1st inversion
+"Cm/G" = "331xxx"    # Tim: Cm in 2nd inversion
+"Eb5" = "x688xx"     # tab: end of the Chorus, held
+"Bb" = "x1333x"      # Interlude (riff; standard shape)
+
+[[sections]]
+name = "Verse 1"                                     # bars 1–12: a 6-bar phrase, twice
+chords = ["Bb5/F:2", "F:2", "Gm:4", "Eb/G:2", "Gm:2", "F:4", "Cm/G:2", "F:2", "Gm:4",
+          "Bb5/F:2", "F:2", "Gm:4", "Eb/G:2", "Gm:2", "F:4", "Cm/G:2", "F:2", "Gm:4"]
+lane = ["Bb5/F", "F", "Gm", "Eb/G", "Cm/G"]
+
+[[sections]]
+name = "Chorus"                                      # bars 13–20
+chords = ["Bb5/F:2", "F:2", "Gm:2", "Eb/G:2", "Bb5/F:2", "F:2", "Gm:2", "Eb/G:2",
+          "Bb5/F:2", "F:2", "Gm:2", "Eb/G:2", "Bb5/F:2", "F:2", "Eb5:4"]
+lane = ["Bb5/F:2", "F:2", "Gm:2", "Eb/G:2"]
+voicings = { "Bb5/F" = "1133xx", "F" = "1032xx", "Gm" = "3100xx", "Eb/G" = "3110xx" }
+
+[[sections]]
+name = "Interlude"                                   # bars 21–28, riff
+chords = ["Gm:2", "Bb:2", "Gm:2", "Bb:2", "Gm:2", "Bb:2", "Gm:2", "Bb:2",
+          "Gm:2", "Bb:2", "Gm:2", "Bb:2", "Gm:2", "Bb:2", "Gm:2", "Bb:2"]
+lane = ["Gm:2", "Bb:2"]
+
+[[sections]]
+name = "Verse 2"                                     # bars 29–34: the verse phrase once, barre shapes
+chords = ["Bb5:2", "F:2", "Gm:4", "Eb5:2", "Gm:2", "F:4", "Cm:2", "F:2", "Gm:4"]
+lane = ["Bb5", "F", "Gm", "Eb5", "Cm"]
+voicings = { "Bb5" = "x133xx", "F" = "1332xx", "Gm" = "3553xx", "Eb5" = "x688xx", "Cm" = "x3554x" }
+
+[[sections]]
+name = "Pre-Chorus"                                  # bars 35–42
+chords = ["F:2", "Gm:2", "Cm:2", "Eb:2", "F:2", "Gm:2", "Cm:2", "Eb:2",
+          "F:2", "Gm:2", "Cm:2", "Eb:2", "F:2", "Gm:2", "Cm:2", "Eb:2"]
+lane = ["F:2", "Gm:2", "Cm:2", "Eb:2"]
+voicings = { "F" = "13321x", "Gm" = "355333", "Cm" = "x35543", "Eb" = "x6888x" }
+
+[[sections]]
+name = "Chorus 2"                                    # bars 43–50
+chords = ["Bb5:2", "F:2", "Gm:2", "Eb5:2", "Bb5:2", "F:2", "Gm:2", "Eb5:2",
+          "Bb5:2", "F:2", "Eb5:4", "Bb5:2", "F:2", "Eb5:4"]
+lane = ["Bb5:2", "F:2", "Gm:2", "Eb5:2"]
+voicings = { "Bb5" = "x133xx", "F" = "1332xx", "Gm" = "3553xx", "Eb5" = "x688xx" }
+
+[[sections]]
+name = "Outro"                                       # bars 51–58
+chords = ["Bb5:2", "F:2", "Eb5:4", "Bb5:2", "F:2", "Eb5:4",
+          "Bb5:2", "F:2", "Eb5:4", "Bb5:2", "F:2", "Eb5:4"]
+lane = ["Bb5:2", "F:2", "Eb5:4"]
+voicings = { "Bb5" = "x133xx", "F" = "1332xx", "Eb5" = "x688xx" }
+
+[[sections]]
+name = "End"                                         # bar 59: one low Bb
+chords = ["Bb5:4"]
+lane = false
+voicings = { "Bb5" = "6xxxxx" }
