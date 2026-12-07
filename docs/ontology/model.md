@@ -1,7 +1,18 @@
 # Studio Model
 
-> This is draft v0.4 (2026-10-11) of a conceptual model, not a formal schema yet.
+> This is draft v0.5 (2026-12-06) of a conceptual model, not a formal schema yet.
 > Decisions still open are marked **[Q#]** and collected in [§12 Open questions](#12-open-questions).
+>
+> **v0.5 changes** (Tim, 2026-12-06, from the [song data model](song-model.md) session):
+> - **Device** is the thing you call up to do work, hardware or software. **Product** is now what's
+>   marketed, sold and licensed, such as a bundle (§6.1). A Device comes in **forms**: standalone
+>   or a plug-in format.
+> - Instruments have a **kind** (organ, combo organ…) separate from their embodiment (physical or
+>   virtual), and **virtual instrument** is the preferred term (§4.5).
+> - Mixer terms **channel**, **insert** and **return**; files a project uses are **media files**
+>   (§4.3, §4.7). Session internals (track, channel, insert, plug-in instance, region, media file)
+>   are a new §6.15. Devices can host other Devices.
+> - Presets have a **scope** (sound or project) and live in **containers** (§6.4).
 >
 > **v0.4 changes** (from the first UA Console snapshot, issue #9):
 > - Capability is now separate from captured state. Every fact has a scope: capability,
@@ -55,10 +66,10 @@ cascade.
         │  resolve words: SKOS reference layer, elevated terms, solution glossary  (§4)
         ▼
  Technique → recipe: send → EQ (HPF/LPF) → reverb, 100% wet           intent, in reference terms
-        │  realize against this studio's graph: Units, Ports, buses,
+        │  work out a setup on this studio's graph: Units, Ports, buses,
         │  constraints, live State                                       (§6, inventory)
         ▼
- Console AUX 1 → EQ insert → Pure Plate; vocal channel aux send        realization
+ Console AUX 1 → EQ insert → Pure Plate; vocal channel aux send        setup      
         │  translate to solution terms and operations                    (§4.1a glossary)
         ▼
  UA Mixer Engine: set aux send level, insert plug-ins                  execution surface
@@ -76,7 +87,7 @@ cascade.
 | **Character / style** | "1176-style", "make it more Motown" | traits of a reference device or technique | Products / States with those traits |
 | **Named setting / sound** | "the Autotune effect", "all buttons in" | a State in the reference device's terms → `parameter_map` | parameter values on an owned emulation |
 | **Named technique** | "Abbey Road reverb", "NY compression on the drums" | Technique recipe → steps | routing + inserts + settings |
-| **Monitoring intent** | "track vocals on in-ears with more drums" | monitor mix (listener, transducer, blend) → preferred realization | monitor-mix outputs, mirror, sends, a submix on a virtual channel |
+| **Monitoring intent** | "track vocals on in-ears with more drums" | monitor mix (listener, transducer, blend) → preferred setup | monitor-mix outputs, mirror, sends, a submix on a virtual channel |
 | **Relative change** | "more me", "less verb", "brighter" | the current State + a direction | a parameter delta |
 | **Work / session context** | "set me up for Arbitrary Overlord" | Work → Version → Session, presets, rig | open the files, recall states, check drives |
 | **Diagnostic** | "why can't I hear myself in the in-ears?" | trace the graph + read live state + constraints | an explanation, plus a proposed fix |
@@ -168,13 +179,13 @@ this studio, and how far each has been tested, are tracked in the
   | ❓ `to-test` | open; should be checked |
   | 🏷 `observed` | read from the machine (settings, logs, files), with date |
 
-- Model intent (*what* a setup is for) separately from realization (*how* it's
+- Model intent (*what* a setup is for) separately from the setup itself (*how* it's
   routed). For example, a monitor mix (listener, transducer, blend), "record a DI and an amp
-  track", or "send the click only to the drummer". The studio can usually realize an intent
+  track", or "send the click only to the drummer". The studio can usually set up an intent
   in many ways:
-  - **possible** realizations are *derived* from the graph and constraints, never written
+  - **possible** setups are *derived* from the graph and constraints, never written
     down;
-  - the **preferred** realization per scenario *is* recorded, as prescriptive state.
+  - the **preferred** setup per scenario *is* recorded, as prescriptive state.
 - Capability and captured state are different facts: what a product *can* do is not what a
   unit *is set to*. A snapshot captures state, and the agent must be able to propose solutions
   outside it. "There's no free cue" is a fact about the current configuration, not a limit of
@@ -187,7 +198,7 @@ this studio, and how far each has been tested, are tracked in the
   | **session** | What is chosen and laid out from what's enabled? | 13 visible strips, names, sends, plugins | Console session (`.uadmix`), Logic project |
   | **live** | What is it doing right now? | unsaved tweaks, mutes, meters | the device only |
 
-  - The agent searches across capability and ranks by scope. It derives possible realizations
+  - The agent searches across capability and ranks by scope. It derives possible setups
     from capability and constraints, not just from the current state. Each suggestion says the
     highest scope it changes: a live or session change is cheap, while a configuration change
     is disruptive (e.g. a new cue count changes the Core Audio channels Logic sees) and is
@@ -203,7 +214,7 @@ this studio, and how far each has been tested, are tracked in the
   others, such as the DAW. The agent checks ownership before routing.
 - Capacity is a constraint, not a detail. Products have budgets that trade off against
   each other: on UA, monitor mixes vs virtual channels within the driver's I/O channel count,
-  and DSP for plug-ins. Realizations must fit the budget.
+  and DSP for plug-ins. Setups must fit the budget.
 - Things are described by function, not category: by what they *do*, using a small verb
   list ([§7](#7-functions)). One product can do several things.
 - Don't be pedantic. Model only what helps answer real questions. A property earns its place
@@ -350,12 +361,12 @@ comes from that product's manual. They map to the reference concept with the rel
 | `narrower` | A specific kind of the reference concept | Logic *Summing Stack* → submix (a submix implemented as a track stack) |
 | `broader` | More general than the reference concept | |
 | `related` | Associated but different | UA *Aux* → submix (an effects return, not a performer mix) |
-| `implements` | A mechanism that realizes the concept | UA *Cue Outputs*, *Cue Mirror to* → delivering a monitor mix to outputs |
+| `implements` | A mechanism that carries out the concept | UA *Cue Outputs*, *Cue Mirror to* → delivering a monitor mix to outputs |
 
 **Rules:**
 - Records and queries use reference concepts. Product facts (live state, settings,
   manual citations) use that product's exact terms.
-- Reasoning crosses layers through `maps_to`. To realize "a monitor mix for the wedge",
+- Reasoning crosses layers through `maps_to`. To set up "a monitor mix for the wedge",
   the agent goes from `monitor mix` to UA *Cue* (close: check the MIX switch), then *Cue
   Mirror to* (implements) to reach the hardware outputs.
 - Searches expand both ways, to a reference concept's labels and to every solution term
@@ -442,7 +453,8 @@ LUNA, Ableton, Boss and pedal manuals showed:
 - **"signal"** is universal. It appears thousands of times, as "audio signal", "signal flow",
   "signal type".
 - **"media"** almost never means signal. In Logic it means the Media Browser or media files;
-  elsewhere it's nearly absent. We don't use it.
+  elsewhere it's nearly absent. We don't use it for signals. It names files instead: a **media
+  file** is a file a project uses (Tim, 2026-12-06).
 - Endpoint words split by world. Boss and pedal makers say **jack**. DAWs say
   **input/output**, and **port** for MIDI.
 - **"patch"** means three things: a Boss preset, a Logic channel-strip setting, and a cable
@@ -465,6 +477,7 @@ LUNA, Ableton, Boss and pedal manuals showed:
 | **preset** | A named, saved State | patch, sound, setting | program, scene, snapshot, channel strip setting, rig, tone model |
 | **emulation** | A Product or Component that models a reference device | model, emulation, clone, "a 1176" | circuit model, capture, profile, IR |
 | **file** | Data at rest | | |
+| **media file** | A file a Session uses or references: audio, video, samples, impulse responses. It may sit inside the project or anywhere on disk (§6.15) | media, audio files | asset (Logic) |
 | **format** | How a file is encoded: `wav`, `mp3`, `mid`, `musicxml`, `gp5`, `logicx`, `pdf`, `md`… | file type | |
 | **content** | What a file is about: `audio`, `performance`, `notation`, `words`, `project`, `preset` | | media type |
 | **midi channel** / **mixer channel** | Always qualified | channel | channel (bare: ambiguous) |
@@ -483,20 +496,31 @@ LUNA, Ableton, Boss and pedal manuals showed:
 | **recording** | The fixed audio that results from recording or mixing a Work: one specific mix or edit | track, mix, bounce, demo, take-it-home mp3 | MusicBrainz Recording; DDEX Sound Recording; FRBR Expression. ⚠ *not* `mo:Recording`, which is the event |
 | **performance** | Playing a Version live, as an Event | playing it live, the gig version | MO Performance |
 | **release** | A published package of Recordings: album, EP, single | album, record, EP | MusicBrainz Release; FRBR Manifestation |
-| **version** | *Our* take on a Work, developed by a Project, that produces Recordings and/or Performances | our version, the cover | — (studio-specific; a plan, not a realisation) |
+| **version** | *Our* take on a Work, developed by a Project, that produces Recordings and/or Performances | our version, the cover | — (studio-specific; a plan, which gets played and recorded) |
+| **studio** | The collection of devices (hardware, apps, plug-ins). Music and its notation sit outside it until a device is used | the rig, the gear | — (boundary set by Tim, 2026-12-06; song-model §4.1) |
 | **cover** (narrower of version) | A Version of a Work someone else wrote | cover | MusicBrainz "cover" attribute |
-| **arrangement** | A *derivative Work*: new musical material such as reharmonization, re-orchestration or a new part | arrangement, chart | MusicBrainz "arrangement of" (Work → Work) |
+| **arrangement** | How a Version is laid out and played: its song structure plus its orchestration. A Version under construction can have several arrangements being tried out | arrangement, the layout, "the new arrangement" | Splice, Soundbridge (umbrella sense); DAW timelines lean to song structure only (see glossary) |
+| **song structure** (part of arrangement) | The sections, their order and their bar counts; a Version's `structure` (§5) | structure, sections, form (music-theory term) | Logic *Arrangement track* holds this (glossary) |
+| **orchestration** (part of arrangement) | Which instruments play which lines, and the arrangement role of each part, section by section | instrumentation, parts, who plays what | Wikipedia "Orchestration" (notes to instruments, any ensemble) |
+| **arrangement of** (relation, Work → Work) | A *derivative Work*: new musical material such as reharmonization, re-orchestration or a new part, enough to be a work of its own | arrangement (legal sense) | MusicBrainz "arrangement of"; 17 U.S.C. §101 "musical arrangement" |
 | **artist** | Who is credited: as writer of a Work, or performer of a Recording / Performance | band, act, songwriter | MusicBrainz Artist |
 | **project** (narrower of artist) | An Artist that is *you*, alone or with others | band, project | — |
 | **event** | Something that happened, or is planned, at a time: an occasion (gig, rehearsal, session day) or an activity (tracking, mixing, bouncing) | gig, session, take, mix pass | MusicBrainz Event; MO / Event Ontology Event |
 | **concert key** | The key a Version sounds in, the one you hear on the record. A song doc's `key` | sounding key, real key, the key it's in | — (transposing-instrument usage) |
 | **written key** (related: concert key) | The key an instrument's player reads or fingers, as if a capo were the nut and the tuning standard. It belongs to one instrument's adaptation, not the song | shape key, the shapes, "played in E" | — (transposing-instrument usage) |
 
-> "Arrangement" isn't the per-project entity, because in industry and copyright usage an
-> arrangement creates new musical material, which makes it a derivative work. A cover keeps the
-> Work's melody and fundamental character and changes the interpretation: key, tempo, feel,
-> instrumentation. Most of what we do is the second, so the per-project entity is **Version**.
-> A real arrangement is recorded as a Work → Work relationship.
+> "Arrangement" is the umbrella term for song structure plus orchestration (Tim, 2026-12-06, Q44). That's
+> how most sources use it, and a different arrangement in a DAW usually changes both. When the
+> difference matters, say **song structure** or **orchestration**. While a Version is under construction,
+> the composer tries out several arrangements, so a Version has one or more arrangements and one
+> of them ends up as the Version's own (Tim, 2026-12-06). How the candidates are stored is
+> [song-model Q46](song-model.md#9-open-questions).
+>
+> An arrangement isn't the per-project entity, because a Version also owns the key, tempo, feel
+> and adaptations. A cover keeps the Work's melody and fundamental character and changes the
+> interpretation, so the per-project entity is **Version**. The copyright sense, a derivative
+> work with new musical material, is the relation `arrangement of` between two Works. A straight
+> cover isn't one.
 
 ### 4.5 Starting concepts for device kinds
 
@@ -521,7 +545,7 @@ transducer
     └── in-ear-monitor      alt: IEMs, in-ears          scope: "IEM mix" is a bus, not this
 instrument
 ├── physical-instrument     alt: guitar, piano, drums
-└── software-instrument     alt: synth, VI, plugin      hidden: AU instrument, VSTi
+└── virtual-instrument      alt: software instrument, VI, soft synth, plugin   hidden: AU instrument, VSTi
 effect-device               alt: pedal, plugin, FX, outboard   (kind of effect: see §4.6)
 amplifier                   alt: amp, head, combo
 preamp                      alt: pre, channel strip     hidden: Unison preamp
@@ -531,7 +555,47 @@ computer
 storage                     alt: drive, the RAID, the X5
 daw                         alt: DAW, Logic, the session
 editor                      alt: editor app                hidden: librarian
+software-manager            alt: installer, license manager   e.g. Arturia Software Center, UA Connect,
+                                                              Native Access, Toontrack Product Manager
 ```
+
+These are kinds of **Device** (§6.1): what a thing does when you call it up. Any of them can
+also be a **host**: a Device that loads other Devices inside it. Logic hosts plug-ins; Scaler 3
+hosts instrument and effect plug-ins on its Chord Tracks and MIDI Lanes ✅ (Scaler 3 User Guide);
+MIDI Guitar 3 hosts synths; Kontakt hosts libraries such as Shreddage; EZkeys and SD3 load their
+sound libraries. Hosting nests, so a plug-in can sit inside a plug-in inside a DAW.
+
+An **instrument kind** is a separate axis from embodiment: what an instrument *is*, whether it's
+physical or virtual (Tim, 2026-12-06). It's what a DAW track named "Organ" means, and it's what a
+Version's part is written for. A partial tree:
+
+```text
+instrument-kind
+├── keyboard
+│   ├── piano
+│   ├── electric-piano       alt: Rhodes, Wurli, EP
+│   └── organ
+│       ├── tonewheel-organ  alt: Hammond, B-3
+│       ├── combo-organ      alt: transistor organ, Farfisa, Vox Continental
+│       ├── reed-organ       alt: harmonium, pump organ
+│       └── pipe-organ
+├── guitar · bass · drums · strings · voice …
+```
+
+Each instrument kind can carry a standard **instrument map**: which MIDI notes and controllers play
+which elements of the instrument (kit pieces, articulations, controls), and what its MIDI should
+do, such as playing range, whether velocity matters (it mostly doesn't on an organ), sustain and
+expression, a rotary-speed switch. For drums this is a **drum map**; the studio's is
+`agents/sd3/roles.toml`, to be renamed, since it maps kit pieces, not roles. Each Device then maps
+the standard map onto its own controls (`parameter_map`).
+
+"Role" is kept for the music side (Tim, 2026-12-06). An **arrangement role** is what a part does
+in a Version's arrangement, section by section: holding the root, comping, the riff, a pad, a
+counter-melody, keeping time. Like an orchestra's sections (Tim, 2026-12-06), the roles come from
+orchestration practice: melody, countermelody, harmony (pad or comping), bass, rhythm, and colour,
+with doubling when two parts share one. Assigning lines to instruments is **orchestration**. A
+**credit role** is what a person did (performer, engineer, mixer,
+§5 Event). Instrument mapping is never called a role.
 
 ### 4.6 Starting concepts for effect types
 
@@ -591,6 +655,9 @@ Ableton and Boss terms that map onto them are in the solution [glossary](glossar
 | **submix** | Several tracks or channels mixed into a group with a purpose (drums, vocals, guitars…) that isn't the main mix. "Subgroup" is a synonym: same semantics, different word | subgroup, drum bus, vocal bus |
 | **stem** | A submix rendered to an audio file | stems |
 | **VCA group** | Channels whose faders and controls are linked, **without** summing audio | VCA, DCA, linked faders |
+| **channel** (mixer) | One signal path through a mixer, real or simulated: input, processing, level, pan, sends, output. A DAW track feeds a channel; UAD Console is made of channels | channel strip, strip | channel strip (Logic) |
+| **insert** | A processing point in a channel's path, in series. A plug-in instance or outboard gear occupies it, as in an analog channel insert | insert, slot, effect slot | Effect slots (Logic) |
+| **return** | A channel fed from a bus rather than an input, usually an effects return | aux return, FX return, aux | Aux (UA); aux channel strip (Logic, also used as a submix) |
 
 **Decisions and guards:**
 - We say "monitor mix", not "cue mix". "Cue" is UA's word and the older studio term, so it stays
@@ -599,6 +666,12 @@ Ableton and Boss terms that map onto them are in the solution [glossary](glossar
   outputs MONITOR. So "monitor" alone and "MONITOR outputs" mean the main mix, while "monitor
   mix" always means a performer's mix.
 - Bare "group" is ambiguous between `submix` and `VCA group`. Resolve it from context.
+- "Track" comes from multitrack tape: a lane on the timeline. "Channel" comes from the mixing
+  console: a signal path. In a DAW a track feeds a channel. In a Session, bare "track" means the DAW
+  track (Tim, 2026-12-06).
+- Bare "aux" can mean a bus, a send or a return. Logic's aux channel strip "can be used as a
+  send/return (bus) and subgroup control" ✅ (Logic glossary), so it maps to `return` or `submix`
+  depending on use.
 - This follows the traditional studio. On a studio console, you aux out different mixes of
   the playback (plus live inputs) to different headphone mixes or submixes, one per performer or
   destination. Monitor-mix systems such as UA Console's are that job, as dedicated buses.
@@ -638,7 +711,7 @@ the rough mix, and the Tim and band mixes.
 | FRBR / Music Ontology | Ours |
 |---|---|
 | Work (`MusicalWork`) | Work |
-| — | Version (a plan for realising the Work; no counterpart in their model) |
+| — | Version (a plan for playing and recording the Work; no counterpart in their model) |
 | Performance event → sound | Event kind `perform` |
 | Recording / mixing event → signal (Expression) | Event kinds `record` / `mix` → **Recording** |
 | Manifestation (the published record) | Release |
@@ -822,34 +895,65 @@ regions, takes) are a later extension, following the Studio Ontology's multitrac
 
 ## 6. Infrastructure and data entities
 
-### 6.1 Product
+### 6.1 Product and Device
 
-A Product is a *kind* of thing that exists in the world, hardware or software, as its
-**developer** documents it. Manuals, capabilities, parameters, supported formats and MIDI
-implementations belong here. What Tim has observed, tested or decided about it belongs to the
-Unit's setup doc (§6.5), even when it would hold for every copy (e.g. SD3's undocumented file
-format).
+These two are separated by how a thing is met (Tim, 2026-12-06):
 
-A Product doesn't have to be something you own. **Reference products**, the real devices that
-plugins and models emulate, are Products with no Units, such as the original 1176 (§6.3).
+- A **Device** is what you call up to do work: what appears in a DAW's plug-in menu (listed under
+  its developer), in `/Applications`, or behind a power switch. Farfisa V, Logic Pro, Scaler 3, the
+  Apollo x8 and a Boss pedal are Devices. A Device has the manual, the parameters, the presets,
+  the formats it reads and writes, and what it emulates.
+- A **Product** is what's marketed, sold, licensed and versioned as a package: V Collection, a
+  UAD bundle, Logic Pro. A manager app (Arturia Software Center) handles Products. Working in a
+  DAW you never see the Product: the plug-in menu shows "Arturia", then Farfisa V.
+
+Often the two are one object: Logic Pro, the Apollo x8, a pedal. They differ when a Product
+`contains` several Devices (a bundle), or when one Device is sold in several Products.
+
+A Device comes in one or more **forms**, the ways it's called up. Each form is installed in its
+own place, which the inventory can observe:
+
+| Form | What it is | Where it's installed (macOS) |
+|---|---|---|
+| `standalone` | runs on its own; `alt`: application, app. Only this form appears in `/Applications` | `/Applications/…/X.app` |
+| `au`, `vst3`, `vst`, `aax`, `uad-native`, `unison` | a **plug-in**: hosted by a DAW, Console or another plug-in | `/Library/Audio/Plug-Ins/Components`, `…/VST3`, `…/VST`; `/Library/Application Support/Avid/Audio/Plug-Ins` |
+
+Farfisa V is installed as standalone, AU, VST and VST3, with no AAX 👁 2026-12-06. One Device can
+also offer more than one plug-in role: Scaler 3 is an instrument plug-in, and *Scaler 3 Control*
+is an AU MIDI effect ✅ (Scaler 3 User Guide).
+
+Reference products (the real devices that emulations imitate, such as the original 1176) are
+Devices with no Units; this doc still calls them reference Products in places (**[Q42]**).
+
+**Product** properties: `name`, `developer`, `brand`, `contains` (→ Devices), `version`,
+`license`, `managed_by` (→ the manager app's Device).
+
+**Device** properties:
 
 | Property | Notes |
 |---|---|
-| `name`, `developer`, `model`, `aliases` | |
-| `year`, `revision`, `variant_of` | mostly for reference products: `ua-1176-rev-a` is a revision of `ua-1176` |
+| `name`, `developer`, `brand`, `model`, `aliases` | `developer`: who makes and documents it (what the plug-in menu groups by). `brand`: the marketed name, only where it differs (Farfisa V is Arturia's, under the Farfisa name; Vox is a Korg brand). `model`: the model name or number (Compact Deluxe, 1176LN) |
+| `year`, `revision`, `variant_of` | mostly for reference devices: `ua-1176-rev-a` is a revision of `ua-1176` |
 | `embodiment` | `physical` or `software` |
-| `kind` | → device-kind concept (§4.5) and/or effect-type concept (§4.6) |
+| `kind` | → device-kind concept (§4.5) and/or effect-type concept (§4.6); for instruments, also an instrument kind |
+| `forms` | `standalone` and plug-in formats (above) |
+| `hosts` | what it can load inside it: plug-in formats, libraries (§4.5) |
 | `functions` | → [§7 Functions](#7-functions) |
-| `emulates` | → reference Product, with `emulation_kind` (§6.3) |
+| `emulates` | → reference Device, with `emulation_kind` (§6.3) |
 | `components` | → Component (§6.2) |
 | `parameters` | → Parameter (§6.4) |
-| `plugin_formats` | software: `au`, `vst3`, `aax`, `uad-native`, `unison`, `standalone` |
+| `preset_scopes`, `preset_containers` | the kinds of preset it saves and the files they come in (§6.4) |
 | `reads` / `writes` | → Format |
-| `port_template` | the Ports every unit of this product has |
+| `port_template` | the Ports every unit of this device has |
 | `control_surfaces` | how it can be controlled from outside: `midi-pc`, `midi-cc`, `sysex`, `mcu`, `hui`, `applescript-ui`, `websocket`, `cli`, `editor-app` |
 | `documents` | → Document (the developer's manuals) |
 | `documented_version` | the version the manual describes |
 | `constraints` | fixed assignments and budgets the agent must respect, e.g. UA: ALT 1/2 → line 1-2 / 3-4; monitor mixes vs virtual channels share the driver's I/O channel count |
+
+What Tim has observed, tested or decided about a Device belongs in its Unit's setup doc (§6.5),
+even when it would hold for every copy (e.g. SD3's undocumented file format). Each Device's exact
+terms form its own vocabulary, mapped to the reference concepts with SSSOM (§4.1a,
+[README](README.md)).
 
 ### 6.2 Component
 
@@ -969,6 +1073,15 @@ scope: a UA I/O preset saves configuration; a Console session saves session stat
 | `developer_term` | patch, program, scene, snapshot, rig, tone model |
 | `stored_in` | device slot, plugin preset file, editor backup → File |
 | `versions` | → Versions that use it |
+| `scope` | `sound` (an instrument's or effect's settings: an SD3 kit preset, an Arturia sound) or `project` (settings plus song content: an SD3 `.sd3p` or EZkeys `.ezk2p` with its Song Track, a Scaler preset with its chords) |
+| `containers` | the files it's stored in |
+
+A Preset is the state data, not the file (Tim, 2026-12-06). The same state can sit in several
+**containers**: the Device's own file (`.s3p`, `.sd3p`, `.ezk2p`), a plug-in format's wrapper
+(`.aupreset`, whose `jucePluginState` holds the same bytes or text 👁), or a DAW project that
+saved the plug-in instance. So the preset is independent of plug-in format and DAW; the container
+is just where it was saved from. A `project`-scope preset contains song artifacts (MIDI grooves,
+chords, sections), which makes it a device's setup for a Version (song-model §3.7).
 
 Not every combination of parameter values is a valid State. Some devices enforce rules
 about which states are allowed (interlocks and supervision), often for safety. They come in
@@ -992,8 +1105,9 @@ delay". A chain of state changes over time is how a session gets recalled.
 
 ### 6.5 Unit
 
-A Unit is a specific instance you have (or plan to have). Wiring, location, status and state
-attach to the **Unit**. For software, a Unit is an *install* on a computer. **[Q4]**
+A Unit is a specific instance of a Device you have (or plan to have). Wiring, location, status
+and state attach to the **Unit**. For software, a Unit is an *install* on a computer, in one or
+more forms, with its own installed version. **[Q4]**
 
 | Property | Notes |
 |---|---|
@@ -1116,7 +1230,7 @@ on [music-formats/investigation.md](../research/music-formats/investigation.md).
 A Technique is a **named, reusable recipe**, often named after the person, studio or label that
 made it famous: the Abbey Road reverb trick, New York compression, the Motown trick, the Decca
 Tree, the Glyn Johns method, the Wall of Sound. It's **prescriptive**: a template for Events,
-and the same intent-vs-realization split used for monitor mixes. The Studio Ontology calls
+and the same intent-vs-setup split used for monitor mixes. The Studio Ontology calls
 these prescriptive workflows; its `MicrophoneArrangement` (e.g. Decca Tree) is one kind. Seed
 log: [research/named-techniques.md](../research/named-techniques.md).
 
@@ -1128,7 +1242,7 @@ log: [research/named-techniques.md](../research/named-techniques.md).
 | `origin` | people, place (studio), label, era |
 | `recipe` | steps in reference terms: send → EQ (HPF/LPF) → reverb (100% wet); or a mic layout; or an arrangement rule |
 | `result` | → traits ("punch", "air", "wide image, solid centre") |
-| `realizations` | how this studio can do it: derived from the graph; preferred ones recorded (e.g. Console AUX → EQ → Pure Plate) |
+| `setups` | how this studio can do it: derived from the graph; preferred ones recorded (e.g. Console AUX → EQ → Pure Plate) |
 
 ### 6.13 Tool
 
@@ -1142,6 +1256,35 @@ servers.
 | `run` | e.g. `uv run scripts/sync_bounces.py` |
 
 ---
+
+### 6.15 Session internals
+
+These are the parts of a Session (a DAW project). They're on the studio side, and most of
+them exist only inside the DAW (Tim, 2026-12-06).
+
+| Entity | What it is | Logic's term |
+|---|---|---|
+| **DAW track** | A named lane on the timeline. It plays a Version's part, and its name usually says the instrument kind ("Organ") | track; Software Instrument track |
+| **channel** | The signal path a track feeds (§4.7) | channel strip |
+| **insert** | A processing point in a channel; MIDI effect, instrument and audio effect slots are inserts in order | MIDI Effect slots, Instrument slot, Effect slots |
+| **plug-in instance** | One Unit in one insert of one Session, in a State. It can host further instances (Scaler 3 or MIDI Guitar 3 hosting a synth) | a plug-in in a slot |
+| **region** | A placement on a track's timeline: start, length, and its content. A MIDI region holds its events inside the project 🔶; an audio region points to part of a media file | region ✅ ("a container for audio or MIDI data", Logic glossary) |
+| **media file** | A file the Session uses: audio, video, samples, impulse responses. Saved inside the project or referenced from anywhere on disk ✅ (User Guide, "Manage project assets") | asset (close: Logic's assets include video, Sampler samples and Space Designer IRs, and exclude MIDI) |
+
+Regions, and how they use media (which file, which part, where, with which edits and fades),
+often exist only in the DAW. Our records hold dated **observations** of them, never declarations,
+and each observation says which Session alternative it came from and how it was read:
+
+| How | What it gives | Limits |
+|---|---|---|
+| Live read through the DAW (Accessibility) 🧪 | each track's regions: name, start, muted | the DAW must be open on that project; no media offsets |
+| An interchange export by the DAW | Logic: AAF ("references to tracks, time positions, and volume automation") ✅; Final Cut Pro XML (software-instrument tracks bounced, MIDI tracks not exported) ✅; Selection as MIDI File ✅ | a snapshot that writes new files, so it needs Tim's OK |
+| The project files on disk | Logic: `MetaData.plist`, `strings` on `ProjectData` (names only), the media folders | which part of which file a region uses isn't readable 🔶 |
+
+So a media file with no observed region is unknown, not unused: an agent never calls it orphaned.
+How open a project format is varies by Device: Logic's `ProjectData` is closed, SD3's and
+EZkeys' Song Tracks are plain text 👁, Scaler's state is decoded 👁, and Ableton's `.als` is
+reported to be gzipped XML ❓.
 
 ## 7. Functions
 
@@ -1218,7 +1361,7 @@ This table summarizes the relationships between entities.
 | Recording | rendered to | File |
 | Tool | reads / writes | any entity or File |
 | Technique | specializes / produces | reference concept / traits |
-| Technique | realized by | Products + routing (a prescriptive Event) |
+| Technique | set up with | Products + routing (a prescriptive Event) |
 | *any concept* | broader / narrower / related | concept (§4) |
 
 ---
@@ -1302,6 +1445,38 @@ event:
   inputs:  [guitar-di]
   outputs: [{ recording: track "Guittim", captures: [guitar-di] }]
 ```
+
+### An organ track: Farfisa V in Logic
+
+This example shows the Device and Product split, instrument kinds and hosting (Tim, 2026-12-06).
+
+```yaml
+instrument_kind: combo-organ           # broader: organ; what the track and the part mean
+reference_device:                      # the original
+  name: Farfisa Compact
+  brand: Farfisa
+  kind: combo-organ                    # 🔶 Tim to confirm combo vs reed organ
+product:                               # what's sold
+  name: V Collection
+  developer: Arturia
+  contains: [farfisa-v, vox-continental-v2, b-3-v2, …]
+  managed_by: arturia-software-center
+device:                                # what's called up
+  id: farfisa-v
+  developer: Arturia                   # the plug-in menu shows "Arturia", then Farfisa V
+  brand: Farfisa
+  embodiment: software
+  kind: virtual-instrument
+  forms: [standalone, au, vst, vst3]   # 👁 2026-12-06, no AAX
+  emulates: { target: farfisa-compact, emulation_kind: licensed-model }   # 🔶
+unit: { device: farfisa-v, runs_on: mac-studio }
+session:                               # setup (§6.15)
+  track: Organ
+  insert: { slot: instrument, instance: farfisa-v, state: { preset: "…" } }
+```
+
+The same track could hold Scaler 3 in its instrument slot, hosting Farfisa V inside it: one
+plug-in instance inside another.
 
 ### A software instrument hosted in MIDI Guitar 3
 
@@ -1490,7 +1665,7 @@ Each question lists the current default, which this draft assumes until it's cha
   one"? *Default:* declared States for presets used in Versions; observed snapshots at session
   start when a tool can read them automatically.
 - **[Q17]** Should we keep growing the Techniques seed log, or make Techniques first-class
-  records with realizations per rig? *Default:* seed log until a workflow needs one ("set up NY
+  records with setups per rig? *Default:* seed log until a workflow needs one ("set up NY
   compression on the drum bus").
 - **[Q16]** How should traits be seeded: from the UAD Plug-Ins Manual's device histories, from
   lookups, or only as you name them ("1176-style", "the Autotune effect")? *Default:* only as
@@ -1498,3 +1673,13 @@ Each question lists the current default, which this draft assumes until it's cha
 - **[Q15]** How deep should emulation chains go: stop at the model (1176), or go to revisions
   (Rev A blue stripe, Rev E, LN)? *Default:* go to the revision when a product claims one;
   otherwise the model, or only the effect-type concept.
+- **[Q42]** Should the rest of this doc be renamed from Product to Device where it means the thing
+  you call up (reference Products, the 1176 chain, the ERD)? *Default:* yes, in one pass once §6.1
+  is agreed.
+- **[Q43]** Is a sound library (Soul Roads One in EZkeys, Shreddage in Kontakt, an SD3 SDX) a
+  Device hosted by its player, or content of the player? *Default:* a Device hosted by its player,
+  since it's what you call up inside the player.
+- **[Q44]** ~~Should "arrangement" mean a derivative Work, or the everyday sense?~~
+  *Decided (Tim, 2026-12-06):* "arrangement" is the umbrella for song structure plus orchestration, as most
+  sources use it; say **song structure** or **orchestration** to be specific. A Version under construction
+  can have several arrangements. The derivative-Work sense is the relation `arrangement of` (§4.4).

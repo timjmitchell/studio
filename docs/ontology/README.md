@@ -14,7 +14,8 @@ Line 3-4).
 |---|---|
 | [model.md](model.md) | The conceptual model (draft v0.4). It sets out the principles, concepts and entities, and how intent cascades down to execution. |
 | [glossary.md](glossary.md) | Developer terms (UA, Logic, Ableton, Boss), exact and cited to their manuals, each mapped to a reference concept |
-| [song-model.md](song-model.md) | A proposal (2026-12-06) for a song's master records (song doc, lead sheet, transcriptions), the line between notation and realization, and how Scaler, EZkeys, SD3, Logic, Guitar Pro and the charts get their data from them |
+| [concepts.toml](concepts.toml) | A first-pass list (2026-12-06) of the canonical concepts, music side and studio side, that developer terms will map to. Gray areas, duplicates and gaps are marked, not resolved |
+| [song-model.md](song-model.md) | A proposal (2026-12-06) for a song's master records (song doc, lead sheet, transcriptions), the line between notation and the studio's devices, and how Scaler, EZkeys, SD3, Logic, Guitar Pro and the charts get their data from them |
 
 Related research stays in [docs/research/](../research/):
 
@@ -42,6 +43,10 @@ Related research stays in [docs/research/](../research/):
   | `implements` | none yet: to decide |
 
   Each mapping keeps its justification, which here is the manual citation.
+- Labels will follow [SKOS-XL](https://www.w3.org/TR/skos-reference/skos-xl.html), which makes each
+  label a resource of its own (`skosxl:Label`) with its own notes. That keeps a concept separate from
+  the words used for it, and each label can record who uses it and where it came from. Labels are
+  plain words people actually say (Tim, 2026-12-06).
 - The concepts listed in model §4 and the glossary table will move out of prose and into data
   files. The format isn't decided yet: TOML, to match the rest of the repo, or an
   SSSOM TSV.

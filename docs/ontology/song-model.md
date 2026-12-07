@@ -28,9 +28,9 @@ as the example:
 
 | Layer | What's in the file | Where it belongs |
 |---|---|---|
-| Music facts | chords, durations, sections, `scale`, `timeline` | the master (notation layer) |
-| An instrument's view | `[voicings]` as guitar fret strings; `tuning` (Mama); the writers' `--capo` written keys | an adaptation (notation layer, one instrument) |
-| A plugin's settings | `lane_beats` (Scaler's Chord Duration), `lane` lists (Sketch Lanes), `lane = false` (7-lane limit) | the Scaler realization, or Scaler's own settings |
+| Music facts | chords, durations, sections, `scale`, `timeline` | the master (notation side) |
+| An instrument's view | `[voicings]` as guitar fret strings; `tuning` (Mama); the writers' `--capo` written keys | an adaptation (notation side, one instrument) |
+| A plugin's settings | `lane_beats` (Scaler's Chord Duration), `lane` lists (Sketch Lanes), `lane = false` (7-lane limit) | the Scaler preset's entry in the descriptor, or Scaler's own settings |
 | One DAW project's placement | `start_bar = 11` (song bar 1 on Tim's Logic tempo map) | the Session (Logic project) record |
 
 It also assumes 4/4 everywhere and has no meter, tempo, repeats, melody or lyrics. Everything
@@ -83,7 +83,7 @@ between: the time and harmony of a Version, and the step from it to a piece of s
 | Version | exists, revised (§3.2) | model §5 |
 | Song dataset | **new** (Tim, 2026-12-06) | the song folder `music/<project>/<song>/`; its items are Files (model §6.11) |
 | Lead sheet | **new** (name open, **[Q18]**) | — |
-| Section, form | **new** | Version `structure` (one line in model §5); song docs' Structure tables |
+| Section, song structure | **new** | Version `structure` (one line in model §5); song docs' Structure tables |
 | Song time (song bar, beat) | **new** | anticipated in model §1 ("Musical position") and roadmap item 9 (timelines) |
 | Meter, tempo | exist as Version properties, revised | model §5 Version; song doc frontmatter |
 | Chord, chord symbol | **new** as entities | chord qualities and symbols in [chords.toml](../../data/theory/chords.toml) |
@@ -96,12 +96,11 @@ between: the time and harmony of a Version, and the step from it to a piece of s
 | Transcription | **new** term for an existing Document kind | model §5 Document (facets `tab`, `performance`, `staff`) |
 | Chart | exists as a Document | model §5 Document (facets `chords`, `words`) |
 | Track (DAW sense, release sense) | **new** as distinct concepts | "track" is an `alt` of recording (model §4.4); Release `tracks` |
-| Instrument (kind; physical; software) | kind **new**; physical and software exist as Units | model §4.2 (MusicBrainz Instrument), §6.1 Product, §6.5 Unit |
-| Plugin | exists as a software Product hosted by a DAW | model §6.1 (`plugin_formats`), §6.5 (`hosted_by`) |
+| Instrument (kind; physical; virtual) | decided (model v0.5): instrument kind, virtual instrument | model §4.5 (instrument kinds), §6.1 Device, §6.5 Unit |
+| Plug-in | decided (model v0.5): a form of a Device, hosted by a DAW or another plug-in | model §6.1 (`forms`, `hosts`), §6.15 (plug-in instance) |
 | Preset | exists | model §6.4 |
 | DAW project | exists as **Session** | model §5 Session |
 | Placement (song bar ↔ DAW bar) | **new** | Car's `start_bar` |
-| Realization | **new** as an entity | the intent-vs-realization principle, model §2 |
 
 ### 3.2 Song, Version and song dataset
 
@@ -110,14 +109,14 @@ These three are different kinds of thing (Tim, 2026-12-06):
 - A **song** is the Work (model §5): the abstract composition, melody, harmony and words,
   whoever wrote it. This follows industry usage (MusicBrainz Work, the copyright "musical work").
 - A **Version** is our musical relationship to a song: our take, developed by one Project, with
-  its own key, form and adaptations. A cover is a Version of someone else's song; an original has
+  its own key, song structure and adaptations. A cover is a Version of someone else's song; an original has
   a Version too, next to the Work we wrote.
 - A **song dataset** is the infrastructure: the data we store about a song and our Version of it
   (Tim, 2026-12-06). Today that's the song folder `music/<project>/<song>/`. Its `alt` labels are
   folder, package, resource and project. "Project" is ambiguous: "the Car project" can mean the song
   dataset or Car's Logic project, and bare "project" can mean an act such as Hot Fog, so the agent
   resolves it from context or asks. It is a data-layer entity, not a musical one, and it holds the
-  records below plus sources, Sessions and realizations. Its standard matches are a DCAT
+  records below plus sources, Sessions, presets and the other artifacts devices read. Its standard matches are a DCAT
   **Dataset** and a Frictionless **Data Package**, since the ontology will align with those
   standards.
 - Each item in a song dataset is a **File** (model §6.11): the song doc, the lead sheet, lyrics, a
@@ -131,9 +130,15 @@ Hot Fog or one-man-band, and a **DAW project** is a Session (a `.logicx`).
 
 A song can have several Versions, originals included (Tim, 2026-12-06): a Hot Fog version and a
 one-man-band version of a song Tim wrote, or a demo and an album take. Each Version has its own
-key, form and adaptations, so each has its own lead sheet; facts about the song itself (title,
+key, song structure and adaptations, so each has its own lead sheet; facts about the song itself (title,
 writers, the canonical lyrics) belong to the Work and are shared. Where the Work's record lives
 when its Versions sit in two Projects' folders is **[Q36]**.
+
+Inside one Version, the composer tries out several **arrangements** while it's under construction
+(Tim, 2026-12-06). An arrangement is the umbrella for **song structure** (sections, order, bar counts) and
+**orchestration** (who plays which line, and each part's arrangement role), as in model §4.4. A
+trial arrangement can change the song structure, so it may need its own lead sheet; how candidates are
+stored, and when one becomes a Version of its own, is **[Q46]**.
 
 A song dataset holds the Version's musical facts in three kinds of record, each the single home
 of its facts (§5):
@@ -142,37 +147,95 @@ of its facts (§5):
   project, status, concert `key`) and prose about the music.
 - The **descriptor** (`dataset.toml`) is the machine-readable record: every File with its role
   and state, coverage, open questions and the lineage log, plus the Version's structured facts
-  (adaptations, parts index, Sessions, realizations).
-- The **lead sheet** holds everything that happens in time: meter, tempo, sections, form,
+  (adaptations, parts index, and entries for Sessions, presets and every other File).
+- The **lead sheet** holds everything that happens in time: meter, tempo, sections, song structure,
   chords and the voicings each part plays.
 - **Transcriptions** (Guitar Pro and MIDI files) hold the note-level content of parts. They're
   sources, someone else's work, and stay as they are.
 
 Car's four charts stay alternatives within one Version, as model **[Q12]** defaults.
 
-### 3.3 Section, form, song time, meter and tempo
+### 3.3 Section, song structure, song time, meter and tempo
 
 A **section** is a named passage of a Version with its own chords: verse, chorus, pre-chorus,
 bridge, interlude, solo, intro, outro. It has a `kind` (from a small reference list) and a
 label as Tim says it. A section is defined once and can occur several times.
 
-The **form** is the ordered list of section occurrences that makes up the Version: Verse 1,
+The **song structure** is the ordered list of section occurrences that makes up the Version: Verse 1,
 Chorus, Interlude, Verse 2… Each occurrence names its section and can give its own label
-("Verse 2") and the bar it should start on, which a check confirms. Mama's form uses its Verse
+("Verse 2") and the bar it should start on, which a check confirms. Mama's song structure uses its Verse
 section four times. Car's two verses are different sections, because Verse 2 plays different
 voicings and is half the length.
 
 **Song time** counts bars and beats from the Version's own start: song bar 1 is the first bar of
-the form, and a pickup is bar 0. A beat is a quarter note, which is what MIDI, Scaler, EZkeys and
+the song structure, and a pickup is bar 0. A beat is a quarter note, which is what MIDI, Scaler, EZkeys and
 SD3 all count in. Song time belongs to the Version, not to any recording or project: Mama's song
 bars happen to equal its MIDI and Logic bars, but its GP5 runs 2 bars behind from the solo on.
+
+There are two kinds of bar number, and every agent has to say which it means (Tim, 2026-12-06).
+A **song bar** is canonical: it counts the arrangement's song structure from 1, in the lead sheet,
+with no device involved. A **timeline bar** is relative: it's a bar on the timeline of a Device
+that holds tracks or loops, and it starts wherever that Device starts counting. "Bar 11" means
+nothing until it says which. The everyday picture is a Guitar Pro file next to a Logic project
+(Tim, 2026-12-06): the GP file numbers the song as written from bar 1, while Logic has the song
+sitting somewhere on its timeline, after count-ins, pre-roll or an intro region. Song bars are the
+GP side and timeline bars the Logic side. A GP file is only a stand-in for song bars when its
+structure matches the arrangement's; Mama's GP5 transcribes the record and drifts 2 bars from the
+solo on, so it gets a bar map like any other timeline. The link between the two is a **placement**: the timeline bar where
+song bar 1 falls on one timeline (§3.7). Song bars are per arrangement, so a trial arrangement
+that changes the song structure has its own (**[Q46]**). Names are **[Q48]**.
+
+| Timeline | Starts counting at | Its placement (song bar 1 →) | Car today |
+|---|---|---|---|
+| Lead sheet | song bar 1 (pickup bar 0) | itself | 1 |
+| DAW Session (Logic, LUNA, Ableton) | the project's bar 1 | `song_bar_1` in the Session record | Logic bar 11 (beat 40) |
+| Scaler 3 Main Track, with DAW Sync | the host's bar | the host Session's placement ✅ (setup) | follows Logic bar 11 |
+| Scaler 3 Sketch Lane | the lane's first slot | none: a lane is a loop of slots, not song time | — |
+| EZkeys / SD3 Song Track | the plug-in's own bar 1 | the loop's `Offset` | `Offset 0` today |
+| Guitar Pro file | the file's bar 1 | a bar map in the descriptor's parts index; it can drift | Mama's GP5: 2 bars behind from the solo |
+| MIDI file | the file's bar 1 (the writer chooses) | the writer's `--start-bar`, printed in its report | `car-sections.mid`: written for Logic bar 11, so its file bar 11 is song bar 1 🔶 (the script defaults to the spec's `start_bar = 11`) |
+
+Timelines also nest. Scaler's Main Track and an EZkeys Song Track inside Logic count against
+Logic's bars, so the agent composes placements: song bar → Logic bar → plug-in position.
 
 The **meter** (time signature) is set for the song and can change at a bar: Mama has one 2/4 bar
 at song bar 62. Bars in the lead sheet are counted with it, so no writer has to assume 4/4.
 
 The **reference tempo** is the tempo a source gives for each section, such as the Car tab's 67,
-78, 86 and 87. It's a music fact for playing and checking. A DAW's **tempo map** is something
-else: it belongs to a Session, and in Car's Logic project it follows the record (Smart Tempo).
+78, 86 and 87. It's a music fact for playing and checking. The actual timing is a tempo map
+(below).
+
+**Absolute time** is the third time base: minutes and seconds from the start (Tim, 2026-12-06).
+It isn't stored; it's computed from song bars, the meter and the tempo. An arrangement of N bars of
+4/4 at a steady 130 bpm lasts N × 4 × 60 ÷ 130 seconds, so 80 bars take about 2:28. It follows
+that two arrangements with the same bars, sections and meter but different durations must differ
+in tempo somewhere: a different tempo, a tempo change, a ritardando, a fermata or a free-time
+passage. The duration is a check, not a fact to keep in step by hand. Seconds are also how
+recordings, bounces and reference tracks are addressed, so absolute time is the bridge from song
+bars to audio: a reference recording's length against the lead sheet's computed length shows
+whether the tempo map is complete.
+
+The computed length is nominal. The canonical **reference recording** is an audio file (for a
+cover, usually the original record), and it rarely matches any documentation exactly: players
+push and drag, tabs and charts round the tempo, and transcriptions quantize (Tim, 2026-12-06).
+Song bars only line up with it once it's tempo-mapped, which is what was done in Car's Logic
+project with Smart Tempo. That mapping, song bar and beat → seconds, is the **tempo map**, the
+generic term (Tim, 2026-12-06). It's the one place where absolute time is measured rather than
+computed. A tempo map is always of something: a recording's tempo map is a fact about that
+recording, not about the arrangement, so a live take or our own album recording gets its own. A
+DAW's tempo map (Logic's Global Tempo track, Smart Tempo) is the same thing inside a Session,
+where it maps the Session's timeline bars to seconds; Car's Logic tempo map follows the record's.
+A tempo map can be saved as part of a MIDI file (Tim, 2026-12-06): a Standard MIDI File's tempo
+and time-signature meta events (on the first track of a type 1 file) are exactly a tempo map, so a
+MIDI file with no notes is a portable one that Logic, Guitar Pro and the plug-ins can all read.
+Logic can also write its tempo into exported audio files (*Include Tempo Information* ✅, UG
+L6825). Where a recording's tempo map lives is **[Q33]**.
+
+| Time base | Counts | Stored where | Example |
+|---|---|---|---|
+| Song bar | bars and beats from the arrangement's song bar 1 | the lead sheet | Car song bar 1 |
+| Timeline bar | bars and beats on one Device's timeline | the Device's file; linked by a placement | Logic bar 11 |
+| Absolute time | seconds from the start of the arrangement, or of a recording | nominal: computed from song bars, meter and tempo; actual: a tempo map | 80 bars at 130 bpm ≈ 2:28; Car's record via Smart Tempo |
 
 ### 3.4 Chord, chord symbol, voicing, shape, key and scale
 
@@ -218,20 +281,20 @@ transposition.
 |---|---|---|
 | capo | notation (adaptation) | Car capo 3: +3, E minor shapes |
 | tuning | notation (adaptation) | Mama half step down: −1, E major shapes |
-| a software instrument's own transpose | realization | EZkeys Instrument → Tuning → Semitone +1 (Car) |
-| a plugin's transpose of its chords | realization | Scaler Semi; Guitar Pro "relative tonality" |
-| a DAW region's transpose | realization | Logic region Transpose (the "Bass (+12)" on import) |
+| a software instrument's own transpose | studio | EZkeys Instrument → Tuning → Semitone +1 (Car) |
+| a plugin's transpose of its chords | studio | Scaler Semi; Guitar Pro "relative tonality" |
+| a DAW region's transpose | studio | Logic region Transpose (the "Bass (+12)" on import) |
 
 An **adaptation** is one way an instrument plays the Version: the instrument kind, its tuning,
-its capo, the written key that follows from them, and the chart or shapes it uses. It's notation
-layer: it describes a player's view, not a program. Today's song docs also list `scaler` and
-`ezkeys-rhodes-capo1` as adaptations. Under this proposal those are realizations (§3.7), and the
+its capo, the written key that follows from them, and the chart or shapes it uses. It's on the
+notation side: it describes a player's view, not a program. Today's song docs also list `scaler` and
+`ezkeys-rhodes-capo1` as adaptations. Under this proposal those are presets, Files with device fields (§3.7), and the
 EZkeys "capo 1" is an instrument transpose of +1 that happens to land on the capo 1 written key.
 
 ### 3.6 Parts, transcriptions, tracks and instruments
 
-A **part** is one line or role in the Version: drums, bass, rhythm guitar, lead guitar, keys,
-lead vocal, melody. It's a notation-layer thing and is the level where key-analysis reads a
+A **part** is one line in the Version: drums, bass, rhythm guitar, lead guitar, keys,
+lead vocal, melody. It's a notation-side thing and is the level where key-analysis reads a
 part's centre and mode. A part's content can come from a transcription track, from the lead
 sheet's chords and voicings (a block-chord part), or from Tim playing it.
 
@@ -245,7 +308,7 @@ and the agent asks or reads context:
 
 | Term | Layer | Means |
 |---|---|---|
-| **DAW track** (reference) | realization | a lane in a Session that holds regions and feeds a channel strip (Logic's Song, Drums, Bass…) |
+| **DAW track** (reference) | studio | a lane in a Session that holds regions and feeds a channel strip (Logic's Song, Drums, Bass…) |
 | **release track** (reference) | music | a Recording's place on a Release (model §5 Release `tracks`) |
 | Logic *track* | solution (Logic Pro) | a DAW track; Tim's template has a track named *Song* for sections and chords |
 | GP *Track* | solution (Guitar Pro) | one instrument's staff in a file, with its own tuning and capo; maps to a part |
@@ -257,14 +320,14 @@ and the agent asks or reads context:
 An **instrument**, in the reference sense, is a kind of sound source a part is written for:
 guitar, bass, piano, Rhodes, organ, drums (MusicBrainz Instrument). A **physical instrument** is
 a Unit (one of Tim's guitars), and its tuning is part of its State. A **software instrument** is
-a Unit of a software Product, such as EZkeys 2 with Soul Roads One or SD3 with the *Yamaha for
+a Unit of a software Device (model §6.1), such as EZkeys 2 with Soul Roads One or SD3 with the *Yamaha for
 midi* kit, and its transpose is a Parameter. An adaptation names an instrument kind and can name
 a Unit.
 
-### 3.7 Plugin, preset, Session, placement and realization
+### 3.7 Plugin, preset, Session and placement
 
-A **plugin** is a software Product hosted by a DAW or run standalone (model §6.1, §6.5
-`hosted_by`). Its limits are Product `constraints`: Scaler has 7 Sketch Lanes of 8 chords, and a lane
+A **plug-in** is a form of a Device, hosted by a DAW or by another plug-in; the same Device often
+also runs standalone (model §6.1). Its limits are the Device's `constraints`: Scaler has 7 Sketch Lanes of 8 chords, and a lane
 chord has no length of its own but plays for the Chord Duration ✅ (data/setup/scaler-3.md §3).
 Chord Duration is saved twice 👁 2026-12-06: globally in `settings.pref` (1 beat) and as a
 `chordDuration` hidden parameter in every preset (4 beats in all five of Tim's, including `Car`).
@@ -281,11 +344,19 @@ the song position in beats. For Car that's (11 − 1) × 4 = 40 beats before son
 Logic runs 4/4 before it. The placement belongs to the Session, so every plugin in that Session
 (Scaler with DAW Sync, SD3, EZkeys) shares it.
 
-A **realization** is the Version's music written for one target: a plugin preset, a set of
-regions in a Session, a MIDI file, a chart. It records the target Unit, the Session and DAW
-track it lives in (if any), which parts and voicings it uses, any transposition the target
-applies, its overrides of the default translation (such as Scaler lane choices), and the files it
-produced. A realization is derived from the master and never edited back into it by a tool. If
+No separate entity is needed for what a device holds for a song (Tim, 2026-12-06). The song
+dataset is a set of artifacts, and the artifacts a device reads (a plugin preset, a Session, a MIDI
+file made for it to import) hold that device's setup. Each one's entry in the descriptor (§5.6)
+adds what a writer needs: the device that reads it, the Session and DAW track it lives in (if
+any), which parts and voicings it uses, any transposition the device applies, its overrides of the
+default translation (such as Scaler lane choices), and `derived_from`. Such an artifact is derived
+from the master and never edited back into it by a tool.
+
+A Session is the biggest such artifact. A Logic project with SD3, Scaler and EZkeys in it holds
+the whole setup for that song, every plug-in's state included, as of its last save (Tim). A
+separate preset File is only needed where a setup has to live outside a Session: something a
+writer produces to load, or a starting point shared across songs. While the project is open, its
+live state is newer than the saved one. If
 Tim changes chords in Scaler, an agent can dump the preset, show the difference, and ask.
 
 ### 3.8 Layers on the time grid
@@ -297,7 +368,7 @@ time, not about chords or words.
 
 | Layer | Holds | Events | Today |
 |---|---|---|---|
-| Time grid | meter and its changes, tempo, bars, sections and form | bars, beats, section starts | sections and bar counts only; 4/4 assumed; tempo in comments |
+| Time grid | meter and its changes, tempo, bars, sections and song structure | bars, beats, section starts | sections and bar counts only; 4/4 assumed; tempo in comments |
 | Harmony | chord symbols, no notes | a chord change at a position; a chord lasts until the next change | chords with lengths (`chord:beats`) |
 | Rhythm | where changes really fall (pushes, anticipations), feel (straight or swung, eighths, sixteenths or triplets), backbeat, a section's comping or strum pattern | onsets and accents relative to the grid | nothing; pushes are moved onto the beat, strum patterns are text in charts |
 | Parts | each instrument's notes, and words for the vocal part | notes and syllables at positions | in transcriptions only |
@@ -340,7 +411,7 @@ the lead sheet say which source they came from, and a disagreement between sourc
 |---|---|---|
 | Meter, bars, downbeats | MIDI and GP time signatures; the drum track (backbeat on 2 and 4, crash on 1) | the drums show where bar lines really fall, and catch a pickup or a 2/4 bar |
 | Tempo | Logic's Smart Tempo map of the record (observed); MIDI and GP tempo events; a chart's bpm line | a chart may count double time (Mama: 144 vs 72) |
-| Sections | Tim's names; a chart's section names; GP markers; MIDI markers; drum fills and crashes at boundaries | GP and MIDI names often don't match the song's form (Mama) |
+| Sections | Tim's names; a chart's section names; GP markers; MIDI markers; drum fills and crashes at boundaries | GP and MIDI names often don't match the song structure (Mama) |
 | Harmony | a chart or PDF that names chords; GP chord names; chords inferred from the bass and keys of GP or MIDI (`theory.py`) | as in key-analysis "Sources" |
 | Rhythm and feel | the drum track: hats or ride subdivision (eighths, sixteenths, triplets), swing as late off-beats in unquantized MIDI, snare placement (2 and 4, or 3 for half time), the kick pattern; the bass for harmonic rhythm and pushes; a chart's strum line | quantized MIDI loses swing unless it's written as triplets; whether GP's triplet-feel setting is in these files is ❓ |
 | Parts and voicings | GP and MIDI tracks; GP guitar shapes (`gp_read.py`); Tim | MIDI drum tracks are often better than GP's |
@@ -356,18 +427,49 @@ evidence; `infer_chords` reads harmony from GP or MIDI notes; and `sd3.py` alrea
 to roles (kick, snare, hats, ride) through `roles.toml`. Tempo, meter per bar, feel, lyric timing
 and bar maps aren't read by any tool yet.
 
-## 4. The notation layer and the realization layer
+## 4. Notation and the studio
 
 ### 4.1 The boundary
 
-The **notation layer** is what a score or a player would say, independent of any program: keys,
-scales, chord symbols, voicings, parts, sections, form, meter, reference tempo, and each
+The boundary is the **studio**, which is the collection of devices: hardware, apps and plug-ins
+(Tim, 2026-12-06). On this side of it we work with the music and its documentation. That covers
+music theory, instrument kinds (how to play a chord on a downtuned guitar) and song components
+(arrangement, song structure, orchestration, sections), held in notation such as lead sheets,
+chord charts, tab, `.gp`, MusicXML and MIDI files. None of that is in the studio yet. As soon as a
+studio device is used, the work crosses into that device's functionality and vocabulary.
+
+Music is written down, played and recorded (Tim, 2026-12-06):
+
+- **Written down** is notation, outside the studio.
+- **Played** is what devices do, and in the studio a device has to *read* something to play it: a
+  preset, a MIDI file, a Session, an audio file. A person is no exception: when Tim sings, a
+  microphone into a preamp reads Tim's sound waves. So the music enters the studio wherever a device
+  reads it, and each device reads it in its own terms, which is where its vocabulary takes over.
+  What a device keeps for a song (a Session, a preset, a region) is an artifact in the dataset like any other, and it holds
+  the device's setup for playing it.
+- **Recorded** is simpler: it's a device's write function, turning some input into an artifact
+  that can be played back (an audio file, a MIDI recording). It almost always happens while
+  playback is running, as when Tim sings over the backing in Logic. The recording is an artifact
+  like any other, with `derived_from`, ready for a device to read.
+
+The boundary is about the activity, not a classification of file types. Every artifact links to
+what it came from with `derived_from`, whichever side it falls on. Many artifacts fall clearly on
+one side, but some don't: a `.gp` file is mostly notation and also holds playback settings, and a
+tempo map is device state in Logic's Global Tempo track and a portable record of the reference
+recording once it's exported as a MIDI file. So no rule says that every file of a format belongs to
+one side. When it matters, a particular artifact is named as music or as for a device in its
+descriptor entry; the schema, skills and code settle the details.
+
+The two sides below follow from that boundary.
+
+The **notation side** is what a score or a player would say, independent of any program: keys,
+scales, chord symbols, voicings, parts, sections, song structure, meter, reference tempo, and each
 instrument's adaptation (tuning, capo, written key, shapes). Its frames are fixed: **song time**
 and **concert pitch**, except inside an adaptation, which is explicitly in its instrument's
 written frame.
 
-The **realization layer** is what a program or device needs to play or show the Version: a
-Session and its tempo map and placement, plugin instances and presets, an instrument's own
+The **studio side** is what a device needs to play or show the Version: a
+Session and its placement, the Session's own tempo map (Logic's Global Tempo track), plugin instances and presets, an instrument's own
 transpose, product limits and settings. Its frames are the target's: DAW bars, the target's
 pitch after its transpose, the target's ticks and data structures.
 
@@ -379,16 +481,28 @@ The data tells an agent where it stands by where a fact lives and by how its fie
   term appears in it: no lanes, Chord Duration, `start_bar`, ticks or MIDI note numbers.
 - Adaptations name their frame: `instrument`, `tuning`, `capo`, and the `written_key` that
   follows. A shape is only valid inside the adaptation that names it.
-- Sessions and realizations hold every number that only means something to one program, using
+- The artifacts devices read, and their descriptor entries, hold every number that only means something to one program, using
   that program's exact terms (from the solution glossary) next to the reference term.
 - Field names carry the frame when two frames meet: `song_bar` vs `daw_bar`, `concert` vs
-  `written`, `transpose` (realization) vs `capo` (adaptation).
+  `written`, `transpose` (device) vs `capo` (adaptation).
 
-A writer is the only place a crossing happens. Each writer takes the master plus one realization
-record, applies the translations below, and prints a translation report: what it took, what it
+A writer is the only place a crossing happens. Each writer takes the master plus one artifact's descriptor
+entry, applies the translations below, and prints a translation report: what it took, what it
 changed (offset, transpose), and what it had to drop or approximate.
 
 ### 4.3 Translations
+
+Each translation draws on what the studio knows about the device: its vocabulary, its
+capabilities, and how it interprets music decisions and recordings (Tim, 2026-12-06). Most of that
+already exists, kept in four places:
+
+- The developer's manual, converted to Markdown, in `data/manuals/`.
+- Tim's setup doc for the device, in `data/setup/`: how it's set up, read and controlled.
+- Mapping data files that scripts and skills read, such as the SD3 kit map
+  (`agents/sd3/midi-maps/yamaha-for-midi.toml`), the drum roles (`agents/sd3/roles.toml`) and the
+  developer-term glossary ([glossary.md](glossary.md)).
+- The writers and readers in `agents/`, which apply all of this so the device plays the song
+  properly.
 
 | Translation | Needs | Example |
 |---|---|---|
@@ -398,7 +512,7 @@ changed (offset, transpose), and what it had to drop or approximate.
 | Concert → written key | the adaptation's capo and tuning | Car capo 3: E minor shapes (`theory.py written-key`) |
 | Voicing ↔ shape | the adaptation's tuning and capo | F2 Bb2 F3 = `113xxx` in standard tuning |
 | Chord symbol → the product's chord form | the product's chord vocabulary | EZkeys: `Note root bass minor` + `No3`; Scaler: notes only, names inferred; Logic Chord track: root, type, extensions, bass |
-| Form → the product's containers | the product's capacity and units | Scaler: a chord's song-time length ÷ Chord Duration = its lane slots, at most 8 a lane and 7 lanes; EZkeys: one `MidiLoop` per section |
+| Song structure → the product's containers | the product's capacity and units | Scaler: a chord's song-time length ÷ Chord Duration = its lane slots, at most 8 a lane and 7 lanes; EZkeys: one `MidiLoop` per section |
 | Meter → the product's grid | whether the product handles meter changes | today's writers assume 4/4; until they read the lead sheet's meter they must refuse a song that changes it 🔶 |
 
 Where a translation needs a setting the target already stores, the writer reads it from the
@@ -410,7 +524,7 @@ Scaler's Chord Duration shows the other case: a setting that is a translation un
 data. The lead sheet holds each chord's real length in song time ("F for 2 beats"). Chord
 Duration is how long Scaler plays one lane slot, so it only exists at the crossing: it turns
 song-time lengths into lane slots. The Main Track doesn't use it; its chords keep their own
-lengths ✅. So Chord Duration belongs in the Scaler realization (or one studio-wide Scaler
+lengths ✅. So Chord Duration belongs in the Scaler preset's descriptor entry (or one studio-wide Scaler
 setting, **[Q30]**), and the writer must write the same value into the preset's `chordDuration`
 that it used to lay out the lanes, so the two can't disagree.
 
@@ -461,8 +575,8 @@ The recommendation is several records, each the only home of its facts.
 | Record | Holds | Doesn't hold |
 |---|---|---|
 | Song doc (`<song>.md`) | a short frontmatter (title, artist, project, status, concert `key`) and prose for people | structured data; anything in song time |
-| Descriptor (`dataset.toml`) | every File, its role and state; coverage; open questions; the lineage log (§5.6, §5.7); adaptations; parts index (part → transcription track and bar map); Sessions (placement, tempo-map source, project path); realizations | anything in song time; the concert key (the song doc holds it) |
-| Lead sheet (`leadsheet.toml`, name **[Q18]**) | meter, reference tempo, sections, form, chords, voicings per part, section centres and scales where they differ | concert key (read from the song doc), anything product-specific |
+| Descriptor (`dataset.toml`) | every File, its role and state; coverage; open questions; the lineage log (§5.6, §5.7); adaptations; parts index (part → transcription track and bar map); Sessions (placement, tempo-map source, project path); entries for presets and other device Files | anything in song time; the concert key (the song doc holds it) |
+| Lead sheet (`leadsheet.toml`, name **[Q18]**) | meter, reference tempo, sections, song structure, chords, voicings per part, section centres and scales where they differ | concert key (read from the song doc), anything product-specific |
 | Transcriptions (`*.gp`, `*.gp5`, `*.mid`) | the notes of parts | nothing is added to them; they're never written |
 | Charts (`*-chords.md`) | nothing of their own: a chart is a view of the grid, harmony and vocal part through one adaptation. Hand-made charts and PDFs are sources (§3.9) | facts; riffs and playing notes stay as prose until a part holds them |
 | Lyrics (`lyrics.md` or the Google Doc) | words | |
@@ -475,7 +589,7 @@ and `time_signature` fields go is **[Q21]**.
 
 Consistency comes from checks, not copies. One command (say `song check <folder>`) runs them:
 
-- Within the lead sheet, each section's bars match the meter, the form's `bar` assertions hold,
+- Within the lead sheet, each section's bars match the meter, the song structure's `bar` assertions hold,
   and every chord a voiced part plays has a voicing.
 - The lead sheet's chords against the song doc's `key` (`theory.py key`), with a mismatch flagged
   for Tim, not fixed.
@@ -484,7 +598,10 @@ Consistency comes from checks, not copies. One command (say `song check <folder>
   `chart-transpose`.
 - Transcriptions against the lead sheet through each part's bar map (`theory.py sources`
   extended).
-- Realizations against the master: dump the product file (`scaler3.py dump`, `ezkeys.py dump`)
+- Duration: the lead sheet's computed length (song bars, meter, reference tempos) against a
+  reference recording or the Session's tempo map. A mismatch with the same song structure means
+  a tempo difference somewhere, which is flagged, not fixed.
+- Device artifacts against the master: dump the product file (`scaler3.py dump`, `ezkeys.py dump`)
   and compare it with what the writer would write now. A difference is drift (model §2), reported
   and never auto-resolved.
 
@@ -502,7 +619,7 @@ This is what Car could look like. The syntax is a sketch to react to, not a sche
 # eighth or a sixteenth; they're written on the beat.
 meter = "4/4"
 
-form = [
+structure = [
   { section = "verse",       label = "Verse 1",  bar = 1 },
   { section = "chorus",                          bar = 13 },
   { section = "interlude",                       bar = 21 },
@@ -550,12 +667,12 @@ Mama's 2/4 bar would be written in its second Bridge as
 `chords = "Ab | Eb | Ab | Eb | Ab Bb | Eb | (2/4) Ab"`.
 
 The descriptor would carry the rest, in its own file so the song doc stays readable (Tim,
-2026-12-06). Sessions and realizations are kept apart from the notation fields:
+2026-12-06). the entries for device artifacts come after the notation fields:
 
 ```toml
 # music/one-man-band/car/dataset.toml (sketch). The concert key is in car.md (G minor).
 
-# notation layer: how an instrument plays it
+# notation side: how an instrument plays it
 [[adaptation]]
 id = "guitar-standard"
 instrument = "guitar"
@@ -577,32 +694,36 @@ instrument = "guitar"
 adaptation = "guitar-standard"
 source = "UG Official tab (online)"
 
-# realization layer from here down
-[[session]]
+# studio side from here down: what each device reads
+[[file]]
 id = "logic"
-daw = "logic-pro"
-file = "/Volumes/Samsung_X5/Oneman Band/Car-built-to-spill/Car-built-to-spill.logicx"
+role = "session"
+device = "logic-pro"
+path = "/Volumes/Samsung_X5/Oneman Band/Car-built-to-spill/Car-built-to-spill.logicx"
 song_bar_1 = 11                    # DAW bar of song bar 1
 tempo = "smart-tempo-map"          # follows the record; the lead sheet's tempos are reference only
 
-[[realization]]
-target = "scaler-3"
+[[file]]
+role = "preset"
+device = "scaler-3"
+path = "Car"                       # Scaler preset name
 session = "logic"
 track = "Song"
 voicings = "guitar"
-preset = "Car"
 
-[[realization]]
-target = "ezkeys-2"
+[[file]]
+role = "preset"
+device = "ezkeys-2"
+path = "Car Rhodes chords"         # EZkeys preset name; transpose read from it (+1)
 session = "logic"
 voicings = "guitar"
-preset = "Car Rhodes chords"       # transpose read from the preset (+1)
 
-[[realization]]
-target = "logic-pro"
+[[file]]
+path = "car-sections.mid"
+role = "export"
+device = "logic-pro"               # imported onto the Song track
 session = "logic"
 track = "Song"
-writes = "car-sections.mid"
 ```
 
 Two choices in this sketch need Tim: voicings stored as concert pitches with the shape alongside
@@ -621,12 +742,12 @@ Each entry describes one File, or one File that's wanted but not there yet:
 | Field | Means | Examples |
 |---|---|---|
 | `path` or `url` | where it is: in the folder, on another drive, online | `car-chords.md`; `/Volumes/Samsung_X5/…`; the UG Official tab |
-| `role` | what it is to the Version | `lead-sheet`, `lyrics`, `chart`, `transcription`, `reference-recording`, `session`, `preset`, `export` |
+| `role` | what it is to the Version (to be renamed, since "role" is kept for arrangement roles, **[Q45]**) | `lead-sheet`, `lyrics`, `chart`, `transcription`, `reference-recording`, `session`, `preset`, `export` |
 | `layers` | which layers it's evidence for (§3.8, §3.9) | a drum MIDI track: `time-grid`, `rhythm`, `parts` |
 | `status` | its collection state | `present`, `wanted` (not collected yet), `missing` (listed but not found), `external` (lives elsewhere; may need a drive mounted), `not-needed` (decided against), `retired` (kept, but no longer used) |
 | `decided` | the event that settled this entry, if any: its timestamp | `2026-12-06T12:00:00` |
 | `schema` or `format` | a schema if we write it, a format if it's a source | `leadsheet`; `gp7`, `pdf-image` |
-| `derived_from` | for generated Files, what they were made from and with what | `car-capo1.md` ← `car-chords.md` (`chart-transpose`) |
+| `derived_from` | for any File, what it was made from and with what (generated, exported or transcribed) | `car-capo1.md` ← `car-chords.md` (`chart-transpose`) |
 | `same_as` | another File that's the same transcription, so it isn't a second opinion | a MIDI exported from the GP file |
 | `confidence` | ✅ 🔶 🧪 ❓, as everywhere in the repo | |
 | `issues` | warnings: what to distrust and why | "image only, no text layer"; "Verse 2 disagrees with the Official tab"; "written at capo 1" |
@@ -718,7 +839,7 @@ status = "open"
 [[question]]
 id = "car-q2"
 about = "session:logic"
-text = "What's in Logic bars 1–10, and is it part of the form?"
+text = "What's in Logic bars 1–10, and is it part of the song structure?"
 status = "open"
 
 [[question]]
@@ -827,10 +948,10 @@ note = "EZkeys could move to concert like Scaler; waiting on Tim"
 
 | Target | Role | Takes from the master | Adds (its own) | Can't represent | Where its settings live |
 |---|---|---|---|---|---|
-| Scaler 3 | realization (chords, playable palettes) | form and chords (Main Track); section loops (Sketch Lanes); one part's voicings; scale from key; placement from the Session | lane layout, Chord Duration, Semi, voice grouping, performances, sounds | tempo (follows the host ✅); more than 7 lanes or 8 chords a lane; chord lengths in a lane; its own chord names (inferred from notes); meter changes ❓; lyrics | `.s3p` / `.aupreset` (state, including its own `chordDuration` 👁); `settings.pref` (global Chord Duration 👁); the Logic project (instance state) |
-| EZkeys 2 | realization (keys parts from grooves) | form (a `MidiLoop` and Song Part per section); chord symbols (ChordList, ChordPanel); voicings as placeholder block chords; meter | grooves (the performance), instrument library, Tuning transpose, mixer | extensions beyond maj/min/5 in today's writer (ChordParts codes unread ❓); slash chords if chords come only from MIDI ✅🧪 | `.ezk2p` / `.aupreset` (`SAMPLER` transpose, Song Track); Logic project |
-| Superior Drummer 3 | realization (drums) | the drum part from a transcription, remapped to the kit; placement; section names for loops | kit, mixer, MIDI In preset, grooves | anything harmonic; tempo (follows the host) | `.sd3p` / `.aupreset`; kit presets in `S3Presets`; `agents/sd3/midi-maps/` |
-| Logic Pro | realization (the Session) | form (section regions → markers); meter changes (Signature List); concert key (key signature); chords as Song-track regions; parts from transcriptions | tempo map (Smart Tempo from the record), placement, instruments on template tracks, mix, takes | tempo, signatures and markers from a MIDI file imported into a session ✅ (setup §5.2); chord symbols on the Chord track by our route ❓ | the `.logicx` project and its alternatives; the midi-import template |
+| Scaler 3 | plays chords and palettes | form and chords (Main Track); section loops (Sketch Lanes); one part's voicings; scale from key; placement from the Session | lane layout, Chord Duration, Semi, voice grouping, performances, sounds | tempo (follows the host ✅); more than 7 lanes or 8 chords a lane; chord lengths in a lane; its own chord names (inferred from notes); meter changes ❓; lyrics | `.s3p` / `.aupreset` (state, including its own `chordDuration` 👁); `settings.pref` (global Chord Duration 👁); the Logic project (instance state) |
+| EZkeys 2 | plays keys parts from grooves | form (a `MidiLoop` and Song Part per section); chord symbols (ChordList, ChordPanel); voicings as placeholder block chords; meter | grooves (the performance), instrument library, Tuning transpose, mixer | extensions beyond maj/min/5 in today's writer (ChordParts codes unread ❓); slash chords if chords come only from MIDI ✅🧪 | `.ezk2p` / `.aupreset` (`SAMPLER` transpose, Song Track); Logic project |
+| Superior Drummer 3 | plays drums | the drum part from a transcription, remapped to the kit; placement; section names for loops | kit, mixer, MIDI In preset, grooves | anything harmonic; tempo (follows the host) | `.sd3p` / `.aupreset`; kit presets in `S3Presets`; `agents/sd3/midi-maps/` |
+| Logic Pro | plays and records (the Session) | song structure (section regions → markers); meter changes (Signature List); concert key (key signature); parts from transcriptions. The section regions carry no notes: the Song track hosts Scaler 3, and the chords live in Scaler (Tim, 2026-12-06) | tempo map (Smart Tempo from the record), placement, instruments on template tracks, mix, takes | tempo, signatures and markers from a MIDI file imported into a session ✅ (setup §5.2); chord symbols on the Chord track by our route ❓ | the `.logicx` project and its alternatives; the midi-import template |
 | Guitar Pro 8 | source; target only through MusicXML import ❓ | nothing today; a MusicXML export later | the transcriber's parts, tuning and capo per GP Track, section markers, tempo | — (as a source, it's what it is) | the GP file (never saved by agents); playback settings (relative tonality, speed) are session-only 🔶 |
 | Chord charts | documents (views) | chords per section in concert pitch; adaptation for written-key versions | lyric alignment, riffs and tabs, strumming, playing notes | durations (only implied by lyric position) | the `.md` header lines (`Tuning:`, `Key:`, `Capo:`, `Voicings:`) |
 | MusicXML / MIDI exports | interchange | everything in the lead sheet; voiced parts as notes | nothing | provenance and unknowns (MusicXML); symbols and sections (MIDI keeps only markers and notes) | the export file, regenerated, never edited |
@@ -851,9 +972,9 @@ The notes below are the content for those sections, from what the setup docs alr
 In Scaler 3 with DAW Sync on, the Main Track's bar 1 plays at host bar 1 ✅, so the writer
 puts song bar 1 at the Session's `song_bar_1` (beat 40 for Car) and has no `start_bar` of its
 own. A lane's chords take the Chord Duration ✅, so the writer takes it from the Scaler
-realization, writes it into the preset's `chordDuration`, and fills each lane by Tim's rule of 2026-12-06: the section's repeating loop
+preset's entry, writes it into the preset's `chordDuration`, and fills each lane by Tim's rule of 2026-12-06: the section's repeating loop
 (the `[…]` group in the lead sheet) where it fits 8 slots, otherwise each chord once as a palette.
-A Scaler realization can override a lane. Scaler names chords from their notes, so a voicing that
+The Scaler preset's entry can override a lane. Scaler names chords from their notes, so a voicing that
 leaves out the 3rd can show another name. Whether Semi is saved per lane, and where, is ❓. Scenes
 aren't written ❓.
 
@@ -867,16 +988,18 @@ For Superior Drummer 3, the writer (`sd3.py from-mid`) puts the groove at host b
 (`Offset 0`). On a tempo map with the song later in the project, it takes the Session's
 placement as the loop `Offset`. The kit and note map are SD3 settings, chosen per Session.
 
-In Logic Pro, section regions and markers come from the form (`sections_mid.py`), at the
-Session's placement and in concert pitch, so they agree with Scaler. Meter changes and the key
+In Logic Pro, section regions and markers come from the song structure (`sections_mid.py`), at the
+Session's placement. The regions are empty: they name the sections and mark their bars, nothing
+else. The Song track hosts Scaler 3, so any note in a region would be played into it, and the
+chords live in Scaler, not in Logic (Tim, 2026-12-06). Meter changes and the key
 signature come from the lead sheet and the song doc; the agent sets them in the Signature List
 (setup §6.3). The tempo map stays Logic's. Whether chords can go onto the global Chord track by
 script, or through a MusicXML import, is ❓; the Chord track would let Session Players follow the
 song.
 
 Guitar Pro 8 is a source. The parts index maps each GP Track to a part and gives the bar
-map onto song bars. Its section markers are evidence for the form, not the form itself
-(Mama's GP5 names don't match the song's form after bar 26). A MusicXML export of the lead sheet
+map onto song bars. Its section markers are evidence for the song structure, not the song structure itself
+(Mama's GP5 names don't match the song structure after bar 26). A MusicXML export of the lead sheet
 could be imported into GP8 as a new file for viewing, never saved over a transcription.
 
 A chord chart is a view of the grid, the harmony layer and the vocal part, through one
@@ -894,13 +1017,13 @@ Nothing is written until the design is agreed.
 2. Write the lead sheet format spec. Its home is **[Q24]**, together with the shared loader: a
    neutral module (for example `agents/song/leadsheet.py`) that parses the lead sheet and song doc,
    expands repeats, counts song bars with the meter, spells voicings, and exposes chords,
-   sections, form and placement. It belongs to no plugin agent.
+   sections, song structure and placement. It belongs to no plugin agent.
 3. Convert the three progression files (Car, The Killing Moon, Mama, I'm Coming Home) into lead
    sheets, moving `start_bar` to the song doc's Session and dropping `lane_beats`. Lane lists that
-   differ from the derived rule move to the Scaler realization. Check by expanding both and
+   differ from the derived rule move to the Scaler preset's entry. Check by expanding both and
    comparing chord by chord.
 4. Point the writers at the loader: `scaler3.py`, `ezkeys.py` and `sections_mid.py`. Scaler's lane
-   logic moves into `scaler3.py`, which takes Chord Duration from the realization and writes it
+   logic moves into `scaler3.py`, which takes Chord Duration from the Scaler preset's entry and writes it
    into the preset. `ezkeys.py`
    reads its transpose from the template. `--capo` stays only as an override. Check with
    `--dry-run` and `dump` that each preset comes out the same as the one written from the
@@ -909,7 +1032,7 @@ Nothing is written until the design is agreed.
 6. Retire `progression.toml` and `scaler3.load_spec`, after the outputs match.
 7. Rewrite the docs:
    - [agents/scaler/README.md](../../agents/scaler/README.md): remove the Progression TOML
-     section; describe the Scaler realization and its lane rule.
+     section; describe the Scaler preset's entry and its lane rule.
    - [agents/ezkeys/README.md](../../agents/ezkeys/README.md): read the lead sheet; transpose
      from the template.
    - [data/setup/scaler-3.md](../../data/setup/scaler-3.md) §3 and §5,
@@ -920,7 +1043,7 @@ Nothing is written until the design is agreed.
      and replace progression references.
    - `scripts/sections_mid.py` docstring.
    - The song docs for Car, The Killing Moon and Mama: frontmatter cut to title, artist, project,
-     status and key, with adaptations moving to `dataset.toml` (split from realizations, Sessions
+     status and key, with adaptations moving to `dataset.toml` (split from the device Files, Sessions
      added); Files sections replaced by the descriptor; Structure and Voicings tables pointing to
      the lead sheet.
    - `kb`: no change for now. Once there's a body of structured data (descriptors, lead sheets),
@@ -975,18 +1098,18 @@ confirmation before anything changes.
   `Car` and read Chord Duration. If the preset's value wins, Car's lanes play each slot 4 beats
   long; if the global one wins, The Killing Moon's and Mama's lanes (laid out for 4) play at a
   quarter length.
-- `car-sections.mid` was written with `--capo 1`, so the section regions on Car's Logic Song track
-  hold F♯ minor chords, while Scaler is now in concert G minor 🔶. Whether those regions are muted
-  or heard is ❓.
+- `sections_mid.py` writes each section's chords into its region, so the section regions on Car's
+  Song track played notes into Scaler; the first set was also at capo 1 (F♯ minor). Tim's rule
+  (2026-12-06): section regions carry no notes. The script needs changing to match (§7).
 - `car-chords.md`'s second verse (`Bb Bb/A Gm…`) disagrees with the lead-sheet facts in car.md's
   Structure table, which the song doc already notes. That's the kind of drift §5.4 would flag.
-- The Killing Moon's progression lists each section once with no form, while its GP file runs 178
-  bars with sections to bar 93. Its lead sheet would need the full form.
+- The Killing Moon's progression lists each section once with no song structure, while its GP file runs 178
+  bars with sections to bar 93. Its lead sheet would need the full song structure.
 - Mama has a 2/4 bar at song bar 62, and every writer assumes 4/4. Scaler and the MIDI writers
   count in beats, so the chords may still land on the right beats while the bar lines after bar 62
   are off by two beats in the plugin's own view 🔶 ❓.
 - Car's Logic bars 1–10 come before song bar 1. Whether they hold the record's intro (car-tab.md
-  has an opening riff), and whether that intro belongs in the Version's form, is ❓ (**[Q27]**).
+  has an opening riff), and whether that intro belongs in the Version's song structure, is ❓ (**[Q27]**).
 
 ## 9. Open questions
 
@@ -994,20 +1117,20 @@ Each question gives the default this proposal assumes until Tim decides.
 
 - **[Q18]** What should the time-based master be called, and its file? *Default:* **lead sheet**,
   `leadsheet.toml`, a reference concept with `alt` labels "chart", "chord chart", "song map". It
-  holds form and chords now and can take melody and lyrics later. Alternatives: `score.toml`,
-  `form.toml`, `music.toml`.
+  holds song structure and chords now and can take melody and lyrics later. Alternatives: `score.toml`,
+  `structure.toml`, `music.toml`.
 - **[Q19]** Should a voicing be stored as concert pitches (with the shape alongside, in a named
   adaptation's frame) or as a shape only? *Default:* pitches, because every program needs
   pitches, and the shape changes with each capo or tuning while the pitches don't. Tim still
   enters shapes, and a tool spells them.
-- **[Q20]** ~~Should realizations live in the song doc's frontmatter or in their own file?~~
+- **[Q20]** ~~Should device settings for a song live in the song doc's frontmatter or in their own file?~~
   *Decided (Tim, 2026-12-06):* in the descriptor, `dataset.toml`, with the other structured data.
 - **[Q21]** Should the song doc's top-level `tuning`, `capo`, `tempo` and `time_signature` go?
   *Default:* yes. Tuning and capo are per adaptation, and tempo and meter are time-based and
   belong in the lead sheet. The concert `key` stays, as decided.
 - **[Q22]** Should Car's EZkeys stay transposed +1 with chords written at F♯ minor, or move to
   concert like Scaler (Semitone 0, chords in G minor)? *Default:* either works in this design. The
-  writer reads the transpose from the preset and compensates, so it becomes a realization setting,
+  writer reads the transpose from the preset and compensates, so it becomes a setting on the preset's entry,
   not a separate "capo 1" adaptation.
 - **[Q23]** Should chords be written as bar strings (`"Bb5/F F | Gm"`) or as `chord:beats` tokens,
   as today? *Default:* bar strings. They read like a chart, carry barlines and repeats, and make
@@ -1019,17 +1142,17 @@ Each question gives the default this proposal assumes until Tim decides.
   word-under-chord alignment is timing on the grid (§3.8). Hand-made charts and PDFs become sources.
 - **[Q26]** Should melody and lyrics go into the master later, and in what form? *Default:* not in
   v1. When needed, a melody part could live in a MusicXML file referenced from the parts index.
-- **[Q27]** Does song time follow our Version's form or the original record? *Default:* our
+- **[Q27]** Does song time follow our Version's song structure or the original record? *Default:* our
   Version: song bar 1 is the first bar we play. A cut or added section changes song bars, and the
   bar maps to the record and to transcriptions absorb the difference.
 - **[Q28]** Is the Scaler lane rule (the section's loop where it fits 2 bars at the global Chord
-  Duration, otherwise a palette) the default for every song, with per-song overrides in the
-  realization? *Default:* yes, as Tim chose for Car on 2026-12-06.
+  Duration, otherwise a palette) the default for every song, with per-song overrides in the Scaler
+  preset's entry? *Default:* yes, as Tim chose for Car on 2026-12-06.
 - **[Q29]** Should Logic's global Chord track become a target, so Session Players follow the
   song? *Default:* test how chords can get onto it (by script, Chord ID from a region, or MusicXML
   import) before deciding ❓.
 - **[Q30]** Is Chord Duration one studio-wide Scaler setting that every song's lanes are laid out
-  for, or chosen per song in its Scaler realization? *Default:* per realization, written into each
+  for, or chosen per song in the Scaler preset's entry? *Default:* per song, written into each
   preset, because presets already save their own value. That holds only if a loaded preset's value
   is the one Scaler plays (❓, §8).
 - **[Q31]** Where do a song's words live? *Default:* `lyrics.md` (or the Google Doc) stays the
@@ -1039,7 +1162,18 @@ Each question gives the default this proposal assumes until Tim decides.
   and an optional comping or strum pattern. Accents and stops later.
 - **[Q33]** Is the Version's tempo a reference value per section, or a full tempo map? If a map,
   is it exported from the Logic Session's Smart Tempo map into the grid, or left as a fact of that
-  one Session? *Default:* reference values per section in the grid; the map stays the Session's.
+  one Session? *Default (revised 2026-12-06, after Tim's point that the reference recording won't
+  match any documentation until it's tempo-mapped):* reference values per section stay in the
+  lead sheet as the nominal tempo. Each tempo-mapped recording gets a **tempo map** of its own
+  in the dataset (song bar and beat → seconds, with the recording's path), listed in the
+  descriptor with `derived_from` the Session where it was mapped. The Session's tempo map is
+  Logic's copy of it. Its format is a MIDI file holding only tempo and time-signature events
+  (`<song>_tempo-map_<recording>.mid`, name to agree), since a tempo map can be saved as part of
+  a MIDI file (Tim). Logic's MIDI export keeps the Smart Tempo map in full 🧪 (2026-12-06, Car:
+  one region with one note across the song, File > Export > Selection as MIDI File gave 39 tempo
+  events, the 4/4 signature and the 8 section markers from Logic's Marker track, as start points without lengths; bar 11 computes to 0:36.26 against Logic's
+  01:00:36:06). The tempo map lives in Logic's Global Tempo track (Tim). Its bars are timeline
+  bars, so the dataset's copy also needs the placement (song bar 1 = Logic bar 11).
 - **[Q34]** Should the layer model be tested on Some Might Say first (chart, GP and MIDI)?
   *Default:* yes, as a scratch script outside the repo: build the grid from GP master bars and the
   MIDI drums, the harmony from the GP chords and the chart, the vocal part from GP syllables, then
@@ -1047,7 +1181,7 @@ Each question gives the default this proposal assumes until Tim decides.
 - **[Q35]** Compound terms such as "song doc", "song bar", "song time" and "song key" mean the
   Version or the song dataset, not the Work. Should they be renamed (for example "version bar"),
   or kept as everyday labels with the model saying what they resolve to? *Default:* keep them;
-  "song doc" is the song dataset's descriptor, and "song bar" counts the Version's form.
+  "song doc" is the song dataset's descriptor, and "song bar" counts the Version's song structure.
 - **[Q36]** A song dataset today is one folder per song per Project. When a Work has Versions in
   two Projects, or two Versions in one, where do the Work's record and each Version's lead sheet
   live? *Default:* one song dataset per Project folder, holding that Project's Versions (one lead
@@ -1055,7 +1189,7 @@ Each question gives the default this proposal assumes until Tim decides.
   song doc of the song dataset that wrote it, and the others link to it.
 - **[Q37]** ~~Should the descriptor live in the song doc's frontmatter or in its own file?~~
   *Decided (Tim, 2026-12-06):* its own file, `dataset.toml`. The song doc stays readable: a short
-  frontmatter and prose. Adaptations, parts, Sessions and realizations move there too.
+  frontmatter and prose. Adaptations, parts, Sessions and presets move there too.
 - **[Q38]** Should Files that live outside the folder (Logic projects, Scaler and EZkeys presets,
   bounces on Drive, rehearsal recordings on the RAID) be listed in the descriptor? *Default:* yes,
   as `external`, so one place answers "what do we have for this song, and where".
@@ -1069,3 +1203,17 @@ Each question gives the default this proposal assumes until Tim decides.
   without asking each time, as long as they never merge? How are pull requests grouped?
   *Default:* yes, as a standing agreement recorded in CLAUDE.md. One pull request per dataset for
   changes, and one per Project for the first bootstrap of descriptors across many folders.
+- **[Q45]** The descriptor's `role` field (lead sheet, chart, transcription…) clashes with
+  "role", which is kept for arrangement roles (model §4.5). What should it be called? *Default:*
+  `purpose`.
+- **[Q46]** How are a Version's trial arrangements stored while it's under construction, and when
+  does one become a Version of its own? *Default:* each trial arrangement that changes the song structure
+  gets its own lead sheet in the dataset (`leadsheet-<name>.toml`), listed in the descriptor with
+  status `wanted` or `present`; the one Tim chooses becomes `leadsheet.toml` and the others are
+  marked `retired`, with a `decide` event in the lineage log. An arrangement becomes a separate
+  Version only when both are kept going, such as a band version and a one-man-band version.
+- **[Q48]** What are the two kinds of bar number called? *Default:* **song bar** for the
+  canonical count from the arrangement's start (already used here, and part of Q35), and
+  **timeline bar** for a bar on any Device's timeline, qualified by the Device when it matters
+  ("Logic bar 11", "GP bar 44"). Alternatives for the relative one: device bar, local bar, session
+  bar (too narrow: Scaler and SD3 have timelines too).
