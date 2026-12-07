@@ -2,7 +2,7 @@
 
 Mirrored from https://jam.live/ by `scripts/fetch_jamlive_docs.py`. Re-run with `--force` to refresh.
 
-See also: [Field Notes](MIDI-Guitar-3-Field-Notes.md).
+See also: [Setup](../../../setup/midi-guitar-3.md).
 
 - [JAM API](developers.md)
 - [Flappy Guitar Scales](developers/examples/flappyguitar.md)

@@ -19,6 +19,7 @@ the one recorded in the file, or with --force.
 from __future__ import annotations
 
 import argparse
+import os
 import re
 from pathlib import Path
 
@@ -86,8 +87,8 @@ def main() -> None:
             print(f"  > {name}")
         rows.append((name, art["title"], art["updated_at"][:10]))
 
-    notes = DEST / "UAD-Console-Field-Notes.md"  # hand-written, not mirrored
-    see_also = f"See also: [Field Notes]({notes.name}).\n\n" if notes.exists() else ""
+    notes = ROOT / "data" / "setup" / "uad-console.md"  # hand-written setup doc (none yet), not mirrored
+    see_also = f"See also: [Setup]({os.path.relpath(notes, DEST)}).\n\n" if notes.exists() else ""
     (DEST / "INDEX.md").write_text(
         "# UAD Console for Apollo manual (offline mirror)\n\n"
         f"Mirrored from {SECTION_URL} by `scripts/fetch_uad_console_docs.py` "

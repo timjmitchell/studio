@@ -14,7 +14,7 @@ time_signature:
 
 # Common People
 
-Cover of **Common People** by Pulp, for one-man-band.
+This is a cover of **Common People** by Pulp, for one-man-band.
 
 ## Files
 

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CHORDSET version="2" uuid="3751422f-f018-4c6f-9355-97c46677dd69">
+  <CHORD>
+    <NOTE MIDI="40"/>
+    <NOTE MIDI="47"/>
+    <NOTE MIDI="52"/>
+    <NOTE MIDI="55"/>
+    <NOTE MIDI="59"/>
+    <NOTE MIDI="64"/>
+  </CHORD>
+  <CHORD>
+    <NOTE MIDI="48"/>
+    <NOTE MIDI="52"/>
+    <NOTE MIDI="55"/>
+    <NOTE MIDI="60"/>
+    <NOTE MIDI="64"/>
+  </CHORD>
+</CHORDSET>

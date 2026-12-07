@@ -1,6 +1,6 @@
 # Hot Fog
 
-Band project. One folder per song. The song doc (`<song>.md`) is the source of truth for the
+This is a band project, with one folder per song. The song doc (`<song>.md`) is the source of truth for the
 song: key, tuning, tempo, Logic project, Drive links, and recordings.
 
 - **Logic projects:** `/Volumes/Samsung_X5/Hot Fog/` (the drive must be mounted)
@@ -18,7 +18,9 @@ song: key, tuning, tempo, Logic project, Drive links, and recordings.
 | [Arbitrary Overlord](arbitrary-overlord/arbitrary-overlord.md) | demo |
 | [Alluminium Sister](alluminium-sister/alluminium-sister.md) | demo |
 
-## Other songs (lyrics only so far)
+## Other songs
+
+These songs have lyrics only so far.
 
 - [Cavern Lord](cavern-lord/cavern-lord-lyrics.md)
 - [Snake Lender](snake-lender/snake-lender-lyrics.md)

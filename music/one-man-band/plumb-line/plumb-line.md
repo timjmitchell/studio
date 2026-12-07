@@ -14,7 +14,7 @@ time_signature:
 
 # Plumb Line
 
-Cover of **Plumb Line** by Archers of Loaf, for one-man-band.
+This is a cover of **Plumb Line** by Archers of Loaf, for one-man-band.
 
 ## Files
 

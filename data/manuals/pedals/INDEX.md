@@ -4,7 +4,7 @@
 
 ## [Naga Viper Treble Booster](Catalinbread-Naga-Viper.md)
 
-**Vendor:** Catalinbread · **PDF:** `Catalinbread-Naga-Viper.pdf` (11 MB) · **Download:** https://catalinbread.com/pages/manuals
+**Developer:** Catalinbread · **PDF:** `Catalinbread-Naga-Viper.pdf` (11 MB) · **Download:** https://catalinbread.com/pages/manuals
 
 <details>
 <summary>Table of contents</summary>
@@ -16,7 +16,7 @@ _(no embedded TOC in PDF)_
 
 ## [MOOD](ChaseBliss-MOOD.md)
 
-**Vendor:** Chase Bliss Audio · **PDF:** `ChaseBliss-MOOD.pdf` (1 MB) · **Download:** https://static1.squarespace.com/static/622176a9b8d15d57ffbf5700/t/622cbf0fad4c9b4e4b077fb5/1647099667314/MOOD_Manual_Pedal_Chase+Bliss.pdf
+**Developer:** Chase Bliss Audio · **PDF:** `ChaseBliss-MOOD.pdf` (1 MB) · **Download:** https://static1.squarespace.com/static/622176a9b8d15d57ffbf5700/t/622cbf0fad4c9b4e4b077fb5/1647099667314/MOOD_Manual_Pedal_Chase+Bliss.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -28,7 +28,7 @@ _(no embedded TOC in PDF)_
 
 ## [Cry Baby 535Q Multi-Wah](Dunlop-CryBaby-535Q.md)
 
-**Vendor:** Dunlop · **PDF:** `Dunlop-CryBaby-535Q.pdf` (0 MB) · **Download:** https://www.jimdunlop.com/content/manuals/535Q.pdf
+**Developer:** Dunlop · **PDF:** `Dunlop-CryBaby-535Q.pdf` (0 MB) · **Download:** https://www.jimdunlop.com/content/manuals/535Q.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -40,7 +40,7 @@ _(no embedded TOC in PDF)_
 
 ## [TONEX Pedal Quick Start Guide](IK-TONEX-Pedal-Quick-Start.md)
 
-**Vendor:** IK Multimedia · **PDF:** `IK-TONEX-Pedal-Quick-Start.pdf` (4 MB) · **Download:** https://g1.ikmultimedia.com/html/Manuals/TONEXPedal/TONEX_Pedal_Quick_Start_Guide_English.pdf
+**Developer:** IK Multimedia · **PDF:** `IK-TONEX-Pedal-Quick-Start.pdf` (4 MB) · **Download:** https://g1.ikmultimedia.com/html/Manuals/TONEXPedal/TONEX_Pedal_Quick_Start_Guide_English.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -81,7 +81,7 @@ _(no embedded TOC in PDF)_
 
 ## [TONEX Pedal User Manual](IK-TONEX-Pedal-User-Manual.md)
 
-**Vendor:** IK Multimedia · **PDF:** `IK-TONEX-Pedal-User-Manual.pdf` (8 MB) · **Download:** https://g1.ikmultimedia.com/plugins/Manuals/TONEXPedal/TONEX_Pedal_User_Manual.pdf
+**Developer:** IK Multimedia · **PDF:** `IK-TONEX-Pedal-User-Manual.pdf` (8 MB) · **Download:** https://g1.ikmultimedia.com/plugins/Manuals/TONEXPedal/TONEX_Pedal_User_Manual.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -212,7 +212,7 @@ _(no embedded TOC in PDF)_
 
 ## [ACS Series Audio Controller](KHE-ACS-Series.md)
 
-**Vendor:** KHE Audio · **Version:** 1.3 · **PDF:** `KHE-ACS-Series.pdf` (3 MB) · **Download:** _(url TBD)_
+**Developer:** KHE Audio · **Version:** 1.3 · **PDF:** `KHE-ACS-Series.pdf` (3 MB) · **Download:** _(url TBD)_
 
 <details>
 <summary>Table of contents</summary>
@@ -224,7 +224,7 @@ _(no embedded TOC in PDF)_
 
 ## [Meteore Reverb](Meteore-Reverb.md)
 
-**Vendor:** Meteore · **PDF:** `Meteore-Reverb.pdf` (0 MB) · **Download:** _(url TBD)_
+**Developer:** Meteore · **PDF:** `Meteore-Reverb.pdf` (0 MB) · **Download:** _(url TBD)_
 
 <details>
 <summary>Table of contents</summary>
@@ -236,7 +236,7 @@ _(no embedded TOC in PDF)_
 
 ## [Pinwheel Expression Pedal Guide](Pinwheel-Expression-Pedal-Guide.md)
 
-**Vendor:** Pinwheel · **PDF:** `Pinwheel-Expression-Pedal-Guide.pdf` (0 MB) · **Download:** _(url TBD)_
+**Developer:** Pinwheel · **PDF:** `Pinwheel-Expression-Pedal-Guide.pdf` (0 MB) · **Download:** _(url TBD)_
 
 <details>
 <summary>Table of contents</summary>
@@ -248,7 +248,7 @@ _(no embedded TOC in PDF)_
 
 ## [The Pinwheel (Rev B)](Pinwheel-Rev-B.md)
 
-**Vendor:** Pinwheel · **Version:** Rev B · **PDF:** `Pinwheel-Rev-B.pdf` (0 MB) · **Download:** _(url TBD)_
+**Developer:** Pinwheel · **Version:** Rev B · **PDF:** `Pinwheel-Rev-B.pdf` (0 MB) · **Download:** _(url TBD)_
 
 <details>
 <summary>Table of contents</summary>
@@ -260,7 +260,7 @@ _(no embedded TOC in PDF)_
 
 ## [EXTC-Stereo Guitar Effects Interface](Radial-EXTC-Stereo.md)
 
-**Vendor:** Radial Engineering · **PDF:** `Radial-EXTC-Stereo.pdf` (1 MB) · **Download:** https://www.radialeng.com/wp-content/uploads/2025/09/EXTC-Stereo-manual-WEB-09-2025.pdf
+**Developer:** Radial Engineering · **PDF:** `Radial-EXTC-Stereo.pdf` (1 MB) · **Download:** https://www.radialeng.com/wp-content/uploads/2025/09/EXTC-Stereo-manual-WEB-09-2025.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -272,7 +272,7 @@ _(no embedded TOC in PDF)_
 
 ## [Vertigo Tremolo](SourceAudio-Vertigo-Tremolo.md)
 
-**Vendor:** Source Audio · **PDF:** `SourceAudio-Vertigo-Tremolo.pdf` (2 MB) · **Download:** https://www.sourceaudio.net/usermanuals.html
+**Developer:** Source Audio · **PDF:** `SourceAudio-Vertigo-Tremolo.pdf` (2 MB) · **Download:** https://www.sourceaudio.net/usermanuals.html
 
 <details>
 <summary>Table of contents</summary>
@@ -383,7 +383,7 @@ _(no embedded TOC in PDF)_
 
 ## [Flint v2 (Tremolo & Reverb)](Strymon-Flint-v2.md)
 
-**Vendor:** Strymon · **Version:** Rev B · **PDF:** `Strymon-Flint-v2.pdf` (4 MB) · **Download:** https://www.strymon.net/manuals/Flint_v2_UserManual_RevC.pdf
+**Developer:** Strymon · **Version:** Rev B · **PDF:** `Strymon-Flint-v2.pdf` (4 MB) · **Download:** https://www.strymon.net/manuals/Flint_v2_UserManual_RevC.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -435,7 +435,7 @@ _(no embedded TOC in PDF)_
 
 ## [Boost MKII](Vertex-Boost-MKII.md)
 
-**Vendor:** Vertex Effects · **PDF:** `Vertex-Boost-MKII.pdf` (0 MB) · **Download:** _(url TBD)_
+**Developer:** Vertex Effects · **PDF:** `Vertex-Boost-MKII.pdf` (0 MB) · **Download:** _(url TBD)_
 
 <details>
 <summary>Table of contents</summary>

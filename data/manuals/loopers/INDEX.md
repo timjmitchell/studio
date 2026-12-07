@@ -4,7 +4,7 @@
 
 ## [Looperboard User Guide](HeadRush-Looperboard-User-Guide.md)
 
-**Vendor:** HeadRush · **Version:** 2.0.0 · **PDF:** `HeadRush-Looperboard-User-Guide.pdf` (4 MB) · **Download:** _(url TBD)_
+**Developer:** HeadRush · **Version:** 2.0.0 · **PDF:** `HeadRush-Looperboard-User-Guide.pdf` (4 MB) · **Download:** _(url TBD)_
 
 <details>
 <summary>Table of contents</summary>

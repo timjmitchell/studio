@@ -6,7 +6,7 @@ id = "gator-snake"
 name = "Gator Cableworks Backline 6-ch snake"
 kind = "snake"
 status = "owned"
-product = { vendor = "Gator Cableworks", model = "Backline 6-channel snake" }
+product = { developer = "Gator Cableworks", model = "Backline 6-channel snake" }
 functions = ["route"]
 place = "floor-snake-box"
 notes_place = "tails run behind the desk (behind-desk) into the x8"
@@ -22,7 +22,7 @@ id = "shure-sm58"
 name = "Shure SM58"
 kind = "dynamic-microphone"
 status = "owned"
-product = { vendor = "Shure", model = "SM58" }
+product = { developer = "Shure", model = "SM58" }
 functions = ["transduce"]
 place = "?"
 manual = "none-needed"
@@ -37,7 +37,7 @@ id = "roswell-k67x"
 name = "Roswell K67x"
 kind = "condenser-microphone"
 status = "owned"
-product = { vendor = "Roswell Pro Audio", model = "K67x" }
+product = { developer = "Roswell Pro Audio", model = "K67x" }
 functions = ["transduce"]
 place = "studio-corner"
 notes = "On snake ch 3 → x8 input 3 (Console 'A3 Mic Cond.'; older sessions 'KX67' / 'KX'). Condenser: check phantom power on A3. Inspired by the Neumann U67 (🔶, an emulation link to confirm)."
@@ -70,7 +70,7 @@ id = "ox-amp-top-box"
 name = "UA OX Amp Top Box"
 kind = "amp-simulation"
 status = "owned"
-product = { vendor = "Universal Audio", model = "OX Amp Top Box" }
+product = { developer = "Universal Audio", model = "OX Amp Top Box" }
 functions = ["process", "transduce"]
 place = "amp-shelves"
 notes = """Patched into the KHE Attenuator Insert, so it's always in the loop as the attenuator / load. Line outs (TRS) → x8 inputs 5/6.

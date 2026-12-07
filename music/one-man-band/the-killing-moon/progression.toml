@@ -1,0 +1,31 @@
+# The Killing Moon: chords and timings for Scaler (agents/scaler/README.md).
+# Voicings are the official chart's guitar shapes, low E string first.
+# Each chord is "name:beats". The timeline lists sections in song order (default: each once).
+
+title = "The Killing Moon"
+scale = "G major"
+lane_beats = 4    # Scaler 3 Chord Duration: each Sketch Lane chord plays this long, so longer chords repeat
+
+[voicings]
+"Bm" = "x24432"
+"Bm/A" = "x04432"
+"G" = "355433"
+"Em" = "022000"
+"C" = "x32010"
+"Cm" = "x35543"
+
+[[sections]]
+name = "Intro"
+chords = ["Bm:4", "Bm/A:4", "G:8"]
+
+[[sections]]
+name = "Verse"
+chords = ["Em:8", "C:8"]
+
+[[sections]]
+name = "Chorus"
+chords = ["G:4", "Cm:4"]
+
+[[sections]]
+name = "Solo 1"
+chords = ["Bm:4", "Bm/A:4", "G:4", "Em:4"]

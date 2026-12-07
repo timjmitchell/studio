@@ -14,7 +14,7 @@ time_signature:
 
 # Love Will Tear Us Apart
 
-Cover of **Love Will Tear Us Apart** by Joy Division, for one-man-band.
+This is a cover of **Love Will Tear Us Apart** by Joy Division, for one-man-band.
 
 ## Files
 

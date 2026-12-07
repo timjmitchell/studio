@@ -14,7 +14,7 @@ time_signature:
 
 # I Am the Cosmos
 
-Cover of **I Am the Cosmos** by Chris Bell, for one-man-band. The charts were filed under the Posies.
+This is a cover of **I Am the Cosmos** by Chris Bell, for one-man-band. The charts were filed under the Posies.
 
 ## Files
 

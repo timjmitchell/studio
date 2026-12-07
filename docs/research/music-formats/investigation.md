@@ -1,10 +1,12 @@
-# Headless agentic reading of music formats — investigation
+# Headless agentic reading of music formats
 
-Goal: let an agent read/reason over MIDI, tablature (`.gpx`, ASCII/txt tab),
+The goal is to let an agent read/reason over MIDI, tablature (`.gpx`, ASCII/txt tab),
 notation, and other score formats to **extract, translate, and convert**.
 
-Status: reference only (no pipeline built yet). Drop example files in
-`docs/music-formats/examples/` and we can prototype against them.
+This is reference only (no pipeline built yet). A tested case study is in
+[some-might-say-case.md](some-might-say-case.md) (MIDI, GP7, PDF chords and tab, Logic stems
+for one song, 2026-10-12). Drop example files in `docs/music-formats/examples/` and we can
+prototype against them.
 
 ## Core insight
 
@@ -35,7 +37,7 @@ form that's best to reason over.*
 MusicXML/MIDI/ABC/MEI into a queryable object model (notes, chords, keys, time
 signatures, measures), does analysis (key detection, `chordify`, roman-numeral
 harmony, transposition), and writes back to MusicXML / MIDI / Lilypond / text.
-Natural engine for "extract, translate, convert."
+It's a natural engine for "extract, translate, convert."
 
 Supporting cast:
 - `symusic` / `pretty_midi` — fast MIDI feature extraction (piano-roll, beats)
@@ -46,26 +48,26 @@ Supporting cast:
 
 ## Candidate workflows for this repo
 
-1. **Score → structured summary.** Agent reads a MIDI/MusicXML dump → key,
+1. Turn a score into a structured summary. Agent reads a MIDI/MusicXML dump → key,
    tempo map, section markers, chord progression (`chordify`), arrangement
-   notes. Good for one-man-band charts. (`arbitrary-overlord` already carries a
+   notes. It's good for one-man-band charts. (`arbitrary-overlord` already carries a
    rich tempo map + a "Drums" marker to test against.)
-2. **Tab ⇄ notation ⇄ MIDI round-trip.** Turn a markdown ASCII tab into MIDI to
+2. Round-trip between tab, notation and MIDI. Turn a markdown ASCII tab into MIDI to
    hear it; or turn a Logic MIDI export into clean ASCII tab / chord charts.
-3. **Harmonic / section analysis → lead sheet or Nashville-number chart.**
-4. **Transpose / re-voice / capo math** — deterministic in `music21`,
-   agent-orchestrated across a batch of songs.
-5. **Guitar Pro import** — `.gp`/`.gpx` → our markdown-tab convention so
+3. Run harmonic and section analysis to produce a lead sheet or Nashville-number chart.
+4. Transpose, re-voice and do capo math. This is deterministic in `music21`, and the
+   agent orchestrates it across a batch of songs.
+5. Import Guitar Pro files (`.gp`/`.gpx`) into our markdown-tab convention so
    everything lives as text in the repo.
 
 ## Honest limitations
 
-- **MIDI has no notation semantics** — no "dotted eighth in 6/8." Quantization
+- MIDI has no notation semantics, so there's no "dotted eighth in 6/8." Quantization
   and note spelling are inference, sometimes wrong. MusicXML avoids this, which
   is why the Logic `.xml` exports are the best raw material.
-- **Lossless ASCII-tab parsing is the hardest** — rhythm is only weakly encoded
+- Lossless ASCII-tab parsing is the hardest, because rhythm is only weakly encoded
   in spacing. LLM *reading* tab is easy; a *faithful* tab→MIDI parser is fiddly.
-- **`.gpx` specifically** needs AlphaTab (JS) or TuxGuitar; PyGuitarPro won't
+- `.gpx` specifically needs AlphaTab (JS) or TuxGuitar; PyGuitarPro won't
   open the newer container.
 
 ## What exists here already
@@ -80,6 +82,6 @@ Supporting cast:
 ## Next step
 
 Provide example files (a `.gpx`, a couple of tabs, a MIDI/MusicXML pair) in
-`docs/music-formats/examples/`. First prototype to consider: extend
-`midi_dump.py` with `music21` to emit a structured markdown summary (key, tempo,
-sections, chords) — validated against `arbitrary-overlord`.
+`docs/music-formats/examples/`. The first prototype to consider is
+extending `midi_dump.py` with `music21` to emit a structured markdown summary (key, tempo,
+sections, chords), validated against `arbitrary-overlord`.

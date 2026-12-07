@@ -14,7 +14,7 @@ time_signature:
 
 # Ceremony
 
-Cover of **Ceremony** by Joy Division, for one-man-band.
+This is a cover of **Ceremony** by Joy Division, for one-man-band.
 
 ## Files
 

@@ -14,7 +14,7 @@ time_signature:
 
 # In the Morning
 
-Cover of **In the Morning** by Built to Spill, for one-man-band.
+This is a cover of **In the Morning** by Built to Spill, for one-man-band.
 
 ## Files
 

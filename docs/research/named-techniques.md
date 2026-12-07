@@ -1,13 +1,13 @@
-# Named techniques: seed log
+# Named techniques
 
-> **Status:** seed log, started 2026-10-11. This may grow into its own project. The entries
+> This is a seed log, started 2026-10-11. This may grow into its own project. The entries
 > capture the basic idea only.
 
 ## Why log these
 
 A **named technique** is a reusable recipe, usually named after a person, studio or label,
 whose name has become common language (like "1176-style"). In the [Studio
-Model](../studio/model.md) each one is a **Technique** (§6.14) with:
+Model](../ontology/model.md) each one is a **Technique** (§6.14) with:
 
 - **an origin**: people, place, era;
 - **a recipe**: the idea in reference-layer terms (send, EQ, compressor, reverb, mic array,
@@ -54,8 +54,7 @@ Products for each step → propose a routing in Console or Logic.
 - **Idea:** three omni mics in a **T**: two spaced apart, one forward in the centre, high
   above and behind the conductor.
 - **Result:** wide, natural stereo with a solid centre.
-- **Model note:** the Studio Ontology uses the Decca Tree as its example of a
-  `MicrophoneArrangement`.
+- The Studio Ontology uses the Decca Tree as its example of a `MicrophoneArrangement`.
 
 ## 5. Glyn Johns method
 
@@ -73,8 +72,8 @@ Products for each step → propose a routing in Console or Logic.
 - **Idea:** many musicians **doubling the same parts** in one room, tracked live through an
   echo chamber, and layered.
 - **Result:** a dense, roaring wash that sounds huge on the radio.
-- **Model note:** an arrangement-and-tracking approach, not a signal chain. A Technique must
-  allow more than signal-flow steps.
+- This is an arrangement-and-tracking approach, not a signal chain, so in the model a
+  Technique must allow more than signal-flow steps.
 
 ---
 

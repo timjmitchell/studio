@@ -1,4 +1,7 @@
-Tuning: E A D G B EKey: GmCapo: No capo
+Tuning: E A D G B E
+Key: Gm
+Capo: none
+Voicings: Bb5/F 113xxx · F 103xxx · Gm 310xxx · Eb/G 311xxx · Cm/G 331xxx (low close voicings, see car.md)
 [Verse 1]
 Bb5/F               F
      You get the car
@@ -29,7 +32,7 @@ Bb5/F           F
 When you find out what comets, stars, and moons are all about I wanna see
 their
 Gm                                 Eb/G
-Faces turn their backs and head to slowly get smaller
+Faces turn to backs of heads and slowly get smaller
 Bb5/F           F
      I wanna see it
    Gm Eb/G
@@ -51,7 +54,7 @@ Bb            Bb/A            Gm
 Eb               Gm                  F
   I want to think  what I should know
 Cm              F                Gm
-  Want you to do me what you show
+  Want you to do to me what you showed
  
  
 [Pre-Chorus]
@@ -80,7 +83,7 @@ Bb           F
 When you get stoned on the cloudy breezy desert afternoon I wanna see
 it
   Gm                   Eb
-Untame itself and break  its own earth
+Untame itself and break its owner
 Bb              F
   I wanna see it
    Eb
@@ -121,7 +124,7 @@ D|-------------------------------------------------------------------------|
 A|-----6p3------6p3--------------------------------------------------------|
 E|-3-3-----6-3------6------------------------------------------------------|
  
-Solo over this using Gmin pentatonic 1st position;
+Solo over this using G minor pentatonic box 5, from the 1st fret (box 1 starts on G at the 3rd fret):
  
 e|---------------------1-3-------------------------------------------------|
 B|-----------------1-3-----------------------------------------------------|

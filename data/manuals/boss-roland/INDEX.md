@@ -4,7 +4,7 @@
 
 ## [CE-2W Chorus](Boss-CE-2W-Chorus.md)
 
-**Vendor:** Boss · **Version:** eng02 · **PDF:** `Boss-CE-2W-Chorus.pdf` (0 MB) · **Download:** https://static.roland.com/assets/media/pdf/CE-2W_eng02_W.pdf
+**Developer:** Boss · **Version:** eng02 · **PDF:** `Boss-CE-2W-Chorus.pdf` (0 MB) · **Download:** https://static.roland.com/assets/media/pdf/CE-2W_eng02_W.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -16,7 +16,7 @@ _(no embedded TOC in PDF)_
 
 ## [DD-200 Delay (eng02, superseded)](Boss-DD-200-Delay-eng02.md)
 
-**Vendor:** Boss · **Version:** eng02 · **PDF:** `Boss-DD-200-Delay-eng02.pdf` (1 MB) · **Download:** https://www.boss.info/global/support/by_product/dd-200/owners_manuals/
+**Developer:** Boss · **Version:** eng02 · **PDF:** `Boss-DD-200-Delay-eng02.pdf` (1 MB) · **Download:** https://www.boss.info/global/support/by_product/dd-200/owners_manuals/
 
 <details>
 <summary>Table of contents</summary>
@@ -28,7 +28,7 @@ _(no embedded TOC in PDF)_
 
 ## [DD-200 Delay](Boss-DD-200-Delay.md)
 
-**Vendor:** Boss · **Version:** eng03 · **PDF:** `Boss-DD-200-Delay.pdf` (1 MB) · **Download:** https://www.boss.info/global/support/by_product/dd-200/owners_manuals/
+**Developer:** Boss · **Version:** eng03 · **PDF:** `Boss-DD-200-Delay.pdf` (1 MB) · **Download:** https://www.boss.info/global/support/by_product/dd-200/owners_manuals/
 
 <details>
 <summary>Table of contents</summary>
@@ -40,7 +40,7 @@ _(no embedded TOC in PDF)_
 
 ## [ES-8 Editor Manual](Boss-ES-8-Editor.md)
 
-**Vendor:** Boss · **PDF:** `Boss-ES-8-Editor.pdf` (0 MB) · **Download:** https://static.roland.com/assets/media/pdf/ES-8_Editor_eng02_W.pdf
+**Developer:** Boss · **PDF:** `Boss-ES-8-Editor.pdf` (0 MB) · **Download:** https://static.roland.com/assets/media/pdf/ES-8_Editor_eng02_W.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -75,7 +75,7 @@ _(no embedded TOC in PDF)_
 
 ## [ES-8 Supplemental Manual (v2)](Boss-ES-8-Supplement.md)
 
-**Vendor:** Boss · **Version:** v2 eng01 · **PDF:** `Boss-ES-8-Supplement.pdf` (0 MB) · **Download:** https://static.roland.com/assets/media/pdf/ES-8_v2_eng01_W.pdf
+**Developer:** Boss · **Version:** v2 eng01 · **PDF:** `Boss-ES-8-Supplement.pdf` (0 MB) · **Download:** https://static.roland.com/assets/media/pdf/ES-8_v2_eng01_W.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -87,7 +87,7 @@ _(no embedded TOC in PDF)_
 
 ## [ES-8 Effects Switching System](Boss-ES-8-Switcher.md)
 
-**Vendor:** Boss · **Version:** e02 · **PDF:** `Boss-ES-8-Switcher.pdf` (4 MB) · **Download:** https://www.boss.info/global/support/by_product/es-8/owners_manuals/f6711c3a-5658-4e20-9cbc-158ddeaa2be3/
+**Developer:** Boss · **Version:** e02 · **PDF:** `Boss-ES-8-Switcher.pdf` (4 MB) · **Download:** https://www.boss.info/global/support/by_product/es-8/owners_manuals/f6711c3a-5658-4e20-9cbc-158ddeaa2be3/
 
 <details>
 <summary>Table of contents</summary>
@@ -152,7 +152,7 @@ _(no embedded TOC in PDF)_
 
 ## [GM-800 Parameter Guide](Boss-GM-800-Parameter-Guide.md)
 
-**Vendor:** Boss · **Version:** eng02 · **PDF:** `Boss-GM-800-Parameter-Guide.pdf` (3 MB) · **Download:** _(url TBD)_
+**Developer:** Boss · **Version:** eng02 · **PDF:** `Boss-GM-800-Parameter-Guide.pdf` (3 MB) · **Download:** _(url TBD)_
 
 <details>
 <summary>Table of contents</summary>
@@ -193,7 +193,7 @@ _(no embedded TOC in PDF)_
 
 ## [GM-800 Reference Manual](Boss-GM-800-Reference.md)
 
-**Vendor:** Boss · **Version:** eng02 · **PDF:** `Boss-GM-800-Reference.pdf` (3 MB) · **Download:** https://static.roland.com/assets/media/pdf/GM-800_ReferenceManual_eng02_W.pdf
+**Developer:** Boss · **Version:** eng02 · **PDF:** `Boss-GM-800-Reference.pdf` (3 MB) · **Download:** https://static.roland.com/assets/media/pdf/GM-800_ReferenceManual_eng02_W.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -257,7 +257,7 @@ _(no embedded TOC in PDF)_
 
 ## [GM-800 Sound List](Boss-GM-800-Sound-List.md)
 
-**Vendor:** Boss · **Version:** multi01 · **PDF:** `Boss-GM-800-Sound-List.pdf` (0 MB) · **Download:** _(url TBD)_
+**Developer:** Boss · **Version:** multi01 · **PDF:** `Boss-GM-800-Sound-List.pdf` (0 MB) · **Download:** _(url TBD)_
 
 <details>
 <summary>Table of contents</summary>
@@ -269,7 +269,7 @@ _(no embedded TOC in PDF)_
 
 ## [RC-1 Loop Station](Boss-RC-1-Loop-Station.md)
 
-**Vendor:** Boss · **Version:** eng02 · **PDF:** `Boss-RC-1-Loop-Station.pdf` (0 MB) · **Download:** https://static.roland.com/assets/media/pdf/RC-1_eng03_W.pdf
+**Developer:** Boss · **Version:** eng02 · **PDF:** `Boss-RC-1-Loop-Station.pdf` (0 MB) · **Download:** https://static.roland.com/assets/media/pdf/RC-1_eng03_W.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -281,7 +281,7 @@ _(no embedded TOC in PDF)_
 
 ## [SY-1 Synthesizer](Boss-SY-1-Synth.md)
 
-**Vendor:** Boss · **Version:** eng03 · **PDF:** `Boss-SY-1-Synth.pdf` (0 MB) · **Download:** https://static.roland.com/assets/media/pdf/SY-1_eng02_W.pdf
+**Developer:** Boss · **Version:** eng03 · **PDF:** `Boss-SY-1-Synth.pdf` (0 MB) · **Download:** https://static.roland.com/assets/media/pdf/SY-1_eng02_W.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -293,7 +293,7 @@ _(no embedded TOC in PDF)_
 
 ## [VE-500 Editor Manual](Boss-VE-500-Editor.md)
 
-**Vendor:** Boss · **Version:** eng01 · **PDF:** `Boss-VE-500-Editor.pdf` (0 MB) · **Download:** https://www.boss.info/global/support/by_product/ve-500/owners_manuals/
+**Developer:** Boss · **Version:** eng01 · **PDF:** `Boss-VE-500-Editor.pdf` (0 MB) · **Download:** https://www.boss.info/global/support/by_product/ve-500/owners_manuals/
 
 <details>
 <summary>Table of contents</summary>
@@ -327,7 +327,7 @@ _(no embedded TOC in PDF)_
 
 ## [VE-500 MIDI Implementation Chart](Boss-VE-500-MIDI-Implementation.md)
 
-**Vendor:** Boss · **Version:** eng01 · **PDF:** `Boss-VE-500-MIDI-Implementation.pdf` (0 MB) · **Download:** https://www.boss.info/global/support/by_product/ve-500/owners_manuals/
+**Developer:** Boss · **Version:** eng01 · **PDF:** `Boss-VE-500-MIDI-Implementation.pdf` (0 MB) · **Download:** https://www.boss.info/global/support/by_product/ve-500/owners_manuals/
 
 <details>
 <summary>Table of contents</summary>
@@ -339,7 +339,7 @@ _(no embedded TOC in PDF)_
 
 ## [VE-500 Vocal Performer Owner's Manual](Boss-VE-500-Owners-Manual.md)
 
-**Vendor:** Boss · **Version:** eng04 · **PDF:** `Boss-VE-500-Owners-Manual.pdf` (3 MB) · **Download:** https://www.boss.info/global/support/by_product/ve-500/owners_manuals/
+**Developer:** Boss · **Version:** eng04 · **PDF:** `Boss-VE-500-Owners-Manual.pdf` (3 MB) · **Download:** https://www.boss.info/global/support/by_product/ve-500/owners_manuals/
 
 <details>
 <summary>Table of contents</summary>
@@ -390,7 +390,7 @@ _(no embedded TOC in PDF)_
 
 ## [VE-500 Parameter Guide](Boss-VE-500-Parameter-Guide.md)
 
-**Vendor:** Boss · **Version:** eng01 · **PDF:** `Boss-VE-500-Parameter-Guide.pdf` (4 MB) · **Download:** https://www.boss.info/global/support/by_product/ve-500/owners_manuals/
+**Developer:** Boss · **Version:** eng01 · **PDF:** `Boss-VE-500-Parameter-Guide.pdf` (4 MB) · **Download:** https://www.boss.info/global/support/by_product/ve-500/owners_manuals/
 
 <details>
 <summary>Table of contents</summary>
@@ -461,7 +461,7 @@ _(no embedded TOC in PDF)_
 
 ## [FP-30X Digital Piano](Roland-FP-30X-Piano.md)
 
-**Vendor:** Roland · **Version:** eng04 · **PDF:** `Roland-FP-30X-Piano.pdf` (4 MB) · **Download:** https://static.roland.com/assets/media/pdf/FP-30X_eng04_W.pdf
+**Developer:** Roland · **Version:** eng04 · **PDF:** `Roland-FP-30X-Piano.pdf` (4 MB) · **Download:** https://static.roland.com/assets/media/pdf/FP-30X_eng04_W.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -510,7 +510,7 @@ _(no embedded TOC in PDF)_
 
 ## [TD-17 Addendum](Roland-TD-17-Addendum.md)
 
-**Vendor:** Roland · **Version:** eng01 · **PDF:** `Roland-TD-17-Addendum.pdf` (0 MB) · **Download:** https://www.roland.com/global/support/by_product/td-17/owners_manuals/
+**Developer:** Roland · **Version:** eng01 · **PDF:** `Roland-TD-17-Addendum.pdf` (0 MB) · **Download:** https://www.roland.com/global/support/by_product/td-17/owners_manuals/
 
 <details>
 <summary>Table of contents</summary>
@@ -522,7 +522,7 @@ _(no embedded TOC in PDF)_
 
 ## [TD-17 Data List](Roland-TD-17-DataList.md)
 
-**Vendor:** Roland · **Version:** eng03 · **PDF:** `Roland-TD-17-DataList.pdf` (1 MB) · **Download:** https://static.roland.com/assets/media/pdf/TD-17_DataList_eng01_W.pdf
+**Developer:** Roland · **Version:** eng03 · **PDF:** `Roland-TD-17-DataList.pdf` (1 MB) · **Download:** https://static.roland.com/assets/media/pdf/TD-17_DataList_eng01_W.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -611,7 +611,7 @@ _(no embedded TOC in PDF)_
 
 ## [TD-17 Owner's Manual](Roland-TD-17.md)
 
-**Vendor:** Roland · **Version:** eng01 · **PDF:** `Roland-TD-17.pdf` (3 MB) · **Download:** https://static.roland.com/assets/media/pdf/TD-17_eng01_W.pdf
+**Developer:** Roland · **Version:** eng01 · **PDF:** `Roland-TD-17.pdf` (3 MB) · **Download:** https://static.roland.com/assets/media/pdf/TD-17_eng01_W.pdf
 
 <details>
 <summary>Table of contents</summary>

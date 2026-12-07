@@ -14,7 +14,7 @@ time_signature:
 
 # Bittersweet
 
-Cover of **Bittersweet** by Hoodoo Gurus, for one-man-band.
+This is a cover of **Bittersweet** by Hoodoo Gurus, for one-man-band.
 
 ## Files
 

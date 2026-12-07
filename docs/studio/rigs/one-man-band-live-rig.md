@@ -1,22 +1,22 @@
-# Live Performance Rig — Design Summary
+# Live Performance Rig Design Summary
 
-> **Status: planned.** A potential future rig for live one-man-band shows. This is not the
+> This is a planned, potential future rig for live one-man-band shows. It is not the
 > current studio setup; that's in the [overview](../overview.md) and
 > [`data/inventory/`](../../../data/inventory/README.md). Before building it, check the gear
-> against what's owned ([first-pass notes](../inventory-first-pass.md), finding 4):
+> against what's owned ([planned.toml](../../../data/inventory/planned.toml)):
 > - The VG-800, GK-5, NUX Optima Air, MOTU M4 and AbleSet don't appear in the manuals or on
 >   the machine.
-> - The owned **GM-800** and the **Apollo** interfaces might stand in for the VG-800 and the
+> - The **GM-800** (planned, not owned) and the owned **Apollo** interfaces might stand in for the VG-800 and the
 >   M4.
 >
-> Ableton/AbleSet versions, scripting options, AbleSet OSC/MIDI control and manual pointers:
-> [one-man-band-ableton-ableset.md](one-man-band-ableton-ableset.md).
+> Ableton/AbleSet versions, scripting options, AbleSet OSC/MIDI control and manual pointers
+> are in [one-man-band-ableton-ableset.md](one-man-band-ableton-ableset.md).
 >
 > When it's built, its wiring goes in `data/inventory/connections.live-one-man.toml` (rig
 > `live-one-man`).
 
 ## Philosophy
-Solo singer-guitarist performing original songs. Technology should be invisible — the aesthetic is "guy with a guitar." Loops and backing elements support the songs rather than define them. Maximum setup and debugging at home; arrive at the gig and be ready in 10 minutes.
+The rig is for a solo singer-guitarist performing original songs. Technology should be invisible — the aesthetic is "guy with a guitar." Loops and backing elements support the songs rather than define them. Do the maximum setup and debugging at home, then arrive at the gig and be ready in 10 minutes.
 
 ---
 
@@ -62,7 +62,9 @@ Solo singer-guitarist performing original songs. Technology should be invisible 
 - **Outputs 1/2** → PA (audience mix)
 - **Outputs 3/4** → IEM mix (private monitor)
 
-### Interface Input Allocation (fully utilized)
+### Interface Input Allocation
+
+Every input on the interface is used.
 
 | Input | Source |
 |-------|--------|
@@ -90,7 +92,9 @@ Cue tracks in Ableton are routed exclusively to outputs 3/4 — they never touch
 
 ## MIDI Architecture
 
-### Ableton → Pedals (automated, per song/section)
+### Ableton → Pedals
+These messages are automated, per song or section.
+
 - **Program changes** to VG-800 and VE-500 at scene/song transitions
 - **CC messages** to VG-800 for within-song automation:
   - Mute/unmute regular guitar input
@@ -113,7 +117,7 @@ Cue tracks in Ableton are routed exclusively to outputs 3/4 — they never touch
 ## Ableton Architecture
 
 ### Approach
-Arrangement View as primary mode — each song has a real timeline. The full set lives in one Arrangement file; songs play in sequence with gaps for stage banter.
+Arrangement View is the primary mode: each song has a real timeline. The full set lives in one Arrangement file; songs play in sequence with gaps for stage banter.
 
 ### Per-Song Structure
 - Pre-recorded loops as audio clips — recorded at home with the same signal chain, triggered at the right bar
@@ -126,7 +130,9 @@ Arrangement View as primary mode — each song has a real timeline. The full set
 - Foot controller steps through songs
 - Scene launch quantization set to bar-level so transitions never happen mid-beat
 
-### Ableton Track Layout (sketch)
+### Ableton Track Layout
+This layout is a sketch.
+
 | Track | Content |
 |-------|---------|
 | Loop | Pre-recorded loop audio per song |
@@ -159,5 +165,5 @@ The VG-800 supports multiple configurations within a song via Ableton-driven MID
 2. ~~Confirm AbleSet compatibility with current Ableton Live 12 version~~ Works with all editions of Live 10–12, including Standard; Max for Live not required ([notes](one-man-band-ableton-ableset.md))
 3. Choose specific foot controller (4-button minimum: next song, previous, stop, panic)
 4. Evaluate wired vs wireless IEM — depends on how much you move on stage
-5. Acoustic guitar — confirm NUX Optima Air output level is line-level compatible with interface input
+5. Confirm the NUX Optima Air's output level (acoustic guitar) is line-level compatible with the interface input
 6. Build and test one complete song in Ableton before designing the full set template

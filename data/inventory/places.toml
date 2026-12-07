@@ -1,6 +1,6 @@
 # Physical places: the room and the furniture/structures that hold gear.
 # Places nest via `in` (room → desk → shelf). Units point at a place id with `place = "..."`.
-# Model: docs/studio/model.md §6 (Place) · Rules: docs/studio/inventory.md
+# Model: docs/ontology/model.md §6 (Place) · Rules: docs/studio/inventory.md
 
 [[place]]
 id = "studio-room"

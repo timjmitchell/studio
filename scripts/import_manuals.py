@@ -2,7 +2,7 @@
 # requires-python = ">=3.10"
 # ///
 """One-time import: copy studio manuals from ~/Desktop and iCloud Drive into
-data/manuals/<category>/ with clean, vendor-prefixed filenames.
+data/manuals/<category>/ with clean, developer-prefixed filenames.
 
 Idempotent: skips a destination that already exists. Reports any missing
 sources instead of failing. Re-runnable as gear is added.

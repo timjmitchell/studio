@@ -1,0 +1,121 @@
+# Studio drum roles: one simple kit that any drum MIDI file or controller plays on any
+# SD3 preset. `uv run agents/sd3/sd3.py adapt <preset>` binds each role to a piece that is
+# loaded in the kit and rewrites the preset's aliases so every note below plays it.
+#
+#   notes   General MIDI drum notes (plus studio notes, e.g. 1 for perc-2)
+#   piece   which loaded piece plays the role; chosen in sd3.py (pick_pieces):
+#             snare, hats: the snare / hi-hat slot
+#             tom-hi   1st rack tom (floor 1 if the kit has no rack tom)
+#             tom-mid  2nd rack tom; else floor 1 if there are 2 floor toms; else tom-hi
+#             tom-low  the lowest floor tom (last rack tom if no floor tom)
+#             crash-1  the crash the kit already plays on 49; else cymbal position 2; else
+#                      the first crash loaded
+#             crash-2  the crash already on 57; else position 5; else the next; else crash-1
+#             kick     the Kick slot, else wherever a kick drum is loaded (even a tom slot)
+#             ride     a Ride slot, else the cymbal at position 4, else the cymbal the preset
+#                      already rides on 51 (it stays a crash too)
+#             splash / china  a Splash / China slot, else the extra cymbal (not crash-1,
+#                      crash-2 or ride) the preset already plays on 55 / 52, so library
+#                      grooves keep their special cymbals; else `fallback`
+#             perc-1, perc-2  SD3's added instruments (one-shots, tambourine, shaker, ...):
+#                      perc-1 = the tambourine if added, else the first; perc-2 = the next
+#   art     regex for the articulation within that piece
+#
+# Principle: whatever the kit comes with stays in it; adapt maps it onto these roles.
+# A role with no loaded piece (and no fallback) leaves its notes as the preset has them, so
+# library grooves are unchanged (e.g. GM 54 may still choke a cymbal). Notes not listed here
+# are always left alone.
+# Per-kit choices: agents/sd3/kits/<preset name>.toml, e.g.  crash-2 = "Cymbal3 crash3"
+# Background: data/setup/superior-drummer-3.md §2.4, §4.
+
+[role.kick]
+notes = [36, 35]
+piece = "kick"
+art = '^kickR$'
+
+[role.snare]
+notes = [38]
+piece = "snare"
+art = '^snareR$'
+
+[role.sidestick]
+notes = [37]
+piece = "snare"
+art = '^snareSL$'
+
+[role.rimshot]
+notes = [40]
+piece = "snare"
+art = '^snareFX$'
+
+[role.hh-closed]
+notes = [42]
+piece = "hats"
+art = '^hatsTP$'
+
+[role.hh-pedal]
+notes = [44]
+piece = "hats"
+art = '^hatsPL$'
+
+[role.hh-open]
+notes = [46]
+piece = "hats"
+art = '^hatsO2$'
+
+[role.tom-hi]
+notes = [48, 50]
+piece = "tom-hi"
+art = '^(tom|oct)\d+R$'
+
+[role.tom-mid]
+notes = [47, 45]
+piece = "tom-mid"
+art = '^(tom|oct)\d+R$'
+
+[role.tom-low]
+notes = [43, 41]
+piece = "tom-low"
+art = '^(tom|oct)\d+R$'
+
+[role.crash-1]
+notes = [49]
+piece = "crash-1"
+art = '^crash\d+$'
+
+[role.crash-2]
+notes = [57]
+piece = "crash-2"
+art = '^crash\d+$'
+
+[role.splash]
+notes = [55]              # GM splash: the kit's splash if it has one, else crash-1
+piece = "splash"
+art = '^(splash|crash|china)\d+$'
+fallback = "crash-1"
+
+[role.china]
+notes = [52]              # GM China: the kit's China if it has one, else crash-2
+piece = "china"
+art = '^(china|crash|splash)\d+$'
+fallback = "crash-2"
+
+[role.ride]
+notes = [51, 59]
+piece = "ride"
+art = '^ride\d+$|^crash\d+RT$'
+
+[role.ride-bell]
+notes = [53]
+piece = "ride"
+art = '^ride\d+BL$|^crash\d+BL$'
+
+[role.perc-1]
+notes = [54]              # GM tambourine
+piece = "perc-1"
+art = '^(?!.*(Ctrl|Trig)).'
+
+[role.perc-2]
+notes = [1, 56, 39]       # studio note 1; GM cowbell, hand clap
+piece = "perc-2"
+art = '^(?!.*(Ctrl|Trig)).'

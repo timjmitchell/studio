@@ -14,7 +14,7 @@ time_signature:
 
 # The Promise
 
-Cover of **The Promise** by When in Rome, for one-man-band.
+This is a cover of **The Promise** by When in Rome, for one-man-band.
 
 ## Files
 

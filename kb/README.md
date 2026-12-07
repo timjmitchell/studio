@@ -1,7 +1,7 @@
-# kb/ — Knowledge Base index & query
+# Knowledge base index and query
 
-The **retrieval layer** for studio's docs. Thin, file-based indexes over the
-local Markdown corpora that the `kb` and `logichelp` skills read first, opening
+This is the **retrieval layer** for studio's docs. It holds thin, file-based indexes
+over the local Markdown corpora that the `kb` and `logichelp` skills read first, opening
 individual documents only when they need detail. **No database, no embeddings,
 no MCP** — just JSON.
 

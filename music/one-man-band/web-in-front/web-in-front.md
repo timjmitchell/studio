@@ -14,7 +14,7 @@ time_signature:
 
 # Web in Front
 
-Cover of **Web in Front** by Archers of Loaf, for one-man-band.
+This is a cover of **Web in Front** by Archers of Loaf, for one-man-band.
 
 ## Files
 

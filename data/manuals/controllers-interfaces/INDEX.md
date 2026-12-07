@@ -4,7 +4,7 @@
 
 ## [MPK249 User Guide](Akai-MPK249-User-Guide.md)
 
-**Vendor:** Akai Professional · **Version:** 1.0 · **PDF:** `Akai-MPK249-User-Guide.pdf` (1 MB) · **Download:** https://cdn.inmusicbrands.com/akai/attachments/MPK249/MPK249%20-%20User%20Guide%20-%20v1.0.pdf
+**Developer:** Akai Professional · **Version:** 1.0 · **PDF:** `Akai-MPK249-User-Guide.pdf` (1 MB) · **Download:** https://cdn.inmusicbrands.com/akai/attachments/MPK249/MPK249%20-%20User%20Guide%20-%20v1.0.pdf
 
 <details>
 <summary>Table of contents</summary>
@@ -60,7 +60,7 @@
 
 ## [iRig HD X User Manual](IK-iRig-HD-X-User-Manual.md)
 
-**Vendor:** IK Multimedia · **PDF:** `IK-iRig-HD-X-User-Manual.pdf` (11 MB) · **Download:** _(url TBD)_
+**Developer:** IK Multimedia · **PDF:** `IK-iRig-HD-X-User-Manual.pdf` (11 MB) · **Download:** _(url TBD)_
 
 <details>
 <summary>Table of contents</summary>
@@ -127,7 +127,7 @@
 
 ## [Launchkey Mini Mk4 (25) User Guide](Novation-Launchkey-Mk4-Mini-25-User-Guide.md)
 
-**Vendor:** Novation · **Version:** 1.1 · **PDF:** `Novation-Launchkey-Mk4-Mini-25-User-Guide.pdf` (16 MB) · **Download:** https://fael-downloads-prod.focusrite.com/customer/prod/downloads/launchkey_mk4_mini_25_user_guide_v3_en.pdf
+**Developer:** Novation · **Version:** 1.1 · **PDF:** `Novation-Launchkey-Mk4-Mini-25-User-Guide.pdf` (16 MB) · **Download:** https://fael-downloads-prod.focusrite.com/customer/prod/downloads/launchkey_mk4_mini_25_user_guide_v3_en.pdf
 
 <details>
 <summary>Table of contents</summary>

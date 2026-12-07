@@ -14,7 +14,7 @@ time_signature:
 
 # Jane of the Waking Universe
 
-Cover of **Jane of the Waking Universe** by Guided by Voices, for one-man-band.
+This is a cover of **Jane of the Waking Universe** by Guided by Voices, for one-man-band.
 
 ## Files
 

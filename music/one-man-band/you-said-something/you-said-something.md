@@ -14,7 +14,7 @@ time_signature:
 
 # You Said Something
 
-Cover of **You Said Something** by PJ Harvey, for one-man-band. The old folder was named `pj-harney`.
+This is a cover of **You Said Something** by PJ Harvey, for one-man-band. The old folder was named `pj-harney`.
 
 ## Files
 

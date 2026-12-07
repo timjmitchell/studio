@@ -14,7 +14,7 @@ time_signature:
 
 # Stop Me If You Think You've Heard This One Before
 
-Cover of **Stop Me If You Think You've Heard This One Before** by The Smiths, for one-man-band.
+This is a cover of **Stop Me If You Think You've Heard This One Before** by The Smiths, for one-man-band.
 
 ## Files
 

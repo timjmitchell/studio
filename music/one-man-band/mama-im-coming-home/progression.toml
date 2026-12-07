@@ -1,0 +1,87 @@
+# Mama, I'm Coming Home: chords and timings for Scaler (agents/scaler/README.md).
+# Chord names are concert pitch (E♭ major). Voicings are the written-key shapes (E major) on the
+# half-step-down guitar, low string first, so they sound the named chords.
+# E, A, B, C and D are the chart's diagrams; the walk's slash chords are from Tim (2026-12-05); the others are standard shapes, not from the chart.
+# Bars and chords follow the song doc's Structure table (Logic / MIDI bars, 2026-12-05).
+# ❓ Solo bar 50 is written as A♭ (the MIDI reads Fsus4/C, A♭5); the interlude's G♭ is still open.
+
+title = "Mama, I'm Coming Home"
+scale = "Eb major"
+tuning = ["Eb", "Ab", "Db", "Gb", "Bb", "Eb"]
+lane_beats = 4    # Scaler 3 Chord Duration: each Sketch Lane chord plays one bar
+# Main Track order; Verse is 4 bars, so each verse is two.
+timeline = ["Intro", "Verse", "Verse", "Pre-Chorus", "Verse", "Verse", "Pre-Chorus", "Bridge",
+            "Chorus", "Interlude", "Solo", "Pre-Chorus", "Bridge 2", "Chorus 2", "Outro"]
+
+[voicings]        # concert name = written shape
+"Eb" = "022100"          # E
+"Eb/D" = "xx1100"        # E/D#
+"Eb/Bb" = "x22100"       # E/B
+"Eb/G" = "4x2100"        # E/G#
+"Fm" = "244222"          # F#m
+"Cm" = "x46654"          # C#m
+"Ab" = "x02220"          # A
+"Absus2" = "x02200"      # Asus2
+"Bb" = "x24442"          # B
+"Cb" = "x32010"          # C (the chart's B in concert names)
+"Db" = "xx0232"          # D
+"Gb" = "320003"          # G
+
+# Each section's chords run on the Main Track in timeline order. Its Sketch Lane holds the
+# chord loop, one chord per bar (lane); lane = false leaves a section off the lanes (7 at most).
+
+[[sections]]
+name = "Intro"                                   # bars 1–5: E, then the walk twice
+chords = ["Eb:4",
+          "Eb:1", "Eb/D:1", "Cm:1", "Eb/Bb:1", "Ab:1", "Eb/G:1", "Fm:1", "Eb:1",
+          "Eb:1", "Eb/D:1", "Cm:1", "Eb/Bb:1", "Ab:1", "Eb/G:1", "Fm:1", "Eb:1"]
+lane = false                                     # same chords as the Verse lane
+
+[[sections]]
+name = "Verse"                                   # 4 bars, twice per verse (6–13, 18–25)
+# The bass walks down the scale a beat at a time (E E/D# C#m E/B A E/G# F#m E), holds Asus for a
+# bar, then a mini walk (E E/D# C#m E/B).
+chords = ["Eb:1", "Eb/D:1", "Cm:1", "Eb/Bb:1", "Ab:1", "Eb/G:1", "Fm:1", "Eb:1",
+          "Absus2:4",
+          "Eb:1", "Eb/D:1", "Cm:1", "Eb/Bb:1"]
+lane = ["Eb", "Eb/D", "Cm", "Eb/Bb", "Ab", "Eb/G", "Fm", "Absus2"]
+
+[[sections]]
+name = "Pre-Chorus"                              # 14–17, 26–29, 52–55
+chords = ["Cm:2", "Ab:2", "Eb:4", "Cm:2", "Ab:2", "Bb:4"]
+lane = ["Cm", "Ab", "Eb", "Cm", "Ab", "Bb"]
+
+[[sections]]
+name = "Bridge"                                  # 30–35
+chords = ["Ab:4", "Eb:4", "Ab:4", "Eb:4", "Ab:2", "Bb:2", "Eb:4"]
+lane = ["Ab", "Eb", "Ab", "Eb", "Ab", "Bb", "Eb"]
+
+[[sections]]
+name = "Chorus"                                  # 36–40
+chords = ["Ab:2", "Bb:2", "Cb:2", "Db:2", "Eb:4", "Cb:2", "Db:2", "Bb:4"]
+lane = ["Ab", "Bb", "Cb", "Db", "Eb", "Cb", "Db", "Bb"]
+
+[[sections]]
+name = "Interlude"                               # 41–44
+chords = ["Gb:4", "Ab:4", "Eb:4", "Bb:4"]
+lane = ["Gb", "Ab", "Eb", "Bb"]
+
+[[sections]]
+name = "Solo"                                    # 45–51
+chords = ["Ab:4", "Eb:4", "Ab:4", "Eb:4", "Ab:2", "Bb:2", "Ab:4", "Bb:4"]
+lane = ["Ab", "Eb", "Ab", "Eb", "Ab", "Bb", "Ab", "Bb"]
+
+[[sections]]
+name = "Bridge 2"                                # 56–62; bar 62 is the 2/4 bar
+chords = ["Ab:4", "Eb:4", "Ab:4", "Eb:4", "Ab:2", "Bb:2", "Eb:4", "Ab:2"]
+lane = false
+
+[[sections]]
+name = "Chorus 2"                                # 63–70
+chords = ["Ab:2", "Bb:2", "Cb:2", "Db:2", "Eb:4", "Cb:2", "Db:2", "Eb:4", "Cb:2", "Db:2", "Eb:4", "Cb:2", "Db:2"]
+lane = false
+
+[[sections]]
+name = "Outro"                                   # 71–73: the walk once, ending on E
+chords = ["Eb:1", "Eb/D:1", "Cm:1", "Eb/Bb:1", "Ab:1", "Eb/G:1", "Eb:6"]
+lane = false

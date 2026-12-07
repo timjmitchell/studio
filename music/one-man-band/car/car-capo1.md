@@ -29,7 +29,7 @@ A5/E            E
 When you find out what comets, stars, and moons are all about I wanna see
 their
 F#m                                D/F#
-Faces turn their backs and head to slowly get smaller
+Faces turn to backs of heads and slowly get smaller
 A5/E            E
      I wanna see it
    F#m D/F#
@@ -51,7 +51,7 @@ A             A/G#            F#m
 D                F#m                 E
   I want to think  what I should know
 Bm              E                F#m
-  Want you to do me what you show
+  Want you to do to me what you showed
  
  
 [Pre-Chorus]
@@ -80,7 +80,7 @@ A            E
 When you get stoned on the cloudy breezy desert afternoon I wanna see
 it
   F#m                  D
-Untame itself and break  its own earth
+Untame itself and break its owner
 A               E
   I wanna see it
    D
@@ -127,7 +127,7 @@ D|-------------------------------------------------------------------------|
 A|-----6p3------6p3--------------------------------------------------------|
 E|-3-3-----6-3------6------------------------------------------------------|
  
-Solo over this using Gmin pentatonic 1st position;
+Solo over this using G minor pentatonic box 5, at standard (no-capo) frets from the 1st fret (box 1 starts on G at the 3rd fret):
  
 e|---------------------1-3-------------------------------------------------|
 B|-----------------1-3-----------------------------------------------------|

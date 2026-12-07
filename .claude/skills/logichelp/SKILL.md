@@ -10,8 +10,8 @@ Answer the user's Logic Pro question from the manuals at `data/manuals/daw-video
 - `logic-pro-mac-user-guide.md` — main app (mixing, arranging, automation, etc.)
 - `logic-pro-mac-instruments-user-guide.md` — software instruments (Sculpture, ES2, Drum Kit Designer, etc.)
 - `logic-pro-mac-effects-user-guide.md` — effect plug-ins (Space Designer, ChromaVerb, amps, etc.)
-- `Logic-Pro-Field-Notes.md` — Tim's own notes (Varispeed, Flex & Follow, alternatives,
-  key commands, scripting Logic). Small; check it first, since it records what's been
+- `data/setup/logic-pro.md` — the Logic Pro setup, Tim's own notes (Varispeed, Flex & Follow, alternatives,
+  key commands, scripting Logic). It's small; check it first, since it records what's been
   tested on this machine.
 
 The full guides are too large to load into main context. **Route with the kb
@@ -21,10 +21,10 @@ for non-Logic gear or a repo-wide search, use the `kb` skill instead.
 
 ## What to do
 
-1. **Get the question.** If the user passed args after `/logichelp`, that's the
+1. Get the question. If the user passed args after `/logichelp`, that's the
    question. Otherwise ask what they want to know.
 
-2. **Route with the index.** Run the query against the manuals store:
+2. Route with the index. Run the query against the manuals store:
 
    ```bash
    uv run kb/query.py "<the user's question or key terms>" --store manuals --limit 8 --json
@@ -35,14 +35,14 @@ for non-Logic gear or a repo-wide search, use the `kb` skill instead.
    it. If the index is missing/stale (empty results for an obvious term, or a
    "No indexes" error), rebuild once with `uv run kb/index.py` and retry.
 
-3. **Narrow to the Logic guide(s).** From the ranked hits, pick the
+3. Narrow to the Logic guide(s). From the ranked hits, pick the
    `daw-video/logic-pro-mac-*.md` file(s) the question belongs to — effects vs
-   instruments vs main guide — plus `Logic-Pro-Field-Notes.md` if it covers the
+   instruments vs main guide — plus `data/setup/logic-pro.md` if it covers the
    topic. (Non-Logic hits like a Boss pedal or a plugin are
    the `kb` skill's territory; ignore them here unless the user's question
    genuinely spans them.)
 
-4. **Read only the relevant sections.** For the chosen guide(s), locate the
+4. Read only the relevant sections. For the chosen guide(s), locate the
    section — `grep -n` for the heading, then Read that line range — or, if the
    question spans several sections or files, spawn one Explore subagent per file
    with a self-contained prompt that:
@@ -52,7 +52,7 @@ for non-Logic gear or a repo-wide search, use the `kb` skill instead.
      heading each excerpt sits under, and a one-line note on what it covers
    - Caps the response ("under 400 words, excerpts only — do not paraphrase")
 
-5. **Synthesize the answer** from the excerpts, citing sections by heading or
+5. Synthesize the answer from the excerpts, citing sections by heading or
    `file:line`. If the excerpts don't cover the question, say so plainly rather
    than guessing — the manuals are the source of truth here.
 

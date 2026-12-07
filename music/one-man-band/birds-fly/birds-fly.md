@@ -14,7 +14,7 @@ time_signature:
 
 # Birds Fly (Whisper to a Scream)
 
-Cover of **Birds Fly (Whisper to a Scream)** by The Icicle Works, for one-man-band.
+This is a cover of **Birds Fly (Whisper to a Scream)** by The Icicle Works, for one-man-band.
 
 ## Files
 

@@ -18,6 +18,7 @@ Incremental: pages already on disk are skipped unless --force.
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import time
 from pathlib import Path
@@ -127,8 +128,8 @@ def main() -> None:
         rows.append((name, f"{title} (legacy MIDI Guitar 2 docs)"))
 
     rows.sort()
-    notes = DEST / "MIDI-Guitar-3-Field-Notes.md"  # hand-written, not mirrored
-    see_also = f"See also: [Field Notes]({notes.name}).\n\n" if notes.exists() else ""
+    notes = ROOT / "data" / "setup" / "midi-guitar-3.md"  # hand-written setup doc, not mirrored
+    see_also = f"See also: [Setup]({os.path.relpath(notes, DEST)}).\n\n" if notes.exists() else ""
     (DEST / "INDEX.md").write_text(
         "# MIDI Guitar 3 documentation (offline mirror)\n\n"
         f"Mirrored from {BASE} by `scripts/fetch_jamlive_docs.py`. "

@@ -14,7 +14,7 @@ time_signature:
 
 # Solar Sister
 
-Cover of **Solar Sister** by The Posies, for one-man-band.
+This is a cover of **Solar Sister** by The Posies, for one-man-band.
 
 ## Files
 

@@ -5,7 +5,7 @@ id = "hr824-pair"
 name = "Mackie HR824 (pair)"
 kind = "studio-monitor"
 status = "owned"
-product = { vendor = "Mackie", model = "HR824", variant = "mk1" }   # Tim, 2026-10-11
+product = { developer = "Mackie", model = "HR824", variant = "mk1" }   # Tim, 2026-10-11
 functions = ["transduce"]
 place = "desk"
 manual = "data/manuals/monitors/Mackie-HR824-Owners-Manual.md"
@@ -21,7 +21,7 @@ name = "Sony MDR-7506"
 notes = "EQ'd flat for reference monitoring with SoundID in Console (Apollo Monitor Correction). Profile: 'Sony MDR-7506 Wired Average'."
 kind = "headphones"
 status = "owned"
-product = { vendor = "Sony", model = "MDR-7506" }
+product = { developer = "Sony", model = "MDR-7506" }
 functions = ["transduce"]
 
 ports = [
@@ -33,7 +33,7 @@ id = "turbosound-wedge"
 name = "Turbosound powered floor monitor"
 kind = "pa-speaker"
 status = "owned"
-product = { vendor = "Turbosound", model = "TFM-AN series?", variant = "?" }   # exact model? [I13]
+product = { developer = "Turbosound", model = "TFM-AN series?", variant = "?" }   # exact model? [I13]
 functions = ["transduce"]
 notes = "~1000 W powered wedge. Studio: rehearsal and singing vocal ideas. Also a live wedge."
 manual = "data/manuals/monitors/Turbosound-TFM-AN-Monitors.md"
@@ -47,7 +47,7 @@ id = "psm300-tx"
 name = "Shure PSM300 transmitter"
 kind = "iem-transmitter"
 status = "owned"
-product = { vendor = "Shure", model = "PSM300", variant = "transmitter" }
+product = { developer = "Shure", model = "PSM300", variant = "transmitter" }
 functions = ["route"]
 place = "desk"
 place_note = "Tim: 'Shure IEM receiver' on the desk. Assumed to be this base unit (the transmitter); the bodypack is the worn receiver. Confirm."
@@ -62,7 +62,7 @@ id = "psm300-pack"
 name = "Shure PSM300 bodypack + earphones"
 kind = "in-ear-monitor"
 status = "owned"
-product = { vendor = "Shure", model = "PSM300", variant = "bodypack" }
+product = { developer = "Shure", model = "PSM300", variant = "bodypack" }
 functions = ["transduce"]
 
 ports = [
