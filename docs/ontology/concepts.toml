@@ -1,5 +1,11 @@
 # Canonical concepts: the reference layer that device terms map to. 🚧 First pass, 2026-12-06.
 #
+# The scope is music composition, performance and recording in Tim's studio, and every label
+# here is read in that sense (Tim, 2026-12-07). A label that narrows a general word narrows it to
+# that scope: "track" is a lane on a multitrack, not a track on a released record. Release and
+# catalogue terms are outside it. Where an existing ontology covers a concept, the concept maps
+# to it, and a new concept is added only where none fits (see docs/ontology/README.md).
+#
 # This is a draft list, collected from model.md §4–§7 and song-model.md §3, so that every
 # developer term (glossary.md, mapping files, setup docs) has something to map to, and so the
 # music side can carry over to any device. Nothing here is decided by being listed. Duplicates,
@@ -13,15 +19,34 @@
 #               "studio" : exists only in or about devices
 #               "both"   : data about the work itself (datasets, files, events)
 #               "gray"   : not clear yet; `gray` says why
+#   level       studio concepts only, after the Studio Ontology's modules (Tim, 2026-12-07):
+#               "practice"   : how studio work is organized, whatever the product (track, channel,
+#                              insert, main mix). Products name this level differently.
+#               "gear"       : the things Tim calls up and owns (device, unit, plug-in, emulation)
+#               "technology" : how the gear is built and connected (port, protocol, plug-in
+#                              format). Terms here usually come from a standard.
 #   group       for reading only
 #   definition  one sentence
 #   broader     the more general concept, if any
 #   part_of     the concept this is a part of, if any
+#   match       the same or a close term in an existing ontology: { term, relation, note }.
+#               relation is "same" (skos:exactMatch) or "close" (skos:closeMatch). Prefixes:
+#                 mo:          Music Ontology          http://purl.org/ontology/mo/
+#                 event:       Event ontology          http://purl.org/NET/c4dm/event.owl#
+#                 tl:          Timeline ontology       http://purl.org/NET/c4dm/timeline.owl#
+#                 keys:        Keys ontology           http://purl.org/NET/c4dm/keys.owl#
+#                 chord:       Chord Ontology          http://purl.org/ontology/chord/
+#                 aufx:        Audio Effect Ontology   https://w3id.org/aufx/ontology/1.0#
+#                 prov:        W3C PROV-O              http://www.w3.org/ns/prov#
+#                 studio:, device:, con:, mixer:, multitrack:  Studio Ontology (Fazekas &
+#                              Sandler 2011). No file was found, so these matches are provisional.
+#               First pass 2026-12-07, from an audit of all concepts against these ontologies.
 #   defined_in  where the current text lives
 #   status      "agreed" (Tim has decided it), "draft" (written, not decided), "open" (a question
 #               names it), "duplicate" (defined twice), "gap" (used but not defined anywhere)
 #   question    the open question, if any
 #   gray        why the side isn't clear
+#   note        a rule or decision that applies to the concept
 
 # ── The song ────────────────────────────────────────────────────────────────────────────────
 
@@ -32,9 +57,20 @@ alt = ["tune", "the song we're working on"]
 side = "music"
 group = "song"
 definition = "What we open to write, rehearse or record: a title or working title, always a work in progress, with its key, song structure, arrangements and song dataset."
-defined_in = ["song-model §3.2 (as Version)", "model §5 Version"]
-status = "open"
-question = "Tim, 2026-12-06: make 'song' the working unit and push Work/Version to the background. Today's text says song = Work."
+defined_in = ["song-model §3.2", "model §5 Song"]
+status = "agreed"
+note = "Song is the working unit (Tim, 2026-12-06), and Work stays in the background. A song has one or more versions (Tim, 2026-12-07)."
+
+[[concept]]
+id = "version"
+label = "version"
+alt = ["the band version", "the one-man-band version", "the slow version", "demo"]
+side = "music"
+group = "song"
+definition = "One way of doing a song. A version can keep all of the song's data and differ only in how it's performed, or change song data such as tempo, key, song structure or orchestration."
+defined_in = ["song-model §3.2"]
+status = "draft"
+note = "Version is in the everyday sense, not the industry's (remix, edit, release), which is out of scope. Every song has at least one version. A version records only what differs from the song's data; one that changes no data is a different performance, and it points to the DAW project or mixed audio file that holds it. A song played by two Projects would have a version for each, though no song is shared today (Tim, 2026-12-07)."
 
 [[concept]]
 id = "work"
@@ -43,27 +79,17 @@ alt = ["composition", "song (industry sense)"]
 side = "music"
 group = "song"
 definition = "The composition (melody, harmony, lyrics) independent of any recording; matters for covers, credits and linking two songs that share it."
+match = [{ term = "mo:MusicalWork", relation = "same" }]
 defined_in = ["model §4.4", "model §5 Work"]
 status = "draft"
-
-[[concept]]
-id = "version"
-label = "Version"
-alt = ["our version", "the cover"]
-side = "music"
-group = "song"
-definition = "Our take on a Work, which gets played and recorded."
-defined_in = ["model §4.4", "model §5 Version", "song-model §3.2"]
-status = "duplicate"
-question = "Same thing as 'song' in the working sense? Keep only as a formal label, or drop."
 
 [[concept]]
 id = "cover"
 label = "cover"
 side = "music"
 group = "song"
-definition = "A song (Version) of a Work someone else wrote."
-broader = "version"
+definition = "A song whose Work someone else wrote."
+broader = "song"
 defined_in = ["model §4.4"]
 status = "draft"
 
@@ -74,51 +100,32 @@ alt = ["arrangement (legal sense)"]
 side = "music"
 group = "song"
 definition = "Relation, Work to Work: a derivative Work with enough new material to be a work of its own."
+match = [{ term = "mo:arrangement_of", relation = "close" }]
 defined_in = ["model §4.4"]
 status = "agreed"
 
 [[concept]]
 id = "recording"
 label = "recording"
-alt = ["track", "mix", "bounce", "demo"]
-side = "gray"
+alt = ["the audio", "the original", "reference track"]
+side = "both"
 group = "song"
-definition = "Fixed audio: one specific mix or edit; written by a device, played back by a device."
+definition = "An audio file of a song. For a cover, the recording of the song is loaded into a device (audio on a track in a Session) to analyze and learn it."
+broader = "file"
+match = [{ term = "mo:AudioFile", relation = "close" }]
 defined_in = ["model §4.4", "model §5 Recording"]
-status = "draft"
-gray = "A music fact (the reference recording is canonical) but it only exists because a device wrote it, and only sounds when a device reads it."
-
-[[concept]]
-id = "reference-recording"
-label = "reference recording"
-alt = ["the record", "the original"]
-side = "gray"
-group = "song"
-definition = "The recording a cover follows; canonical audio that won't match documentation until it's tempo-mapped."
-broader = "recording"
-defined_in = ["song-model §3.3"]
-status = "draft"
-gray = "Same as recording."
+status = "agreed"
 
 [[concept]]
 id = "performance"
 label = "performance"
 alt = ["the gig", "playing it live"]
-side = "gray"
+side = "both"
 group = "song"
 definition = "Playing a song live, as an Event."
+broader = "event"
+match = [{ term = "mo:Performance", relation = "close" }]
 defined_in = ["model §4.4", "model §5 Event"]
-status = "draft"
-gray = "People play, but in this studio every sound reaches anyone through devices that read it (mic, preamp, amp)."
-
-[[concept]]
-id = "release"
-label = "release"
-alt = ["album", "EP", "single", "record"]
-side = "music"
-group = "song"
-definition = "A published package of recordings."
-defined_in = ["model §4.4", "model §5 Release"]
 status = "draft"
 
 [[concept]]
@@ -128,6 +135,7 @@ alt = ["band", "act", "songwriter"]
 side = "music"
 group = "song"
 definition = "Who is credited: writer of a Work, performer of a recording or performance."
+match = [{ term = "mo:MusicArtist", relation = "close" }]
 defined_in = ["model §4.4", "model §5 Artist"]
 status = "draft"
 
@@ -150,6 +158,7 @@ alt = ["gig", "rehearsal", "session day", "take", "mix pass"]
 side = "both"
 group = "song"
 definition = "Something that happened or is planned at a time: an occasion or an activity."
+match = [{ term = "event:Event", relation = "same" }, { term = "prov:Activity", relation = "close" }]
 defined_in = ["model §4.4", "model §5 Event"]
 status = "draft"
 
@@ -161,6 +170,7 @@ label = "arrangement"
 side = "music"
 group = "structure-and-time"
 definition = "How a song is laid out and played: its song structure plus its orchestration. A song in progress can have several being tried."
+match = [{ term = "mo:Score", relation = "close" }]
 defined_in = ["model §4.4", "song-model §3.2"]
 status = "agreed"
 
@@ -224,30 +234,45 @@ label = "song bar"
 side = "music"
 group = "structure-and-time"
 definition = "Canonical bar number, counting the arrangement's song structure from 1 (pickup = 0), with no device involved."
+match = [{ term = "tl:AbstractTimeLine", relation = "close", note = "Song bars sit on an abstract timeline, defined by the notation, with no clock time." }]
 defined_in = ["song-model §3.3"]
 status = "open"
 question = "Q48 (name)"
 
 [[concept]]
-id = "timeline-bar"
-label = "timeline bar"
-alt = ["Logic bar", "DAW bar"]
+id = "timeline"
+label = "timeline"
 side = "studio"
+level = "practice"
 group = "structure-and-time"
-definition = "A bar on a device's timeline, counted from wherever that device starts."
+definition = "The time axis of a device that has tracks: its own bars and beats, counted from its own start. Where song bar 1 falls on it is a property of the timeline in the schema (Car: Logic bar 11)."
+match = [{ term = "tl:OriginMap", relation = "close", note = "An origin on a bar timeline; the Timeline ontology defines origins on clock time only." }]
 defined_in = ["song-model §3.3"]
-status = "open"
-question = "Q48 (name)"
+status = "agreed"
+note = "Placement is not a concept (Tim, 2026-12-06). Song bar 1 sits at an origin on the device's timeline, a bar number chosen to leave room to the left (Car: Logic bar 11). It renumbers the bars and moves nothing in time, so it is not a delay (Tim, 2026-12-07)."
 
 [[concept]]
-id = "placement"
-label = "placement"
-side = "gray"
+id = "timeline-map"
+label = "timeline map"
+alt = ["alignment", "sync map"]
+side = "both"
 group = "structure-and-time"
-definition = "The timeline bar where song bar 1 falls on one timeline (Car: Logic bar 11)."
-defined_in = ["song-model §3.3", "song-model §3.7"]
+definition = "How positions on one timeline correspond to positions on another: an origin (song bar 1 at Logic bar 11), a tempo map (bars to clock time), unrolled repeats (written bars to played bars), or an alignment between two devices."
+match = [{ term = "tl:TimeLineMap", relation = "same" }]
 status = "draft"
-gray = "It's the bridge between the two sides: a fact about a device's timeline, stated in song terms."
+note = "Song bars are the hub: each device's timeline is mapped to song bars once, and any two devices translate through them (Tim, 2026-12-07)."
+
+[[concept]]
+id = "sync"
+label = "sync"
+alt = ["line up", "align", "conform"]
+side = "both"
+group = "structure-and-time"
+definition = "An event that makes or updates a timeline map between two timelines, recording who did it (Tim, an agent, a DAW feature), how (set, tapped, detected) and how sure it is."
+broader = "event"
+match = [{ term = "prov:Activity", relation = "close", note = "An activity that used two timelines and generated a timeline map." }]
+status = "draft"
+note = "Syncing timelines is the main event agents perform on time (Tim, 2026-12-07). A re-sync is a new event, so earlier maps stay in the history."
 
 [[concept]]
 id = "beat"
@@ -265,7 +290,8 @@ alt = ["time signature", "4/4"]
 side = "music"
 group = "structure-and-time"
 definition = "Beats per bar and the beat unit, per section or per bar where it changes."
-defined_in = ["song-model §3.3", "model §5 Version"]
+match = [{ term = "mo:meter", relation = "close" }]
+defined_in = ["song-model §3.3", "model §5 Song"]
 status = "draft"
 
 [[concept]]
@@ -274,19 +300,22 @@ label = "tempo"
 alt = ["bpm", "reference tempo"]
 side = "music"
 group = "structure-and-time"
-definition = "A nominal speed in beats per minute; absolute time follows from bars, meter and tempo."
+definition = "The rate that links bars and beats to clock time, in beats per minute: what turns written bars into a performance's seconds."
+match = [{ term = "mo:bpm", relation = "close" }]
 defined_in = ["song-model §3.3"]
 status = "draft"
+note = "Tempo is the link between the song's abstract bars and beats and the physical performance (Tim, 2026-12-07)."
 
 [[concept]]
 id = "tempo-map"
 label = "tempo map"
-side = "gray"
+side = "both"
 group = "structure-and-time"
-definition = "Bar and beat mapped to seconds for one recording or Session; can be saved in a MIDI file."
+definition = "Tempo over the song: the timeline map from song bars and beats to clock time, for a performance, a recording or a Session. Held in a device (Logic's Global Tempo track) or a MIDI file."
+broader = "timeline-map"
+match = [{ term = "tl:TimeLineMap", relation = "close", note = "Maps song bars and beats to clock time. Tim sets it, or the DAW derives it from the audio." }]
 defined_in = ["song-model §3.3", "song-model Q33"]
-status = "draft"
-gray = "Device state in Logic's Global Tempo track; a music fact about the reference recording once exported. Its bars are timeline bars."
+status = "agreed"
 
 [[concept]]
 id = "absolute-time"
@@ -295,6 +324,7 @@ alt = ["duration", "minutes and seconds"]
 side = "music"
 group = "structure-and-time"
 definition = "Seconds: nominal when computed from tempo, actual when read from a tempo map."
+match = [{ term = "tl:RelativeTimeLine", relation = "close" }]
 defined_in = ["song-model §3.3"]
 status = "draft"
 
@@ -307,6 +337,7 @@ alt = ["concert key", "sounding key", "the key it's in"]
 side = "music"
 group = "harmony"
 definition = "The key a song sounds in; belongs to the song, recorded as the song doc's `key`."
+match = [{ term = "mo:key", relation = "close" }, { term = "keys:Key", relation = "close" }]
 defined_in = ["model §4.4", "song-model §3.5"]
 status = "agreed"
 
@@ -336,6 +367,7 @@ label = "chord"
 side = "music"
 group = "harmony"
 definition = "A harmony sounding for a length of song time."
+match = [{ term = "chord:ChordEvent", relation = "close" }]
 defined_in = ["song-model §3.4", "data/theory/chords.toml"]
 status = "draft"
 
@@ -346,6 +378,7 @@ alt = ["chord name", "Gm7"]
 side = "music"
 group = "harmony"
 definition = "The written name of a chord: root, quality, extensions, bass."
+match = [{ term = "chord:Chord", relation = "close" }]
 defined_in = ["song-model §3.4"]
 status = "draft"
 
@@ -373,12 +406,11 @@ status = "draft"
 id = "transposition"
 label = "transposition"
 alt = ["transpose", "capo"]
-side = "gray"
+side = "both"
 group = "harmony"
-definition = "A shift between sounding and written or played pitch."
+definition = "A shift between concert pitch and the pitch an instrument plays, reads or is set to: a capo or tuning in an adaptation, a Semitone or Transpose setting on a device."
 defined_in = ["song-model §3.5"]
-status = "draft"
-gray = "Capo and tuning are music side (an adaptation); a plug-in's Semitone or Logic's region Transpose are device settings. Same idea, two sides."
+status = "agreed"
 
 # ── Players and instruments ─────────────────────────────────────────────────────────────────
 
@@ -410,6 +442,7 @@ alt = ["instrument kind", "organ", "guitar"]
 side = "music"
 group = "players"
 definition = "What an instrument is, physical or virtual: what a part is written for and what a track named 'Organ' means."
+match = [{ term = "mo:Instrument", relation = "close" }]
 defined_in = ["model §4.5"]
 status = "agreed"
 
@@ -446,23 +479,22 @@ status = "draft"
 id = "instrument-map"
 label = "instrument map"
 alt = ["drum map", "kit map"]
-side = "gray"
+side = "both"
 group = "players"
-definition = "Which MIDI notes and controllers play which elements of an instrument kind."
+definition = "Which MIDI notes and controllers play which elements of an instrument kind: the studio's standard map (drum roles), and each device's map onto its own sounds."
 defined_in = ["model §4.5", "agents/sd3/roles.toml", "agents/sd3/midi-maps/"]
-status = "draft"
-gray = "A standard map per instrument kind is music side; each device's map onto its own controls is studio side. Both are called maps today."
+status = "agreed"
 
 [[concept]]
 id = "voice"
 label = "voice"
 alt = ["singer", "vocals"]
-side = "gray"
+side = "music"
 group = "players"
-definition = "The singing voice as an instrument kind."
+definition = "The singing voice as an instrument kind; a mic reading it is a device reading."
+broader = "instrument-kind"
 defined_in = ["model §4.5 (listed only)"]
-status = "gap"
-gray = "Tim's voice is outside the studio until a mic and preamp read it; the same holds for any acoustic instrument."
+status = "draft"
 
 # ── Notation and documents ──────────────────────────────────────────────────────────────────
 
@@ -503,6 +535,7 @@ alt = ["words"]
 side = "music"
 group = "notation"
 definition = "The song's words."
+match = [{ term = "mo:Lyrics", relation = "same" }]
 defined_in = ["song-model Q31"]
 status = "gap"
 
@@ -519,23 +552,23 @@ status = "draft"
 id = "midi-file"
 label = "MIDI file"
 alt = [".mid", "SMF"]
-side = "gray"
+side = "both"
 group = "notation"
 definition = "A Standard MIDI File: notes, tempo, meter and markers in ticks."
 defined_in = ["model §4.3 format"]
 status = "gap"
-gray = "Portable notation, but often written for one device to import (car-sections.mid for Logic bar 11). Tim: classify per artifact, not per format."
+note = "Side is decided per file, never per format (Tim, 2026-12-06). Each file's descriptor entry says whether it is music or for a device."
 
 [[concept]]
 id = "gp-file"
 label = "Guitar Pro file"
 alt = [".gp", ".gp5"]
-side = "gray"
+side = "both"
 group = "notation"
 definition = "A Guitar Pro document: tracks of notation and tab, plus playback settings."
 defined_in = ["model §4.3 format", "data/setup/guitar-pro-8.md"]
 status = "gap"
-gray = "Mostly notation, but carries playback settings and its own bar numbers. Tim: don't declare all .gp files music."
+note = "Side is decided per file, never per format (Tim, 2026-12-06). Each file's descriptor entry says whether it is music or for a device."
 
 # ── Data ────────────────────────────────────────────────────────────────────────────────────
 
@@ -545,20 +578,32 @@ label = "song dataset"
 alt = ["song folder", "package"]
 side = "both"
 group = "data"
-definition = "The set of artifacts stored for a song: the song folder and the files it lists."
+definition = "The set of files stored for a song: the song folder and the files it lists."
+match = [{ term = "prov:Collection", relation = "close" }]
 defined_in = ["song-model §3.2"]
 status = "agreed"
 
 [[concept]]
-id = "artifact"
+id = "file"
 label = "file"
 alt = ["artifact", "resource"]
 side = "both"
 group = "data"
 definition = "One stored thing in a dataset, in the folder or outside it; each links to what it came from with derived_from."
 defined_in = ["model §6.11 File", "song-model §5.6"]
-status = "duplicate"
-question = "Tim says 'artifact'; the model says File. Pick one label."
+status = "agreed"
+note = "Say 'file', because it's clearer (Tim, 2026-12-06). 'Artifact' and 'resource' are only alts."
+
+[[concept]]
+id = "media-file"
+label = "media file"
+alt = ["media", "audio files"]
+side = "both"
+group = "data"
+definition = "A file a Session uses or references: audio, video, samples, impulse responses. It may sit inside the project or anywhere on disk."
+broader = "file"
+defined_in = ["model §4.3", "model §6.15"]
+status = "draft"
 
 [[concept]]
 id = "descriptor"
@@ -577,6 +622,7 @@ alt = ["log entry", "decision"]
 side = "both"
 group = "data"
 definition = "One append-only line: what was observed, written, skipped or decided, by whom."
+match = [{ term = "prov:Activity", relation = "close" }]
 defined_in = ["song-model §5.7"]
 status = "open"
 question = "Q39 (fields and name)"
@@ -586,7 +632,8 @@ id = "derived-from"
 label = "derived from"
 side = "both"
 group = "data"
-definition = "Relation: an artifact (or signal) was made from another, with what tool."
+definition = "Relation: a file (or signal) was made from another, with what tool."
+match = [{ term = "prov:wasDerivedFrom", relation = "same" }, { term = "mo:derived_from", relation = "close" }]
 defined_in = ["song-model §5.6", "model §6.6"]
 status = "agreed"
 
@@ -597,6 +644,7 @@ alt = ["file type"]
 side = "both"
 group = "data"
 definition = "How a file is encoded: wav, mid, musicxml, gp5, logicx, pdf, md."
+match = [{ term = "mo:media_type", relation = "close" }]
 defined_in = ["model §4.3", "model §6.12"]
 status = "draft"
 
@@ -607,50 +655,81 @@ id = "studio"
 label = "studio"
 alt = ["the rig", "the gear"]
 side = "studio"
+level = "gear"
 group = "devices"
 definition = "The collection of devices; music enters it wherever a device reads it."
+match = [{ term = "studio:Studio", relation = "close", note = "Provisional: named in the 2011 paper, no published file." }]
 defined_in = ["model §4.4", "song-model §4.1"]
 status = "agreed"
 
 [[concept]]
 id = "device"
 label = "device"
-alt = ["unit", "product", "the gear", "plugin", "app"]
+alt = ["the gear", "plugin", "app"]
 side = "studio"
+level = "gear"
 group = "devices"
-definition = "Hardware, app or plug-in: something that reads, plays, processes, routes or writes."
-defined_in = ["model §6.1 Product and Device", "model §6.5 Unit"]
-status = "duplicate"
-question = "Product, Device and Unit are three model entities; everyday speech has one word. Which ones are canonical concepts and which are inventory detail?"
+definition = "Hardware, app or plug-in, as you call it up to do work: something that reads, plays, processes, routes or writes."
+match = [{ term = "device:Device", relation = "close", note = "Provisional: named in the 2011 paper, no published file." }]
+defined_in = ["model §6.1 Product and Device"]
+status = "agreed"
+note = "Device and unit are concepts (Tim, 2026-12-06). Product, meaning what's sold, licensed or bundled, is inventory detail in model §6.1."
+
+[[concept]]
+id = "unit"
+label = "unit"
+alt = ["my Apollo", "the install"]
+side = "studio"
+level = "gear"
+group = "devices"
+definition = "One device Tim has: a physical box with a serial number, or an install with its own version. Wiring, location, state and the setup doc attach to the unit."
+match = [{ term = "aufx:Device", relation = "close" }]
+defined_in = ["model §6.5 Unit", "data/setup/README.md"]
+status = "agreed"
 
 [[concept]]
 id = "physical-instrument"
 label = "physical instrument"
 alt = ["my guitar", "the FP-30X", "the TD-17"]
-side = "gray"
+side = "studio"
+level = "gear"
 group = "devices"
-definition = "A real instrument Tim owns."
+definition = "An instrument Tim owns, electric, digital or acoustic, kept in the inventory; what kind it is is the music-side instrument."
 broader = "device"
 defined_in = ["model §4.5"]
 status = "draft"
-gray = "An electric guitar or a digital piano is gear in the inventory; an acoustic guitar is read by a mic like a voice. Is every owned instrument a studio device?"
 
 [[concept]]
 id = "plug-in"
 label = "plug-in"
 alt = ["plugin", "AU", "VST"]
 side = "studio"
+level = "gear"
 group = "devices"
-definition = "A form of a device hosted by a DAW or another plug-in."
+definition = "A device that is software and runs inside a host (a DAW, a mixer app such as Console, an instrument, or another plug-in) through a plug-in format."
 broader = "device"
+match = [{ term = "studio:Plugin", relation = "close", note = "Provisional: named in the 2011 paper, no published file." }, { term = "aufx:PlugIn", relation = "close" }]
 defined_in = ["model §6.1", "model §6.15"]
 status = "agreed"
+note = "Plug-in is a kind of device (Tim, 2026-12-07). The technical standard it runs through is plug-in format."
+
+[[concept]]
+id = "plug-in-format"
+label = "plug-in format"
+alt = ["plug-in type"]
+side = "studio"
+level = "technology"
+group = "devices"
+definition = "The standard a host and a plug-in use to work together, such as AU, VST3, AAX or UAD. A plug-in comes in one or more formats, and each host accepts some of them."
+match = [{ term = "aufx:PlugInAPI", relation = "same" }]
+status = "draft"
 
 [[concept]]
 id = "virtual-instrument"
 label = "software instrument"
 alt = ["virtual instrument", "VI", "soft synth"]
 side = "studio"
+level = "gear"
 group = "devices"
 definition = "A device that generates sound from MIDI in software."
 broader = "device"
@@ -658,13 +737,27 @@ defined_in = ["model §4.5"]
 status = "draft"
 
 [[concept]]
+id = "multitrack"
+label = "multitrack"
+alt = ["multitrack recorder", "multi-track", "tape machine"]
+side = "studio"
+level = "gear"
+group = "devices"
+definition = "A device that records and plays back several tracks in sync, each on its own, so parts can be recorded at different times and mixed later. The core of the studio."
+broader = "device"
+defined_in = []
+status = "draft"
+
+[[concept]]
 id = "daw"
 label = "DAW"
-alt = ["Logic", "the session"]
+alt = ["digital audio workstation"]
 side = "studio"
+level = "gear"
 group = "devices"
-definition = "A device that hosts tracks, plug-ins and a timeline, and plays and records."
-broader = "device"
+definition = "A multitrack in software: tracks on a timeline that record and play back, a mixer of channels, and inserts that host plug-ins."
+broader = "multitrack"
+match = [{ term = "studio:DigitalAudioWorkstation", relation = "same", note = "Provisional: named in the 2011 paper, no published file." }]
 defined_in = ["model §4.5"]
 status = "draft"
 
@@ -673,8 +766,10 @@ id = "function"
 label = "function"
 alt = ["play", "record", "generate", "route", "author"]
 side = "studio"
+level = "gear"
 group = "devices"
 definition = "What a device does: generate, transduce, convert, process, route, mix, control, record (write), play (read), measure, host, store, author, document."
+match = [{ term = "device:Service", relation = "close", note = "Provisional: named in the 2011 paper, no published file." }]
 defined_in = ["model §7"]
 status = "draft"
 question = "Tim's read/write framing (play = read, record = write) may simplify this list."
@@ -684,8 +779,10 @@ id = "parameter"
 label = "parameter"
 alt = ["knob", "setting", "control"]
 side = "studio"
+level = "gear"
 group = "devices"
 definition = "A named, settable control on a device."
+match = [{ term = "aufx:Parameter", relation = "close" }]
 defined_in = ["model §4.3", "model §6.4"]
 status = "draft"
 
@@ -694,8 +791,10 @@ id = "state"
 label = "state"
 alt = ["settings", "where it was set"]
 side = "studio"
+level = "gear"
 group = "devices"
 definition = "A device's parameter values at a moment: live, or as saved."
+match = [{ term = "device:State", relation = "same", note = "Provisional: named in the 2011 paper, no published file." }]
 defined_in = ["model §4.3", "model §6.4"]
 status = "draft"
 
@@ -703,21 +802,24 @@ status = "draft"
 id = "preset"
 label = "preset"
 alt = ["patch", "sound", "program", "scene"]
-side = "gray"
+side = "both"
 group = "devices"
 definition = "A named, saved state."
 broader = "state"
+match = [{ term = "aufx:Preset", relation = "same" }]
 defined_in = ["model §4.3", "model §6.4"]
 status = "draft"
-gray = "A sound preset is studio side; a song-scope preset (Scaler 'Car', EZkeys 'Car Rhodes chords') carries chords and sections, which are music."
+note = "Side is decided per file, never per format (Tim, 2026-12-06). Each file's descriptor entry says whether it is music or for a device."
 
 [[concept]]
 id = "emulation"
 label = "emulation"
 alt = ["model", "clone", "an 1176"]
 side = "studio"
+level = "gear"
 group = "devices"
 definition = "A device or component that models a reference device."
+match = [{ term = "device:AbstractDevice", relation = "close", note = "Provisional: named in the 2011 paper, no published file." }]
 defined_in = ["model §4.3", "model §6.3"]
 status = "draft"
 
@@ -726,6 +828,7 @@ id = "scope"
 label = "scope"
 alt = ["capability", "configuration", "session", "live"]
 side = "studio"
+level = "gear"
 group = "devices"
 definition = "Which level a device fact belongs to: what it can do, what's enabled, what's laid out, what it's doing now."
 defined_in = ["model §2"]
@@ -738,30 +841,36 @@ id = "session"
 label = "session"
 alt = ["DAW project", "the Logic project", ".logicx"]
 side = "studio"
+level = "practice"
 group = "sessions"
 definition = "A DAW project a song is worked on in; holds every plug-in's state as of its last save."
+match = [{ term = "multitrack:MultitrackProject", relation = "close", note = "Provisional: named in the 2011 paper, no published file." }]
 defined_in = ["model §5 Session", "song-model §3.7"]
 status = "draft"
 question = "'session' also means a day of recording (an Event): always qualify."
 
 [[concept]]
-id = "daw-track"
+id = "track"
 label = "track"
-alt = ["DAW track", "Software Instrument track"]
+alt = ["DAW track", "tape track", "Guitar Pro track", "Song Track"]
 side = "studio"
+level = "practice"
 group = "sessions"
-definition = "A named lane on a Session's timeline that plays a part and feeds a channel."
+definition = "Anything in a device that records or plays back music from a file: a lane on a tape machine or in a DAW, a track in a Guitar Pro file, SD3's or EZkeys' Song Track. In a DAW, a track feeds a channel."
+match = [{ term = "multitrack:MediaTrack", relation = "close", note = "Provisional: named in the 2011 paper, no published file." }]
 defined_in = ["model §4.3", "model §6.15", "song-model §3.6"]
-status = "duplicate"
-question = "Bare 'track' also means a release track and a GP Track. Always qualify."
+status = "agreed"
+note = "Say 'track', because tracks aren't only in a DAW (Tim, 2026-12-06)."
 
 [[concept]]
 id = "region"
 label = "region"
 alt = ["clip"]
 side = "studio"
+level = "practice"
 group = "sessions"
 definition = "A placement on a track's timeline with a start, a length and its content."
+match = [{ term = "multitrack:Clip", relation = "close", note = "Provisional: named in the 2011 paper, no published file." }]
 defined_in = ["model §6.15", "glossary (Logic region)"]
 status = "draft"
 
@@ -769,19 +878,21 @@ status = "draft"
 id = "marker"
 label = "marker"
 alt = ["locator", "section marker"]
-side = "gray"
+side = "both"
 group = "sessions"
-definition = "A named point on a timeline, often a section start."
+definition = "A named point in time, often a section start: in song bars on a chart, in timeline bars on a device (Logic marker, MIDI marker event, GP section)."
 defined_in = ["data/setup/logic-pro.md §6.3"]
 status = "gap"
-gray = "A Logic marker is device state, but a MIDI file's marker events carry section names out as notation, and GP files have markers too."
+question = "Keep as its own concept, or fold into section occurrence?"
 
 [[concept]]
 id = "plug-in-instance"
 label = "plug-in instance"
 side = "studio"
+level = "gear"
 group = "sessions"
-definition = "One plug-in in one insert of one Session, in a state; can host further instances."
+definition = "One loaded copy of a plug-in in a host, in one slot (an insert or an instrument slot) and in a state. It can host further instances."
+match = [{ term = "aufx:Device", relation = "close" }]
 defined_in = ["model §6.15"]
 status = "draft"
 
@@ -792,8 +903,10 @@ id = "signal"
 label = "signal"
 alt = ["sound", "feed", "the DI"]
 side = "studio"
+level = "technology"
 group = "signal-and-mixing"
 definition = "Something that flows in real time: audio, MIDI, control, clock."
+match = [{ term = "mo:Signal", relation = "close" }]
 defined_in = ["model §4.3", "model §6.6"]
 status = "draft"
 
@@ -802,8 +915,10 @@ id = "port"
 label = "port"
 alt = ["input", "output", "jack"]
 side = "studio"
+level = "technology"
 group = "signal-and-mixing"
 definition = "An endpoint on a device where a connection attaches."
+match = [{ term = "con:Terminal", relation = "same", note = "Provisional: named in the 2011 paper, no published file." }]
 defined_in = ["model §4.3", "model §6.7"]
 status = "draft"
 
@@ -812,6 +927,7 @@ id = "connection"
 label = "connection"
 alt = ["cable", "route"]
 side = "studio"
+level = "technology"
 group = "signal-and-mixing"
 definition = "A link from one port to another, physical or virtual."
 defined_in = ["model §4.3", "model §6.8"]
@@ -822,8 +938,10 @@ id = "bus"
 label = "bus"
 alt = ["aux", "send"]
 side = "studio"
+level = "practice"
 group = "signal-and-mixing"
 definition = "A virtual route inside a device."
+match = [{ term = "mixer:Bus", relation = "close", note = "Provisional: named in the 2011 paper, no published file." }]
 defined_in = ["model §4.3"]
 status = "draft"
 
@@ -832,26 +950,33 @@ id = "channel"
 label = "channel"
 alt = ["channel strip", "strip"]
 side = "studio"
+level = "practice"
 group = "signal-and-mixing"
 definition = "One signal path through a mixer: input, processing, level, pan, sends, output."
+match = [{ term = "mixer:Channel", relation = "same", note = "Provisional: named in the 2011 paper, no published file." }]
 defined_in = ["model §4.7", "model §6.15"]
-status = "duplicate"
+status = "agreed"
+note = "Defined once here; model §6.15 adds Logic's terms. Always qualify against MIDI channel."
 
 [[concept]]
 id = "insert"
 label = "insert"
 alt = ["slot", "effect slot"]
 side = "studio"
+level = "practice"
 group = "signal-and-mixing"
 definition = "A processing point in a channel, in series."
+match = [{ term = "mixer:InsertTerminal", relation = "close", note = "Provisional: named in the 2011 paper, no published file." }]
 defined_in = ["model §4.7", "model §6.15"]
-status = "duplicate"
+status = "agreed"
+note = "Defined once here; model §6.15 adds Logic's terms and the slot order."
 
 [[concept]]
 id = "main-mix"
 label = "main mix"
 alt = ["monitor", "the speakers", "control room"]
 side = "studio"
+level = "practice"
 group = "signal-and-mixing"
 definition = "The control-room mix that feeds the main monitors."
 defined_in = ["model §4.7"]
@@ -862,6 +987,7 @@ id = "monitor-mix"
 label = "monitor mix"
 alt = ["cue", "headphone mix", "in-ear mix"]
 side = "studio"
+level = "practice"
 group = "signal-and-mixing"
 definition = "A mix sent to a different listener or transducer from the main mix, often with a different blend."
 defined_in = ["model §4.7"]
@@ -872,16 +998,74 @@ id = "submix"
 label = "submix"
 alt = ["subgroup", "drum bus"]
 side = "studio"
+level = "practice"
 group = "signal-and-mixing"
 definition = "Several channels mixed into a group with a purpose."
 defined_in = ["model §4.7"]
 status = "agreed"
 
 [[concept]]
+id = "vca-group"
+label = "VCA group"
+alt = ["VCA", "DCA", "linked faders"]
+side = "studio"
+level = "practice"
+group = "signal-and-mixing"
+definition = "Channels whose faders and controls are linked, without summing audio."
+defined_in = ["model §4.7"]
+status = "draft"
+
+[[concept]]
+id = "virtual-channel"
+label = "virtual channel"
+alt = ["virtual", "DAW return"]
+side = "studio"
+level = "practice"
+group = "signal-and-mixing"
+definition = "A mixer input strip fed from the computer instead of a physical input."
+broader = "channel"
+defined_in = ["model §4.7"]
+status = "draft"
+
+[[concept]]
+id = "alt-monitors"
+label = "alt monitors"
+alt = ["B speakers", "alt speakers"]
+side = "studio"
+level = "practice"
+group = "signal-and-mixing"
+definition = "An alternate speaker pair the main mix can switch to."
+defined_in = ["model §4.7"]
+status = "draft"
+
+[[concept]]
+id = "mono-sum"
+label = "mono sum"
+alt = ["mono", "fold to mono"]
+side = "studio"
+level = "practice"
+group = "signal-and-mixing"
+definition = "Left and right summed to mono."
+defined_in = ["model §4.7"]
+status = "draft"
+
+[[concept]]
+id = "direct-out"
+label = "direct out"
+side = "studio"
+level = "practice"
+group = "signal-and-mixing"
+definition = "A channel's signal sent straight to an output, without a mix bus."
+defined_in = ["glossary (UA Flex Routing)"]
+status = "gap"
+question = "The glossary maps UA Flex Routing here, but the model doesn't define it. Is this the right reference term?"
+
+[[concept]]
 id = "return"
 label = "return"
 alt = ["aux return", "FX return"]
 side = "studio"
+level = "practice"
 group = "signal-and-mixing"
 definition = "A channel fed from a bus rather than an input."
 defined_in = ["model §4.7"]
@@ -890,31 +1074,31 @@ status = "draft"
 [[concept]]
 id = "stem"
 label = "stem"
-side = "gray"
+side = "both"
 group = "signal-and-mixing"
-definition = "A submix rendered to an audio file."
+definition = "A submix written to an audio file."
+broader = "recording"
 defined_in = ["model §4.7"]
 status = "draft"
-gray = "A mix (studio) written out as an artifact, like a recording."
 
 [[concept]]
 id = "scenario"
 label = "scenario"
 alt = ["how I like it set up"]
 side = "studio"
+level = "practice"
 group = "signal-and-mixing"
 definition = "A named goal for the gear (who hears what, on what) plus Tim's preferred routing for it."
-defined_in = ["model §2", "data/inventory/scenarios.toml"]
+defined_in = ["model §2", "docs/studio/preferences.md#setups"]
 status = "open"
-question = "Today 'intent vs realization/setup'; Tim questioned 'intent'. Proposal: goal vs routing."
+question = "The fields are intent and realization today. Tim isn't sure goal and routing are needed either (2026-12-06), so the setups stay as they are until we discuss it. They moved from scenarios.toml into docs/studio/preferences.md, Setups, while Tim works out what preferences are (2026-12-07)."
 
 [[concept]]
 id = "technique"
 label = "technique"
 alt = ["the Abbey Road reverb", "NY compression"]
-side = "gray"
+side = "both"
 group = "signal-and-mixing"
-definition = "A named, reusable recipe."
+definition = "A named, reusable bundle of things in this domain: a processing chain (the Abbey Road reverb), a mixing or arranging move."
 defined_in = ["model §6.14"]
-status = "draft"
-gray = "Mostly studio (processing chains), but 'arrangement' techniques are music side."
+status = "agreed"

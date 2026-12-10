@@ -1,0 +1,44 @@
+# Stream Deck + → UAD Console channel map.
+#
+# Each page is one screen on the Stream Deck + (swipe the touch strip to change page). Each
+# slot is one column: knob (turn = fader, press = bring UAD Console to the front), top key
+# (Solo), bottom key (Mute). Modes on the knob press (pan, sends) may come later. A slot points at a
+# fixed Console input by engine path; if that input is hidden or inactive in the loaded
+# session, the slot does nothing and its label dims.
+#
+# Pages follow Console's mixer order, using the channels visible on 2026-12-09
+# (snapshot data/snapshots/ua-console/2026-12-09_1400.md). Channels hidden in Console (A7, A8,
+# ADAT, S/PDIF) and talkback are left out. A stereo pair is one slot at its left channel; the
+# engine reports the right side as inactive. No monitor page: the monitor level is on the
+# Twin X knob.
+#
+# `label` is the Console name at the time of writing, for reading this file. The live name
+# comes from the engine.
+
+# Mackie address: slots count up across the pages; slot 1-8 = 'Console MCU 1' channels 1-8,
+# slot 9-16 = 'Console MCU 2' channels 1-8.
+
+[[page]]
+name = "x8 mics"
+slots = [
+  { device = 0, input = 0, label = "A1 Mic Dyn" },     # MCU 1 ch 1
+  { device = 0, input = 1, label = "A2 Mic" },         # MCU 1 ch 2
+  { device = 0, input = 2, label = "A3 Mic Cond." },   # MCU 1 ch 3
+  { device = 0, input = 3, label = "Guit Dir" },       # MCU 1 ch 4
+]
+
+[[page]]
+name = "OX, virtual, Twin X"
+slots = [
+  { device = 0, input = 4, label = "A5 OX 1", stereo = true },     # MCU 1 ch 5 (A5/A6 linked 2026-12-09)
+  { device = 0, input = 18, label = "VIRTUAL 1", stereo = true },  # MCU 1 ch 6
+  { device = 0, input = 20, label = "VIRTUAL 3", stereo = true },  # MCU 1 ch 7
+  { device = 1, input = 0, label = "B1 PdlBrd" },                  # MCU 1 ch 8
+]
+
+[[page]]
+name = "Twin X"
+slots = [
+  { device = 1, input = 1, label = "B2 Guit Dir" },                # MCU 2 ch 1
+  { device = 1, input = 12, label = "B VIRTUAL 1", stereo = true },# MCU 2 ch 2
+]

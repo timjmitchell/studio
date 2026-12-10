@@ -1,0 +1,289 @@
+# This is the device catalog for Soundtoys Crystallizer, the first one (🚧 a pilot, 2026-12-08).
+# docs/ontology/device-catalogs.md describes the format and how catalogs are made.
+#
+# The catalog indexes Crystallizer's nouns (its things, features and controls) in Soundtoys'
+# own words. Each entry points to the section of the manual that explains it, and some point to
+# where Tim's studio has it. Procedures aren't listed: the manual says how to use each control.
+# Mappings to concepts and to other devices will be separate files.
+#
+# An agent built it from the converted manual (headings, in order) and a read of the machine.
+# Fields:
+#   term     exactly as Soundtoys writes it (the manual prints headings in capitals)
+#   kind     thing, feature or control
+#   section  the manual's heading, as it appears in the converted manual
+#   page     the manual's page number
+#   meaning  one line, taken from that section
+#   values   the settings a switch or menu offers, where it has named ones
+#   claims   general concepts the developer says this is or does, in its own words, from the same
+#            section. Only claims that name something other than the term itself are listed.
+#   studio   where Tim's studio has it, where that's known
+# The [[claim]] tables record what the developer says the whole device is or does, each with
+# its source. The [[original]] table records what the device is based on, as its own sources say. It's
+# critical context for an agent choosing an effect, so it lives here, with a year and sources.
+
+device = "soundtoys-crystallizer"
+developer = "Soundtoys"
+manual = "data/manuals/plugins/Soundtoys-Crystallizer-Manual.md"   # User's Guide, Version 5
+manual_url = "https://www.soundtoys.com/wp-content/uploads/Crystallizer-Manual.pdf"
+built = "2026-12-08"
+built_by = "agent"
+
+[studio]
+inventory = "soundtoys-crystallizer"   # data/inventory/software.toml
+setup = "?"                # no setup doc
+au = "/Library/Audio/Plug-Ins/Components/Crystallizer.component"   # 🏷 5.5.3.18786, type aufx, manufacturer SToy, subtype "CR  "
+vst3 = "/Library/Audio/Plug-Ins/VST3/Soundtoys/Crystallizer.vst3"  # 🏷 5.5.3.18786
+vst2 = "/Library/Audio/Plug-Ins/VST/Soundtoys/Crystallizer.vst"    # 🏷
+settings = "~/Library/Preferences/com.soundtoys.crystallizer.plist" # 🏷 holds only FEATURE_GUI_SCALE = 150
+presets = "/Users/Shared/Soundtoys/Soundtoys 5/Crystallizer/"      # 🏷 201 factory .toy presets in 13 folders, plus Default.toy
+user_presets = "/Users/Shared/Soundtoys/Soundtoys 5/Crystallizer/User/"   # 🏷 empty on 2026-12-08
+used_in = "?"              # which songs or Logic projects use it isn't known
+seen = "2026-12-08"
+
+# ── What it's based on ──────────────────────────────────────────────────────────────────────
+
+[[original]]
+name = "Eventide H3000 Ultra-Harmonizer"
+maker = "Eventide"
+kind = "rack harmonizer and multi-effects processor"
+year = 1986
+circa = true               # most sources say 1986; Eventide's own timeline says 1987
+relation = "recreates"     # the effect of one algorithm and preset, not the whole unit
+algorithm = "Reverse Shift"
+preset = "Crystal Echoes"  # made by sound designer Andrew Schlesinger, using Reverse Shift with feedback and delay
+section = "Gather ‘round!"
+page = 4
+meaning = "Crystallizer is an updated version of the H3000's Reverse Shift effect as heard in its Crystal Echoes preset. Soundtoys' founders, as Wave Mechanics, wrote that algorithm at Eventide."
+sources = [
+  "data/manuals/plugins/Soundtoys-Crystallizer-Manual.md (p. 4)",
+  "https://www.eventideaudio.com/products/rackmount/ultra-harmonizer/h3000-series",
+  "https://www.musicradar.com/news/vintage-music-tech-icons-Eventide-H3000",
+]
+
+# ── What the developer says it is ───────────────────────────────────────────────────────────
+
+[[claim]]
+says = ["granular echo synthesizer"]
+source = "data/manuals/plugins/Soundtoys-Crystallizer-Manual.md, cover (p. 1)"
+
+[[claim]]
+says = ["pitch-based granular effects", "reverse delays"]
+source = "data/manuals/plugins/Soundtoys-Users-Guide.md, The Plug-ins: \"H3000-esque pitch-based granular effects and reverse delays\""
+
+[[claim]]
+says = ["echo", "chorus", "vibrato", "pitch transposition", "harmonizing", "doubling"]
+source = "data/manuals/plugins/Soundtoys-Users-Guide.md, Common Effects (the effects Soundtoys lists Crystallizer under)"
+
+[[claim]]
+says = ["shimmer", "feedback", "delay", "reverse"]
+source = "data/manuals/plugins/Soundtoys-Crystallizer-Manual.md, The Basics (p. 4): \"crystal-like echoes and shimmering effects\", \"regeneration or Recycle\""
+
+# ── Things ──────────────────────────────────────────────────────────────────────────────────
+
+[[entry]]
+term = "Crystallizer"
+kind = "thing"
+section = "THE BASICS - ABOUT CRYSTALLIZER"
+page = 4
+meaning = "A granular echo synthesizer: it grabs a slice of the input and plays it back forward or reversed, pitch-shifted, delayed and fed back."
+claims = ["granular echo synthesizer"]
+studio = ["[studio]"]
+
+[[entry]]
+term = "Control Panel"
+kind = "thing"
+section = "THE CRYSTALLIZER CONTROL PANEL"
+page = 5
+meaning = "The plug-in's main window, with the main controls."
+claims = ["GUI"]
+
+[[entry]]
+term = "Tweak Menu"
+kind = "thing"
+section = "TWEAK BUTTON"
+page = 10
+meaning = "A slide-out panel of extra controls, opened with the Tweak button."
+
+[[entry]]
+term = "preset"
+kind = "thing"
+section = ""               # the manual doesn't cover presets
+meaning = "A saved setting of all the controls, stored as a .toy file."
+source = "observed: /Users/Shared/Soundtoys/Soundtoys 5/Crystallizer/ (2026-12-08)"
+studio = ["[studio].presets", "[studio].user_presets"]
+
+# ── Controls on the Control Panel ───────────────────────────────────────────────────────────
+
+[[entry]]
+term = "Input"
+kind = "control"
+section = "INPUT AND OUTPUT LEVEL"
+page = 5
+meaning = "Boosts or cuts the level going into the effect; the dry signal isn't affected. An LED meter sits below it."
+claims = ["input level", "unity gain"]
+
+[[entry]]
+term = "Output"
+kind = "control"
+section = "INPUT AND OUTPUT LEVEL"
+page = 5
+meaning = "Boosts or cuts the effect's output level; the dry signal isn't affected. An LED meter sits below it."
+claims = ["output level", "unity gain"]
+
+[[entry]]
+term = "Mix"
+kind = "control"
+section = "MIX"
+page = 6
+meaning = "Sets the balance between the wet (shifted) and dry signal. Leave it at 100% on an aux send."
+claims = ["wet/dry balance", "insert effect", "aux send/return"]
+
+[[entry]]
+term = "Pitch"
+kind = "control"
+section = "PITCH"
+page = 6
+meaning = "Shifts the effect signal up or down, in cents, from −3600 to +3600 (3 octaves each way)."
+claims = ["pitch shift", "detuning", "cents"]
+
+[[entry]]
+term = "Splice"
+kind = "control"
+section = "SPLICE"
+page = 6
+meaning = "Sets the length of the slice of audio that's captured and played back, 0 to 2050 ms. It also sets roughly that much delay."
+
+[[entry]]
+term = "Delay"
+kind = "control"
+section = "DELAY"
+page = 7
+meaning = "Adds a fixed delay between the original and the effect signal, 0 to 2050 ms, on top of the Splice delay."
+
+[[entry]]
+term = "Recycle"
+kind = "control"
+section = "RECYCLE"
+page = 7
+meaning = "Feeds the effect's output back into its input, for repeating, spiralling pitch effects."
+claims = ["feedback"]
+
+[[entry]]
+term = "Threshold"
+kind = "control"
+section = "THRESHOLD"
+page = 8
+meaning = "Sets the input level above which Gate/Duck acts. Its LED ring shows the input level."
+
+[[entry]]
+term = "Gate/Duck"
+kind = "control"
+section = "GATE/DUCK"
+page = 8
+meaning = "Ducks the effect while the input is above the Threshold (clockwise), or gates it so it's heard only then (counter-clockwise). 12 o'clock is off."
+claims = ["gate", "ducking"]
+
+[[entry]]
+term = "Forward/Reverse"
+kind = "control"
+section = "FORWARD/REVERSE"
+page = 9
+meaning = "Plays the effect signal forward or backward."
+claims = ["reverse echo"]
+values = ["Forward", "Reverse"]
+
+[[entry]]
+term = "MIDI Sync"
+kind = "control"
+section = "MIDI SYNC"
+page = 9
+meaning = "Locks Crystallizer to incoming MIDI clock; Splice and Delay then read in note values."
+claims = ["MIDI clock", "note values"]
+values = ["off", "on"]
+
+[[entry]]
+term = "Tweak"
+kind = "control"
+section = "TWEAK BUTTON"
+page = 10
+meaning = "The button that opens the Tweak Menu."
+
+# ── Controls in the Tweak Menu ──────────────────────────────────────────────────────────────
+
+[[entry]]
+term = "Pitch Offset"
+kind = "control"
+section = "PITCH OFFSET"
+page = 11
+meaning = "Detunes the left channel down and the right channel up by the same amount, up to ±4800 cents, for stereo detune."
+claims = ["stereo detune"]
+
+[[entry]]
+term = "Splice Offset"
+kind = "control"
+section = "SPLICE OFFSET"
+page = 11
+meaning = "Shortens the right channel's splice by a percentage of the left's."
+
+[[entry]]
+term = "Delay Offset"
+kind = "control"
+section = "DELAY OFFSET"
+page = 11
+meaning = "Shortens the right channel's delay by a percentage of the left's."
+
+[[entry]]
+term = "Smoothing"
+kind = "control"
+section = "SMOOTHING"
+page = 12
+meaning = "Sets the crossfade between splices, from 20 ms up; higher settings sound washier."
+claims = ["crossfade"]
+
+[[entry]]
+term = "Low Cut"
+kind = "control"
+section = "LOW CUT"
+page = 12
+meaning = "A 12 dB per octave high-pass filter on the effect signal, 1 Hz to 5 kHz."
+claims = ["high-pass filter", "12 dB per octave"]
+
+[[entry]]
+term = "High Cut"
+kind = "control"
+section = "HIGH CUT"
+page = 12
+meaning = "A 12 dB per octave low-pass filter on the effect signal, 500 Hz to 20 kHz."
+claims = ["low-pass filter", "12 dB per octave", "bandpass (with Low Cut)"]
+
+[[entry]]
+term = "Attack"
+kind = "control"
+section = "ATTACK"
+page = 13
+meaning = "Sets how fast Gate/Duck acts when the input crosses the Threshold."
+
+[[entry]]
+term = "Release"
+kind = "control"
+section = "RELEASE"
+page = 13
+meaning = "Sets how fast the effect returns to its level after the input drops below the Threshold."
+
+[[entry]]
+term = "Feedback Mode"
+kind = "control"
+section = "FEEDBACK MODE"
+page = 14
+meaning = "Sets how repeats sit in the stereo field: mixed into both sides, kept to their own side, or alternating."
+claims = ["feedback", "stereo field"]
+values = ["Mixed", "Dual", "Ping-Pong"]
+
+[[entry]]
+term = "Ducking Mode"
+kind = "control"
+section = "DUCKING MODE"
+page = 14
+meaning = "Sets what Gate/Duck acts on: the effect before feedback, the feedback only, or both."
+claims = ["ducking", "gating", "feedback"]
+values = ["Out", "Feedback", "Both"]

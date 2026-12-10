@@ -1,0 +1,583 @@
+device = "guitar-pro-8"
+developer = "Arobas Music"
+manual = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md"
+
+# ---------- song ----------
+
+[[term]]
+term = "Song Information"
+alt_forms = ["Song inspector", "Score Inspector"]
+meaning = "The file's metadata: title, artist, subtitle, album, words, music, copyright, transcriber, notice, instructions, edited in the Song inspector."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L1328"
+section = ""
+confidence = "medium"
+maps_to = [{ concept = "song", relation = "related", note = "GP's 'song' is the score's metadata, not our working unit; the inspector is also called Score Inspector (L4991)" }]
+
+[[term]]
+term = "Artist"
+alt_forms = []
+meaning = "A Song Information field naming the performer."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L1336"
+section = ""
+confidence = "medium"
+maps_to = [{ concept = "artist", relation = "narrower", note = "performer credit only; writers go in Words and Music" }]
+
+[[term]]
+term = "Album"
+alt_forms = []
+meaning = "A Song Information field naming the album the song is on."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L1340"
+section = ""
+confidence = "medium"
+maps_to = [{ concept = "release", relation = "close", note = "free text, a name only" }]
+
+[[term]]
+term = "Words"
+alt_forms = ["Music"]
+meaning = "Song Information fields crediting the lyricist (Words) and composer (Music)."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L1342"
+section = ""
+confidence = "low"
+maps_to = [
+  { concept = "work", relation = "related", note = "credits of the Work's writers" },
+  { concept = "artist", relation = "narrower", note = "writer credit" },
+]
+
+[[term]]
+term = "Transcriber"
+alt_forms = []
+meaning = "A Song Information field naming who transcribed the score."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L1348"
+section = ""
+confidence = "medium"
+maps_to = [{ concept = "transcription", relation = "related", note = "credit for the transcription; a lineage hint (derived-from) too" }]
+
+# ---------- files ----------
+
+[[term]]
+term = "score"
+alt_forms = ["Guitar Pro file"]
+meaning = "A Guitar Pro file: the tracks, bars, sections and sound settings worked on in one tab."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L1280"
+section = ""
+confidence = "high"
+maps_to = [
+  { concept = "gp-file", relation = "same", note = "GP uses score and Guitar Pro file interchangeably" },
+  { concept = "transcription", relation = "related", note = "most of Tim's scores are transcriptions; a score can also be a composition" },
+]
+
+[[term]]
+term = ".gp"
+alt_forms = [".gpx", ".gp5", ".gp4", ".gp3", ".gtp"]
+meaning = "The Guitar Pro 8 file format; older Guitar Pro 1-6 formats can be batch-converted to it."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L5819"
+section = ""
+confidence = "high"
+maps_to = [{ concept = "format", relation = "narrower" }]
+
+[[term]]
+term = "template"
+alt_forms = ["file templates", "Default template"]
+meaning = "A saved starting score (tracks, settings) that File > New From Template opens."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L877"
+section = ""
+confidence = "medium"
+maps_to = [{ concept = "preset", relation = "close", note = "a saved starting file rather than a device state" }]
+
+[[term]]
+term = "MIDI export"
+alt_forms = ["File > Export > MIDI"]
+meaning = "Exports the score as a format 1 .mid file; muted tracks are left out."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L5918"
+section = ""
+confidence = "high"
+maps_to = [
+  { concept = "midi-file", relation = "related", note = "the export produces one" },
+  { concept = "derived-from", relation = "related", note = "the MIDI is derived from the GP file" },
+]
+
+[[term]]
+term = "Audio exports"
+alt_forms = ["File > Export > Audio"]
+meaning = "Renders the score to MP3, WAV, OGG, FLAC or AIFF, optionally one file per track."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L5861"
+section = ""
+confidence = "medium"
+maps_to = [
+  { concept = "recording", relation = "related", note = "a render of the score, not a recording of a performance" },
+  { concept = "stem", relation = "close", note = "only with one file per track; per track, not a submix" },
+]
+
+[[term]]
+term = "ASCII Tab"
+alt_forms = ["ASCII export", "ASCII import"]
+meaning = "A plain-text tablature of the active track, using letters and symbols for effects."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L5879"
+section = ""
+confidence = "medium"
+maps_to = [
+  { concept = "format", relation = "narrower" },
+  { concept = "transcription", relation = "related", note = "one track's tab only" },
+]
+
+# ---------- structure and time ----------
+
+[[term]]
+term = "section"
+alt_forms = ["Section", "Section menu"]
+meaning = "A marker tied to a bar of the master track, with a letter and/or a name (Intro, Chorus), used to jump around the score."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L1720"
+section = ""
+confidence = "high"
+maps_to = [
+  { concept = "marker", relation = "same", note = "the manual itself says sections are markers" },
+  { concept = "section-occurrence", relation = "close", note = "each GP section is one placement with a start bar; Chorus three times = three sections" },
+  { concept = "section", relation = "related", note = "GP has no shared definition of a section reused across occurrences" },
+]
+
+[[term]]
+term = "master track"
+alt_forms = ["Master track"]
+meaning = "The score-wide row in the global view that holds sections, tempo and master volume/pan automations for all tracks."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L1724"
+section = ""
+confidence = "medium"
+maps_to = [{ concept = "timeline", relation = "related", note = "like Logic's global tracks; the score-wide time axis carrier" }]
+
+[[term]]
+term = "bar"
+alt_forms = ["Bars", "Insert Bar"]
+meaning = "A measure; every track has the same bars, so inserting or deleting a bar affects all tracks."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L1634"
+section = ""
+confidence = "medium"
+maps_to = [
+  { concept = "timeline", relation = "related", note = "GP bar numbers count the written score from 1 and ignore repeats (inferred; the manual never states the numbering rule)" },
+  { concept = "song-bar", relation = "close", note = "matches song bars only if the score has no repeats/directions and no pickup; GP numbers an anacrusis bar 1 (inferred, unverified; not in the manual)" },
+]
+
+[[term]]
+term = "Anacrusis"
+alt_forms = ["Bar > Anacrusis"]
+meaning = "An option that lets the first and last bars be incomplete (a pickup) without being flagged red."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L2426"
+section = ""
+confidence = "medium"
+maps_to = [{ concept = "song-bar", relation = "related", note = "our pickup = bar 0; GP's numbering of the anacrusis bar is not stated in the manual" }]
+
+[[term]]
+term = "beat"
+alt_forms = []
+meaning = "A rhythmic position in a bar holding one or more simultaneous notes (or a rest) with one duration; the cursor moves beat by beat."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L1646"
+section = ""
+confidence = "low"
+maps_to = [{ concept = "beat", relation = "related", note = "false friend: GP's editing beat is a note event of any duration; it uses beat = quarter note only in the rhythm primer (L337) and time signature text" }]
+
+[[term]]
+term = "Time signature"
+alt_forms = ["Time Signature", "Bar > Time signature"]
+meaning = "The number of beats per bar and the beat unit, set per bar and shared by all tracks."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L1384"
+section = ""
+confidence = "high"
+maps_to = [{ concept = "meter", relation = "same" }]
+
+[[term]]
+term = "Free time bars"
+alt_forms = []
+meaning = "Bars played freely in rhythm and tempo, drawn with dotted barlines and the time signature in parentheses."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L2454"
+section = ""
+confidence = "low"
+maps_to = [{ concept = "meter", relation = "related", note = "suspends the meter" }]
+
+[[term]]
+term = "Tempo"
+alt_forms = ["bpm"]
+meaning = "The initial tempo of the score in bpm, decimals allowed, set in the automation window or the LCD."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L4383"
+section = ""
+confidence = "high"
+maps_to = [{ concept = "tempo", relation = "same" }]
+
+[[term]]
+term = "tempo automation"
+alt_forms = ["Tempo automations", "automations"]
+meaning = "Tempo change points on the master track, constant or progressive to the next point, applied to all tracks."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L2157"
+section = ""
+confidence = "high"
+maps_to = [{ concept = "tempo-map", relation = "close", note = "the tempo map in bars and beats; seconds follow. Ignored when an audio track with sync points is active" }]
+
+[[term]]
+term = "Sync Points"
+alt_forms = ["sync points", "input sync point", "intermediate sync points"]
+meaning = "Points in the Audio Track that tie bars of the score to times in the audio file and then drive playback tempo instead of tempo automations."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L409"
+section = ""
+confidence = "medium"
+maps_to = [{ concept = "tempo-map", relation = "close", note = "the tempo map of a recording; convertible to and from tempo automations" }]
+
+[[term]]
+term = "Timer"
+alt_forms = []
+meaning = "A symbol showing min:sec elapsed from the start of the score at that point, computed by GP; first pass through repeats."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L3381"
+section = ""
+confidence = "high"
+maps_to = [{ concept = "absolute-time", relation = "narrower", note = "a nominal time at one point, from the tempo automations" }]
+
+[[term]]
+term = "Repeat open"
+alt_forms = ["Repeat close", "Repeat signs", "Simple repeat sign", "Double repeat sign"]
+meaning = "Bar-line signs that make the enclosed bars play a set number of times."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L2395"
+section = ""
+confidence = "medium"
+maps_to = [{ concept = "song-structure", relation = "related", note = "written-form shorthand; playback unrolls them, our structure is the unrolled order" }]
+
+[[term]]
+term = "Alternate endings"
+alt_forms = ["Repetitions"]
+meaning = "A mark on a bar saying on which passes of a repeat it is played."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L2488"
+section = ""
+confidence = "medium"
+maps_to = [{ concept = "song-structure", relation = "related" }]
+
+[[term]]
+term = "Directions"
+alt_forms = ["Da Capo", "Dal Segno", "Da Coda", "Fine", "Segno", "Coda"]
+meaning = "Jump targets and jump instructions (Segno, Coda, Fine, D.C., D.S.) that set the bar order in playback."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L4215"
+section = ""
+confidence = "medium"
+maps_to = [{ concept = "song-structure", relation = "related", note = "encode occurrence order without spelling it out" }]
+
+# ---------- harmony ----------
+
+[[term]]
+term = "Key signature"
+alt_forms = ["Key Signature"]
+meaning = "The key and mode (major or minor) of the score, setting default accidentals; default C major."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L1360"
+section = ""
+confidence = "medium"
+maps_to = [
+  { concept = "concert-key", relation = "close", note = "only when Concert tone is on; often left at the default, so weak evidence" },
+  { concept = "written-key", relation = "close", note = "for a transposing track with Concert tone off, the displayed signature is the written key" },
+]
+
+[[term]]
+term = "Concert tone"
+alt_forms = ["concert tone"]
+meaning = "A score-wide display option showing the notes actually heard; off, each track shows its transposed tone."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L1398"
+section = ""
+confidence = "high"
+maps_to = [{ concept = "concert-key", relation = "related", note = "a display mode (sounding pitch), not a key" }]
+
+[[term]]
+term = "Transposition tonality"
+alt_forms = ["transposing tone", "Transposition"]
+meaning = "A per-track setting giving which note sounds for a written C, for transposing instruments."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L1458"
+section = ""
+confidence = "high"
+maps_to = [
+  { concept = "transposition", relation = "narrower", note = "the written-to-sounding shift of one track" },
+  { concept = "written-key", relation = "related", note = "with Concert tone off it yields the track's written key" },
+]
+
+[[term]]
+term = "Capo and shifted tunings impact standard notation"
+alt_forms = []
+meaning = "A stylesheet option: checked, standard notation shows sounding pitch; unchecked, it is transposed to read as if in standard tuning without capo."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L1410"
+section = ""
+confidence = "medium"
+maps_to = [{ concept = "written-key", relation = "related", note = "unchecked = notation in the written key (capo as nut, standard tuning)" }]
+
+[[term]]
+term = "Transpose"
+alt_forms = ["Tools > Transpose", "Semitones transposition", "Chromatic transposition", "Diatonic transposition"]
+meaning = "An edit that rewrites the selected notes (and optionally chord diagrams and key signature) by semitones or an interval."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L6329"
+section = ""
+confidence = "medium"
+maps_to = [{ concept = "transposition", relation = "related", note = "changes the music itself; our transposition is a standing offset between concert and played pitch" }]
+
+[[term]]
+term = "relative tonality"
+alt_forms = ["Global tonality", "Set relative tonality"]
+meaning = "A toolbar playback setting that shifts the sounding pitch by semitones without changing the file."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L947"
+section = ""
+confidence = "low"
+maps_to = [{ concept = "transposition", relation = "narrower", note = "a device Transpose setting on playback; manual barely describes it (L5201, L7261)" }]
+
+[[term]]
+term = "Scale"
+alt_forms = ["Scale Engine", "Scales library", "scale diagram"]
+meaning = "One of over 1000 scales in any tonality, shown with intervals on the fretboard or keyboard, and found from a selection."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L6123"
+section = ""
+confidence = "high"
+maps_to = [{ concept = "scale", relation = "same" }]
+
+[[term]]
+term = "chord"
+alt_forms = ["Chord", "Note > Chord"]
+meaning = "A chord added on a beat via the chord window: a name and/or diagram with fingering."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L3359"
+section = ""
+confidence = "medium"
+maps_to = [
+  { concept = "chord-symbol", relation = "close", note = "the score element is a name (plus optional diagram) placed on one beat; no duration" },
+  { concept = "chord", relation = "related", note = "GP defines chord generally as three or more notes (L371); the score element lacks a length" },
+]
+
+[[term]]
+term = "chord name"
+alt_forms = ["Classic", "Jazz", "Rock"]
+meaning = "The written name of a chord, built from root, type and bass, in Classic, Jazz or Rock format."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L6073"
+section = ""
+confidence = "high"
+maps_to = [{ concept = "chord-symbol", relation = "same" }]
+
+[[term]]
+term = "chord diagram"
+alt_forms = ["diagram", "Main diagram", "Diagram list", "fingering"]
+meaning = "A fretboard grid showing where to fret a chord in the active track's tuning, with fingering and barre."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L6029"
+section = ""
+confidence = "high"
+maps_to = [
+  { concept = "shape", relation = "same", note = "adjusts to the track's tuning; capo handling not stated" },
+  { concept = "voicing", relation = "related", note = "the diagram fixes the voicing on that instrument" },
+]
+
+[[term]]
+term = "Chord diagram library"
+alt_forms = ["Track chords"]
+meaning = "The set of chord diagrams used in one track."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L6111"
+section = ""
+confidence = "medium"
+maps_to = [{ concept = "adaptation", relation = "related", note = "the shapes one track (instrument adaptation) uses" }]
+
+# ---------- players ----------
+
+[[term]]
+term = "track"
+alt_forms = ["Track", "Tracks"]
+meaning = "An instrument taking part in the score; notes are written on a track, and every track has the same bars."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L1468"
+section = ""
+confidence = "high"
+maps_to = [
+  { concept = "track", relation = "same", note = "already named as an alt (Guitar Pro track)" },
+  { concept = "part", relation = "close", note = "GP equates track with an instrument's line, but one track can hold up to 4 voices" },
+]
+
+[[term]]
+term = "instrument"
+alt_forms = ["instrument type"]
+meaning = "What a track is for: chosen at track creation from a type (stringed, orchestra, drums, MIDI) and an instrument."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L1482"
+section = ""
+confidence = "medium"
+maps_to = [{ concept = "instrument-kind", relation = "same", note = "instrument type is a coarser grouping; MIDI is a playback type, not an instrument" }]
+
+[[term]]
+term = "Tuning"
+alt_forms = ["tuning", "Tuning Preset", "Display label"]
+meaning = "The pitch of each string of a track, from a library or custom, 3 to 10 strings; even non-stringed tracks have one."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L1893"
+section = ""
+confidence = "high"
+maps_to = [{ concept = "tuning", relation = "same" }]
+
+[[term]]
+term = "Capo"
+alt_forms = ["partial capo"]
+meaning = "The capo fret of a track, plus an optional partial capo; changing it can keep or adjust the tab fingering."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L1929"
+section = ""
+confidence = "high"
+maps_to = [{ concept = "capo", relation = "same", note = "partial capo is narrower and has no concept" }]
+
+[[term]]
+term = "Voices"
+alt_forms = ["voice", "multivoice"]
+meaning = "Up to 4 independent rhythmic layers within one track, e.g. thumb and fingers in fingerpicking."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L1781"
+section = ""
+confidence = "high"
+maps_to = [{ concept = "part", relation = "related", note = "false friend for our 'voice' (singing); a GP voice is a sub-line of a part" }]
+
+[[term]]
+term = "MIDI and tablature correspondance"
+alt_forms = ["Drumkit element"]
+meaning = "The table of General MIDI note numbers for each drumkit element, used to enter drums in tab."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L2287"
+section = ""
+confidence = "high"
+maps_to = [{ concept = "instrument-map", relation = "narrower", note = "GP's drum map (GM)" }]
+
+[[term]]
+term = "playing style"
+alt_forms = ["Pick", "Finger", "Picking", "Bass Slap", "Interpretation options"]
+meaning = "A per-track choice of how the instrument is played, which shapes playback."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L1600"
+section = ""
+confidence = "low"
+maps_to = [{ concept = "technique", relation = "related", note = "a performance technique, not our processing/arranging technique" }]
+
+# ---------- notation ----------
+
+[[term]]
+term = "Notation"
+alt_forms = ["standard", "tablature", "slash", "notation type"]
+meaning = "Per-track display of standard notation, tablature and/or slash notation, combinable."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L1562"
+section = ""
+confidence = "medium"
+maps_to = [{ concept = "transcription", relation = "related", note = "tablature is how a transcription is shown; no concept for notation type" }]
+
+[[term]]
+term = "Slash"
+alt_forms = ["slash notation", "Slashes"]
+meaning = "Notation that shows rhythm as slashes while keeping the note data, for rhythm parts."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L3365"
+section = ""
+confidence = "low"
+maps_to = [{ concept = "chart", relation = "related", note = "slashes plus chord names make a chart-like rhythm part" }]
+
+[[term]]
+term = "Lyrics"
+alt_forms = ["lyrics editor", "Show lyrics editor"]
+meaning = "Up to 5 lines of words attached to one track, one syllable per beat, from a first bar."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L3411"
+section = ""
+confidence = "high"
+maps_to = [{ concept = "lyrics", relation = "same", note = "stored timed to beats of one track" }]
+
+[[term]]
+term = "Stylesheet"
+alt_forms = ["File > Stylesheet"]
+meaning = "Per-file layout and appearance settings (page, systems and staves, header, texts, notation), F7."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L3453"
+section = ""
+confidence = "medium"
+maps_to = [{ concept = "document", relation = "related", note = "how the score renders as a page; no concept" }]
+
+# ---------- sound and devices ----------
+
+[[term]]
+term = "audio track"
+alt_forms = ["Audio Track", "Track > Add Audio File"]
+meaning = "An audio file imported into the score, synced to bars with sync points, used to transcribe, as backing or as a vocal."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L5171"
+section = ""
+confidence = "high"
+maps_to = [
+  { concept = "track", relation = "narrower", note = "a track holding audio, not notation; ignores repeats" },
+  { concept = "recording", relation = "related", note = "the loaded audio is usually the recording being learned" },
+  { concept = "media-file", relation = "related", note = "the imported audio file; L5539 heading suggests it can be embedded in the .gp (not read)" },
+]
+
+[[term]]
+term = "sound"
+alt_forms = ["Track sound", "sound bank", "bank"]
+meaning = "A track's playback sound: a sound bank (raw instrument) plus an effect chain; a track can switch between several."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L4635"
+section = ""
+confidence = "medium"
+maps_to = [
+  { concept = "preset", relation = "close", note = "a named saved bank-plus-effects state" },
+  { concept = "virtual-instrument", relation = "related", note = "the bank is GP's built-in instrument" },
+]
+
+[[term]]
+term = "user sound preset"
+alt_forms = ["Sound presets", "Save as user sound preset"]
+meaning = "A sound saved by the user as a file with a family and instrument type."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L4921"
+section = ""
+confidence = "high"
+maps_to = [{ concept = "preset", relation = "narrower" }]
+
+[[term]]
+term = "Tuning Preset"
+alt_forms = ["User library"]
+meaning = "A tuning saved to the user library (capo not included)."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L1919"
+section = ""
+confidence = "medium"
+maps_to = [{ concept = "preset", relation = "narrower", note = "and a named tuning" }]
+
+[[term]]
+term = "RSE"
+alt_forms = ["MIDI (sound engine)", "Sound engine"]
+meaning = "GP's built-in sample-and-effects sound engine; each track plays through RSE or through MIDI out."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L4547"
+section = ""
+confidence = "low"
+maps_to = [{ concept = "virtual-instrument", relation = "related", note = "acronym never expanded in the manual" }]
+
+[[term]]
+term = "effect chain"
+alt_forms = ["effect slots", "Pedalboard"]
+meaning = "Up to 6 effect slots (pedals, amps) per track sound, also shown as a pedalboard."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L4755"
+section = ""
+confidence = "medium"
+maps_to = [{ concept = "insert", relation = "close", note = "a slot is an insert; the chain is the series of them" }]
+
+[[term]]
+term = "mastering"
+alt_forms = ["Score sound", "Mastering"]
+meaning = "The final compressor, reverb and EQ applied to the whole score's sound."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L4991"
+section = ""
+confidence = "low"
+maps_to = [{ concept = "main-mix", relation = "related", note = "processing on GP's stereo output" }]
+
+[[term]]
+term = "Soundboard"
+alt_forms = ["Global View"]
+meaning = "Per-track rows with mute, solo, volume, pan, automation toggles and EQ, in the global view."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L4561"
+section = ""
+confidence = "medium"
+maps_to = [{ concept = "channel", relation = "close", note = "each row is a channel strip of a track" }]
+
+[[term]]
+term = "MIDI port"
+alt_forms = ["Ports and Channels", "MIDI Output"]
+meaning = "One of up to 4 MIDI outputs, each assigned a MIDI device, with channels per track (2 by default, 10 for drums)."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L5045"
+section = ""
+confidence = "medium"
+maps_to = [{ concept = "port", relation = "narrower", note = "a virtual MIDI port; GP's MIDI channel is not our mixer channel" }]
+
+[[term]]
+term = "Line-in"
+alt_forms = ["Line In"]
+meaning = "Plays a guitar plugged into the audio interface through the track's sound and effects."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L5097"
+section = ""
+confidence = "low"
+maps_to = [{ concept = "physical-instrument", relation = "related", note = "the input it reads" }]
+
+[[term]]
+term = "Signature sounds"
+alt_forms = ["Signatures"]
+meaning = "Ready-made sounds inspired by well-known artists' tones."
+source = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md#L7832"
+section = ""
+confidence = "low"
+maps_to = [{ concept = "emulation", relation = "related", note = "inspired by a reference tone, not a modelled device" }]

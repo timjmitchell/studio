@@ -3,7 +3,9 @@
 # ///
 """Query and validate the structured studio inventory in data/inventory/*.toml.
 
-Units (with ports), connections (one file per rig) and scenarios are loaded together.
+This is the one door to the studio's devices: find a unit, then `show` it to see every level
+there is for it (setup doc, catalog, manual, preferences). Units (with ports) and connections
+(one file per rig) are loaded together.
 Port specs may use ranges, which are expanded:
     { id = "in-{n}", range = [1, 4], label = "MIC/LINE {n}" }  → in-1 … in-4
     { id = "monitor-{ch}", channels = ["L", "R"] }              → monitor-L, monitor-R
@@ -14,12 +16,15 @@ Usage:
     uv run scripts/inventory.py ports <unit>          # a unit's ports and what's on them
     uv run scripts/inventory.py trace <unit[:port]>   # follow signal upstream and downstream
     uv run scripts/inventory.py find <text>           # search ids, names, labels, notes
-    uv run scripts/inventory.py scenarios             # intents and preferred realizations
+    uv run scripts/inventory.py show <unit>           # one device: its facts and where to go deeper
+    uv run scripts/inventory.py kinds [--apply]       # compare units with Tim's gear vocabulary;
+                                                      # --apply writes the proposed `kinds` lists
     uv run scripts/inventory.py places                # room → furniture → units, and what has no place
 """
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 import tomllib
 from collections import defaultdict
@@ -47,7 +52,7 @@ def expand(spec: dict) -> list[dict]:
 
 
 def load():
-    units, conns, scenarios, places, errors = {}, [], [], {}, []
+    units, conns, places, errors = {}, [], {}, []
     for f in sorted(INV.glob("*.toml")):
         data = tomllib.loads(f.read_text())
         for u in data.get("unit", []):
@@ -64,7 +69,6 @@ def load():
         for c in data.get("connections", []):
             c["rig"], c["_file"] = data.get("rig", "?"), f.name
             conns.append(c)
-        scenarios += data.get("scenario", [])
         for pl in data.get("place", []):
             places[pl["id"]] = pl
     for u in units.values():
@@ -74,7 +78,7 @@ def load():
     for pl in places.values():
         if pl.get("in") and pl["in"] not in places:
             errors.append(f"place {pl['id']} is in unknown place {pl['in']}")
-    return units, conns, scenarios, places, errors
+    return units, conns, places, errors
 
 
 def port_of(units, ref):
@@ -83,7 +87,7 @@ def port_of(units, ref):
     return u, (u["ports"].get(port) if u and port else None)
 
 
-def check(units, conns, scenarios, places, errors) -> int:
+def check(units, conns, places, errors) -> int:
     used_out, used_in = defaultdict(list), defaultdict(list)
     for c in conns:
         for end in ("from", "to"):
@@ -114,7 +118,7 @@ def check(units, conns, scenarios, places, errors) -> int:
         if v in ("?", "owned?") or (isinstance(v, str) and v.endswith("?"))
     ]
     nports = sum(len(u["ports"]) for u in units.values())
-    print(f"{len(units)} units, {nports} ports, {len(conns)} connections, {len(scenarios)} scenarios, {len(places)} places")
+    print(f"{len(units)} units, {nports} ports, {len(conns)} connections, {len(places)} places")
     if unknown:
         print(f"\nopen values ({len(unknown)}):")
         print("  " + "\n  ".join(unknown))
@@ -167,7 +171,7 @@ def trace(units, conns, ref):
             seen.add(nxt)
             nu = nxt.split(":")[0]
             nunit = units.get(nu, {})
-            if "mix" in nunit.get("functions", []) or nunit.get("kind") == "switcher":
+            if "mix" in nunit.get("functions", []) or "switcher" in (nunit.get("kinds") or [nunit.get("kind")]):
                 # Mixers and switchers route by state (Console sends and mirrors, the selected
                 # amp/cab, ES-8 loops), not by cabling. Stop and say so.
                 verb = "mixed" if "mix" in nunit.get("functions", []) else "switched"
@@ -237,34 +241,211 @@ def find(units, conns, text):
             print(f"conn  {c['from']} → {c['to']} ({c.get('notes', '')})")
 
 
+VOCAB = ROOT / "docs" / "ontology" / "gear-vocabulary.md"
+
+
+def slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def norm(text: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", text.lower())
+
+
+def read_vocab() -> dict[str, dict]:
+    """Read the kinds (### headings under Hardware, Software and Effects) from gear-vocabulary.md."""
+    text = re.sub(r"<!--.*?-->", "", VOCAB.read_text(), flags=re.S)
+    kinds, section, cur, field = {}, None, None, None
+    for line in text.splitlines():
+        if line.startswith("## "):
+            section, cur = line[3:].strip(), None
+        elif line.startswith("### ") and section in ("Hardware", "Software", "Effects"):
+            label = line[4:].strip()
+            cur = kinds.setdefault(slug(label), {"label": label, "alts": [], "replaces": [], "units": [], "broader": None})
+        elif cur is not None:
+            b = re.match(r"- Broader:\s*(.+)", line)
+            if b:
+                cur["broader"], field = slug(b.group(1)), None
+                continue
+            m = re.match(r"- (Other names|Replaces|Units):(.*)", line)
+            if m:
+                field, rest = m.group(1), m.group(2)
+            elif line.startswith("  ") and field:
+                rest = line
+            else:
+                field = None
+                continue
+            if field == "Replaces":
+                cur["replaces"] += re.findall(r"`([^`]+)`", rest)
+            else:
+                key = "alts" if field == "Other names" else "units"
+                cur[key] += [x.strip() for x in rest.split(",") if x.strip()]
+    return kinds
+
+
+def narrower(kind: str) -> set[str]:
+    """A kind and every kind under it, following the vocabulary's Broader lines."""
+    vocab, out, todo = read_vocab(), {kind}, [kind]
+    while todo:
+        k = todo.pop()
+        for kid, v in vocab.items():
+            if v["broader"] == k and kid not in out:
+                out.add(kid)
+                todo.append(kid)
+    return out
+
+
+def resolve(units, name: str):
+    n = norm(name)
+    for u in units.values():
+        if n in (norm(u["id"]), norm(u["name"])) or n.rstrip("s") == norm(u["id"]):
+            return u["id"]
+    return None
+
+
+def kinds_report(units, apply: bool) -> int:
+    vocab = read_vocab()
+    by_old = {old: k for k, v in vocab.items() for old in v["replaces"]}
+    listed = {}                      # unit id -> kinds Tim listed it under
+    missing = []                     # names Tim listed that aren't in the inventory
+    for k, v in vocab.items():
+        for name in v["units"]:
+            uid = resolve(units, name)
+            if uid:
+                listed.setdefault(uid, []).append(k)
+            else:
+                missing.append((name, k))
+    proposals, unmapped, unlisted = {}, defaultdict(list), []
+    for u in units.values():
+        if u.get("status") != "owned":
+            continue
+        current = u.get("kinds") or [u.get("kind", "")]
+        out = []
+        for c in current:
+            k = c if c in vocab else by_old.get(c)
+            if k:
+                out.append(k)
+            else:
+                unmapped[c].append(u["id"])
+        if u["id"] in listed:
+            # Tim's listing wins: keep the mapped kinds he also listed (in order), then add the rest.
+            mine = listed[u["id"]]
+            out = [k for k in out if k in mine] + [k for k in mine if k not in out]
+        if u["id"] not in listed:
+            unlisted.append(u["id"])
+        if out and out != u.get("kinds"):
+            proposals[u["id"]] = out
+    print(f"{len(vocab)} kinds in {rel(VOCAB)}")
+    print(f"\nProposed kinds ({len(proposals)} units; the first is the default):")
+    for uid, ks in proposals.items():
+        extra = "" if ks == [by_old.get(units[uid].get("kind"), ks[0])] else "   ← more than one, or differs from the mapping"
+        print(f"  {uid:<30} {ks}{extra}")
+    if missing:
+        print("\nListed in the vocabulary but not in the inventory (add a unit?):")
+        for name, k in missing:
+            print(f"  {name!r} under {k}")
+    if unmapped:
+        print("\nInventory kinds no vocabulary kind replaces:")
+        for c, ids in unmapped.items():
+            print(f"  {c or '(none)'}: {', '.join(ids)}")
+    if unlisted:
+        print(f"\nOwned units Tim hasn't listed under any kind ({len(unlisted)}): " + ", ".join(unlisted))
+    if apply:
+        write_kinds(units, proposals)
+    return 0
+
+
+def write_kinds(units, proposals) -> None:
+    """Replace each unit's `kind = "..."` line with a `kinds = [...]` list in its TOML file."""
+    files = defaultdict(list)
+    for uid, ks in proposals.items():
+        files[units[uid]["_file"]].append((uid, ks))
+    for fname, items in files.items():
+        path = INV / fname
+        text = path.read_text()
+        for uid, ks in items:
+            block = re.compile(r'(id = "%s"\n(?:(?!\[\[).*\n)*?)kinds? = (?:"[^"]*"|\[[^\]]*\])' % re.escape(uid))
+            new = "kinds = [" + ", ".join(f'"{k}"' for k in ks) + "]"
+            text, n = block.subn(lambda m: m.group(1) + new, text, count=1)
+            if not n:
+                print(f"  could not rewrite {uid} in {fname}")
+        path.write_text(text)
+        print(f"  wrote {fname} ({len(items)} units)")
+
+
+def rel(path: Path) -> str:
+    return str(path.relative_to(ROOT))
+
+
+def show(units, conns, uid) -> int:
+    """Print one unit's facts and every place to go deeper, from the shallowest level down."""
+    u = units.get(uid)
+    if not u:
+        print(f"no unit {uid!r}; try: uv run scripts/inventory.py find <text>")
+        return 1
+    print(f"{u['id']} — {u['name']}")
+    for k in ("kinds", "kind", "status", "place", "runs_on"):
+        if u.get(k):
+            print(f"  {k}: {u[k]}")
+    if u.get("product"):
+        print("  product: " + ", ".join(f"{k} {v}" for k, v in u["product"].items()))
+    print(f"  inventory: data/inventory/{u['_file']} ({len(u['ports'])} ports)")
+    for part in u.get("parts", []):
+        print(f"  part: {part['name']} (on {part.get('on', '?')}; manual {part.get('manual', '?')})")
+    mine = [c for c in conns if c["from"].split(":")[0] == uid or c["to"].split(":")[0] == uid]
+    for c in mine:
+        print(f"  wired: {c['from']} → {c['to']}")
+    print("Go deeper:")
+    found = []
+    setup = u.get("setup") or rel(ROOT / "data" / "setup" / f"{uid}.md")
+    for path, what in [
+        (setup, "setup doc: how this unit is set up, read and controlled"),
+        (rel(ROOT / "data" / "setup" / f"{uid}.toml"), "setup facts: file locations, read and control paths, checks"),
+        (u.get("catalog") or rel(ROOT / "data" / "catalogs" / f"{uid}.toml"), "catalog: its nouns, with pointers into the manual and the studio"),
+        (rel(ROOT / "docs" / "ontology" / "vocab" / f"{uid}.toml"), "vocabulary: its terms mapped to concepts (early sample)"),
+    ]:
+        if (ROOT / path).exists():
+            found.append(f"  {what}\n    {path}")
+    manuals = u.get("manual", [])
+    for m in [manuals] if isinstance(manuals, str) else manuals:
+        found.append(f"  manual (search with the kb skill)\n    {m}")
+    prefs = ROOT / "docs" / "studio" / "preferences.md"
+    text = prefs.read_text()
+    if uid in text or u["name"] in text:
+        found.append(f"  studio preferences and setups that involve it\n    {rel(prefs)}")
+    print("\n".join(found) if found else "  nothing yet beyond the inventory")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["check", "units", "ports", "trace", "find", "scenarios", "places"])
+    ap.add_argument("cmd", choices=["check", "units", "ports", "trace", "find", "show", "kinds", "places"])
     ap.add_argument("arg", nargs="?")
     ap.add_argument("--kind")
+    ap.add_argument("--apply", action="store_true")
     a = ap.parse_args()
-    units, conns, scenarios, places, errors = load()
+    units, conns, places, errors = load()
     if a.cmd == "check":
-        return check(units, conns, scenarios, places, errors)
+        return check(units, conns, places, errors)
     if a.cmd == "places":
         show_places(units, places)
         return 0
     if a.cmd == "units":
         for u in units.values():
-            if not a.kind or u.get("kind") == a.kind:
-                print(f"{u['id']:<18} {u.get('kind', ''):<22} {u.get('status', ''):<8} {u['name']}")
+            wanted = narrower(a.kind) if a.kind else None
+            if not wanted or wanted & set(u.get("kinds") or [u.get("kind")]):
+                ks = ", ".join(u.get("kinds") or [u.get("kind", "")])
+                print(f"{u['id']:<24} {ks:<34} {u.get('status', ''):<8} {u['name']}")
     elif a.cmd == "ports":
         ports(units, conns, a.arg)
     elif a.cmd == "trace":
         trace(units, conns, a.arg)
     elif a.cmd == "find":
         find(units, conns, a.arg)
-    elif a.cmd == "scenarios":
-        for s in scenarios:
-            print(f"{s['id']} [{s.get('status')}] — {s['intent']}")
-            print(f"  hears: {s.get('mix')} on {s.get('transducer')}")
-            for r in s.get("realization", []):
-                print(f"  · {r}")
+    elif a.cmd == "show":
+        return show(units, conns, a.arg)
+    elif a.cmd == "kinds":
+        return kinds_report(units, a.apply)
     return 0
 
 

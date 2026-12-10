@@ -1,0 +1,63 @@
+# Logic Pro's own terms (solution layer), each mapped to a reference concept in
+# ../concepts.toml. 🚧 Draft, 2026-12-06. Format: see README.md in this folder.
+
+device = "logic-pro"
+developer = "Apple"
+manual = "data/manuals/daw-video/logic-pro-mac-user-guide.md"
+
+[[term]]
+term = "Summing Stack"
+meaning = "Subtracks routed to a bus whose aux \"functions as an audio subgroup\""
+source = "data/manuals/daw-video/logic-pro-mac-user-guide.md#L6115"
+maps_to = [{ concept = "submix", relation = "narrower" }]
+
+[[term]]
+term = "Groups"
+meaning = "Channel strips whose chosen parameters are \"controlled for the entire group at once\""
+source = "data/manuals/daw-video/logic-pro-mac-user-guide.md#L19865"
+maps_to = [{ concept = "vca-group", relation = "close" }]
+
+[[term]]
+term = "Software Instrument"
+meaning = "\"A virtual instrument for which the sound is calculated by the computer processor\"; played on instrument tracks, inserted in the Instrument slot"
+source = "data/manuals/daw-video/logic-pro-mac-user-guide.md#L47331"
+maps_to = [{ concept = "virtual-instrument", relation = "same" }]
+
+[[term]]
+term = "channel strip"
+meaning = "\"A virtual representation of a channel strip on a mixing console\", with Input, Output, Send and Effect slots"
+source = "data/manuals/daw-video/logic-pro-mac-user-guide.md#L46761"
+maps_to = [{ concept = "channel", relation = "same" }]
+
+[[term]]
+term = "aux channel strip"
+meaning = "A channel strip that \"can be used as a send/return (bus) and subgroup control\""
+source = "data/manuals/daw-video/logic-pro-mac-user-guide.md#L46695"
+maps_to = [
+  { concept = "return", relation = "close" },
+  { concept = "submix", relation = "close" },
+]
+
+[[term]]
+term = "channel strip setting"
+meaning = "A channel strip's routing \"including all inserted effects or instruments (plus their presets)\", saved and recalled"
+source = "data/manuals/daw-video/logic-pro-mac-user-guide.md#L46763"
+maps_to = [{ concept = "preset", relation = "narrower", note = "a whole channel's" }]
+
+[[term]]
+term = "region"
+meaning = "\"A rectangular segment in the Tracks area that represents the recordings and added media files in a project, and acts as a container for audio or MIDI data\""
+source = "data/manuals/daw-video/logic-pro-mac-user-guide.md#L47221"
+maps_to = [{ concept = "region", relation = "same" }]
+
+[[term]]
+term = "asset"
+meaning = "Media files and other files a project uses: audio and video files, Sampler and Ultrabeat samples, Space Designer impulse responses; saved in the project or referenced"
+source = "data/manuals/daw-video/logic-pro-mac-user-guide.md#L4229"
+maps_to = [{ concept = "media-file", relation = "close", note = "includes video and IRs, not MIDI" }]
+
+[[term]]
+term = "Arrangement track"
+meaning = "A global track of arrangement markers, used to \"organize a project into sections, then move or copy the sections to build an arrangement\""
+source = "data/manuals/daw-video/logic-pro-mac-user-guide.md#L969"
+maps_to = [{ concept = "song-structure", relation = "close", note = "section order and lengths only" }]

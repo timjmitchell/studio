@@ -1,0 +1,531 @@
+# Ableton Live 12's own terms (solution layer), each mapped to a reference concept in
+# docs/ontology/concepts.toml. Experimental derivation, 2026-12-07. Format: docs/ontology/vocab/README.md.
+
+device = "ableton-live"
+developer = "Ableton"
+manual = "data/manuals/daw-video/Ableton-Live-12-Manual.md"
+
+# ---- Sessions, files ----
+
+[[term]]
+term = "Live Set"
+alt_forms = ["Set"]
+meaning = "The type of document you create and work on in Live (.als); saving it saves all clips, their settings and device settings"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L1281"
+section = "3.5"
+confidence = "high"
+maps_to = [{ concept = "session", relation = "same", note = "NOT Live's 'Session' (Session View), which is a clip-launching view inside a Set" }]
+
+[[term]]
+term = "Live Project"
+alt_forms = ["Project", "project folder"]
+meaning = "A folder of Live-related files that belong together: one or more Live Sets plus their Samples folder"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L2969"
+section = "5.5"
+confidence = "medium"
+maps_to = [
+  { concept = "session", relation = "related", note = "the folder around the Set; holds several Set versions" },
+  { concept = "song-dataset", relation = "related", note = "a device-side folder, not the song folder" },
+]
+
+[[term]]
+term = "Template Sets"
+alt_forms = ["default template", "Default Set"]
+meaning = "A Live Set saved as the initial state for new Sets (I/O setup, tracks, devices)"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L2911"
+section = "5.4.5"
+confidence = "medium"
+maps_to = [{ concept = "preset", relation = "narrower", note = "a whole Set's state" }]
+
+[[term]]
+term = "sample"
+alt_forms = ["sound file", "audio file", "compressed sample"]
+meaning = "An audio file on disk that an audio clip references and plays"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L1385"
+section = "3.9"
+confidence = "high"
+maps_to = [{ concept = "media-file", relation = "narrower", note = "audio only; Live also references video files separately" }]
+
+[[term]]
+term = "MIDI file"
+alt_forms = [".mid", "Standard MIDI file"]
+meaning = "A file of MIDI commands; on import its data is copied into the Set and the file is no longer referenced"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L2801"
+section = "5.2"
+confidence = "high"
+maps_to = [{ concept = "midi-file", relation = "same" }]
+
+[[term]]
+term = "Live Clip"
+alt_forms = [".alc"]
+meaning = "A clip exported to disk with its Clip View settings and the track's instruments and effects chain"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L1657"
+section = "3.21"
+confidence = "medium"
+maps_to = [
+  { concept = "file", relation = "narrower", note = "a Live-specific format" },
+  { concept = "preset", relation = "related", note = "carries device state along with musical content" },
+]
+
+# ---- Timeline, time, tempo ----
+
+[[term]]
+term = "Arrangement"
+alt_forms = ["Arrangement View", "song timeline"]
+meaning = "A layout of clips along a musical and linear timeline, one of Live's two views of a Set"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L1293"
+section = "3.6"
+confidence = "medium"
+maps_to = [
+  { concept = "timeline", relation = "close", note = "Live's Arrangement is the timeline plus the clips placed on it" },
+  { concept = "arrangement", relation = "related", note = "false friend: Live's Arrangement realizes a song's arrangement on a timeline but is not the musical concept" },
+]
+
+[[term]]
+term = "beat-time ruler"
+alt_forms = ["bars-beats-sixteenths", "Arrangement Position"]
+meaning = "The Arrangement ruler showing time in bars-beats-sixteenths"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L3235"
+section = "6.1"
+confidence = "medium"
+maps_to = [{ concept = "timeline", relation = "related", note = "the display of the timeline's bar/beat axis" }]
+
+[[term]]
+term = "time ruler"
+meaning = "The Arrangement ruler showing time in minutes-seconds-milliseconds"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L3267"
+section = "6.1"
+confidence = "medium"
+maps_to = [{ concept = "absolute-time", relation = "related", note = "a display of absolute time, not the concept itself" }]
+
+[[term]]
+term = "tempo"
+alt_forms = ["song tempo", "Set's tempo"]
+meaning = "The playback tempo of the Live Set in BPM, set in the Control Bar's tempo field"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L4629"
+section = "9.1.1"
+confidence = "high"
+maps_to = [{ concept = "tempo", relation = "same" }]
+
+[[term]]
+term = "Song Tempo"
+alt_forms = ["tempo automation", "song tempo envelope"]
+meaning = "The song tempo as an automation envelope on the Main track: tempo changes along the Arrangement"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L9773"
+section = "25.5.8"
+confidence = "medium"
+maps_to = [{ concept = "tempo-map", relation = "close", note = "an automated control rather than a dedicated tempo track; Scene Tempo can also change tempo in the Session View" }]
+
+[[term]]
+term = "Warp Markers"
+alt_forms = ["Warp Marker"]
+meaning = "Markers that lock a point in a sample to a place in the timeline, giving a map of the audio's timing"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L4755"
+section = "9.2.3"
+confidence = "medium"
+maps_to = [
+  { concept = "tempo-map", relation = "close", note = "per audio clip: the recording's own time mapped to beats" },
+  { concept = "marker", relation = "related", note = "anchors, not named points" },
+]
+
+[[term]]
+term = "time signature"
+alt_forms = ["meter"]
+meaning = "Beats per bar and beat unit for the Set, set in the Control Bar or changed with time signature markers"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L3377"
+section = "6.5"
+confidence = "high"
+maps_to = [{ concept = "meter", relation = "same" }]
+
+[[term]]
+term = "time signature markers"
+alt_forms = ["time signature change", "meter changes"]
+meaning = "Markers below the beat-time ruler that change the time signature at a point in the Arrangement"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L3377"
+section = "6.5"
+confidence = "medium"
+maps_to = [
+  { concept = "marker", relation = "narrower", note = "unnamed; carries a meter value" },
+  { concept = "meter", relation = "related" },
+]
+
+[[term]]
+term = "Clip Time Signature"
+meaning = "A clip's own time signature, for display only; it does not affect playback"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L4199"
+section = "8.2.2"
+confidence = "low"
+maps_to = [{ concept = "meter", relation = "related", note = "display-only, per clip" }]
+
+[[term]]
+term = "locator"
+alt_forms = ["Locators", "Set Locator"]
+meaning = "A named, launchable point in the Arrangement's scrub area, used to organize a piece into launchable sections"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L3239"
+section = "6.1, 6.4"
+confidence = "high"
+maps_to = [
+  { concept = "marker", relation = "close", note = "also triggers quantized playback" },
+  { concept = "section-occurrence", relation = "related", note = "manual suggests locators for sections; no section identity behind them" },
+]
+
+[[term]]
+term = "scene"
+alt_forms = ["Scenes", "Scene Launch button"]
+meaning = "A horizontal row of Session View clip slots, launched together; used for parts of a song in performance"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L3811"
+section = "7.2"
+confidence = "low"
+maps_to = [{ concept = "section", relation = "related", note = "often used as one section's clips, but a scene is a launch row, can carry its own tempo and meter, and has no fixed place in a song structure" }]
+
+# ---- Tracks, clips ----
+
+[[term]]
+term = "track"
+alt_forms = ["tracks"]
+meaning = "Hosts clips and manages signal flow: device chain plus mixer controls; shared by Session and Arrangement"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L1319"
+section = "3.7"
+confidence = "medium"
+maps_to = [
+  { concept = "track", relation = "broader", note = "a Live track is also the mixer strip; return, group and Main tracks play no clips" },
+  { concept = "channel", relation = "broader", note = "Live has no separate channel-strip term; volume, pan, sends belong to the track" },
+]
+
+[[term]]
+term = "audio track"
+meaning = "A track that records and plays audio clips"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L1377"
+section = "3.8"
+confidence = "high"
+maps_to = [{ concept = "track", relation = "narrower" }]
+
+[[term]]
+term = "MIDI track"
+meaning = "A track that records and plays MIDI clips and can host MIDI effects, an instrument and audio effects"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L1377"
+section = "3.8"
+confidence = "high"
+maps_to = [{ concept = "track", relation = "narrower" }]
+
+[[term]]
+term = "clip"
+alt_forms = ["Session clip", "Arrangement clip"]
+meaning = "Live's basic musical building block: a piece of musical material, placed in the Arrangement or launched from a Session slot"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L1291"
+section = "3.6"
+confidence = "medium"
+maps_to = [{ concept = "region", relation = "close", note = "Arrangement clips are regions; Session clips sit in slots with no timeline position" }]
+
+[[term]]
+term = "audio clip"
+meaning = "A clip that references a sample and says which part to play and how (warp, pitch, gain)"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L1385"
+section = "3.9"
+confidence = "medium"
+maps_to = [{ concept = "region", relation = "narrower", note = "same caveat as clip" }]
+
+[[term]]
+term = "MIDI clip"
+meaning = "A clip containing MIDI notes and controller envelopes, held in the Set itself"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L1411"
+section = "3.10"
+confidence = "medium"
+maps_to = [{ concept = "region", relation = "narrower", note = "same caveat as clip" }]
+
+# ---- Mixing and routing ----
+
+[[term]]
+term = "Main track"
+alt_forms = ["Main", "Main output", "Main Out"]
+meaning = "The single track that is the default destination of all other tracks, feeding the Main output"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L7721"
+section = "18.4"
+confidence = "medium"
+maps_to = [
+  { concept = "main-mix", relation = "close", note = "the summing track; the main mix is its output" },
+  { concept = "channel", relation = "narrower" },
+]
+
+[[term]]
+term = "return track"
+alt_forms = ["Return Tracks", "returns"]
+meaning = "A track that holds effects but no clips and takes its input from the other tracks' sends"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L7185"
+section = "17, 18.4"
+confidence = "high"
+maps_to = [
+  { concept = "return", relation = "same" },
+  { concept = "submix", relation = "related", note = "with Sends Only output it acts as a submixer channel (L7459)" },
+]
+
+[[term]]
+term = "Send"
+alt_forms = ["sends", "Send control", "Pre/Post toggle"]
+meaning = "A track control setting how much of its output feeds a return track's input, tapped pre or post mixer"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L7717"
+section = "18.4"
+confidence = "medium"
+maps_to = [
+  { concept = "return", relation = "related", note = "no send concept exists; nearest is the return it feeds" },
+  { concept = "bus", relation = "related", note = "Live never names the route a send uses" },
+]
+
+[[term]]
+term = "auxiliary mix"
+meaning = "With sends set to Pre, a mix processed in a return track independently of the main mix"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L7719"
+section = "18.4"
+confidence = "low"
+maps_to = [{ concept = "monitor-mix", relation = "close", note = "Live gives it no listener; it becomes a monitor mix only if the return is routed to another output" }]
+
+[[term]]
+term = "Group Track"
+alt_forms = ["group", "Group Tracks"]
+meaning = "A summing container for audio or MIDI tracks with mixer controls and audio effects, but no clips"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L7663"
+section = "18.3"
+confidence = "high"
+maps_to = [{ concept = "submix", relation = "narrower", note = "can also be used purely as a folder by rerouting" }]
+
+[[term]]
+term = "submix"
+alt_forms = ["submixing", "submixer"]
+meaning = "Several tracks routed into one track to adjust them together (many-to-one routing)"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L7449"
+section = "17.5.2.3"
+confidence = "medium"
+maps_to = [{ concept = "submix", relation = "same", note = "Live uses the ordinary word; done via Group Track, routing to an audio track, or a return" }]
+
+[[term]]
+term = "Cue"
+alt_forms = ["cueing", "Cue Out", "Cue switch", "Solo/Cue Mode"]
+meaning = "DJ-style pre-listen: in Cue mode, Solo switches send a track to a separate Cue Out on the interface"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L7793"
+section = "18.6"
+confidence = "medium"
+maps_to = [{ concept = "monitor-mix", relation = "narrower", note = "a solo-style pre-listen bus, not a separate blend; unlike UA's Cue, which is a full monitor mix" }]
+
+[[term]]
+term = "routing"
+alt_forms = ["In/Out section", "Internal Routings"]
+meaning = "The setup of tracks' signal sources and destinations, chosen per track in the mixer's In/Out section"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L7169"
+section = "17"
+confidence = "medium"
+maps_to = [{ concept = "connection", relation = "close", note = "Live routes track to track or track to interface channel; no explicit ports" }]
+
+[[term]]
+term = "Input/Output Channel"
+alt_forms = ["Input Channel chooser", "Output Channel chooser", "Ext. In"]
+meaning = "The sub-choice of a track's input or output: an interface channel, or a tap point (Pre FX, Post FX, Post Mixer) of another track"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L7191"
+section = "17, 17.2"
+confidence = "low"
+maps_to = [
+  { concept = "port", relation = "close", note = "for Ext. entries; false friend with our 'channel'" },
+  { concept = "direct-out", relation = "related", note = "a track output set to an Ext. channel bypasses the Main track" },
+]
+
+[[term]]
+term = "signal"
+alt_forms = ["audio signal", "MIDI signal"]
+meaning = "What Live's tracks carry: two types, audio and MIDI"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L1373"
+section = "3.8"
+confidence = "high"
+maps_to = [{ concept = "signal", relation = "close", note = "Live names only audio and MIDI; clock appears separately as MIDI Clock and Link" }]
+
+[[term]]
+term = "MIDI Clock"
+meaning = "A MIDI sync protocol of tempo-dependent ticks plus song position messages"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L20171"
+section = "36.3"
+confidence = "high"
+maps_to = [{ concept = "signal", relation = "narrower", note = "a clock signal" }]
+
+[[term]]
+term = "Mono"
+alt_forms = ["Mono switch", "Convert to Mono"]
+meaning = "Utility's switch that converts the stereo input to mono"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L13125"
+section = "28.40"
+confidence = "high"
+maps_to = [{ concept = "mono-sum", relation = "same" }]
+
+# ---- Devices ----
+
+[[term]]
+term = "device"
+alt_forms = ["devices", "Live device"]
+meaning = "An audio effect, MIDI effect or instrument in a track's device chain; built-in, Max for Live or plug-in"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L1437"
+section = "3.11"
+confidence = "medium"
+maps_to = [{ concept = "device", relation = "narrower", note = "only things hosted in a track; hardware and Live itself are not 'devices' in Live" }]
+
+[[term]]
+term = "audio effect"
+alt_forms = ["audio effects"]
+meaning = "A device that receives and delivers audio; the only type allowed on audio and return tracks"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L1437"
+section = "3.11"
+confidence = "high"
+maps_to = [{ concept = "device", relation = "narrower", note = "function: process (audio)" }]
+
+[[term]]
+term = "MIDI effect"
+alt_forms = ["MIDI effects"]
+meaning = "A device that receives and delivers MIDI, placed before the instrument on a MIDI track"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L1535"
+section = "3.14"
+confidence = "high"
+maps_to = [{ concept = "device", relation = "narrower", note = "function: process (MIDI)" }]
+
+[[term]]
+term = "instrument"
+alt_forms = ["instruments"]
+meaning = "A device on a MIDI track that receives MIDI and outputs audio"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L1535"
+section = "3.14"
+confidence = "medium"
+maps_to = [{ concept = "virtual-instrument", relation = "close", note = "External Instrument is also an 'instrument' but routes to hardware" }]
+
+[[term]]
+term = "plug-in"
+alt_forms = ["plug-ins", "plug-in device", "VST", "Audio Units"]
+meaning = "Third-party VST2, VST3 or Audio Units devices that extend Live's devices"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L8879"
+section = "23.3"
+confidence = "high"
+maps_to = [{ concept = "plug-in", relation = "same" }]
+
+[[term]]
+term = "device chain"
+alt_forms = ["chain"]
+meaning = "The serial chain of devices on a track (or inside a Rack), processing the signal left to right before the mixer"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L9147"
+section = "24.1.1"
+confidence = "medium"
+maps_to = [{ concept = "insert", relation = "related", note = "Live has no insert slots; each device in the chain is in effect an insert" }]
+
+[[term]]
+term = "Rack"
+alt_forms = ["Instrument Rack", "Audio Effect Rack", "MIDI Effect Rack", "Drum Rack"]
+meaning = "A container device holding parallel device chains and Macro Controls, savable as a single preset"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L9155"
+section = "24.1"
+confidence = "medium"
+maps_to = [{ concept = "device", relation = "narrower", note = "'can be thought of as a single device'; no concept for parallel chains or macros" }]
+
+[[term]]
+term = "Receive chooser"
+alt_forms = ["Drum Rack Input/Output Section", "Play slider"]
+meaning = "Per Drum Rack chain: the incoming MIDI note (shown with GM drum names) that the chain responds to"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L9361"
+section = "24.6"
+confidence = "medium"
+maps_to = [{ concept = "instrument-map", relation = "related", note = "together the Receive notes form a Drum Rack's note map" }]
+
+[[term]]
+term = "parameter"
+alt_forms = ["control", "controls"]
+meaning = "A settable value of a device or the mixer, storable in presets and automatable"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L8663"
+section = "23.2.3"
+confidence = "medium"
+maps_to = [{ concept = "parameter", relation = "same", note = "Live mostly says 'control' (Transpose control, mixer controls)" }]
+
+[[term]]
+term = "preset"
+alt_forms = ["presets", "Live Device Presets", "Default Presets"]
+meaning = "A device's stored parameter settings, kept in the User Library independently of Sets"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L8663"
+section = "23.2.3"
+confidence = "high"
+maps_to = [{ concept = "preset", relation = "same" }]
+
+[[term]]
+term = "automation"
+alt_forms = ["automation envelope", "breakpoint envelope", "automated"]
+meaning = "Changes to a control's value across the Arrangement timeline or a Session clip, drawn as breakpoint envelopes"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L1601"
+section = "3.18"
+confidence = "medium"
+maps_to = [
+  { concept = "parameter", relation = "related", note = "no concept for parameter values over time" },
+  { concept = "state", relation = "related" },
+]
+
+# ---- Harmony, pitch ----
+
+[[term]]
+term = "scale"
+alt_forms = ["Scale Mode", "Root Note", "Scale Name", "scale aware"]
+meaning = "A root note and scale type set per clip; scale-aware editors and devices then work in its degrees"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L1483"
+section = "3.13"
+confidence = "medium"
+maps_to = [
+  { concept = "scale", relation = "same" },
+  { concept = "concert-key", relation = "related", note = "per clip, not per song; often set to the song's key" },
+]
+
+[[term]]
+term = "Pitch"
+alt_forms = ["clip Pitch control", "Transpose control"]
+meaning = "An audio clip's pitch shift in semitones and cents (Simpler has a similar Transpose control)"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L4399"
+section = "8.4.7"
+confidence = "medium"
+maps_to = [{ concept = "transposition", relation = "close", note = "a playback setting per clip, not per instrument adaptation" }]
+
+[[term]]
+term = "Transpose"
+alt_forms = ["Transpose slider"]
+meaning = "A MIDI-clip tool that rewrites the selected notes by semitones or scale degrees"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L4421"
+section = "8.5.1"
+confidence = "low"
+maps_to = [{ concept = "transposition", relation = "related", note = "an edit to the notes, not a standing setting" }]
+
+[[term]]
+term = "Convert Harmony to New MIDI Track"
+alt_forms = ["Convert Melody to New MIDI Track", "Convert Drums to New MIDI Track", "Converting Audio to MIDI"]
+meaning = "Commands that detect pitches or drum hits in audio and place them in a clip on a new MIDI track"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L6615"
+section = "13.2"
+confidence = "medium"
+maps_to = [{ concept = "transcription", relation = "related", note = "an automatic, unchecked transcription into a MIDI clip" }]
+
+# ---- Rendering, stems, lineage ----
+
+[[term]]
+term = "stems"
+alt_forms = ["Stem Separation", "music source separation"]
+meaning = "Vocals, Drums, Bass and Others parts that a deep-learning model extracts from mixed audio"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L8343"
+section = "22.1"
+confidence = "medium"
+maps_to = [
+  { concept = "stem", relation = "related", note = "separated from a mix, not a submix written out" },
+  { concept = "derived-from", relation = "related" },
+]
+
+[[term]]
+term = "All Individual Tracks"
+alt_forms = ["Selected Tracks Only", "Rendered Track"]
+meaning = "Export option rendering each track's post-fader output to its own file, all the same length"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L2681"
+section = "5.1.3.1"
+confidence = "medium"
+maps_to = [{ concept = "stem", relation = "close", note = "per track rather than per submix, unless the tracks are Group Tracks" }]
+
+[[term]]
+term = "Bounce Track in Place"
+alt_forms = ["Bounce to New Track", "Bounce to Audio"]
+meaning = "Commits a track, clips or a time selection to audio on a new audio track (replaces Freeze and Flatten)"
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L8147"
+section = "20.1"
+confidence = "low"
+maps_to = [{ concept = "derived-from", relation = "related", note = "Live does not record the lineage" }]

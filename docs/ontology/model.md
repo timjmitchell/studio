@@ -89,9 +89,9 @@ cascade.
 | **Named technique** | "Abbey Road reverb", "NY compression on the drums" | Technique recipe → steps | routing + inserts + settings |
 | **Monitoring intent** | "track vocals on in-ears with more drums" | monitor mix (listener, transducer, blend) → preferred setup | monitor-mix outputs, mirror, sends, a submix on a virtual channel |
 | **Relative change** | "more me", "less verb", "brighter" | the current State + a direction | a parameter delta |
-| **Work / session context** | "set me up for Arbitrary Overlord" | Work → Version → Session, presets, rig | open the files, recall states, check drives |
+| **Work / session context** | "set me up for Arbitrary Overlord" | song → Session, presets, rig | open the files, recall states, check drives |
 | **Diagnostic** | "why can't I hear myself in the in-ears?" | trace the graph + read live state + constraints | an explanation, plus a proposed fix |
-| **Musical position** | "on the chorus", "from bar 33" | Version structure → session timeline | a time-scoped Event (automation, program change) |
+| **Musical position** | "on the chorus", "from bar 33" | song structure → the Session's timeline | a time-scoped Event (automation, program change) |
 
 Execution needs safety rails that are part of the cascade, not extras: confirm before
 writing, a dry run that shows the planned operations, read-back to verify, undo (keep the
@@ -118,16 +118,16 @@ this studio, and how far each has been tested, are tracked in the
 
 ### Example questions the model should answer
 
-- "Set up the Mac for a session on Arbitrary Overlord." (Work → Version → Session file →
+- "Set up the Mac for a session on Arbitrary Overlord." (song → Session file →
   Storage unit mounted? → apps and presets)
 - "Why is there no vocal in Logic?" (trace Connections from the mic to the Logic input)
 - "How do I get this `.gp5` into Logic as MIDI?" (Format conversion path through Products)
 - "What can I control over MIDI on the VE-500?" (Product → Parameters → MIDI mapping →
   manual)
-- "Which onemanband covers use the VE-500 harmony, and in what key?" (Version → Preset →
+- "Which onemanband covers use the VE-500 harmony, and in what key?" (song → Preset →
   State)
-- "Which reference recordings and MIDI did I start the Killing Moon cover from?" (Version →
-  source Recordings and Documents)
+- "Which recordings and MIDI did I start the Killing Moon cover from?" (song →
+  source recordings and Documents)
 - "Is the plugin I'm reading about the version I actually have?" (Product vs installed Unit)
 - "Do I have an 1176, real or virtual?" (concept `fet-compressor` → reference Product
   `ua-1176` → everything that emulates it → owned Units)
@@ -226,7 +226,7 @@ this studio, and how far each has been tested, are tracked in the
 
 The model has three layers, plus two cross-cutting views:
 
-- The **music** layer holds abstract things we make and play, like works, versions,
+- The **music** layer holds abstract things we make and play, like songs, works,
   recordings, and performances.
 - The **infrastructure** layer holds things that *do* something, like devices, software,
   components, connections, places, and what they emulate.
@@ -239,16 +239,16 @@ The model has three layers, plus two cross-cutting views:
 ```mermaid
 erDiagram
   ARTIST      }o--o{ WORK        : "wrote (credit)"
-  WORK        ||--o{ VERSION     : "version of"
+  WORK        ||--o{ SONG        : "is the Work of"
   WORK        ||--o{ RECORDING   : "recording of"
   WORK        ||--o{ DOCUMENT    : "lyrics / chart / tab"
-  PROJECT     ||--o{ VERSION     : develops
+  PROJECT     ||--o{ SONG        : develops
   PROJECT     |o--|| ARTIST      : "is an"
   PERSON      }o--o{ PROJECT     : "member of"
-  VERSION     }o--o{ RECORDING   : "references (source)"
-  VERSION     ||--o{ EVENT       : "worked on / performed in"
-  VERSION     ||--o{ SESSION     : "worked in"
-  VERSION     }o--o{ PRESET      : uses
+  SONG        }o--o{ RECORDING   : "references (source)"
+  SONG        ||--o{ EVENT       : "worked on / performed in"
+  SONG        ||--o{ SESSION     : "worked in"
+  SONG        }o--o{ PRESET      : uses
   RELEASE     ||--o{ RECORDING   : "contains (tracks)"
 
   EVENT       }o--o| EVENT       : "sub-event of"
@@ -481,7 +481,7 @@ LUNA, Ableton, Boss and pedal manuals showed:
 | **format** | How a file is encoded: `wav`, `mp3`, `mid`, `musicxml`, `gp5`, `logicx`, `pdf`, `md`… | file type | |
 | **content** | What a file is about: `audio`, `performance`, `notation`, `words`, `project`, `preset` | | media type |
 | **midi channel** / **mixer channel** | Always qualified | channel | channel (bare: ambiguous) |
-| **track** (DAW) | A lane in a Session | track | *also* a Release track (§4.4): ambiguous |
+| **track** | Anything in a device that records or plays back music from a file: a lane on a tape machine or in a DAW, a track in a Guitar Pro file, SD3's or EZkeys' Song Track. In a DAW a track feeds a channel. Bare "track" means this (Tim, 2026-12-06) | track, DAW track, tape track | track (Logic); Track (Guitar Pro); Song Track (Toontrack) |
 
 > A connector is not a protocol. The same TRS jack can carry balanced line audio, TRS-MIDI or an
 > expression pedal. One micro-USB port on the VE-500 carries USB audio *and* USB MIDI. The
@@ -492,33 +492,33 @@ LUNA, Ableton, Boss and pedal manuals showed:
 
 | Concept (`pref`) | Definition | `alt` (everyday) | `match` |
 |---|---|---|---|
-| **work** | The composition: melody, harmony, lyrics. Independent of any recording | song, tune, composition | MusicBrainz Work; DDEX/RIAA Musical Work; MO MusicalWork |
-| **recording** | The fixed audio that results from recording or mixing a Work: one specific mix or edit | track, mix, bounce, demo, take-it-home mp3 | MusicBrainz Recording; DDEX Sound Recording; FRBR Expression. ⚠ *not* `mo:Recording`, which is the event |
-| **performance** | Playing a Version live, as an Event | playing it live, the gig version | MO Performance |
+| **song** | The working unit: what we open to write, rehearse or record. A title or working title, always a work in progress, with its key, song structure, arrangements and song dataset (Tim, 2026-12-06) | tune, the song we're working on | — (studio-specific) |
+| **work** | The composition: melody, harmony, lyrics. Independent of any recording. It stays in the background, for credits, covers and linking two songs that share it | composition, song (industry sense) | MusicBrainz Work; DDEX/RIAA Musical Work; MO MusicalWork |
+| **recording** | An audio file of a song: one specific mix or edit. For a cover, the recording of the song we're covering is loaded into a device (audio on a track in a Session) to analyze and learn it | the audio, the original, mix, bounce, demo, take-it-home mp3 | MusicBrainz Recording; DDEX Sound Recording; FRBR Expression. ⚠ *not* `mo:Recording`, which is the event |
+| **performance** | Playing a song live, as an Event | playing it live, the gig version | MO Performance |
 | **release** | A published package of Recordings: album, EP, single | album, record, EP | MusicBrainz Release; FRBR Manifestation |
-| **version** | *Our* take on a Work, developed by a Project, that produces Recordings and/or Performances | our version, the cover | — (studio-specific; a plan, which gets played and recorded) |
 | **studio** | The collection of devices (hardware, apps, plug-ins). Music and its notation sit outside it until a device is used | the rig, the gear | — (boundary set by Tim, 2026-12-06; song-model §4.1) |
-| **cover** (narrower of version) | A Version of a Work someone else wrote | cover | MusicBrainz "cover" attribute |
-| **arrangement** | How a Version is laid out and played: its song structure plus its orchestration. A Version under construction can have several arrangements being tried out | arrangement, the layout, "the new arrangement" | Splice, Soundbridge (umbrella sense); DAW timelines lean to song structure only (see glossary) |
-| **song structure** (part of arrangement) | The sections, their order and their bar counts; a Version's `structure` (§5) | structure, sections, form (music-theory term) | Logic *Arrangement track* holds this (glossary) |
+| **cover** (narrower of song) | A song whose Work someone else wrote | cover | MusicBrainz "cover" attribute |
+| **arrangement** | How a song is laid out and played: its song structure plus its orchestration. A song under construction can have several arrangements being tried out | arrangement, the layout, "the new arrangement" | Splice, Soundbridge (umbrella sense); DAW timelines lean to song structure only (see glossary) |
+| **song structure** (part of arrangement) | The sections, their order and their bar counts; a song's `structure` (§5) | structure, sections, form (music-theory term) | Logic *Arrangement track* holds this (glossary) |
 | **orchestration** (part of arrangement) | Which instruments play which lines, and the arrangement role of each part, section by section | instrumentation, parts, who plays what | Wikipedia "Orchestration" (notes to instruments, any ensemble) |
 | **arrangement of** (relation, Work → Work) | A *derivative Work*: new musical material such as reharmonization, re-orchestration or a new part, enough to be a work of its own | arrangement (legal sense) | MusicBrainz "arrangement of"; 17 U.S.C. §101 "musical arrangement" |
 | **artist** | Who is credited: as writer of a Work, or performer of a Recording / Performance | band, act, songwriter | MusicBrainz Artist |
 | **project** (narrower of artist) | An Artist that is *you*, alone or with others | band, project | — |
 | **event** | Something that happened, or is planned, at a time: an occasion (gig, rehearsal, session day) or an activity (tracking, mixing, bouncing) | gig, session, take, mix pass | MusicBrainz Event; MO / Event Ontology Event |
-| **concert key** | The key a Version sounds in, the one you hear on the record. A song doc's `key` | sounding key, real key, the key it's in | — (transposing-instrument usage) |
+| **concert key** | The key a song sounds in, the one you hear on the record. A song doc's `key` | sounding key, real key, the key it's in | — (transposing-instrument usage) |
 | **written key** (related: concert key) | The key an instrument's player reads or fingers, as if a capo were the nut and the tuning standard. It belongs to one instrument's adaptation, not the song | shape key, the shapes, "played in E" | — (transposing-instrument usage) |
 
 > "Arrangement" is the umbrella term for song structure plus orchestration (Tim, 2026-12-06, Q44). That's
 > how most sources use it, and a different arrangement in a DAW usually changes both. When the
-> difference matters, say **song structure** or **orchestration**. While a Version is under construction,
-> the composer tries out several arrangements, so a Version has one or more arrangements and one
-> of them ends up as the Version's own (Tim, 2026-12-06). How the candidates are stored is
+> difference matters, say **song structure** or **orchestration**. While a song is under construction,
+> the composer tries out several arrangements, so a song has one or more arrangements and one
+> of them ends up as the song's own (Tim, 2026-12-06). How the candidates are stored is
 > [song-model Q46](song-model.md#9-open-questions).
 >
-> An arrangement isn't the per-project entity, because a Version also owns the key, tempo, feel
+> An arrangement isn't the working unit, because a song also owns the key, tempo, feel
 > and adaptations. A cover keeps the Work's melody and fundamental character and changes the
-> interpretation, so the per-project entity is **Version**. The copyright sense, a derivative
+> interpretation, so the working unit is the **song** (Tim, 2026-12-06). The copyright sense, a derivative
 > work with new musical material, is the relation `arrangement of` between two Works. A straight
 > cover isn't one.
 
@@ -553,7 +553,8 @@ interface                   alt: audio interface, the Apollo
 controller                  alt: MIDI controller, keyboard, footswitch, foot controller
 computer
 storage                     alt: drive, the RAID, the X5
-daw                         alt: DAW, Logic, the session
+multitrack                  alt: multitrack recorder, tape machine
+└── daw                     alt: DAW, Logic, the session
 editor                      alt: editor app                hidden: librarian
 software-manager            alt: installer, license manager   e.g. Arturia Software Center, UA Connect,
                                                               Native Access, Toontrack Product Manager
@@ -565,9 +566,14 @@ hosts instrument and effect plug-ins on its Chord Tracks and MIDI Lanes ✅ (Sca
 MIDI Guitar 3 hosts synths; Kontakt hosts libraries such as Shreddage; EZkeys and SD3 load their
 sound libraries. Hosting nests, so a plug-in can sit inside a plug-in inside a DAW.
 
+A **multitrack** is a device that records and plays back several tracks in sync, each on its own,
+so parts can be recorded at different times and mixed later; it's the core of the studio. A
+**DAW** is a multitrack in software: tracks on a timeline, a mixer of channels, and inserts that
+host plug-ins (Tim, 2026-12-06).
+
 An **instrument kind** is a separate axis from embodiment: what an instrument *is*, whether it's
-physical or virtual (Tim, 2026-12-06). It's what a DAW track named "Organ" means, and it's what a
-Version's part is written for. A partial tree:
+physical or virtual (Tim, 2026-12-06). It's what a track named "Organ" means, and it's what a
+song's part is written for. A partial tree:
 
 ```text
 instrument-kind
@@ -590,7 +596,7 @@ expression, a rotary-speed switch. For drums this is a **drum map**; the studio'
 the standard map onto its own controls (`parameter_map`).
 
 "Role" is kept for the music side (Tim, 2026-12-06). An **arrangement role** is what a part does
-in a Version's arrangement, section by section: holding the root, comping, the riff, a pad, a
+in a song's arrangement, section by section: holding the root, comping, the riff, a pad, a
 counter-melody, keeping time. Like an orchestra's sections (Tim, 2026-12-06), the roles come from
 orchestration practice: melody, countermelody, harmony (pad or comping), bass, rhythm, and colour,
 with doubling when two parts share one. Assigning lines to instruments is **orchestration**. A
@@ -655,7 +661,7 @@ Ableton and Boss terms that map onto them are in the solution [glossary](glossar
 | **submix** | Several tracks or channels mixed into a group with a purpose (drums, vocals, guitars…) that isn't the main mix. "Subgroup" is a synonym: same semantics, different word | subgroup, drum bus, vocal bus |
 | **stem** | A submix rendered to an audio file | stems |
 | **VCA group** | Channels whose faders and controls are linked, **without** summing audio | VCA, DCA, linked faders |
-| **channel** (mixer) | One signal path through a mixer, real or simulated: input, processing, level, pan, sends, output. A DAW track feeds a channel; UAD Console is made of channels | channel strip, strip | channel strip (Logic) |
+| **channel** (mixer) | One signal path through a mixer, real or simulated: input, processing, level, pan, sends, output. In a DAW a track feeds a channel; UAD Console is made of channels | channel strip, strip | channel strip (Logic) |
 | **insert** | A processing point in a channel's path, in series. A plug-in instance or outboard gear occupies it, as in an analog channel insert | insert, slot, effect slot | Effect slots (Logic) |
 | **return** | A channel fed from a bus rather than an input, usually an effects return | aux return, FX return, aux | Aux (UA); aux channel strip (Logic, also used as a submix) |
 
@@ -667,8 +673,8 @@ Ableton and Boss terms that map onto them are in the solution [glossary](glossar
   mix" always means a performer's mix.
 - Bare "group" is ambiguous between `submix` and `VCA group`. Resolve it from context.
 - "Track" comes from multitrack tape: a lane on the timeline. "Channel" comes from the mixing
-  console: a signal path. In a DAW a track feeds a channel. In a Session, bare "track" means the DAW
-  track (Tim, 2026-12-06).
+  console: a signal path. In a DAW a track feeds a channel. Bare "track" means a track in any
+  device that records or plays back music from a file (Tim, 2026-12-06).
 - Bare "aux" can mean a bus, a send or a return. Logic's aux channel strip "can be used as a
   send/return (bus) and subgroup control" ✅ (Logic glossary), so it maps to `return` or `submix`
   depending on use.
@@ -689,37 +695,71 @@ final schema.
 ### How the music entities fit together
 
 ```text
-Work ──(version of)── Version ──worked on in──► Events (record, mix, bounce) ──produce──► Recording ──► Release
- │                      │   └──performed in──► Event (performance, at a gig)
- │                      └── references ──► source Recordings / MIDI / charts
+Work ◄──(Work of)── Song ──worked on in──► Events (record, mix, bounce) ──produce──► Recording ──► Release
+ │                    │   └──performed in──► Event (performance, at a gig)
+ │                    └── references ──► source recordings / MIDI / charts
  └── recording of ◄── every Recording (yours and the original artist's)
 ```
 
 A cover works like this, step by step. You start from the Work "The Killing Moon" (written by
-Echo & the Bunnymen) and their Recording, perhaps with some MIDI. Once you load that into a
-Session and start changing it, you've created a **Version**: onemanband's cover. That Version
-is then either **performed** (a performance Event at a gig) or **recorded** (record and mix
-Events produce a Recording, which may go on a Release). The original Recording stays linked to
-the Version as a **reference**.
+Echo & the Bunnymen) and their recording, perhaps with some MIDI. The **song** is what you open to
+learn, rehearse and record: onemanband's cover. The recording of the song you're covering is
+loaded into a Session, as audio on a track, to analyze and learn it. The song is then either
+**performed** (a performance Event at a gig) or **recorded** (record and mix Events produce a
+Recording, which may go on a Release). The original recording stays linked to the song as a
+**reference**.
 
-An original works the same way. The Work "Arbitrary Overlord" (written by you / Hot Fog)
-has a Hot Fog Version, which has produced several Recordings: the riff idea, the first demo,
-the rough mix, and the Tim and band mixes.
+An original works the same way. Hot Fog's song "Arbitrary Overlord" (its Work written by you /
+Hot Fog) has produced several Recordings: the riff idea, the first demo, the rough mix, and the
+Tim and band mixes.
 
 **Alignment with the library-cataloguing layers** (FRBR, used by the Music Ontology):
 
 | FRBR / Music Ontology | Ours |
 |---|---|
 | Work (`MusicalWork`) | Work |
-| — | Version (a plan for playing and recording the Work; no counterpart in their model) |
+| — | Song (the working unit: a plan for playing and recording the Work; no counterpart in their model) |
 | Performance event → sound | Event kind `perform` |
 | Recording / mixing event → signal (Expression) | Event kinds `record` / `mix` → **Recording** |
 | Manifestation (the published record) | Release |
 | Item (a copy) | File |
 
+### Song
+
+A song is the working unit: what we open to write, rehearse and record (Tim, 2026-12-06). It has
+a title or working title, it's always a work in progress, and it's developed by a Project. This
+is where the musical specifics live (key, song structure, adaptations and arrangements), and it's
+what most studio workflows act on. Its data is its song dataset (song-model §3.2). A cover is a
+song whose Work someone else wrote. Version is no longer a concept: what this doc called our
+Version of a Work is the song. **[Q2]**
+
+Examples:
+- Hot Fog's Arbitrary Overlord (Drop C♯, 115/180).
+- onemanband's "Car" (Built to Spill). Its four charts, `car`, `car-capo1`, `car-capo3` and
+  `car-halfstepdown`, are either alternatives inside one song or separate songs.
+  **[Q12]**
+
+Whether a song Tim wrote that both Hot Fog and onemanband play is two songs sharing a Work, or one
+song with two arrangements, isn't decided ❓ (song-model **[Q36]**).
+
+| Property | Notes |
+|---|---|
+| `work`, `project` | |
+| `kind` | `original` or `cover` (derived from `work.original`) |
+| `status` | `idea`, `demo`, `arranging`, `tracking`, `mixing`, `done` (as in the song docs) |
+| `key`, `tuning`, `capo`, `tempo`, `time_signature` | tempo may be a map of sections |
+| `structure` | sections with bars and tempo changes |
+| `references` | → source recordings, MIDI files and charts the song started from |
+| `sessions` | → Session |
+| `events` | → Events that worked on or performed it |
+| `recordings` | → Recordings produced from it |
+| `presets` | → Preset (e.g. VE-500 harmony key per song) |
+| `documents` | → Document, for charts specific to this song |
+
 ### Work
 
-A Work is the composition, independent of who plays it or how.
+A Work is the composition, independent of who plays it or how. It stays in the background: it
+matters for credits, for covers and for linking two songs that share it (Tim, 2026-12-06).
 
 | Property | Notes |
 |---|---|
@@ -730,38 +770,12 @@ A Work is the composition, independent of who plays it or how.
 | `documents` | → Document: lyrics, chord charts, tab |
 | `derived_from` | → Work, only for a real arrangement |
 
-### Version
-
-A Version is our take on a Work, developed by one Project. This is where the musical specifics
-live, and it's what most studio workflows act on. A cover is a Version of someone else's Work.
-**[Q2]**
-
-Examples:
-- Hot Fog's Arbitrary Overlord (Drop C♯, 115/180).
-- onemanband's "Car" (Built to Spill). Its four charts, `car`, `car-capo1`, `car-capo3` and
-  `car-halfstepdown`, are either alternatives inside one Version or separate Versions.
-  **[Q12]**
-
-| Property | Notes |
-|---|---|
-| `work`, `project` | |
-| `kind` | `original` or `cover` (derived from `work.original`) |
-| `status` | `idea`, `demo`, `arranging`, `tracking`, `mixing`, `done` (as in the song docs) |
-| `key`, `tuning`, `capo`, `tempo`, `time_signature` | tempo may be a map of sections |
-| `structure` | sections with bars and tempo changes |
-| `references` | → source Recordings, MIDI files and charts the Version started from |
-| `sessions` | → Session |
-| `events` | → Events that worked on or performed it |
-| `recordings` | → Recordings produced from it |
-| `presets` | → Preset (e.g. VE-500 harmony key per song) |
-| `documents` | → Document, for version-specific charts |
-
 ### Recording
 
-A Recording is the audio that results from recording and mixing a Work: **one specific mix or
-edit**, following MusicBrainz. A new mix is a new Recording. That matches how the song docs
-already list them, one row per mix. Recordings by other artists that we use as references are
-Recordings too.
+A Recording is an audio file of a song: **one specific mix or edit**, following MusicBrainz. A
+new mix is a new Recording. That matches how the song docs already list them, one row per mix.
+For a cover, the recording of the song we're covering is a Recording too: it's loaded into a
+device (audio on a track in a Session) to analyze and learn it (Tim, 2026-12-06).
 
 The Recording is the *result*. The act of tracking or mixing is an Event that produces it, and
 the mp3s and wavs are its Files.
@@ -769,7 +783,7 @@ the mp3s and wavs are its Files.
 | Property | Notes |
 |---|---|
 | `work` | recording of |
-| `version` | → Version, for our own recordings |
+| `song` | → Song, for our own recordings |
 | `produced_by` | → Event (the mix or bounce that made it) |
 | `captures` | → Signals, for raw tracks and stems ("guitar DI", "GM-800 wet") |
 | `performers` | → Artist / Person credits |
@@ -787,7 +801,7 @@ An Event is something that happened, or is planned, at a time. Events cover two 
   preset, performing a song.
 
 Activities are **sub-events** of an occasion. Each Event records **who** (agents, with
-roles), **what** (the Version, the input and output Signals and Recordings), **when**,
+roles), **what** (the song, the input and output Signals and Recordings), **when**,
 **where**, and **using what** (factors: the Units involved and the State each was in).
 
 | Property | Notes |
@@ -796,7 +810,7 @@ roles), **what** (the Version, the input and output Signals and Recordings), **w
 | `mode` | `descriptive` (it happened) or `prescriptive` (planned or a template) |
 | `time` | wall-clock time; for planned changes, a musical position (bar 33) |
 | `place` | → Place |
-| `version` | → Version |
+| `song` | → Song |
 | `agents` | → Person, with role: `performer`, `engineer`, `mixer`, `producer` |
 | `factors` | → Unit with its State (§6.4), e.g. GM-800 in state X |
 | `inputs` / `outputs` | → Signals, Recordings, Files |
@@ -857,7 +871,7 @@ be credited directly (as a writer, or for a mix), and takes roles in Events.
 
 ### Document
 
-A Document is written content about a Work, Version or Product. Lyrics and notation are both
+A Document is written content about a Work, song or Product. Lyrics and notation are both
 Documents. What a Document holds is described by **facets**, not separate types.
 
 | Facet | Example |
@@ -872,7 +886,7 @@ Documents. What a Document holds is described by **facets**, not separate types.
 
 | Property | Notes |
 |---|---|
-| `about` | → Work, Version, or Product |
+| `about` | → Work, Song, or Product |
 | `facets` | list from the table above |
 | `canonical` | `true` for the version that wins (e.g. the Google Doc lyrics) |
 | `file` or `url` | → File, or an external link (Google Doc, Obsidian) |
@@ -880,12 +894,12 @@ Documents. What a Document holds is described by **facets**, not separate types.
 
 ### Session
 
-A Session is a DAW project file in which a Version is worked on. Its internals (tracks,
+A Session is a DAW project file in which a song is worked on. Its internals (tracks,
 regions, takes) are a later extension, following the Studio Ontology's multitrack model.
 
 | Property | Notes |
 |---|---|
-| `version` | |
+| `song` | |
 | `daw` | → Product (Logic, Ableton, LUNA) |
 | `file` | → File (e.g. `/Volumes/Samsung_X5/Hot Fog/arbitrary-overlord.logicx`) |
 | `alternative` | Logic project alternative in use (e.g. `arb-overlord-feb`) |
@@ -1072,7 +1086,7 @@ scope: a UA I/O preset saves configuration; a Console session saves session stat
 | `name`, `number` | `number` = program change number where relevant |
 | `developer_term` | patch, program, scene, snapshot, rig, tone model |
 | `stored_in` | device slot, plugin preset file, editor backup → File |
-| `versions` | → Versions that use it |
+| `songs` | → songs that use it |
 | `scope` | `sound` (an instrument's or effect's settings: an SD3 kit preset, an Arturia sound) or `project` (settings plus song content: an SD3 `.sd3p` or EZkeys `.ezk2p` with its Song Track, a Scaler preset with its chords) |
 | `containers` | the files it's stored in |
 
@@ -1080,8 +1094,8 @@ A Preset is the state data, not the file (Tim, 2026-12-06). The same state can s
 **containers**: the Device's own file (`.s3p`, `.sd3p`, `.ezk2p`), a plug-in format's wrapper
 (`.aupreset`, whose `jucePluginState` holds the same bytes or text 👁), or a DAW project that
 saved the plug-in instance. So the preset is independent of plug-in format and DAW; the container
-is just where it was saved from. A `project`-scope preset contains song artifacts (MIDI grooves,
-chords, sections), which makes it a device's setup for a Version (song-model §3.7).
+is just where it was saved from. A `project`-scope preset contains song content (MIDI grooves,
+chords, sections), which makes it a device's setup for a song (song-model §3.7).
 
 Not every combination of parameter values is a valid State. Some devices enforce rules
 about which states are allowed (interlocks and supervision), often for safety. They come in
@@ -1260,13 +1274,14 @@ servers.
 ### 6.15 Session internals
 
 These are the parts of a Session (a DAW project). They're on the studio side, and most of
-them exist only inside the DAW (Tim, 2026-12-06).
+them exist only inside the DAW (Tim, 2026-12-06). Each one's meaning is defined once, in
+[concepts.toml](concepts.toml); this table adds how it shows up in a Session and Logic's term.
 
-| Entity | What it is | Logic's term |
+| Entity | In a Session | Logic's term |
 |---|---|---|
-| **DAW track** | A named lane on the timeline. It plays a Version's part, and its name usually says the instrument kind ("Organ") | track; Software Instrument track |
-| **channel** | The signal path a track feeds (§4.7) | channel strip |
-| **insert** | A processing point in a channel; MIDI effect, instrument and audio effect slots are inserts in order | MIDI Effect slots, Instrument slot, Effect slots |
+| **track** | Plays a part of the song; its name usually says the instrument kind ("Organ") | track; Software Instrument track |
+| **channel** | The signal path a track feeds | channel strip |
+| **insert** | MIDI effect, instrument and audio effect slots are inserts, in that order | MIDI Effect slots, Instrument slot, Effect slots |
 | **plug-in instance** | One Unit in one insert of one Session, in a State. It can host further instances (Scaler 3 or MIDI Guitar 3 hosting a synth) | a plug-in in a slot |
 | **region** | A placement on a track's timeline: start, length, and its content. A MIDI region holds its events inside the project 🔶; an audio region points to part of a media file | region ✅ ("a container for audio or MIDI data", Logic glossary) |
 | **media file** | A file the Session uses: audio, video, samples, impulse responses. Saved inside the project or referenced from anywhere on disk ✅ (User Guide, "Manage project assets") | asset (close: Logic's assets include video, Sampler samples and Space Designer IRs, and exclude MIDI) |
@@ -1321,12 +1336,12 @@ This table summarizes the relationships between entities.
 |---|---|---|
 | Artist / Person | wrote (composer, lyricist) | Work |
 | Work | derived from (arrangement) | Work |
-| Project | develops | Version |
-| Version | version of | Work |
-| Version | references | Recording, Document (sources) |
-| Version | worked on / performed in | Event |
-| Version | worked in | Session |
-| Version | uses | Preset |
+| Project | develops | Song |
+| Song | has Work | Work |
+| Song | references | Recording, Document (sources) |
+| Song | worked on / performed in | Event |
+| Song | worked in | Session |
+| Song | uses | Preset |
 | Event | produces | Recording |
 | Event | sub-event of | Event |
 | Event | agent (role) | Person |
@@ -1337,7 +1352,7 @@ This table summarizes the relationships between entities.
 | Release | contains | Recording |
 | Project | is an | Artist |
 | Person | member of | Project |
-| Work / Version / Product | described by | Document |
+| Work / Song / Product | described by | Document |
 | Unit | instance of | Product |
 | Product / Component | part of | Product / Component |
 | Product / Component | emulates | Product (reference) or effect-type concept |
@@ -1436,7 +1451,7 @@ event:
   kind: record
   mode: descriptive
   time: 2026-10-06
-  version: arbitrary-overlord@hot-fog
+  song: arbitrary-overlord@hot-fog
   session: arbitrary-overlord.logicx (alt: arb-overlord-feb)
   agents: [{ person: tim, role: performer }, { person: tim, role: engineer }]
   factors:
@@ -1518,7 +1533,7 @@ work:
   writers: [{ artist: hot-fog, role: composer }]   # or tim
   documents:
     - { facets: [words], canonical: true, url: "Google Doc: Arbitrary Overloard" }
-version:
+song:
   id: arbitrary-overlord@hot-fog
   project: hot-fog
   kind: original
@@ -1546,7 +1561,7 @@ work:
   id: the-killing-moon
   original: false
   writers: [{ artist: echo-and-the-bunnymen, role: composer }]
-version:
+song:
   id: the-killing-moon@onemanband
   project: onemanband
   kind: cover
@@ -1568,9 +1583,9 @@ events: []                 # performances once it's played live
 | Entity | Current home | Gap |
 |---|---|---|
 | Project | `music/<project>/` (`hot-fog`, `one-man-band`), each with a `README.md` | No project records yet for Club Business, Logjams |
-| Work / Version | `music/<project>/<song>/<song>.md` (frontmatter song doc) | Work and Version are still one doc per folder. Fine while each Work has one Version |
+| Work / Song | `music/<project>/<song>/<song>.md` (frontmatter song doc) | Work and song are still one doc per folder. Fine while each Work has one song |
 | Document (lyrics, tab) | `lyrics.md` and chord / tab files in each song folder; Google Docs (Hot Fog lyrics) | Covers have two lyric copies where both existed (`lyrics.md` and the chart file) |
-| Recording | Recordings table in song docs, filled by `scripts/sync_bounces.py` | Hot Fog only; reference recordings for covers aren't tracked |
+| Recording | Recordings table in song docs, filled by `scripts/sync_bounces.py` | Hot Fog only; the recordings of songs we cover aren't tracked |
 | Event | `session-notes.md` snapshots, bounce rows, `docs/studio/rigs/one-man-band-live-rig.md` (prescriptive, planned) | Informal; no who/using-what |
 | Session | Song doc `logic:` block, `session-notes.md` snapshots | |
 | Release | Song doc `album:` field | No Release records |
@@ -1584,7 +1599,7 @@ events: []                 # performances once it's played live
 | Format | `docs/research/music-formats/investigation.md` | Not tied to Products |
 | Technique | `docs/research/named-techniques.md` (seed log) | |
 | Tool | Each script's docstring, `kb/README.md`, `.claude/skills/` | No index |
-| Vocabulary | Model §4; the solution glossary in `docs/ontology/glossary.md` | Glossary is a Markdown table, not yet a vocabulary file (SKOS/SSSOM) |
+| Vocabulary | Model §4; `docs/ontology/concepts.toml`; one vocabulary per product in `docs/ontology/vocab/`, with the glossary generated from them | TOML, not yet exported as SKOS/SSSOM |
 
 ---
 
@@ -1595,7 +1610,7 @@ events: []                 # performances once it's played live
    manuals (developer terms become `hidden` labels).
 3. Decide the record format and location.
    - Proposed format: Markdown with YAML frontmatter, one file per Product/Unit, Work,
-     Version and Project. This matches the song docs, and `kb/frontmatter.py` already parses
+     song and Project. This matches the song docs, and `kb/frontmatter.py` already parses
      it, so records are searchable for free.
    - One file per Rig, holding its Connections table.
    - TOML for registries (vocabulary, as with `sources.toml`). **[Q7]**
@@ -1628,8 +1643,9 @@ Each question lists the current default, which this draft assumes until it's cha
 - **[Q1]** Is a Project the same as an Artist? *Default:* a Project *is an* Artist (so credits
   work the same for everyone), plus studio context (members, storage, rig). Cover artists are
   plain Artists.
-- **[Q2]** Should "Version" be the name for our take on a Work? *Default:* Version, with
-  `cover` as the narrower concept for other people's Works.
+- **[Q2]** ~~Should "Version" be the name for our take on a Work?~~ *Decided (Tim, 2026-12-06):*
+  no. The song is the working unit and Version isn't a concept; the Work stays in the background.
+  A `cover` is a song whose Work someone else wrote.
 - **[Q3]** Do bandmates need Person records (for workflows like "send the bounce to the band")?
   *Default:* yes, minimal.
 - **[Q4]** Should the Product / Unit split stay, or merge into one Device record until you own
@@ -1656,13 +1672,13 @@ Each question lists the current default, which this draft assumes until it's cha
   terms, or keep `match` links to their URIs? *Default:* borrow terms and structure (done in
   v0.3); add `match` links where cheap.
 - **[Q12]** Are `car-capo1` / `car-capo3` / `car-halfstepdown` alternative charts within one
-  Version, or separate Versions? *Default:* one Version with alternative charts, until they
+  song, or separate songs? *Default:* one song with alternative charts, until they
   diverge in a Session or a Recording.
 - **[Q13]** Should we name every signal, or only the ones that matter for recording and
   troubleshooting (DI vs wet, vocal, IEM mix)? *Default:* only the ones that matter.
 - **[Q14]** How much State should we capture, and how: editor/SysEx dumps, plugin preset files,
   Logic session plugin states, photos of the knobs? Per session, or only when a sound is "the
-  one"? *Default:* declared States for presets used in Versions; observed snapshots at session
+  one"? *Default:* declared States for presets used in songs; observed snapshots at session
   start when a tool can read them automatically.
 - **[Q17]** Should we keep growing the Techniques seed log, or make Techniques first-class
   records with setups per rig? *Default:* seed log until a workflow needs one ("set up NY
@@ -1681,5 +1697,5 @@ Each question lists the current default, which this draft assumes until it's cha
   since it's what you call up inside the player.
 - **[Q44]** ~~Should "arrangement" mean a derivative Work, or the everyday sense?~~
   *Decided (Tim, 2026-12-06):* "arrangement" is the umbrella for song structure plus orchestration, as most
-  sources use it; say **song structure** or **orchestration** to be specific. A Version under construction
+  sources use it; say **song structure** or **orchestration** to be specific. A song under construction
   can have several arrangements. The derivative-Work sense is the relation `arrangement of` (§4.4).

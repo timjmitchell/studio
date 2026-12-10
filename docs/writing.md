@@ -74,3 +74,18 @@ up at the top of a doc or section.
 | Purpose ❓ | What it's for is unknown ❓ |
 
 Table cells and short list items that are clearly labels or captions can stay as phrases.
+
+## Start an example with "For example"
+
+When a sentence gives an example, start it with "For example,". Don't tuck an example into the
+middle of a sentence with "such as", "e.g." or a parenthesis, and don't leave the reader to work
+out that a sentence is an example.
+
+| Avoid | Write |
+|---|---|
+| Device mappings such as the Stream Deck channel map are configuration. | Device mappings are configuration. For example, the Stream Deck channel map says which Console channel each column controls. |
+| Part of a configuration lives in another app. The Stream Deck stores each button's port in its profile files. | Part of a configuration lives in another app. For example, the Stream Deck stores each button's port in its profile files. |
+| Integrations follow a standard (e.g. MIDI, OSC). | Integrations follow a standard. For example, the Launchkey speaks MIDI and Logic Remote speaks OSC. |
+
+A table can still list examples in a column headed Examples, because the heading already says
+what they are.

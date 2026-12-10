@@ -1,0 +1,14 @@
+# Boss VE-500's own terms (solution layer), each mapped to a reference concept in
+# ../concepts.toml. 🚧 Draft, 2026-12-06. Format: see README.md in this folder.
+
+device = "boss-ve-500"
+developer = "Boss"
+manual = "data/manuals/boss-roland/Boss-VE-500-Owners-Manual.md"
+
+[[term]]
+term = "Patch"
+applies_to = "other Boss units too"
+meaning = "A saved set of effect settings, selected by number"
+source = "data/manuals/boss-roland/Boss-VE-500-Owners-Manual.md"
+section = "Patch Structure"
+maps_to = [{ concept = "preset", relation = "same" }]
