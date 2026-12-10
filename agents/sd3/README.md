@@ -97,7 +97,7 @@ can be read by cutting the AU preset plist that holds `jucePluginState` out of
 `Alternatives/000/ProjectData`. This route rewrites each file; adapting the kit (above) covers
 every file at once.
 
-An alternative, not used here, is a MIDI In preset per kit ([SD3 Field Notes §3](../../data/setup/superior-drummer-3.md#3-midi-in--e-drums-preset-files--format-)). It only remaps live input, not the
+An alternative, not used here, is a MIDI In preset per kit ([SD3 setup, MIDI In / E-Drums preset files](../../data/setup/superior-drummer-3.md#midi-in--e-drums-preset-files--format-)). It only remaps live input, not the
 Song Track.
 
 

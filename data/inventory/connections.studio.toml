@@ -1,6 +1,6 @@
 # Studio rig: fixed connections (physical cables, RF links, standing virtual routes).
 # Endpoints are "unit:port". Per-session patches (which mic is in which snake channel) belong
-# in scenarios.toml, not here.
+# with the setups in docs/studio/preferences.md, not here.
 #
 # confidence: declared (Tim said so) · console-label (from a Console input name Tim set)
 #             · observed (read from the machine) · inferred
@@ -28,7 +28,7 @@ connections = [
   # Headphones
   { from = "apollo-twin-x:hp", to = "mdr-7506:plug", medium = "physical", confidence = "declared" },
 
-  # Wedge and in-ears (fed by monitor mixes via mirrors; see scenarios.toml)
+  # Wedge and in-ears (fed by monitor mixes via mirrors; see the setups in docs/studio/preferences.md)
   { from = "apollo-x8:line-out-3", to = "turbosound-wedge:in", medium = "physical", confidence = "tested", notes = "signal heard at the far end, 2026-10-11 (Tim)" },
   { from = "apollo-x8:line-out-7", to = "psm300-tx:in-L", medium = "physical", confidence = "tested", notes = "signal heard at the far end, 2026-10-11 (Tim)" },
   { from = "apollo-x8:line-out-8", to = "psm300-tx:in-R", medium = "physical", confidence = "tested", notes = "signal heard at the far end, 2026-10-11 (Tim)" },

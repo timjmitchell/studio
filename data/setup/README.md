@@ -26,8 +26,8 @@ setup doc links to it.
 - A setup doc covers exactly one device. Its file name is the device's id in the inventory
   (`data/inventory/*.toml`), and that inventory unit points back to it with a `setup` field.
 - A group of devices used together, such as a drum setup, is a rig
-  ([docs/studio/rigs/](../../docs/studio/rigs/)) or a scenario
-  ([scenarios.toml](../inventory/scenarios.toml)). Its doc links to the setup docs of the
+  ([docs/studio/rigs/](../../docs/studio/rigs/)) or a setup in the
+  [studio preferences](../../docs/studio/preferences.md#setups). Its doc links to the setup docs of the
   devices in it.
 - The frontmatter has three fields. `unit` is the inventory id. `apps` lists the names the
   device's apps have in macOS, so an agent can find the setup doc from the app in front. `tags`
@@ -38,5 +38,27 @@ setup doc links to it.
   weight.
 - Anything Tim has observed, tested or decided goes in the setup doc, even when it would hold
   for every copy of the product. Claims carry the usual confidence marks: ✅ documented ·
-  👁 observed · 🔶 inferred · 🧪 tested (with date) · ❓ to test.
+  👁 observed in Tim's files · 🏷 read from the machine · 🔶 inferred · 🧪 tested (with date) ·
+  ❓ to test. Docs use this legend and don't define their own.
 - A device gets a setup doc when a workflow needs one.
+
+## Shape being tried
+
+On 2026-12-06 two setup docs moved to a new shape as a trial:
+[Superior Drummer 3](superior-drummer-3.md) and [UAD Console](uad-console.md). The other docs
+keep the old shape until Tim decides.
+
+- A `<unit id>.toml` lists facts about Tim's unit. It says where the unit's files live and
+  what format they're in, how to read and control it, and what music it reads and writes, as
+  concept ids. It also names the mapping files and agents the unit uses, and the checks an
+  agent can run. Each fact records `proof`, `seen` and `on_version`, and each agent lists the
+  facts its code depends on, so a version change shows what to re-test. The unit's identity,
+  versions and wiring stay in the inventory.
+- The `<unit id>.md` has the same headings for every device: How I use it, Decisions,
+  Presets, How it works, Things to watch and Open questions. How I use it describes workflows,
+  often with other devices.
+- Each product's own terms, and the concepts they map to, are in a file in
+  [docs/ontology/vocab/](../../docs/ontology/vocab/).
+- An agent looks things up in the manual when it needs to, through the kb skill, and searches
+  the web when the manual doesn't cover it. The TOML's `[manual]` block points at the sections
+  that matter.

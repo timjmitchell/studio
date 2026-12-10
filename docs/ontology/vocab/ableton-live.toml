@@ -1,0 +1,19 @@
+# Ableton Live's own terms (solution layer), each mapped to a reference concept in
+# ../concepts.toml. 🚧 Draft, 2026-12-06. Format: see README.md in this folder.
+
+device = "ableton-live"
+developer = "Ableton"
+manual = "data/manuals/daw-video/Ableton-Live-12-Manual.md"
+
+[[term]]
+term = "Group Track"
+meaning = "\"Serves as a submixer for the selected tracks\""
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L1567"
+maps_to = [{ concept = "submix", relation = "same" }]
+
+[[term]]
+term = "Arrangement View"
+alt_forms = ["the Arrangement"]
+meaning = "The linear timeline; \"the complete layout of a song or project is referred to as the Arrangement\""
+source = "data/manuals/daw-video/Ableton-Live-12-Manual.md#L3217"
+maps_to = [{ concept = "arrangement", relation = "broader", note = "the whole timeline, every track and clip" }]

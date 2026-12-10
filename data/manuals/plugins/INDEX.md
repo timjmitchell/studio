@@ -1652,6 +1652,18 @@ _(no embedded TOC in PDF)_
 </details>
 
 
+## [Crystallizer User's Guide](Soundtoys-Crystallizer-Manual.md)
+
+**Developer:** Soundtoys · **Version:** 5 · **PDF:** `Soundtoys-Crystallizer-Manual.pdf` (0 MB) · **Download:** https://www.soundtoys.com/wp-content/uploads/Crystallizer-Manual.pdf
+
+<details>
+<summary>Table of contents</summary>
+
+_(no embedded TOC in PDF)_
+
+</details>
+
+
 ## [Soundtoys User's Guide](Soundtoys-Users-Guide.md)
 
 **Developer:** Soundtoys · **PDF:** `Soundtoys-Users-Guide.pdf` (2 MB) · **Download:** https://www.soundtoys.com/wp-content/uploads/Soundtoys-Users-Guide.pdf

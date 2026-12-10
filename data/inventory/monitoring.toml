@@ -3,7 +3,7 @@
 [[unit]]
 id = "hr824-pair"
 name = "Mackie HR824 (pair)"
-kind = "studio-monitor"
+kinds = ["monitoring"]
 status = "owned"
 product = { developer = "Mackie", model = "HR824", variant = "mk1" }   # Tim, 2026-10-11
 functions = ["transduce"]
@@ -19,7 +19,7 @@ ports = [
 id = "mdr-7506"
 name = "Sony MDR-7506"
 notes = "EQ'd flat for reference monitoring with SoundID in Console (Apollo Monitor Correction). Profile: 'Sony MDR-7506 Wired Average'."
-kind = "headphones"
+kinds = ["monitoring"]
 status = "owned"
 product = { developer = "Sony", model = "MDR-7506" }
 functions = ["transduce"]
@@ -31,7 +31,7 @@ ports = [
 [[unit]]
 id = "turbosound-wedge"
 name = "Turbosound powered floor monitor"
-kind = "pa-speaker"
+kinds = ["monitoring"]
 status = "owned"
 product = { developer = "Turbosound", model = "TFM-AN series?", variant = "?" }   # exact model? [I13]
 functions = ["transduce"]
@@ -45,7 +45,7 @@ ports = [
 [[unit]]
 id = "psm300-tx"
 name = "Shure PSM300 transmitter"
-kind = "iem-transmitter"
+kinds = ["monitoring"]
 status = "owned"
 product = { developer = "Shure", model = "PSM300", variant = "transmitter" }
 functions = ["route"]
@@ -60,7 +60,7 @@ ports = [
 [[unit]]
 id = "psm300-pack"
 name = "Shure PSM300 bodypack + earphones"
-kind = "in-ear-monitor"
+kinds = ["monitoring"]
 status = "owned"
 product = { developer = "Shure", model = "PSM300", variant = "bodypack" }
 functions = ["transduce"]

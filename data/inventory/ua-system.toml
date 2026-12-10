@@ -5,7 +5,7 @@
 [[unit]]
 id = "apollo-x8"
 name = "Apollo x8"
-kind = "interface"
+kinds = ["digital-audio-interface"]
 status = "owned"
 product = { developer = "Universal Audio", model = "Apollo x8", variant = "HEXA" }
 functions = ["convert", "route", "mix", "host"]
@@ -26,7 +26,7 @@ ports = [
 [[unit]]
 id = "uad2-satellite"
 name = "UAD-2 Satellite TB3"
-kind = "dsp-accelerator"
+kinds = ["digital-audio-interface"]
 status = "owned"
 product = { developer = "Universal Audio", model = "UAD-2 Satellite Thunderbolt 3", variant = "QUAD" }
 functions = ["host"]
@@ -39,7 +39,7 @@ ports = [
 [[unit]]
 id = "apollo-twin-x"
 name = "Apollo Twin X"
-kind = "interface"
+kinds = ["digital-audio-interface"]
 status = "owned"
 product = { developer = "Universal Audio", model = "Apollo Twin X", variant = "QUAD" }
 functions = ["convert", "route", "mix", "host", "control"]

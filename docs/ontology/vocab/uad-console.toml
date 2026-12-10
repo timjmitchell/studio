@@ -1,0 +1,88 @@
+# UAD Console's own terms (solution layer), each mapped to a reference concept in
+# ../concepts.toml. 🚧 Draft, 2026-12-06. Format: see README.md in this folder.
+
+device = "uad-console"
+developer = "Universal Audio"
+manual = "data/manuals/controllers-interfaces/UAD-Console/INDEX.md"
+
+[[term]]
+term = "MONITOR"
+meaning = "Control-room outputs and their level / mute / dim"
+source = "data/manuals/controllers-interfaces/UAD-Console/22-monitor-column.md"
+maps_to = [{ concept = "main-mix", relation = "same" }]
+
+[[term]]
+term = "Cue"
+alt_forms = ["CUE 1", "CUE 2", "CUE 3", "CUE 4"]
+meaning = "A cue mix bus plus its output assignment; 2–4 per system"
+source = "data/manuals/controllers-interfaces/UAD-Console/18-cues.md"
+maps_to = [{ concept = "monitor-mix", relation = "close", note = "with MIX on, the output carries the main mix" }]
+
+[[term]]
+term = "HP, LINE 3/4"
+applies_to = "Apollo Twin"
+meaning = "The Twin's two fixed cue buses (cue names)"
+source = "data/manuals/controllers-interfaces/UAD-Console/33-hardware-settings-panel.md"
+maps_to = [{ concept = "monitor-mix", relation = "close" }]
+
+[[term]]
+term = "Cue Outputs"
+meaning = "Matrix routing cues to hardware outputs"
+source = "data/manuals/controllers-interfaces/UAD-Console/18-cues.md"
+maps_to = [{ concept = "monitor-mix", relation = "related", note = "implements: monitor mix → output" }]
+
+[[term]]
+term = "MIX"
+meaning = "Per cue output switch: main monitor mix (lit) or the cue bus (dim)"
+source = "data/manuals/controllers-interfaces/UAD-Console/18-cues.md"
+maps_to = [
+  { concept = "main-mix", relation = "related", note = "chooses main mix vs monitor mix" },
+  { concept = "monitor-mix", relation = "related" },
+]
+
+[[term]]
+term = "MONO"
+meaning = "Per cue output switch: sums the cue to mono"
+source = "data/manuals/controllers-interfaces/UAD-Console/18-cues.md"
+maps_to = [{ concept = "mono-sum", relation = "same", note = "cue outputs only" }]
+
+[[term]]
+term = "Cue Mirror to"
+applies_to = "rack models"
+meaning = "Copies a cue to a line pair; that output is no longer available to the DAW"
+source = "data/manuals/controllers-interfaces/UAD-Console/18-cues.md"
+maps_to = [{ concept = "monitor-mix", relation = "related", note = "implements monitor mix delivery" }]
+
+[[term]]
+term = "Digital Mirror"
+meaning = "Copies the monitor outputs to S/PDIF (AES on x16)"
+source = "data/manuals/plugins/LUNA-3.0-Manual.md#L10509"
+maps_to = [{ concept = "main-mix", relation = "related" }]
+
+[[term]]
+term = "Virtual"
+alt_forms = ["VIRTUAL 1–8"]
+meaning = "Input strips fed from the computer's software outputs"
+source = "data/manuals/controllers-interfaces/UAD-Console/06-input-channel-strips.md"
+maps_to = [{ concept = "virtual-channel", relation = "same" }]
+
+[[term]]
+term = "Aux"
+alt_forms = ["AUX 1", "AUX 2"]
+meaning = "Two stereo aux buses; returns host plug-in inserts"
+source = "data/manuals/controllers-interfaces/UAD-Console/21-aux-returns.md"
+maps_to = [{ concept = "return", relation = "same" }]
+
+[[term]]
+term = "Flex Routing"
+applies_to = "rack models"
+meaning = "Input channel → any hardware output; not a mix bus"
+source = "data/manuals/controllers-interfaces/UAD-Console/19-output-flex-routing.md"
+maps_to = [{ concept = "direct-out", relation = "related" }]
+
+[[term]]
+term = "ALT"
+alt_forms = ["ALT 1", "ALT 2"]
+meaning = "Alt monitor outputs fixed to Line 1-2 / 3-4"
+source = "data/manuals/controllers-interfaces/UAD-Console/33-hardware-settings-panel.md"
+maps_to = [{ concept = "alt-monitors", relation = "same" }]

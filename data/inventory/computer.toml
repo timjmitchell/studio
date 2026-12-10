@@ -3,7 +3,7 @@
 [[unit]]
 id = "mac-studio"
 name = "Mac Studio"
-kind = "computer"
+kinds = ["computer"]
 status = "owned"
 product = { developer = "Apple", model = "Mac Studio (Mac13,1)", variant = "M1 Max, 32 GB" }
 functions = ["host", "store"]
@@ -16,7 +16,7 @@ ports = [
 [[unit]]
 id = "samsung-x5"
 name = "Samsung Portable SSD X5"
-kind = "storage"
+kinds = ["storage"]
 status = "owned"
 product = { developer = "Samsung", model = "Portable SSD X5" }
 functions = ["store"]
@@ -31,7 +31,7 @@ ports = [
 [[unit]]
 id = "thunderbay-raid"
 name = "OWC ThunderBay 4 (RAID enclosure)"
-kind = "storage"
+kinds = ["storage"]
 status = "owned"
 product = { developer = "OWC", model = "ThunderBay 4", variant = "Thunderbolt 3" }
 functions = ["store"]
@@ -47,7 +47,7 @@ ports = [
 [[unit]]
 id = "anker-dock"
 name = "Anker PowerExpand Elite 12-in-1 TB4 Dock"
-kind = "hub"
+kinds = ["computer"]
 status = "owned"
 product = { developer = "Anker", model = "PowerExpand Elite 12-in-1 Thunderbolt 4 Dock", variant = "A8397" }
 functions = ["route"]
@@ -68,7 +68,7 @@ ports = [
 [[unit]]
 id = "ilok"
 name = "iLok USB key"
-kind = "license-key"
+kinds = ["computer"]
 status = "owned"
 product = { developer = "PACE", model = "iLok" }
 place = "desk"
@@ -77,7 +77,7 @@ notes = "On the Mac's internal Apple USB2 hub (observed 2026-10-11). iLok Licens
 [[unit]]
 id = "samsung-lc34g55t"
 name = "Samsung LC34G55T display"
-kind = "display"
+kinds = ["computer"]
 status = "owned"
 product = { developer = "Samsung", model = "LC34G55T" }
 place = "?"

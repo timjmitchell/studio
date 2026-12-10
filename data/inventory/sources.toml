@@ -4,7 +4,7 @@
 [[unit]]
 id = "gator-snake"
 name = "Gator Cableworks Backline 6-ch snake"
-kind = "snake"
+kinds = ["signal-adapter"]
 status = "owned"
 product = { developer = "Gator Cableworks", model = "Backline 6-channel snake" }
 functions = ["route"]
@@ -20,7 +20,7 @@ ports = [
 [[unit]]
 id = "shure-sm58"
 name = "Shure SM58"
-kind = "dynamic-microphone"
+kinds = ["microphone"]
 status = "owned"
 product = { developer = "Shure", model = "SM58" }
 functions = ["transduce"]
@@ -35,7 +35,7 @@ ports = [
 [[unit]]
 id = "roswell-k67x"
 name = "Roswell K67x"
-kind = "condenser-microphone"
+kinds = ["microphone"]
 status = "owned"
 product = { developer = "Roswell Pro Audio", model = "K67x" }
 functions = ["transduce"]
@@ -57,9 +57,9 @@ notes = "Container for the board's units (part_of = 'pedalboard'): Boss ES-8 (al
 [[unit]]
 id = "guitar"
 name = "Guitar (the one being played)"
-kind = "physical-instrument"
+kinds = ["instrument"]
 status = "owned"
-notes = "Plugs into ES-8 IN 1. Which guitars, and which have the EMG JMaster / T-Bender? [I12]"
+notes = "Plugs into ES-8 IN 1."
 
 ports = [
   { id = "out", label = "Jack", direction = "out", signal = "audio", level = "instrument", connector = "ts" },
@@ -68,7 +68,7 @@ ports = [
 [[unit]]
 id = "ox-amp-top-box"
 name = "UA OX Amp Top Box"
-kind = "amp-simulation"
+kinds = ["amp"]
 status = "owned"
 product = { developer = "Universal Audio", model = "OX Amp Top Box" }
 functions = ["process", "transduce"]

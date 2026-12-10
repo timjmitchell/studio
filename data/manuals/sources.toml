@@ -73,6 +73,13 @@ version = ""
 url = "https://www.soundtoys.com/wp-content/uploads/Soundtoys-Users-Guide.pdf"
 
 [[manual]]
+file = "plugins/Soundtoys-Crystallizer-Manual.pdf"
+name = "Crystallizer User's Guide"
+developer = "Soundtoys"
+version = "5"
+url = "https://www.soundtoys.com/wp-content/uploads/Crystallizer-Manual.pdf"
+
+[[manual]]
 file = "plugins/Sonnox-Limiter-Manual.pdf"
 name = "Oxford Limiter Manual"
 developer = "Sonnox"

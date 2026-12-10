@@ -5,7 +5,7 @@
 [[unit]]
 id = "fender-bassman-1965"
 name = "Fender Bassman (blackface, 50 W)"
-kind = "amplifier"
+kinds = ["amp"]
 status = "owned"
 product = { developer = "Fender", model = "Bassman", variant = "blackface, 50 W", year = 1965 }
 functions = ["process"]
@@ -21,7 +21,7 @@ ports = [
 [[unit]]
 id = "hiwatt-dr103-1973"
 name = "Hiwatt DR103"
-kind = "amplifier"
+kinds = ["amp"]
 status = "owned"
 product = { developer = "Hiwatt", model = "DR103", year = 1973 }
 functions = ["process"]
@@ -31,7 +31,7 @@ notes = "Not wired into the KHE at the moment."
 [[unit]]
 id = "dr-z-maz-18-jr"
 name = "Dr. Z Maz 18 Jr."
-kind = "amplifier"
+kinds = ["amp"]
 status = "owned"
 product = { developer = "Dr. Z", model = "Maz 18 Jr.", year = 2023 }   # "~2023"
 functions = ["process"]
@@ -47,7 +47,7 @@ ports = [
 [[unit]]
 id = "orange-or15"
 name = "Orange OR15"
-kind = "amplifier"
+kinds = ["amp"]
 status = "owned"
 product = { developer = "Orange", model = "OR15" }
 functions = ["process"]
@@ -63,7 +63,7 @@ ports = [
 [[unit]]
 id = "fender-princeton-reverb-ii-1981"
 name = "Fender Princeton Reverb II"
-kind = "amplifier"
+kinds = ["amp"]
 status = "owned"
 product = { developer = "Fender", model = "Princeton Reverb II", year = 1981 }
 functions = ["process"]
@@ -79,7 +79,7 @@ ports = [
 [[unit]]
 id = "princeton-speaker"
 name = "Princeton Reverb II speaker (used as a cabinet)"
-kind = "speaker-cabinet"
+kinds = ["amp"]
 status = "owned"
 part_of = "fender-princeton-reverb-ii-1981"
 functions = ["transduce"]
@@ -93,7 +93,7 @@ ports = [
 [[unit]]
 id = "khe-acs-4x4"
 name = "KHE ACS 4x4 FX amp / cab / FX selector"
-kind = "switcher"
+kinds = ["switcher"]
 status = "owned"
 product = { developer = "KHE Audio Electronics", model = "ACS series (Amplifier Cabinet Selector)", variant = "4x4 FX" }
 functions = ["route", "control"]
@@ -125,7 +125,7 @@ ports = [
 [[unit]]
 id = "weber-impedance-switcher"
 name = "Weber speaker impedance switcher"
-kind = "switcher"
+kinds = ["switcher"]
 status = "owned"
 product = { developer = "Weber", model = "?" }
 functions = ["route"]
@@ -135,7 +135,7 @@ notes = "Used with the Bassman: steps its 4 Ω output to an 8 Ω load (OX / Prin
 [[unit]]
 id = "boss-es-8"
 name = "Boss ES-8 Effects Switching System"
-kind = "switcher"
+kinds = ["switcher", "controller"]
 status = "owned"
 product = { developer = "Boss", model = "ES-8" }
 functions = ["route", "control"]
@@ -166,7 +166,7 @@ ports = [
 [[unit]]
 id = "ik-tonex-pedal"
 name = "IK Multimedia TONEX Pedal"
-kind = "amp-simulation"
+kinds = ["amp"]
 status = "owned"
 product = { developer = "IK Multimedia", model = "TONEX Pedal" }
 functions = ["process"]
@@ -184,7 +184,7 @@ ports = [
 [[unit]]
 id = "peterson-strobostomp-hd"
 name = "Peterson StroboStomp HD (tuner)"
-kind = "tuner"
+kinds = ["pedal", "tuner"]
 status = "owned"
 product = { developer = "Peterson", model = "StroboStomp HD" }
 functions = ["measure", "route"]
@@ -201,7 +201,7 @@ ports = [
 [[unit]]
 id = "jhs-clover"
 name = "JHS Clover (preamp / DI)"
-kind = "di-box"
+kinds = ["signal-adapter"]
 status = "owned"
 product = { developer = "JHS", model = "Clover" }
 functions = ["process", "convert"]

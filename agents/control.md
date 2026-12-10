@@ -51,7 +51,7 @@ System Events, then `screencapture -x -o -R x,y,w,h <file>.png`.
 
 ## 2. UAD Console
 
-The details are in the [UAD Console setup §5](../data/setup/uad-console.md#5-control): the UA
+The details are in the [UAD Console setup, Control](../data/setup/uad-console.md#control): the UA
 Mixer Engine's settable properties and commands (with their risk), the wire protocol, Console
 MIDI and keyboard shortcuts.
 

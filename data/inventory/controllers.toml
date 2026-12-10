@@ -3,7 +3,7 @@
 [[unit]]
 id = "launchkey-mini-mk4"
 name = "Novation Launchkey Mini MK4 25"
-kind = "controller"
+kinds = ["controller"]
 status = "owned"
 product = { developer = "Novation", model = "Launchkey Mini MK4", variant = "25" }
 functions = ["control"]
@@ -19,7 +19,7 @@ ports = [
 [[unit]]
 id = "akai-mpk249"
 name = "Akai MPK249"
-kind = "controller"
+kinds = ["controller"]
 status = "owned"
 product = { developer = "Akai Professional", model = "MPK249" }
 functions = ["control"]
@@ -34,7 +34,7 @@ ports = [
 [[unit]]
 id = "roland-um-one"
 name = "Roland UM-ONE (USB ↔ 5-pin DIN MIDI)"
-kind = "midi-interface"
+kinds = ["controller"]
 status = "owned"
 product = { developer = "Roland", model = "UM-ONE" }
 functions = ["convert"]
@@ -50,17 +50,17 @@ ports = [
 [[unit]]
 id = "elgato-stream-deck"
 name = "Elgato Stream Deck"
-kind = "controller"
+kinds = ["controller"]
 status = "owned"
-product = { developer = "Elgato", model = "?" }
+product = { developer = "Elgato", model = "Stream Deck +" }
 functions = ["control"]
 place = "?"
-notes = "Stream Deck app 6.8.1 installed and an 'IAC Driver StreamDeck UAD' bus exists (Stream Deck → UA Midi Control → Console), but no device on USB 2026-10-11. Owned (Tim, 2026-12-04). Which model, still used? [I10]"
+notes = "Stream Deck + ✅ (USB 4057/132 'Stream Deck Plus', 8 keys + 4 dials), on USB 🧪 2026-12-09 after a cable/port fix; Stream Deck app 7.6.1. App log shows it dropping in and out every ~0.3 s through a hub on 2024-10-27, so suspect cable or power first if it disconnects. Controls Console through the MIDI plugin's Mackie Control actions and agents/console/streamdeck/sd_console.py, replacing UA Midi Control (🧪 2026-12-09, channel 1). The old 'IAC Driver StreamDeck UAD' bus and 'UAD' profile are from the UA Midi Control setup. Owned (Tim, 2026-12-04). [I10]"
 
 [[unit]]
 id = "irig-hd-x"
 name = "IK Multimedia iRig HD X"
-kind = "interface"
+kinds = ["digital-audio-interface"]
 status = "owned"
 product = { developer = "IK Multimedia", model = "iRig HD X" }
 functions = ["convert"]

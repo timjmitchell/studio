@@ -13,7 +13,8 @@ so keep the layout human-friendly.
 | `music/<project>/<song>/` | **Songs**: one folder per song, per project (`hot-fog`, `one-man-band`, `club-business`) | `<song>.md` is the song doc (frontmatter) and the **source of truth** for that song. See `music/README.md` |
 | `docs/studio/` | **Studio docs**: [overview](docs/studio/overview.md) (one page: devices and routing), [inventory](docs/studio/inventory.md) (rules for deriving the inventory, and the open questions), [plugins](docs/studio/plugins.md) (families and what they emulate), `rigs/` (planned rigs, e.g. the one-man-band live rig) | Start with the overview |
 | `docs/ontology/` | **Ontology (under construction)**: [model](docs/ontology/model.md) (concepts, vocabulary, entities, the cascade) and the developer-term [glossary](docs/ontology/glossary.md). See its [README](docs/ontology/README.md) | Working material; keep it out of entry-point READMEs |
-| `data/inventory/` | **Structured inventory** (TOML): units, ports, connections, scenarios | Query with `uv run scripts/inventory.py check / ports / trace / find / scenarios` |
+| `data/inventory/` | **Structured inventory** (TOML): units, ports, connections. The one door to each device | Find a device, then `uv run scripts/inventory.py show <unit>` lists every level for it (setup doc, catalog, manual, preferences). Also `check / ports / trace / find` |
+| `docs/studio/preferences.md` | **Studio preferences** (draft): how Tim works across devices, the goal each choice serves, and the listening and recording setups | Device mechanics stay in `data/setup/` |
 | `data/setup/` | **Setup docs**: Tim's view of each device (`<unit id>.md`): how it's set up, read and controlled, its presets, agents and pairings | The entry point for working with a device. See its [README](data/setup/README.md) |
 | `data/manuals/` | **Manuals** for owned gear and software, from the developer, converted to Markdown | Registry: `data/manuals/sources.toml`. Mirrors: UAD Console, MIDI Guitar 3, music21 |
 | `docs/research/` | Research notes, music-format investigation, named techniques, papers | |
@@ -76,6 +77,8 @@ read back the result, and keep the prior state so it can be undone.
   `uv run scripts/inventory.py check`.
 - Follow [docs/writing.md](docs/writing.md) when you write or edit docs. Headings name the
   topic only, and every paragraph and list item starts with a real sentence.
+- Follow [docs/skill-authoring.md](docs/skill-authoring.md) when you write or edit a skill in
+  `.claude/skills/`.
 
 ## Toolchain preferences
 

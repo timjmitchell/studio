@@ -1,0 +1,41 @@
+# Superior Drummer 3's own terms (solution layer), each mapped to a reference concept in
+# ../concepts.toml. 🚧 Draft, 2026-12-06. Format: see README.md in this folder.
+# SD3's file formats are undocumented: terms that are file keys cite an observed file (👁).
+
+device = "superior-drummer-3"
+developer = "Toontrack"
+manual = "data/manuals/plugins/Superior-Drummer-3-Manual.md"
+
+[[term]]
+term = "Song Track"
+meaning = "The project's timeline of grooves, which play from the host's transport"
+source = "data/manuals/plugins/Superior-Drummer-3-Manual.md#L1601"
+maps_to = [{ concept = "track", relation = "same" }]
+
+[[term]]
+term = "MIDI In/E-Drums preset"
+meaning = "Remaps incoming MIDI only, not SD3's own grooves; saved in the project"
+source = "data/manuals/plugins/Superior-Drummer-3-Manual.md#L1283"
+section = "§9.3.8"
+maps_to = [{ concept = "preset", relation = "narrower" }]
+
+[[term]]
+term = "MidiLoop"
+meaning = "One groove section on the Song Track: Name, StartTime/EndTime in beats, Offset"
+source = "observed: ~/Music/Superior Drummer 3/basic-slinger.sd3p"
+proof = "👁"
+maps_to = [{ concept = "region", relation = "close" }]
+
+[[term]]
+term = "alias"
+meaning = "alias <articulation> <note>…: the MIDI notes that play one articulation (the Drums-tab MIDI Mapping)"
+source = "observed: ~/Music/Superior Drummer 3/basic-slinger.sd3p; manual §3.5.9 for the view"
+proof = "👁"
+maps_to = [{ concept = "instrument-map", relation = "narrower" }]
+
+[[term]]
+term = "Offset"
+meaning = "A MidiLoop's position on the Song Track in beats; Offset 0 = host bar 1"
+source = "observed: ~/Music/Superior Drummer 3/everthing.sd3p"
+proof = "👁"
+maps_to = [{ concept = "timeline", relation = "related" }]

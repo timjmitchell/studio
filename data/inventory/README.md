@@ -1,7 +1,9 @@
 # Structured studio data
 
-This is the **query surface** for studio agents. It records what's here, its ports, and how
-it's wired. The rules
+This is the **query surface** for studio agents and the one door to every device. It records
+what's here, its ports, and how it's wired. To work with a device, find it, then `show` it: the
+output lists every level there is for it, from the setup doc and catalog to the manual and the
+studio preferences that involve it. The rules
 for deriving this data are in [docs/studio/inventory.md](../../docs/studio/inventory.md); the open
 questions are at its end ([§10](../../docs/studio/inventory.md#10-open-questions)).
 
@@ -11,7 +13,6 @@ questions are at its end ([§10](../../docs/studio/inventory.md#10-open-question
 | `planned.toml` | Gear named in the live rig plan, not owned yet (`status = "planned"`) |
 | `places.toml` | **Places** (room → furniture), referenced by a unit's `place` |
 | `connections.<rig>.toml` | **Connections** for one rig (`studio` for now): fixed cables, RF links, standing virtual routes |
-| `scenarios.toml` | **Intents** (who listens, on what, hearing what) and Tim's **preferred realization** |
 
 ## Conventions
 
@@ -35,5 +36,6 @@ uv run scripts/inventory.py units [--kind K]
 uv run scripts/inventory.py ports apollo-x8
 uv run scripts/inventory.py trace psm300-pack  # follow signal; stops at mixers
 uv run scripts/inventory.py find "OX"
-uv run scripts/inventory.py scenarios
+uv run scripts/inventory.py show apollo-x8     # one device: its facts and where to go deeper
+uv run scripts/inventory.py kinds              # compare units' kinds with Tim's gear vocabulary
 ```

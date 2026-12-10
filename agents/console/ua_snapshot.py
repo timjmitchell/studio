@@ -128,8 +128,10 @@ def snapshot_input(base: str) -> tuple[str, dict | None]:
         return io, None
     generic = raw.get("Name", {}).get("default")
     if p.get("ChannelHidden"):
-        return io, {"name": p.get("Name"), "generic": generic, "type": io, "hidden": True}
-    rec = {"name": p.get("Name"), "generic": generic, "type": io, "active": p.get("Active"),
+        shown = p.get("StereoName") if p.get("Stereo") and p.get("StereoName") else p.get("Name")
+        return io, {"name": shown, "generic": generic, "type": io, "hidden": True}
+    shown = p.get("StereoName") if p.get("Stereo") and p.get("StereoName") else p.get("Name")
+    rec = {"name": shown, "generic": generic, "type": io, "active": p.get("Active"),
            "fader_db": p.get("FaderLevel"), "mute": p.get("Mute"), "stereo": p.get("Stereo")}
     kids = children(base)
     if "preamps" in kids:
@@ -227,7 +229,7 @@ def markdown(data: dict) -> str:
     lines += [f"**Channels:** {n_strips} visible strips · driver (I/O Matrix) {drv.get('input_routes', '?')} in / "
               f"{drv.get('output_routes', '?')} out · I/O preset: {drv.get('io_preset') or ('Default' if drv.get('io_default') else '(untitled)')}"
               f" · Console session: {drv.get('console_session', '?')}{' (unsaved changes)' if drv.get('session_dirty') else ''}"
-              " (see data/setup/uad-console.md §3)", ""]
+              " (see data/setup/uad-console.md, Channels and names)", ""]
     for dev in data["devices"]:
         lines += [f"## {dev['name']}", ""]
         roles = []

@@ -1,0 +1,193 @@
+# This file lists facts about Tim's Superior Drummer 3. 🚧 It's a draft (2026-12-06): SD3 and
+# UAD Console are trying this shape before the other setup docs move to it. See
+# data/setup/README.md.
+#
+# Only facts go here. superior-drummer-3.md says how Tim uses SD3, what he has decided and how
+# its file formats work. The inventory has SD3's identity, version and host
+# (data/inventory/software.toml, id "superior-drummer-3"), so they aren't repeated here.
+#
+# Each fact has a short `id`, so code and checks can refer to it as "<unit>.<id>", for example
+# superior-drummer-3.project. These fields say where a fact came from:
+#   proof       ✅ documented · 👁 observed · 🔶 inferred · 🧪 tested · ❓ to test
+#   seen        date it was last observed or tested
+#   on_version  the SD3 version it was seen on
+#   check       a read-only command that observes it again, where there is one
+# The concept ids in `holds` and `concept` come from docs/ontology/concepts.toml. SD3's own
+# terms, and the concepts they map to, are in docs/ontology/vocab/superior-drummer-3.toml.
+
+unit = "superior-drummer-3"
+hosted_by = ["logic-pro"]            # also Ableton Live 12 as AU 🧪 2026-11-30 (no unit for Live yet ❓)
+pairs_with = ["launchkey-mini-mk4"]  # through the Custom pad mode "SD3 Default"
+
+[manual]
+path = "data/manuals/plugins/Superior-Drummer-3-Manual.md"
+sections = [
+  { topic = "MIDI Mapping view (Drums tab): the note aliases", ref = "§3.5.9" },
+  { topic = "MIDI In / E-Drums presets", ref = "§9.3.8" },
+]
+
+# ── Where things live ───────────────────────────────────────────────────────────────────────
+
+[[location]]
+id = "project"
+what = "SD3 projects (Save Project)"
+path = "~/Music/Superior Drummer 3/*.sd3p"
+format = "sd3p"                      # plain text, undocumented
+holds = ["instrument-map", "track", "tempo-map", "preset"]   # kit + aliases, Song Track, tempo, MIDI In preset
+readable = "full"                    # except the Tracker block (encoded)
+master = true                        # keep the .sd3p as the master copy (Tim)
+proof = "👁"
+seen = "2026-11-30"
+on_version = "3.4.4"
+check = "uv run agents/sd3/sd3.py kit ~/Music/'Superior Drummer 3'/basic-slinger.sd3p"
+
+[[location]]
+id = "kit-preset"
+what = "User kit presets, by library"
+path = "~/Library/Application Support/Toontrack/Superior3/PresetsEZX/<library>/S3Presets/<name>"
+format = "sd3-kit-preset"            # plain text, same instbox/alias blocks as a project
+holds = ["preset", "instrument-map"]
+readable = "full"
+proof = "👁"
+seen = "2026-11-30"
+on_version = "3.4.4"
+
+[[location]]
+id = "midi-in-preset"
+what = "MIDI In / E-Drums presets"
+path = "~/Library/Application Support/Toontrack/Superior3/EdrumPresets/<name>"
+format = "sd3-edrum-preset"          # plain text; format 🔶
+holds = ["preset", "instrument-map"]
+readable = "full"
+proof = "👁"
+seen = "2026-11-30"
+on_version = "3.4.4"
+check = "ls ~/Library/'Application Support'/Toontrack/Superior3/EdrumPresets/"
+
+[[location]]
+id = "aupreset"
+what = "AU presets (Logic: plugin header → preset menu; Live: Plug-ins → Audio Units → Toontrack)"
+path = "~/Library/Audio/Presets/Toontrack/Superior Drummer 3/*.aupreset"
+format = "aupreset"                  # XML plist; jucePluginState = the full .sd3p text, trailing NUL included
+holds = ["preset", "instrument-map", "track"]
+readable = "full"
+proof = "👁"
+seen = "2026-11-30"
+on_version = "3.4.4"
+check = "ls ~/Library/Audio/Presets/Toontrack/'Superior Drummer 3'/"
+
+[[location]]
+id = "recovery-saves"
+what = "Auto-saves from Logic sessions"
+path = "~/Library/Application Support/Toontrack/Superior3/RecoverySaves/"
+proof = "👁"
+seen = "2026-11-30"
+on_version = "3.4.4"
+
+[[location]]
+id = "databases"
+what = "Sound and MIDI databases"
+path = "~/Library/Application Support/Toontrack/Superior3/{SoundDB,MidiDB}"
+format = "sqlite"
+readable = "partial"                 # no note mapping found in SoundDB
+proof = "👁"
+seen = "2026-11-30"
+on_version = "3.4.4"
+
+[[location]]
+id = "libraries"
+what = "Installed libraries and their factory presets (s3presetconf, compoundpresetconf, padconf)"
+path = "/Volumes/RAID/Toontrack/Superior_Drummer_Installs/<library>/"
+format = "plain text"
+holds = ["preset", "instrument-map"]
+readable = "full"
+needs = "RAID mounted"
+proof = "👁"
+seen = "2026-11-30"
+on_version = "3.4.4"
+check = "ls /Volumes/RAID/Toontrack/Superior_Drummer_Installs/"
+
+# ── Reading and control ─────────────────────────────────────────────────────────────────────
+
+[[read]]
+id = "read-files"
+how = "file"
+targets = ["project", "kit-preset", "aupreset"]
+tool = "uv run agents/sd3/sd3.py kit|grooves|map FILE"
+gives = "instruments, drums, note aliases; Song Track grooves; how each studio drum role resolves"
+proof = "🧪"
+seen = "2026-12-06"
+on_version = "3.4.4"
+
+[[read]]
+id = "read-live"
+how = "none"
+gives = "SD3 has no live read path: its state is read from saved files only"
+proof = "🔶"
+
+[[control]]
+id = "write-files"
+how = "file"
+targets = ["project", "aupreset"]
+tool = "uv run agents/sd3/sd3.py from-mid|adapt|wrap|unwrap"
+reaches = "a new project or AU preset: kit, Song Track groove from a MIDI track, note aliases adapted to the studio roles"
+never_overwrites = true
+confirm = false                      # writes new files only; loading one into Logic is Tim's step
+proof = "🧪"
+seen = "2026-11-30"                  # seven-seas-basic-slinger.aupreset loaded in Ableton Live 12
+on_version = "3.4.4"
+
+[[control]]
+id = "midi-notes"
+how = "midi"
+reaches = "plays the kit live: notes from a MIDI track or a controller (Launchkey 'SD3 Default')"
+proof = "🧪"
+on_version = "3.4.4"
+
+# ── Music in and out ────────────────────────────────────────────────────────────────────────
+
+[[reads]]
+concept = "midi-file"
+as = "track"                         # one MIDI track becomes one MidiLoop on the Song Track, at bar 1
+via = "sd3.py from-mid"
+note = "No tempo is written: SD3 follows the host tempo; events are in beats."
+
+[[reads]]
+concept = "instrument-map"
+via = "agents/sd3/roles.toml (studio drum roles), applied by sd3.py adapt"
+
+[[writes]]
+concept = "midi-file"
+via = "sd3.py to-mid"                # Song Track → standard MIDI file
+
+# ── Mapping files and agents ───────────────────────────────────────────────────────────────
+
+[[mapping]]
+path = "agents/sd3/roles.toml"
+maps = "instrument-map"
+what = "The studio drum roles: which General MIDI notes each role answers to"
+
+[[mapping]]
+path = "agents/sd3/midi-maps/yamaha-for-midi.toml"
+maps = "instrument-map"
+what = "GM drum MIDI → the user kit preset 'Yamaha for midi' (remap-mid)"
+
+[[agent]]
+path = "agents/sd3/"
+tool = "agents/sd3/sd3.py"
+commands = ["kit", "grooves", "to-mid", "from-mid", "map", "adapt", "remap-mid", "wrap", "unwrap"]
+depends_on = ["project", "kit-preset", "aupreset", "midi-in-preset"]
+
+# ── Checks an agent can run ─────────────────────────────────────────────────────────────────
+
+[[check]]
+id = "version"
+run = "grep -a -m1 PlugVersion ~/Music/'Superior Drummer 3'/basic-slinger.sd3p"
+expect = "PlugVersion 3.4.4"
+last_passed = "2026-12-06"
+
+[[check]]
+id = "kit-read"
+run = "uv run agents/sd3/sd3.py kit ~/Music/'Superior Drummer 3'/basic-slinger.sd3p"
+expect = "Kick 28Bomber, kickR on 36 34 35; Snare 14Bomber, snareR on 38 70 125"
+last_passed = "2026-12-06"

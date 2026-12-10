@@ -6,7 +6,7 @@
 > | Doc | Role |
 > |---|---|
 > | **This doc** | Rules for sources, derivation, conventions, what goes where, queries and execution |
-> | [inventory/](../../data/inventory/README.md) | The structured data (TOML) for units, ports, connections and scenarios |
+> | [inventory/](../../data/inventory/README.md) | The structured data (TOML) for units, ports and connections, and the one door to each device (`inventory.py show`) |
 > | [studio-overview.md](overview.md) | One-page human summary |
 > | [UAD Console setup](../../data/setup/uad-console.md) | How Console and the monitor mixes are set up, from the live engine and Tim |
 > | [Manuals to add](../../data/manuals/to-add.md) | Owned gear and software with no manual yet |
@@ -32,7 +32,7 @@ output. It records **how to read** those things.
 |---|---|---|
 | Units and their ports | `inventory/<area>.toml` | `apollo-x8` with `line-out-{n}` 1–8, `monitor-L/R` |
 | Fixed connections (cables, RF links, standing virtual routes) | `inventory/connections.<rig>.toml` | `apollo-x8:monitor-L → hr824-pair:in-L` |
-| Intents and preferred realizations | `inventory/scenarios.toml` | `wedge-vocal-ideas`: CUE 3, mono, mirrored to Line 3-4 |
+| Intents and preferred realizations | [preferences.md](preferences.md#setups), Setups (moved from `inventory/scenarios.toml` 2026-12-07) | The wedge setup: CUE 3, mono, mirrored to Line 3-4 |
 | **Per-session patches** | scenario or session state, *not* connections | which mic is plugged into which snake channel |
 | **Mixer-internal routing** (sends, monitor mixes, mirrors, faders) | **live state**, read from the device on demand | x8 CUE 3 `OutputDestination = Line 3-4` |
 | Developer terms (solution vocabulary) | [glossary](../ontology/glossary.md), with a manual citation | UA *Cue*, *Cue Mirror to* |
@@ -149,7 +149,7 @@ batches, and record the answers as `declared`.
 **R12.** Record intents and preferred realizations, not every possible route. The gear can
 realize a monitor mix many ways. The agent derives the options and records only Tim's
 preferred one per scenario.
-> *Example:* five scenarios in `scenarios.toml`. The in-ears scenario is marked
+> *Example:* the setups in [preferences.md](preferences.md#setups). The in-ears scenario is marked
 > `not-routed`, because no monitor mix mirrors to Line 7-8 right now.
 
 **R13.** Gear with no manual goes on the parking lot, with a priority. Mirror the manual
@@ -218,7 +218,7 @@ uv run scripts/inventory.py units [--kind K]   # what's here
 uv run scripts/inventory.py ports apollo-x8    # a unit's ports and what's on each
 uv run scripts/inventory.py trace psm300-pack  # follow signal up and downstream; stops at mixers
 uv run scripts/inventory.py find "OX"          # search ids, names, labels, notes
-uv run scripts/inventory.py scenarios          # intents and preferred realizations
+uv run scripts/inventory.py show apollo-x8     # one device: its facts and where to go deeper
 ```
 
 `check` enforces:
@@ -287,7 +287,7 @@ cites them by id. The ids missing from the list were answered.
   Session" as a two-way MCU control surface 🏷. Is that the DAW-voice-agent work?
 - **[I10]** Which Stream Deck model is it, and is it in use?
 - **[I11]** Which GK pickup is on which guitar?
-- **[I12]** Which guitars have the EMG JMaster and the T-Bender?
+- **[I12]** Which guitars have the EMG JMaster and the T-Bender? *Parked (Tim, 2026-12-09): guitar parts are left out of the inventory until a workflow needs them.*
 - **[I13]** What models are the studio monitors (HR824 or HR824mk2), the IEM bodypack and
   earphones, and the Turbosound wedge, and how many wedges are there? The mics on snake 1 and
   3 are answered in the [overview](overview.md).

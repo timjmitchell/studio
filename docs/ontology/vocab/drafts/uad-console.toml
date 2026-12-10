@@ -1,0 +1,618 @@
+device = "uad-console"
+developer = "Universal Audio"
+manual = "data/manuals/controllers-interfaces/UAD-Console/INDEX.md"
+
+# Paths below are relative to data/manuals/controllers-interfaces/UAD-Console/ written in full.
+# Line numbers are file line numbers (cat -n).
+
+# ---------------------------------------------------------------- devices
+
+[[term]]
+term = "device"
+alt_forms = ["Apollo device", "Devices column", "Add Device", "offline device"]
+meaning = "One Apollo (or Volt) interface known to UAD Console, listed in the Devices column with a name, letter and colour; it can be added offline for configuration."
+source = "data/manuals/controllers-interfaces/UAD-Console/33-hardware-settings-panel.md#L179"
+section = "Hardware Settings Panel > Devices Column"
+confidence = "medium"
+maps_to = [
+  { concept = "unit", relation = "close", note = "UA 'device' is per box (Device Name, Identify flashes its LEDs), which is our unit; it also covers placeholder devices added offline, which have no serial." },
+  { concept = "device", relation = "narrower", note = "Only Apollo/Volt interfaces; never an app or plug-in." },
+]
+
+[[term]]
+term = "unit"
+alt_forms = ["Apollo unit", "hardware unit", "multi-unit"]
+meaning = "One physical Apollo interface in a multi-unit system; used interchangeably with 'device'."
+source = "data/manuals/controllers-interfaces/UAD-Console/30-multi-unit-cascading.md#L18"
+section = "Multi-Unit Cascading > Monitor and Expander Units"
+confidence = "medium"
+maps_to = [{ concept = "unit", relation = "same", note = "Hardware only. UA also says 'device' for the same thing." }]
+
+[[term]]
+term = "monitor unit"
+alt_forms = ["leader unit", "master unit", "designated monitor unit", "expander unit", "follower unit"]
+meaning = "In a multi-unit system, the Apollo that carries the shared monitor outputs, clock and talkback; the others are expander units."
+source = "data/manuals/controllers-interfaces/UAD-Console/30-multi-unit-cascading.md#L18"
+section = "Multi-Unit Cascading > Monitor and Expander Units"
+confidence = "high"
+maps_to = [{ concept = "unit", relation = "narrower", note = "A role a unit plays in a group of units; no concept for unit roles (gap)." }]
+
+[[term]]
+term = "multi-unit system"
+alt_forms = ["Apollo Expanded", "multi-unit cascading", "system"]
+meaning = "Up to four Apollos connected by Thunderbolt and used as one interface with shared mix buses."
+source = "data/manuals/controllers-interfaces/UAD-Console/30-multi-unit-cascading.md#L8"
+section = "Multi-Unit Cascading > Apollo Expanded Overview"
+confidence = "low"
+maps_to = [{ concept = "studio", relation = "related", note = "A group of units acting as one device; much smaller than the studio. No concept for a device made of several units." }]
+
+[[term]]
+term = "UAD plug-in"
+alt_forms = ["UAD-2 plug-in", "UAD-2 DSP plug-in", "UAD Plug-Ins", "plug-in"]
+meaning = "A Universal Audio DSP plug-in; in UAD Console it runs on the Apollo's DSP in a channel's insert."
+source = "data/manuals/controllers-interfaces/UAD-Console/10-uad-plug-in-inserts.md#L10"
+section = "UAD Plug-In Inserts"
+confidence = "medium"
+maps_to = [{ concept = "plug-in", relation = "close", note = "Our plug-in is hosted by a DAW or another plug-in; here the host is UAD Console / Apollo DSP, which is not a DAW. Also narrower: only UAD-2 DSP plug-ins load in Console." }]
+
+[[term]]
+term = "Unison plug-in"
+alt_forms = ["Unison-enabled plug-in"]
+meaning = "A UAD preamp, amp or pedal plug-in that, in the Unison insert, also reconfigures the Apollo preamp hardware (impedance, gain staging)."
+source = "data/manuals/controllers-interfaces/UAD-Console/16-unison.md#L37"
+section = "Unison > Unison Plug-Ins"
+confidence = "high"
+maps_to = [
+  { concept = "plug-in", relation = "narrower", note = "" },
+  { concept = "emulation", relation = "narrower", note = "Each models a reference preamp, amp or pedal." },
+]
+
+[[term]]
+term = "Unison"
+alt_forms = ["Unison technology"]
+meaning = "UA's system that makes the Apollo mic preamp hardware behave like the preamp or amp a Unison plug-in emulates, with two-way hardware/plug-in control."
+source = "data/manuals/controllers-interfaces/UAD-Console/16-unison.md#L8"
+section = "Unison > What is Unison?"
+confidence = "medium"
+maps_to = [{ concept = "emulation", relation = "related", note = "The mechanism that extends an emulation into the analog front end; not an emulation itself." }]
+
+[[term]]
+term = "Console Recall"
+alt_forms = ["Console Recall plug-in", "UAD Console Recall plug-in"]
+meaning = "A DAW plug-in that stores the whole UAD Console state inside the DAW project (SYNC) and mirrors monitor level, mono and mute."
+source = "data/manuals/controllers-interfaces/UAD-Console/26-console-recall-plug-in.md#L8"
+section = "Console Recall Plug-In"
+confidence = "high"
+maps_to = [
+  { concept = "plug-in", relation = "narrower", note = "Processes no audio; a state carrier." },
+  { concept = "state", relation = "related", note = "Carries Console's state into a session." },
+]
+
+[[term]]
+term = "DAW"
+alt_forms = ["host DAW", "third-party DAWs"]
+meaning = "The recording application used alongside UAD Console (Logic, Pro Tools, LUNA...)."
+source = "data/manuals/controllers-interfaces/UAD-Console/01-uad-console-overview.md#L10"
+section = "UAD Console Overview"
+confidence = "high"
+maps_to = [{ concept = "daw", relation = "same", note = "" }]
+
+[[term]]
+term = "UAD Console Functions"
+alt_forms = ["functions", "FCN Switch Assign"]
+meaning = "The capabilities Console enables (hardware control, low-latency monitoring, realtime plug-ins, routing, session management); FCN is an assignable hardware button with a choice of monitor functions."
+source = "data/manuals/controllers-interfaces/UAD-Console/01-uad-console-overview.md#L28"
+section = "UAD Console Overview > UAD Console Functions"
+confidence = "low"
+maps_to = [{ concept = "function", relation = "related", note = "UA's list is of features, not the verb-level functions (route, mix, process) of our concept; FCN 'function' is a button assignment." }]
+
+# ---------------------------------------------------------------- state, presets, sessions
+
+[[term]]
+term = "parameter"
+alt_forms = ["control", "controls", "setting"]
+meaning = "A settable control in Console or a plug-in: knob, fader, switch or drop menu."
+source = "data/manuals/controllers-interfaces/UAD-Console/02-layout-general-operation.md#L192"
+section = "Layout & General Operation > Adjusting UAD Console Controls"
+confidence = "high"
+maps_to = [{ concept = "parameter", relation = "same", note = "UA uses 'parameter', 'control' and 'setting' loosely for the same thing." }]
+
+[[term]]
+term = "settings"
+alt_forms = ["configuration", "settings state", "UAD Console settings"]
+meaning = "The current values of Console's controls, mirrored to the Apollo hardware and saved on quit."
+source = "data/manuals/controllers-interfaces/UAD-Console/01-uad-console-overview.md#L69"
+section = "UAD Console Overview > Interactions Between UAD Console and Apollo"
+confidence = "medium"
+maps_to = [{ concept = "state", relation = "same", note = "Live state of the device; 'configuration' is used for the saved whole." }]
+
+[[term]]
+term = "global parameters"
+alt_forms = ["global settings", "global functions", "UAD Console Settings"]
+meaning = "Settings that belong to the hardware/app rather than a session (sample rate, clock, I/O Matrix, monitor settings, cue outputs); not saved in session files."
+source = "data/manuals/controllers-interfaces/UAD-Console/25-console-sessions.md#L28"
+section = "Console Sessions > Content of Session Files"
+confidence = "medium"
+maps_to = [{ concept = "scope", relation = "close", note = "UA splits state into global vs session; our scope has four levels (capability, configuration, session, live). Global is roughly 'configuration'." }]
+
+[[term]]
+term = "session"
+alt_forms = ["Console session", "UAD Console session", "session file", "session preset file", "New Session"]
+meaning = "A saved file (.uadmix) of a complete UAD Console configuration: plug-ins, controls, labels, show/hide; excludes global parameters."
+source = "data/manuals/controllers-interfaces/UAD-Console/25-console-sessions.md#L6"
+section = "Console Sessions"
+confidence = "high"
+maps_to = [
+  { concept = "preset", relation = "close", note = "A named, saved state of the whole mixer; UA itself calls it a 'session preset file'. Not a DAW project." },
+  { concept = "session", relation = "related", note = "False friend: our session is a DAW project. A Console session is often paired with one (via Console Recall or by name)." },
+  { concept = "file", relation = "narrower", note = "" },
+]
+
+[[term]]
+term = "DAW project"
+alt_forms = ["DAW project file", "DAW session"]
+meaning = "The DAW's own project file, into which Console Recall can store Console's state."
+source = "data/manuals/controllers-interfaces/UAD-Console/26-console-recall-plug-in.md#L16"
+section = "Console Recall Plug-In > SYNC"
+confidence = "high"
+maps_to = [{ concept = "session", relation = "same", note = "UA uses 'DAW project' (and once 'DAW session', 33#L151) for our session." }]
+
+[[term]]
+term = "SYNC"
+alt_forms = ["Sync Session", "- Sync Session -"]
+meaning = "Console Recall switch: when on, the DAW project saves Console's state and restores it on load, overwriting the current Console settings."
+source = "data/manuals/controllers-interfaces/UAD-Console/26-console-recall-plug-in.md#L16"
+section = "Console Recall Plug-In > SYNC"
+confidence = "high"
+maps_to = [{ concept = "state", relation = "related", note = "Saved state of one device held inside another device's session; no concept for that link (gap)." }]
+
+[[term]]
+term = "Cached Sessions"
+alt_forms = ["cached session"]
+meaning = "Automatic snapshots of the Console state that a SYNC load overwrote; the last five are listed in the Sessions menu."
+source = "data/manuals/controllers-interfaces/UAD-Console/25-console-sessions.md#L184"
+section = "Console Sessions > Cached Sessions"
+confidence = "medium"
+maps_to = [{ concept = "state", relation = "narrower", note = "Saved but unnamed state, kept for undo." }]
+
+[[term]]
+term = "Session State"
+alt_forms = []
+meaning = "A hidden, automatable Console Recall parameter that makes the DAW notice Console changes; not to be automated."
+source = "data/manuals/controllers-interfaces/UAD-Console/26-console-recall-plug-in.md#L86"
+section = "Console Recall Plug-In > Session State Parameter"
+confidence = "low"
+maps_to = [{ concept = "parameter", relation = "narrower", note = "Despite the name, a parameter, not a state." }]
+
+[[term]]
+term = "preset"
+alt_forms = ["UAD plug-in preset", "user preset", "factory preset", "default preset", "preset file"]
+meaning = "A named, saved set of one plug-in's settings; factory presets are read-only, user presets can be saved, renamed and foldered."
+source = "data/manuals/controllers-interfaces/UAD-Console/14-using-uad-plug-in-presets.md#L51"
+section = "Using UAD Plug-In Presets > Working with User Presets"
+confidence = "high"
+maps_to = [{ concept = "preset", relation = "narrower", note = "Scoped to one plug-in. UA has three other preset kinds (channel strip, I/O, scene) plus session presets." }]
+
+[[term]]
+term = "Channel Strip Preset"
+alt_forms = ["Channel Preset", "channel strip presets", ".uadchannel"]
+meaning = "A saved file (.uadchannel) of all plug-ins in one channel's inserts and their settings, loadable into any channel."
+source = "data/manuals/controllers-interfaces/UAD-Console/15-channel-strip-presets.md#L10"
+section = "Channel Strip Presets"
+confidence = "high"
+maps_to = [
+  { concept = "preset", relation = "narrower", note = "The insert chain only; faders, sends and preamp are not included." },
+  { concept = "technique", relation = "related", note = "Factory ones are 'preconfigured plug-in chains for specific purposes' (21#L42), close to a named processing chain." },
+]
+
+[[term]]
+term = "I/O preset"
+alt_forms = ["I/O Presets", "Route Presets", ".uadio", "I/O preset file"]
+meaning = "A saved file (.uadio) of the whole I/O Matrix: driver channel routing and names."
+source = "data/manuals/controllers-interfaces/UAD-Console/34-i-o-matrix-settings-panel.md#L56"
+section = "I/O Matrix Settings Panel > I/O Presets Overview"
+confidence = "high"
+maps_to = [
+  { concept = "preset", relation = "narrower", note = "Scoped to driver routing; a global, not session, setting." },
+  { concept = "connection", relation = "related", note = "It stores virtual connections." },
+]
+
+[[term]]
+term = "Plug-In Scene"
+alt_forms = ["Plug-In Scenes", "Scene", "scene"]
+meaning = "One of up to 128 stored sets of parameter values for the plug-ins already in the session (plus Console tempo), recalled by hand or MIDI; doesn't add or remove plug-ins or touch faders."
+source = "data/manuals/controllers-interfaces/UAD-Console/13-plug-in-scenes.md#L12"
+section = "Plug-In Scenes > What is a Plug-In Scene?"
+confidence = "high"
+maps_to = [{ concept = "preset", relation = "narrower", note = "Our preset alt 'scene' fits, but a Scene lives inside a session and is partial (plug-in parameters only)." }]
+
+[[term]]
+term = "suffix"
+alt_forms = [".uadmix", ".uadio", ".uadchannel", ".volt876"]
+meaning = "The filename extension that marks a Console file's type; files without it don't show in Console's lists."
+source = "data/manuals/controllers-interfaces/UAD-Console/25-console-sessions.md#L49"
+section = "Console Sessions > Session Files Suffix"
+confidence = "medium"
+maps_to = [{ concept = "format", relation = "close", note = "Our format is the encoding; UA's suffix is the extension that names it. The formats themselves are XML (not stated in the manual)." }]
+
+[[term]]
+term = "Tempo"
+alt_forms = ["UAD Console Tempo", "BPM", "Tap Tempo", "Tempo Sync"]
+meaning = "One BPM value per Console session used by tempo-synced plug-ins; typed, tapped or tapped via MIDI; not received from the DAW."
+source = "data/manuals/controllers-interfaces/UAD-Console/05-info-bar.md#L26"
+section = "Info Bar > Tempo Display"
+confidence = "high"
+maps_to = [{ concept = "tempo", relation = "same", note = "A single value with no tempo map and no song link; it can drift from the DAW tempo." }]
+
+# ---------------------------------------------------------------- channels, inserts
+
+[[term]]
+term = "channel strip"
+alt_forms = ["input channel strip", "channel input strip", "input strip", "channel", "strip", "input"]
+meaning = "One Console mixer strip controlling one Apollo input: preamp, inserts, sends, cues, pan, solo, mute, fader."
+source = "data/manuals/controllers-interfaces/UAD-Console/06-input-channel-strips.md#L6"
+section = "Input Channel Strips"
+confidence = "high"
+maps_to = [{ concept = "channel", relation = "same", note = "UA also calls a strip an 'input', so 'input' means both a strip and a port." }]
+
+[[term]]
+term = "input"
+alt_forms = ["hardware input", "analog input", "digital input", "Mic", "Line", "Hi-Z", "input type"]
+meaning = "Either a physical input jack on the Apollo or the Console strip that controls it; preamp channels have mic, line and Hi-Z jacks selected by Input Select."
+source = "data/manuals/controllers-interfaces/UAD-Console/06-input-channel-strips.md#L18"
+section = "Input Channel Strips > Input Types"
+confidence = "medium"
+maps_to = [
+  { concept = "port", relation = "close", note = "When it means the jack. One channel can have three ports (mic, line, Hi-Z)." },
+  { concept = "channel", relation = "close", note = "When it means the strip ('UAD Console inputs')." },
+]
+
+[[term]]
+term = "output"
+alt_forms = ["hardware output", "line output", "monitor outputs", "headphone output", "HP", "digital output"]
+meaning = "A physical output of the Apollo (line, monitor, headphone, S/PDIF, ADAT) that mixes or Flex Routes can be sent to."
+source = "data/manuals/controllers-interfaces/UAD-Console/01-uad-console-overview.md#L38"
+section = "UAD Console Overview > UAD Console Functions"
+confidence = "high"
+maps_to = [{ concept = "port", relation = "narrower", note = "Output ports only. 'Monitor outputs' also stands for the main mix itself." }]
+
+[[term]]
+term = "Virtual Inputs"
+alt_forms = ["virtual input channels", "Virtual I/O", "virtual channels", "VIRTUAL 1"]
+meaning = "Console input strips fed from DAW outputs through the driver, not from hardware inputs, so DAW audio can get realtime UAD processing."
+source = "data/manuals/controllers-interfaces/UAD-Console/06-input-channel-strips.md#L52"
+section = "Input Channel Strips > Virtual Inputs"
+confidence = "high"
+maps_to = [{ concept = "virtual-channel", relation = "same", note = "" }]
+
+[[term]]
+term = "insert"
+alt_forms = ["insert slot", "slot", "channel inserts", "standard inserts", "Inserts"]
+meaning = "One of four serial plug-in slots on a Console strip or aux return."
+source = "data/manuals/controllers-interfaces/UAD-Console/10-uad-plug-in-inserts.md#L6"
+section = "UAD Plug-In Inserts"
+confidence = "high"
+maps_to = [{ concept = "insert", relation = "same", note = "" }]
+
+[[term]]
+term = "Unison insert"
+alt_forms = ["UNISON"]
+meaning = "A dedicated fifth insert on preamp channels, before the standard inserts, that only takes Unison plug-ins."
+source = "data/manuals/controllers-interfaces/UAD-Console/10-uad-plug-in-inserts.md#L34"
+section = "UAD Plug-In Inserts > Unison Inserts"
+confidence = "high"
+maps_to = [{ concept = "insert", relation = "narrower", note = "Always recorded wet, whatever the Insert Effects setting." }]
+
+[[term]]
+term = "instance"
+alt_forms = ["instances of that plug-in", "instantiate"]
+meaning = "One loaded copy of a UAD plug-in in an insert; settings can be copied between instances of the same plug-in."
+source = "data/manuals/controllers-interfaces/UAD-Console/12-plug-in-editor-window.md#L48"
+section = "Plug-In Editor Window > Copy/Paste Settings"
+confidence = "medium"
+maps_to = [{ concept = "plug-in-instance", relation = "close", note = "Our definition says 'of one Session' (a DAW project); here it is one insert of one Console session." }]
+
+[[term]]
+term = "Insert Effects"
+alt_forms = ["UAD REC", "UAD MON", "print wet", "print dry", "Global Insert Effects switch", "Individual Channel Insert Effects Switch"]
+meaning = "Per-channel and global switch that decides whether the DAW records the input after the inserts (UAD REC, wet) or before them (UAD MON, dry, monitored wet)."
+source = "data/manuals/controllers-interfaces/UAD-Console/10-uad-plug-in-inserts.md#L112"
+section = "UAD Plug-In Inserts > Insert Effects Settings"
+confidence = "medium"
+maps_to = [{ concept = "insert", relation = "related", note = "Chooses the tap point of the signal sent to the DAW; no concept for tap point or print (gap)." }]
+
+[[term]]
+term = "track"
+alt_forms = []
+meaning = "Used loosely for a Console channel in a few places ('assign a plug-in to tracks', 'stereo inserts on the track'); elsewhere means a DAW track."
+source = "data/manuals/controllers-interfaces/UAD-Console/20-monitor-mix-controls.md#L210"
+section = "Monitor Mix Controls > Link Constraints"
+confidence = "low"
+maps_to = [{ concept = "track", relation = "related", note = "Console has no tracks; the word is a slip for channel (also 09#L12)." }]
+
+[[term]]
+term = "signal"
+alt_forms = ["audio signals", "signal flow", "input signal"]
+meaning = "Audio flowing through a Console channel, top to bottom through the inserts."
+source = "data/manuals/controllers-interfaces/UAD-Console/06-input-channel-strips.md#L14"
+section = "Input Channel Strips > Signal Flow"
+confidence = "medium"
+maps_to = [{ concept = "signal", relation = "narrower", note = "Audio only in this sense; MIDI is called 'MIDI data/messages' and clock 'clock signal'." }]
+
+[[term]]
+term = "Fader"
+alt_forms = ["Input Fader", "Aux Fader", "Talkback Fader"]
+meaning = "A channel's level control into the monitor mix (and post-fader aux buses), up to +12 dB."
+source = "data/manuals/controllers-interfaces/UAD-Console/20-monitor-mix-controls.md#L48"
+section = "Monitor Mix Controls > Input Fader"
+confidence = "high"
+maps_to = [{ concept = "parameter", relation = "narrower", note = "Controls the main mix only, not cues." }]
+
+[[term]]
+term = "Mute"
+alt_forms = ["Input Mute", "Solo", "Input Solo", "Aux Mute"]
+meaning = "Stops a channel reaching the monitor mix bus (and post aux buses) but not the cue buses; Solo mutes all other inputs."
+source = "data/manuals/controllers-interfaces/UAD-Console/20-monitor-mix-controls.md#L38"
+section = "Monitor Mix Controls > Input Mute"
+confidence = "medium"
+maps_to = [{ concept = "parameter", relation = "narrower", note = "" }]
+
+[[term]]
+term = "Stereo Link"
+alt_forms = ["LINK", "stereo pair", "stereo linked"]
+meaning = "Joins adjacent odd/even channels of the same input type into one stereo channel with one set of controls."
+source = "data/manuals/controllers-interfaces/UAD-Console/20-monitor-mix-controls.md#L170"
+section = "Monitor Mix Controls > Stereo Link"
+confidence = "medium"
+maps_to = [{ concept = "vca-group", relation = "related", note = "Links controls without a summing bus, as a VCA group does, but it merges two channels into one stereo channel (gap: stereo pair)." }]
+
+[[term]]
+term = "Input Label"
+alt_forms = ["input name", "Rename/Link", "custom input name"]
+meaning = "The name shown under a Console strip; defaults to the hardware input name, saved in the session, not seen by the DAW."
+source = "data/manuals/controllers-interfaces/UAD-Console/20-monitor-mix-controls.md#L110"
+section = "Monitor Mix Controls > Input Label"
+confidence = "medium"
+maps_to = [{ concept = "channel", relation = "related", note = "A channel's name. UA has three separate names for one input: hardware name, Input Label, I/O Matrix Custom Name (gap)." }]
+
+[[term]]
+term = "Isolate"
+alt_forms = ["Isolate modifier", "isolated channels"]
+meaning = "Marks a channel to keep its current settings when another Console or LUNA session loads."
+source = "data/manuals/controllers-interfaces/UAD-Console/04-mixer-navigation-modifiers.md#L90"
+section = "Mixer Navigation Modifiers > Isolate Modifier"
+confidence = "medium"
+maps_to = [{ concept = "scope", relation = "related", note = "Takes a channel's state out of session scope; no concept for that." }]
+
+# ---------------------------------------------------------------- buses and mixes
+
+[[term]]
+term = "mix bus"
+alt_forms = ["mix buses", "stereo mix buses"]
+meaning = "A summing bus in Console's DSP mixer: the monitor mix bus, two aux buses and two to four cue mix buses."
+source = "data/manuals/controllers-interfaces/UAD-Console/24-talkback.md#L152"
+section = "Talkback > Available Talkback Mix Buses"
+confidence = "medium"
+maps_to = [{ concept = "bus", relation = "same", note = "Our bus is 'a virtual route inside a device'; UA's mix bus always sums, while Flex Routing is explicitly 'not a mix bus' (19#L10)." }]
+
+[[term]]
+term = "monitor mix"
+alt_forms = ["main monitor mix", "monitor mix bus", "main mix", "MIX", "MIX bus"]
+meaning = "The mix that feeds the Apollo monitor outputs (the speakers), set by each channel's fader, pan, solo and mute."
+source = "data/manuals/controllers-interfaces/UAD-Console/20-monitor-mix-controls.md#L6"
+section = "Monitor Mix Controls"
+confidence = "high"
+maps_to = [{ concept = "main-mix", relation = "same", note = "False friend: UA 'monitor mix' is our main mix, and our 'monitor mix' is UA's cue." }]
+
+[[term]]
+term = "monitor outputs"
+alt_forms = ["Monitor 1-2", "main monitor outputs", "MON L-R"]
+meaning = "The Apollo output pair carrying the monitor mix to the main speakers, controlled by the Monitor Level knob."
+source = "data/manuals/controllers-interfaces/UAD-Console/22-monitor-column.md#L140"
+section = "Monitor Column > Monitor Level"
+confidence = "medium"
+maps_to = [
+  { concept = "port", relation = "narrower", note = "" },
+  { concept = "main-mix", relation = "related", note = "Often used to mean the main mix itself." },
+]
+
+[[term]]
+term = "cue"
+alt_forms = ["cue mix", "Cue 1", "Cue 2", "cue mix bus", "cue bus", "CUE"]
+meaning = "One of two to four stereo mixes separate from the monitor mix, built from pre-fader cue sends and routed to headphones or line outputs."
+source = "data/manuals/controllers-interfaces/UAD-Console/18-cues.md#L6"
+section = "Cues"
+confidence = "high"
+maps_to = [{ concept = "monitor-mix", relation = "same", note = "But a cue output whose source is MIX carries the main mix, not a separate blend." }]
+
+[[term]]
+term = "send"
+alt_forms = ["aux send", "Send knob", "cue send", "talkback send", "Sends", "Sends Overview"]
+meaning = "A per-channel level (and pan, mute) control that feeds a channel into an aux or cue mix bus."
+source = "data/manuals/controllers-interfaces/UAD-Console/17-sends.md#L6"
+section = "Sends"
+confidence = "high"
+maps_to = [{ concept = "bus", relation = "related", note = "Our bus lists 'send' as an alt, but a send is the feed into a bus, not the bus (gap: send)." }]
+
+[[term]]
+term = "Aux Pre / Aux Post"
+alt_forms = ["PRE", "POST", "pre-fader", "post-fader", "pre-mute", "post-mute"]
+meaning = "Per-aux switch: aux sends taken before (pre) or after (post, default) the channel fader and mute; cue sends are always pre."
+source = "data/manuals/controllers-interfaces/UAD-Console/21-aux-returns.md#L80"
+section = "Aux Returns > Aux Pre"
+confidence = "high"
+maps_to = [{ concept = "bus", relation = "related", note = "Tap point of a send; no concept (gap)." }]
+
+[[term]]
+term = "aux bus"
+alt_forms = ["auxiliary bus", "aux mix bus", "Aux 1", "Aux 2", "Send/Return Auxiliary buses"]
+meaning = "One of two stereo buses fed by aux sends, mainly for shared reverb or delay, returned on an aux return."
+source = "data/manuals/controllers-interfaces/UAD-Console/21-aux-returns.md#L10"
+section = "Aux Returns"
+confidence = "high"
+maps_to = [
+  { concept = "bus", relation = "narrower", note = "" },
+  { concept = "submix", relation = "related", note = "Used for 'grouped signal processing' (01#L36), but it is an effects send, not a group of channels." },
+]
+
+[[term]]
+term = "aux return"
+alt_forms = ["Aux Returns", "aux return strip", "Auxes", "AUX"]
+meaning = "The strip that takes an aux bus's output, with four inserts, cue sends, mono, mute and a fader into the monitor mix."
+source = "data/manuals/controllers-interfaces/UAD-Console/21-aux-returns.md#L12"
+section = "Aux Returns"
+confidence = "high"
+maps_to = [{ concept = "return", relation = "same", note = "" }]
+
+[[term]]
+term = "Cue Outputs"
+alt_forms = ["Cue Outputs window", "Cue Source", "MIX switch", "cue source select"]
+meaning = "The matrix that sends each cue (or, with MIX lit, the main monitor mix) to headphone and line outputs, with a per-cue MONO switch."
+source = "data/manuals/controllers-interfaces/UAD-Console/18-cues.md#L20"
+section = "Cues > Routing Cue Outputs"
+confidence = "high"
+maps_to = [
+  { concept = "connection", relation = "related", note = "Assigns mixes to output ports; also picks the source of a cue (gap: mix source selection)." },
+  { concept = "monitor-mix", relation = "related", note = "" },
+]
+
+[[term]]
+term = "Cue Mirror"
+alt_forms = ["Cue Mirror to", "Cue Output Mirrors", "mirrored cues"]
+meaning = "Routes a cue bus to an extra hardware output pair, overriding DAW output use of that pair."
+source = "data/manuals/controllers-interfaces/UAD-Console/18-cues.md#L183"
+section = "Cues > Cue Mirror to Menu"
+confidence = "high"
+maps_to = [{ concept = "connection", relation = "narrower", note = "A bus-to-port connection; global, not saved in sessions." }]
+
+[[term]]
+term = "Cue Bus Count"
+alt_forms = ["CUE BUS COUNT"]
+meaning = "Hardware setting for how many cue mix buses exist (two to four)."
+source = "data/manuals/controllers-interfaces/UAD-Console/33-hardware-settings-panel.md#L103"
+section = "Hardware Settings Panel > Cue Bus Count"
+confidence = "high"
+maps_to = [{ concept = "parameter", relation = "narrower", note = "A configuration-scope setting." }]
+
+[[term]]
+term = "Monitor Source Select"
+alt_forms = ["MIX", "CUE 1-4", "HP", "LINE 3/4", "CUE INACTIVE"]
+meaning = "Control Room switches picking which mix (main MIX or a cue) is sent to the monitor outputs."
+source = "data/manuals/controllers-interfaces/UAD-Console/22-monitor-column.md#L242"
+section = "Monitor Column > Monitor Source Select"
+confidence = "high"
+maps_to = [{ concept = "main-mix", relation = "related", note = "Selects what the main monitors play; no concept for source selection (gap)." }]
+
+[[term]]
+term = "Control Room"
+alt_forms = ["Control Room Column", "CTRL ROOM", "Control Room strip", "Monitor Column"]
+meaning = "The Console section with the monitor options: DIM, monitor source, ALT trims, talkback strip."
+source = "data/manuals/controllers-interfaces/UAD-Console/22-monitor-column.md#L218"
+section = "Monitor Column > Control Room Column"
+confidence = "medium"
+maps_to = [{ concept = "main-mix", relation = "related", note = "Our main-mix alt is 'control room', but here it names a UI section of monitor controls." }]
+
+[[term]]
+term = "Monitor Level"
+alt_forms = ["MONITOR knob", "Monitor Mute", "Monitor Level Indicator"]
+meaning = "The master volume (and mute) of the monitor outputs, the same as the Apollo's MONITOR knob."
+source = "data/manuals/controllers-interfaces/UAD-Console/22-monitor-column.md#L142"
+section = "Monitor Column > Monitor Level"
+confidence = "high"
+maps_to = [{ concept = "parameter", relation = "narrower", note = "Global; not saved in sessions." }]
+
+[[term]]
+term = "DIM"
+alt_forms = ["DIM Amount", "DIM Enable", "Automatic DIM"]
+meaning = "Temporarily lowers the monitor outputs by a set amount (default -17 dB); engaged automatically by talkback."
+source = "data/manuals/controllers-interfaces/UAD-Console/22-monitor-column.md#L232"
+section = "Monitor Column > DIM Controls"
+confidence = "high"
+maps_to = [{ concept = "parameter", relation = "narrower", note = "No concept for monitor-controller functions (dim, talkback) (gap)." }]
+
+[[term]]
+term = "ALT"
+alt_forms = ["ALT monitors", "ALT 1", "ALT 2", "ALT monitoring", "ALT Count", "ALT Trim", "alternate monitor speakers"]
+meaning = "Up to two alternate speaker pairs the monitor mix can switch to, each with a level trim; enabled by ALT Count."
+source = "data/manuals/controllers-interfaces/UAD-Console/22-monitor-column.md#L76"
+section = "Monitor Column > ALT 1, ALT 2"
+confidence = "high"
+maps_to = [{ concept = "alt-monitors", relation = "same", note = "" }]
+
+[[term]]
+term = "Mono"
+alt_forms = ["Monitor Mono", "MONO", "Aux Mono", "Mono Fold"]
+meaning = "Sums left and right to mono: on the monitor mix (Monitor Mono), a cue output, or an aux return; Mono Fold folds a surround mix to mono."
+source = "data/manuals/controllers-interfaces/UAD-Console/22-monitor-column.md#L132"
+section = "Monitor Column > Monitor Mono"
+confidence = "high"
+maps_to = [{ concept = "mono-sum", relation = "same", note = "Three separate mono switches at different points; Mono Fold is close (level-compensated surround fold, 29#L360)." }]
+
+[[term]]
+term = "Flex Routing"
+alt_forms = ["Output Flex Routing", "Flex Route", "Flex Routes", "Output Route", "Mirror to Monitor"]
+meaning = "Routes one input channel to a chosen hardware output (rack models), not through a mix bus; also mirrored to the monitor mix by default."
+source = "data/manuals/controllers-interfaces/UAD-Console/19-output-flex-routing.md#L6"
+section = "Output Flex Routing"
+confidence = "high"
+maps_to = [
+  { concept = "direct-out", relation = "close", note = "Matches 'straight to an output without a mix bus' (19#L10), but by default the channel still also feeds the monitor mix (Mirror to Monitor), and the output overrides DAW use." },
+  { concept = "connection", relation = "narrower", note = "" },
+]
+
+[[term]]
+term = "route"
+alt_forms = ["routing", "routed", "signal routing", "output route"]
+meaning = "UA's general word for sending a signal to a bus or output inside the Apollo, or remapping driver channels."
+source = "data/manuals/controllers-interfaces/UAD-Console/01-uad-console-overview.md#L38"
+section = "UAD Console Overview > UAD Console Functions"
+confidence = "medium"
+maps_to = [{ concept = "connection", relation = "close", note = "Our connection is port-to-port; UA's route also ends at buses and driver channels." }]
+
+[[term]]
+term = "I/O Matrix"
+alt_forms = ["I/O Matrix panel", "driver I/O", "Route Assign", "Custom Name", "Channel Count", "Core Audio / ASIO channel"]
+meaning = "Settings panel that maps Apollo inputs and outputs to Core Audio / ASIO driver channels and names them, saved as I/O presets."
+source = "data/manuals/controllers-interfaces/UAD-Console/34-i-o-matrix-settings-panel.md#L6"
+section = "I/O Matrix Settings Panel"
+confidence = "medium"
+maps_to = [{ concept = "connection", relation = "related", note = "Virtual connections between hardware ports and driver channels; no concept for a driver channel (what the DAW sees) (gap)." }]
+
+[[term]]
+term = "Talkback"
+alt_forms = ["TALK", "talkback mic", "Talkback Input Strip", "Talkback To Monitor", "TALKBACK 1", "TALKBACK 2"]
+meaning = "The built-in talkback mic and its strip, sendable to aux, cue and main mixes and to the DAW; engages DIM."
+source = "data/manuals/controllers-interfaces/UAD-Console/24-talkback.md#L12"
+section = "Talkback > Talkback Functions"
+confidence = "medium"
+maps_to = [
+  { concept = "channel", relation = "narrower", note = "The talkback strip is a channel fed by a built-in mic." },
+  { concept = "signal", relation = "related", note = "No concept for talkback as a monitoring function (gap)." },
+]
+
+[[term]]
+term = "Clock Source"
+alt_forms = ["clock", "Internal", "Word Clock", "external clock", "master clock source"]
+meaning = "Which clock the Apollo's converters follow; only one device in a digital system can be the master."
+source = "data/manuals/controllers-interfaces/UAD-Console/05-info-bar.md#L103"
+section = "Info Bar > Clock Source"
+confidence = "medium"
+maps_to = [{ concept = "signal", relation = "related", note = "Our signal lists clock; the leader/follower relation and sample rate have no concept (gap)." }]
+
+[[term]]
+term = "Realtime UAD Processing"
+alt_forms = ["UAD DSP", "DSP", "internal DSP mixer", "low-latency monitoring"]
+meaning = "Running UAD plug-ins and the mixer on the Apollo's own DSP so inputs are monitored and processed with near-zero latency."
+source = "data/manuals/controllers-interfaces/UAD-Console/01-uad-console-overview.md#L12"
+section = "UAD Console Overview"
+confidence = "low"
+maps_to = [{ concept = "function", relation = "related", note = "The process and mix functions as done in Apollo hardware; no concept for where processing runs or for a mixer (gap)." }]
+
+[[term]]
+term = "Monitor Mode"
+alt_forms = ["MONITOR MODE", "STEREO", "surround mode", "7.1.6"]
+meaning = "Hardware setting choosing stereo or a surround format for the monitor outputs (Apollo X)."
+source = "data/manuals/controllers-interfaces/UAD-Console/29-apollo-x-surround-sound.md#L228"
+section = "Apollo X Surround Sound > Monitor Mode Menu"
+confidence = "medium"
+maps_to = [{ concept = "main-mix", relation = "related", note = "The channel format of the main mix; no concept for channel format (gap; low priority for this studio)." }]

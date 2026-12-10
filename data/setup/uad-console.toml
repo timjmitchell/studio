@@ -1,0 +1,254 @@
+# This file lists facts about Tim's UAD Console. 🚧 It's a draft (2026-12-06): SD3 and UAD
+# Console are trying this shape before the other setup docs move to it. See
+# data/setup/README.md.
+#
+# Only facts go here. uad-console.md says how Tim uses Console, what he has decided and how
+# Console works. The inventory has Console's identity and versions (data/inventory/software.toml,
+# id "uad-console"), the Apollos it controls (data/inventory/ua-system.toml) and the wiring
+# (data/inventory/connections.studio.toml). UA's own terms, and the concepts they map to, are in
+# docs/ontology/vocab/uad-console.toml.
+#
+# Each fact has a short `id`, so code and checks can refer to it as "<unit>.<id>", for example
+# uad-console.engine. These fields say where a fact came from:
+#   proof       ✅ documented · 👁 observed · 🏷 read from the machine · 🔶 inferred · 🧪 tested · ❓ to test
+#   seen        date it was last observed or tested
+#   on_version  the Console app version it was seen on (engine version where it matters)
+#   check       a read-only command that observes it again, where there is one
+# The concept ids come from docs/ontology/concepts.toml.
+
+unit = "uad-console"
+controls = ["apollo-x8", "apollo-twin-x"]   # engine device 0 and device 1; the UAD-2 Satellite adds DSP
+pairs_with = ["logic-pro"]                   # main out → Twin X VIRTUAL 1/2; Console Recall plugin
+# Also pairs with SoundID Reference (runs inside Console), UA Midi Control and the Stream Deck
+# (MIDI into Console). ❓ Unit ids for these not checked.
+
+[manual]
+path = "data/manuals/controllers-interfaces/UAD-Console/INDEX.md"
+sections = [
+  { topic = "Cues (monitor mixes), MIX, MONO, Cue Mirror", ref = "18-cues.md" },
+  { topic = "Output Flex Routing", ref = "19-output-flex-routing.md" },
+  { topic = "Console sessions: what a session saves", ref = "25-console-sessions.md" },
+  { topic = "Hardware settings: cue bus count, ALT outputs", ref = "33-hardware-settings-panel.md" },
+  { topic = "I/O Matrix: driver channels, Custom modes", ref = "34-i-o-matrix-settings-panel.md" },
+  { topic = "MIDI settings: tap tempo, Plug-In Scene recall", ref = "36-midi-settings-panel.md" },
+  { topic = "Meter bridge: hiding channels", ref = "03-meter-bridge.md" },
+]
+
+# ── Where things live ───────────────────────────────────────────────────────────────────────
+# Console keeps its state at three levels: configuration, session and live. `level` says which
+# one a location holds.
+
+[[location]]
+id = "app"
+what = "UAD Console app"
+path = "/Applications/Universal Audio/UAD Console.app"   # bundle id com.uaudio.console3
+proof = "🏷"
+seen = "2026-12-06"
+on_version = "1.3.2"
+check = "defaults read '/Applications/Universal Audio/UAD Console.app/Contents/Info.plist' CFBundleShortVersionString"
+
+[[location]]
+id = "engine-app"
+what = "UA Mixer Engine (the UAD software)"
+path = "/Library/Application Support/Universal Audio/Apollo/UA Mixer Engine.app"
+proof = "🏷"
+seen = "2026-12-06"
+on_version = "11.9.0"
+check = "defaults read '/Library/Application Support/Universal Audio/Apollo/UA Mixer Engine.app/Contents/Info.plist' CFBundleShortVersionString"
+
+[[location]]
+id = "engine-ini"
+level = "configuration"
+what = "Global settings sessions don't save: cue bus count, cue mirrors, what each cue carries, sample rate, clock, buffer, alt monitors, dim, monitor level"
+path = "~/Library/Preferences/Universal Audio/UA Mixer Engine.ini"
+format = "xml"
+holds = ["monitor-mix", "main-mix", "alt-monitors"]
+readable = "full"
+keys = ["CueOutputDestinations", "CueMixInSources", "CueBusCount", "MonMixToMono"]
+proof = "🧪"
+seen = "2026-10-11"
+on_version = "1.3.2"
+check = "grep -o 'CueBusCount[^/]*' ~/Library/Preferences/'Universal Audio'/'UA Mixer Engine.ini'"
+
+[[location]]
+id = "io-presets"
+level = "configuration"
+what = "I/O Matrix presets: the driver map (which hardware channel sits in each driver slot, and its name)"
+path = "~/Documents/Universal Audio/IOPresets/*.uadio"
+format = "xml"
+readable = "full"
+count = 18                           # 4 of Tim's, 14 factory
+proof = "👁"
+seen = "2026-12-06"
+on_version = "1.3.2"
+check = "uv run agents/console/ua_files.py io-presets"
+
+[[location]]
+id = "sessions"
+level = "session"
+what = "Console sessions: channel names, hidden state, faders, sends, Unison preamps, inserts, Plug-In Scenes"
+path = "~/Documents/Universal Audio/Sessions/*.uadmix"
+format = "xml"
+holds = ["channel", "insert", "plug-in-instance", "preset"]
+readable = "full"
+count = 32                           # 2020 to 2026-10-11
+proof = "👁"
+seen = "2026-12-06"
+on_version = "1.3.2"
+check = "uv run agents/console/ua_files.py sessions"
+
+[[location]]
+id = "plugin-presets"
+what = "UAD plugin presets (name, plugin id, state)"
+path = "~/Documents/Universal Audio/Presets/Plug-Ins/<plugin id>/*.json"
+format = "json"
+holds = ["preset"]
+readable = "full"
+proof = "👁"
+seen = "2026-12-04"
+on_version = "1.3.2"
+check = "uv run agents/console/ua_files.py plugin-presets"
+
+[[location]]
+id = "service-ports"
+what = "Local UA service ports"
+path = "~/Library/Preferences/Universal Audio/_*_tcp.json"
+format = "json"
+ports = { _uamixer = 4710, _uapaneld = 4715, _uadevice = 4718, _uamixerhelper = 4720, _uamixerd = 4740, console = 4744 }
+proof = "🧪"
+on_version = "1.3.2"
+
+[[location]]
+id = "snapshot"
+what = "The latest live-state snapshot, written by ua_snapshot.py"
+path = "data/snapshots/ua-console/latest.md"
+proof = "👁"
+
+[[location]]
+id = "engine-schema"
+what = "The engine's self-description: 49 node types, 338 properties, 74 commands"
+path = "data/snapshots/ua-console/engine-schema.json"
+format = "json"
+proof = "🧪"
+seen = "2026-10-12"
+on_version = "engine 12.0.0, protocol 1.0.0"
+
+# ── Reading and control ─────────────────────────────────────────────────────────────────────
+
+[[read]]
+id = "engine"
+level = "live"
+how = "tcp"
+target = "127.0.0.1:4710"
+frame = "get <path>\\0"              # JSON back; paths /devices/N, /devices/N/inputs/M, /devices/N/outputs/M
+tool = "uv run agents/console/ua_snapshot.py [--label TEXT]"
+gives = "what the mixer is doing now, unsaved changes included; each property's type, range and default"
+rules = "One connection, throttled. A burst of new connections crashed the engine once (inventory R15). Ask Tim first."
+confirm = true
+proof = "🧪"
+seen = "2026-10-12"
+on_version = "1.3.2"
+
+[[read]]
+id = "files"
+level = "configuration and session"
+how = "file"
+targets = ["engine-ini", "io-presets", "sessions", "plugin-presets"]
+tool = "uv run agents/console/ua_files.py sessions|session NAME|io-presets|plugin-presets"
+gives = "saved state, without touching the engine"
+proof = "👁"
+seen = "2026-12-04"
+on_version = "1.3.2"
+
+[[control]]
+id = "engine-set"
+how = "tcp"
+target = "127.0.0.1:4710"
+frame = "set <path>/value <json>\\0"
+reaches = "faders, mutes, sends, preamps, inserts, sessions, I/O presets, monitor controls"
+rules = "The engine doesn't enforce readonly: the allow-list lives in the agent. Never send the destructive commands listed in uad-console.md."
+confirm = true
+proof = "❓"                          # writing not tested; protocol from three open-source projects 🔶
+
+[[control]]
+id = "console-midi"
+how = "midi"
+reaches = "tap tempo (note or CC) and Plug-In Scene recall (note or PC; scenes 1–128 = PC 0–127) only"
+state = "MidiInputDevice is empty: no MIDI input chosen"
+proof = "✅"
+on_version = "1.3.2"
+
+[[control]]
+id = "ua-midi-control"
+how = "midi"
+via = "ua-midi-control"              # inventory unit; used by the Stream Deck 🔶
+proof = "❓"
+
+[[control]]
+id = "shortcuts"
+how = "keyboard"
+reaches = "monitor mute and level, show/hide channels, device tabs; needs Console focused"
+proof = "✅"
+
+# ── Music in and out ────────────────────────────────────────────────────────────────────────
+# Console reads no song data. It mixes signals live, and its mixes are what get recorded.
+
+[[makes]]
+concept = "monitor-mix"
+via = "Cues 1–3 (CUE 4 inactive)"
+
+[[makes]]
+concept = "main-mix"
+via = "MONITOR outputs"
+
+# ── Agents ──────────────────────────────────────────────────────────────────────────────────
+
+[[agent]]
+path = "agents/console/"
+tool = "agents/console/ua_snapshot.py"
+depends_on = ["engine"]
+
+[[agent]]
+path = "agents/console/"
+tool = "agents/console/ua_schema.py"
+depends_on = ["engine", "engine-schema"]
+
+[[agent]]
+path = "agents/console/"
+tool = "agents/console/ua_files.py"
+commands = ["sessions", "session", "io-presets", "plugin-presets"]
+depends_on = ["engine-ini", "io-presets", "sessions", "plugin-presets"]
+
+# ── Checks an agent can run ─────────────────────────────────────────────────────────────────
+# These checks read files. The engine check needs Tim's go-ahead, because it opens a
+# connection to the engine.
+
+[[check]]
+id = "app-version"
+run = "defaults read '/Applications/Universal Audio/UAD Console.app/Contents/Info.plist' CFBundleShortVersionString"
+expect = "1.3.2"
+last_passed = "2026-12-06"
+
+[[check]]
+id = "engine-app-version"
+run = "defaults read '/Library/Application Support/Universal Audio/Apollo/UA Mixer Engine.app/Contents/Info.plist' CFBundleShortVersionString"
+expect = "11.9.0"
+last_passed = "2026-12-06"
+
+[[check]]
+id = "cue-bus-count"
+run = "grep -o 'CueBusCount[^/]*' ~/Library/Preferences/'Universal Audio'/'UA Mixer Engine.ini'"
+expect = "CueBusCount\" val=\"3\""
+last_passed = "2026-12-06"
+
+[[check]]
+id = "session-count"
+run = "ls ~/Documents/'Universal Audio'/Sessions | wc -l"
+expect = "32"
+last_passed = "2026-12-06"
+
+[[check]]
+id = "engine-root"
+run = "one `get /` on 127.0.0.1:4710 (needs Tim's go-ahead)"
+expect = "Version 12.0.0, ProtocolVersion 1.0.0"
+last_passed = "2026-12-04"
