@@ -6,10 +6,11 @@
 > bridge built on 2026-12-09.
 >
 > This doc covers the devices only: how the studio integrates them, configures them and acts on
-> them. Vocabulary is set aside. That covers the published ontologies we map to, our own
-> controlled vocabulary, the music side of the domain and how the agent personas communicate. A
-> later doc will take those up. Where this doc touches vocabulary, it marks it as needed and
-> stops there.
+> them. The device's technical terms are facts of the device, and they belong here. The common
+> vocabulary above them is set aside: the published ontologies we map to, the music and studio
+> terms people say, how the agent personas communicate, and our own controlled vocabulary. The
+> [studio vocabulary](studio-vocabulary.md) doc takes those up. Where this doc touches the common
+> vocabulary, it marks it as needed and stops there.
 
 This repo treats the studio as an application whose users are Tim and the agents that work with
 him. Like any well-architected application that supports devices, it separates three layers. The
@@ -19,7 +20,7 @@ application, developers ship the integrations and users only configure them. Her
 discover, build and maintain the integrations and the configuration as they go, so the runtime
 covers development as well as execution. A shared vocabulary is what will let an agent reason
 from what Tim wants to what the devices can do, and record what it learns for the next agent.
-That vocabulary is needed, but it belongs to the later doc.
+That vocabulary is needed, and the [studio vocabulary](studio-vocabulary.md) doc covers it.
 
 ## 1. The three layers
 
@@ -43,7 +44,7 @@ them roughly by these steps (this is an assumption and further development will 
 1. Acquire the device developer's manual/ documentation and convert it to data shapes that are context friendly for agents ([data/manuals/](../../data/manuals/)).
 2. Build vocabulary datasets of the device's key entities (nouns) in the developer's words, and map them to the studio's
    concepts ([device-catalogs.md](../ontology/device-catalogs.md),
-   [concepts.toml](../ontology/concepts.toml)), so that agents have a well-formatted ontology surface to interpret studio terminology across devices, but also the more abstract musical terminology that studios are created to act on. It is an open question whether we capture only entity nouns, or capabilities as well. For example, a catalog could list "global settings", or also "change global settings". Probably just the entities. This step is needed, but how it works is left to the later vocabulary doc.
+   [concepts.toml](../ontology/concepts.toml)), so that agents have a well-formatted ontology surface to interpret studio terminology across devices, but also the more abstract musical terminology that studios are created to act on. It is an open question whether we capture only entity nouns, or capabilities as well. For example, a catalog could list "global settings", or also "change global settings". Probably just the entities. This step is needed, but how it works is left to the [studio vocabulary](studio-vocabulary.md) doc.
 3. Probe and document what an agent can do with the device infrastructure. This means reading the app's files, preferences, logs, events, ports, and any protocol it speaks. It means testing what can be written and changed or controlled in realtime. As part of the integration capabilities, we should develop some preferred methods across devices so that we aren't re-inventing methodology over and over again. For example, we may find that user presets and templates are a good way to store our integration surface and preferences, or we may find that some actions are better done "offline", writing to device files before the device is launched.
 4. Prove each capability by test, record the result with its version, and note the constraints
    found on the way. Constraints are part of the integration dataset. For example, the
@@ -133,8 +134,8 @@ to layer, and some layers mix shapes, which §7 takes up.
 
 The repo also holds vocabulary work: device catalogs ([data/catalogs/](../../data/catalogs/),
 [vocab/](../ontology/vocab/)), [concepts.toml](../ontology/concepts.toml) and
-[gear-vocabulary.md](../ontology/gear-vocabulary.md). Those are drafts, and the later vocabulary
-doc takes stock of them.
+[gear-vocabulary.md](../ontology/gear-vocabulary.md). Those are drafts, and the
+[studio vocabulary](studio-vocabulary.md) doc takes stock of them.
 
 [gear-vocabulary.md](../ontology/gear-vocabulary.md) is half finished, and it mixes device facts
 with vocabulary. Picking it up means sorting its content three ways. What describes Tim's units
@@ -168,7 +169,7 @@ rest moves into a vocabulary project, kept separate from this device work.
   conditions.
 - The studio needs a shared vocabulary. That means mapping to published ontologies and keeping
   our own controlled vocabulary, so that agents can reason across devices and talk about the
-  music. It is out of scope here and is the subject of the later doc.
+  music. It is out of scope here and is the subject of the [studio vocabulary](studio-vocabulary.md) doc.
 
 ## 7. What needs refinement
 
@@ -198,7 +199,7 @@ rest moves into a vocabulary project, kept separate from this device work.
 - **[A2]** What goes in the technology hierarchy (§2) besides protocols? Directions, roles and
   levels of proof need terms too. For example, a direction is read, write or monitor, and a role
   is a Mackie Control surface or host. Do those belong in the same hierarchy, in a separate list,
-  or in the controlled vocabulary of the later doc?
+  or in the controlled vocabulary of the [studio vocabulary](studio-vocabulary.md) doc?
 - **[A3]** Where are outcomes recorded: in [preferences.md](../studio/preferences.md), as data,
   or in the skills that achieve them?
 - **[A4]** Should capability development get skills of its own, or be a mode of the skills that
