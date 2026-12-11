@@ -46,7 +46,10 @@ request. The plan behind this skill is
    `data/runs/ontology-import/`. A registered source is a re-import: go to step 9 once Tim says
    which scope.
 2. Find the source's file URLs and the page where its publisher states the licence. A source with
-   two namespaces, such as SKOS and SKOS-XL, gets one id per namespace.
+   two namespaces, such as SKOS and SKOS-XL, gets one id per namespace. When the publisher has
+   more than one version, such as a release, a pre-release and a moving main branch, pick the
+   one the studio's tools will check against, such as the version a validator pins, and use a
+   tag's URL, not a branch's, so the file can't change under the registry.
 3. Run `uv run scripts/ontologies.py fetch --url URL --dest <scratchpad>/ontologies/<id>/` for each
    file. Give each file its own new folder.
 4. Run `uv run scripts/ontologies.py analyse FILE [FILE …]`. It gives the counts, the branches of
