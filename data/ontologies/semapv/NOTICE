@@ -1,0 +1,9 @@
+The original file in this folder (semapv.owl) is copied unmodified from the Semantic Mapping
+Vocabulary repository. terms.toml is derived from it.
+
+Source:    Semantic Mapping Vocabulary (semapv), semapv.owl
+Original:  https://github.com/mapping-commons/semantic-mapping-vocabulary, tag v2026-06-02
+Namespace: https://w3id.org/semapv/vocab/
+
+Dedicated to the public domain under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/), as the ontology header states.
