@@ -71,6 +71,12 @@ request. The plan behind this skill is
    Fields the studio's data uses for the same job are interim, and the source replaces them, so
    they are what converts, not `matches`. Sort such a source's terms into groups by what the
    studio would do with them, and report the groups.
+   For a source of domain terms, such as instruments, whose terms are values of one of Tim's
+   concepts, judge `matches` against what the studio actually names: the notes, the song docs and
+   the device data, as well as concepts.toml. Those are notes, not curated vocabulary, until the
+   controlled vocabulary is built from the published terms and the device entities. So the
+   judgements inform the scope, and don't cut it: say which terms curation would look at first,
+   and recommend the scope on its own merits.
 7. Read the licence statement, and note the licence's name, its URL and what it allows. The repo
    is public, so note what the licence asks of a copy that is redistributed, such as a link, a
    copyright notice or the document's status.
