@@ -54,7 +54,8 @@ request. The plan behind this skill is
    file. Give each file its own new folder.
 4. Run `uv run scripts/ontologies.py analyse FILE [FILE …]`. It gives the counts, the branches of
    the hierarchy, and each term's exact and shared-word matches against Tim's labels. Save its
-   output in the scratchpad.
+   output in the scratchpad. To look at one term, run `uv run scripts/ontologies.py show FILE
+   TERM`, with its local name or label, rather than reading the download.
 5. Classify each term against the four targets: a concept in concepts.toml, by group and side; a
    domain in studio-vocabulary §4.1; a strand in studio-vocabulary §1; and a catalog entry, where
    catalogs exist. Treat the script's matches as candidates, and judge each one.
@@ -85,7 +86,10 @@ request. The plan behind this skill is
       terms of a domain (music, instruments, the studio), and what importing it lets the studio's
       data or checks do;
    2. the counts by kind and by judgement, and the share in scope;
-   3. examples of each judgement;
+   3. examples of each judgement. For a source with a hierarchy, also trace one or two of the
+      items the studio names through it with `uv run scripts/ontologies.py show FILE TERM`,
+      which prints every chain of parents to the top, so Tim can judge the source's own
+      structure;
    4. the collisions: each term whose label is also one of Tim's labels, or shares a word with
       one, but means something else, and would appear without its namespace prefix (the `skos:`
       in `skos:note`). In data the namespace prefix settles it, and in prose say "SKOS note" or
