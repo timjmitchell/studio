@@ -203,6 +203,9 @@ def start(dry_run: bool, monitor: bool) -> int:
 
     subprocess.run(["open", "-a", SD_APP])
     ok = wait_for(lambda: len(connected_units(log_since_start())) >= need, 40, 1)
+    # The plugin's first log lines can come before pgrep sees its process (🧪 2026-12-10), so
+    # wait for the process too, or status() reports "MIDI plugin not running" by mistake.
+    ok = wait_for(lambda: bool(pids(PAT_PLUGIN)), 15) and ok
     print("3. open the Stream Deck app, wait for the plugin ...",
           "ok, connected" if ok else "no connection yet")
     print()
