@@ -276,17 +276,26 @@ Agents check items off and add notes as
   - 2026-12-10 · S1 · branch `s1-plan-rewrite`. One file per target app, in `data/provenance/`.
     §2.2 says so.
 - [x] `data/runs/README.md` holds the observability record spec
+  - 2026-12-11 · S2 · commit `8581ea3`. Rewritten after Tim's reframe: a record measures the run
+    against what the skill says should happen. It holds findings (step, expected, happened, gap,
+    noticed_by), a `result`, and tokens for the run and for each finding.
   - 2026-12-10 · S2 · branch `s2-foundations` · commit `d7b8d6b`. It adds the path rules (a `-2` suffix for a second run
     on the same day), the `run:<process>/<file>` id that `wasGeneratedBy` uses, and
     `plan-session` as the process of a plan session. It asks for merge commits, not squashes, so
     the commits records name survive. Tim agreed to the last two; see 8.2.
 - [x] `scripts/runs.py check` and `summary` work
+  - 2026-12-11 · S2 · commit `8581ea3`. After Tim's reframe, `runs.py` also has `session`,
+    `turns` and `tokens`, which read token use from the session transcript. `check` compares the
+    figures with the transcript where it's on the machine, and says it skipped that in CI. Tested
+    on S2's record, including a changed figure, which `check` caught.
   - 2026-12-10 · S2 · branch `s2-foundations` · commit `d7b8d6b`. `check` also confirms that the folder and file name
     match `process`, `at` and `target`, that `version` is a real commit, and that only `acted`
     lines carry a commit. Tested on good and bad records in the scratchpad, and on S2's own record
     `data/runs/plan-session/2026-12-10-s2-foundations.toml`. `summary` prints an area-by-outcome
     table and the share acted on.
-- [x] `.claude/skills/_includes/run-review.md` is written
+- [ ] `.claude/skills/_includes/run-review.md` is written
+  - 2026-12-11 · S2. Reopened after Tim's reframe. The steps for findings, `runs.py turns` and
+    `runs.py tokens` are still to go in, after Tim's own edits to the include.
   - 2026-12-10 · S2 · branch `s2-foundations` · commit `d7b8d6b`. It has the four steps from §1.3, plus a fifth:
     run `runs.py check` on the record before committing it. No skill links it yet; S4's
     `device-capture` is the first.
@@ -334,3 +343,7 @@ Agents check items off and add notes as
   prior copy the write rules keep. The check command also runs `scripts/check_theory.py` (§4).
   Ruff uses a pinned version and a chosen rule set (§4). The process name `plan-session` and the
   merge-commit rule were added to the records spec (§1.1).
+- 2026-12-11 · S2 · An observability record measures a run against what the skill says should
+  happen, as findings with a gap of `off-path`, `path-failed` or `no-path`, noticed by the agent or
+  the operator. A run gains a `result`, and token use is measured from the session transcript, not
+  estimated. Tim decided this on 2026-12-11. Changed §1, §1.1, §1.3 and §1.4.
