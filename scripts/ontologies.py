@@ -20,6 +20,9 @@ Usage:
     uv run scripts/ontologies.py analyse FILE|ID [FILE|ID ...] [--ns NAMESPACE]
         count what the source holds, list its hierarchy's branches, and match each term's
         labels against docs/ontology/concepts.toml; prints a Markdown report
+    uv run scripts/ontologies.py show FILE|ID TERM
+        one term, named by local name or exact label: its fields, every chain of parents to the
+        top, and its children, each with its label; for drilling into a source's hierarchy
     uv run scripts/ontologies.py extract ID [--scope SCOPE ...] [--run RUN]
         write data/ontologies/<id>/terms.toml for the chosen scope; with no --scope it uses
         the registry's scope. RUN is the run id for wasGeneratedBy
@@ -522,23 +525,54 @@ def cmd_analyse(args) -> int:
     return 0
 
 
+def cmd_show(args) -> int:
+    g = load_graph([resolve(args.source)])
+    src = Source(g)
+    t = term_named(src, args.term, f"show {args.term!r}")
+
+    def name(u) -> str:
+        label = text(g, u, LABELS)
+        return f"{src.curie(u)} “{label}”" if label and words(label) != words(split(str(u))[1]) else src.curie(u)
+
+    print(f"{name(t)} ({src.kind[t]})")
+    print(f"  uri: {t}")
+    for p in sorted({p for _, p, _ in g.triples((t, None, None))} - {RDF.type}, key=str):
+        vals = sorted(str(o) if isinstance(o, Literal) else name(o) for o in g.objects(t, p) if not isinstance(o, BNode))
+        if vals and p not in (SKOS.broader, RDFS.subClassOf, RDFS.subPropertyOf):
+            print(f"  {src.curie(p)}: {'; '.join(v if len(v) <= 300 else v[:297] + '…' for v in vals)}")
+
+    def chains(u, seen=()) -> list[list]:
+        ps = [p for p in src.parents.get(u, []) if p not in seen]
+        return [[u]] if not ps else [[u, *c] for p in ps for c in chains(p, (*seen, u))]
+
+    print("  parents, each chain to the top:" if src.parents.get(t) else "  parents: none")
+    for c in chains(t):
+        if len(c) > 1:
+            print("    " + " ⊂ ".join(name(u) for u in c[1:]))
+    kids = sorted(src.children().get(t, []), key=lambda u: text(g, u, LABELS).lower())
+    print(f"  children ({len(kids)}): " + (", ".join(name(u) for u in kids) or "none"))
+    return 0
+
+
 # ── Extract ─────────────────────────────────────────────────────────────────────────────────
 
-def in_scope(src: Source, scope: list[str]) -> set:
-    by_name = {split(str(t))[1]: t for t in src.terms}
-    by_label = defaultdict(list)
+def term_named(src: Source, name: str, s: str):
+    """The term with this local name, or else the one term with this exact label."""
     for t in src.terms:
-        by_label[text(src.g, t, LABELS)].append(t)
+        if split(str(t))[1] == name:
+            return t
+    labelled = [t for t in src.terms if text(src.g, t, LABELS) == name]
+    if len(labelled) == 1:
+        return labelled[0]
+    if labelled:
+        sys.exit(f"{s}: {name!r} labels {len(labelled)} terms; name one by its local name: "
+                 + ", ".join(split(str(t))[1] for t in labelled))
+    sys.exit(f"{s}: the source defines no term {name!r}")
 
+
+def in_scope(src: Source, scope: list[str]) -> set:
     def find(name: str, s: str):
-        if name in by_name:
-            return by_name[name]
-        if len(by_label.get(name, [])) == 1:
-            return by_label[name][0]
-        if by_label.get(name):
-            sys.exit(f"scope {s!r}: {name!r} labels {len(by_label[name])} terms; name one by its local name: "
-                     + ", ".join(split(str(t))[1] for t in by_label[name]))
-        sys.exit(f"scope {s!r}: the source defines no term {name!r}")
+        return term_named(src, name, f"scope {s!r}")
 
     chosen, left_out = set(), set()
     for s in scope:
@@ -697,6 +731,9 @@ def main() -> int:
     a = sub.add_parser("analyse")
     a.add_argument("sources", nargs="+")
     a.add_argument("--ns", action="append", help="a term namespace, if the guess is wrong")
+    sh = sub.add_parser("show")
+    sh.add_argument("source")
+    sh.add_argument("term")
     x = sub.add_parser("extract")
     x.add_argument("id")
     x.add_argument("--scope", action="append")
@@ -704,7 +741,7 @@ def main() -> int:
     args = ap.parse_args()
     if args.cmd == "fetch" and args.url and not args.dest:
         ap.error("--url needs --dest")
-    return {"list": cmd_list, "fetch": cmd_fetch, "analyse": cmd_analyse, "extract": cmd_extract}[args.cmd](args)
+    return {"list": cmd_list, "fetch": cmd_fetch, "analyse": cmd_analyse, "extract": cmd_extract, "show": cmd_show}[args.cmd](args)
 
 
 if __name__ == "__main__":
