@@ -60,13 +60,15 @@ session judges the rest. If Tim wants to keep the report, it is saved to
 The import brings in only the scope Tim chose.
 
 - The registry is `data/ontologies/sources.toml`. It has one `[[ontology]]` per source, with
-  `id`, `name`, `url`, `licence`, `version`, `fetched`, `format` and `scope`.
+  `id`, `name`, `url`, `licence`, `version`, `fetched`, `format`, `scope` and `prefix`. A source
+  with two namespaces gets one id for each, as SKOS and SKOS-XL do.
 - `uv run scripts/ontologies.py fetch ID` downloads the source into a fresh folder,
   `data/ontologies/<id>/`, and keeps the original file. Anything that parses the download runs
   with `-I`.
 - `uv run scripts/ontologies.py extract ID --scope …` writes `data/ontologies/<id>/terms.toml`.
   It holds one `[[concept]]` per class or concept, with `uri`, `prefLabel`, `definition` and
-  `broader`, for the chosen scope only.
+  `broader`, and one `[[property]]` per property, with `subPropertyOf`, `domain`, `range`,
+  `inverseOf` and `characteristics` where the source gives them, for the chosen scope only.
   - It uses `rdflib` for RDF, and the SSSOM spec's own YAML for SSSOM.
   - Each file gets a `[provenance]` table, as [foundations §2.1](foundations.md#21-ontology-datasets)
     sets out.
@@ -347,3 +349,7 @@ have separate checklists, so sessions running side by side don't edit the same l
   are selective, under the rule in §2.2. Reference rigs were added. The ES-8 and the ES-8 Editor
   joined the pilot. Proof fields, version checks and lineage events were replaced by checks in
   the pull request and observability records. Tim decided all of this on 2026-12-10.
+- 2026-12-11 · SA · `terms.toml` gains `[[property]]` entries beside `[[concept]]`, because SKOS
+  is 33 properties and 5 classes. The registry gains a `prefix` field, which `vocab.py check` needs
+  to resolve terms such as `skos:exactMatch`. A source with two namespaces gets one id for each,
+  so SKOS and SKOS-XL are `skos` and `skos-xl`. Tim agreed on 2026-12-11. Changed §1.2.
