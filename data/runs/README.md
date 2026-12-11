@@ -1,31 +1,32 @@
 # Agent observability records
 
 An agent observability record says how one run of a skill went against what the skill says
-should happen, what it cost in tokens, and what to change because of it. Its job is to improve the
-skill, the code and the data. Each run writes one small file, like telemetry. The design and its
-reasons are in [foundations §1](../../docs/plans/foundations.md#1-agent-observability-records).
+should happen, what it cost in tokens, and what can be improved. Together, a skill's records are
+the history of how it evolves, and they drive improvements to the skill itself, the code and the
+data. Each run writes one small file, like telemetry. The design and its reasons are in [foundations §1](../../docs/plans/foundations.md#1-agent-observability-records).
 
 A **run** is one execution of a skill, script or other agentic process, as in OpenLineage, where a
 job has runs. In PROV-O terms a run is an Activity.
 
 ## What the record measures against
 
-A skill's prose says what the skill is for, and its numbered steps declare the path the session
-should take. A run is measured against both. A **finding** is a gap between what the skill says
-should happen and what did happen. Either the agent notices it during the run, or the operator
-spots it. A plan session that no skill runs is measured against its plan instead: the plan's
-purpose, its checklist items and the steps in the
-[index §7](../../docs/plans/docs-to-infrastructure.md#7-working-through-the-plans).
+A skill's prose says what the skill is intended to solve, and its numbered steps declare the path
+the session should take to deliver the solution. A run is measured against both. A good run is one
+where the goal is met, and the agent met it by following the instructions. A **finding** is a gap
+between what the skill says should happen and what did happen. Either the agent notices it during
+the run, or the operator spots it.
 
 A finding is one of three kinds of gap:
 
 | `gap` | Means | Example |
 |---|---|---|
-| `off-path` | The agent left the path the skill sets out | It searched three manuals for an AU subtype instead of reading the bundle, as step 3 says |
-| `path-failed` | The agent followed the path, and it didn't work | It took each entry's section from the catalog, as the step says, and the catalog was stale |
-| `no-path` | The skill doesn't cover the case | Nothing says what to do with terms the manual names only in a table |
+| `off-path` | The agent left the path the skill sets out | It queried the datasets the skill names, didn't find the answer, and ended up searching across the repo for the relevant data |
+| `path-failed` | The agent followed the path, and it didn't work | It took each entry's section from the catalog, as the step says, and the catalog was stale. Or a script failed to transform some data properly |
+| `no-path` | The skill doesn't cover the case | The agent meets an obstacle or a structure that no skill, include, script or dataset mentions |
 
-A clean run has no findings, and may still have recommendations.
+A clean run has no findings, and may still have recommendations. For example, the run followed
+every step, but the agent noted that step 4 reads a 5,000-line manual where an index lookup would
+do.
 
 ## Where records live
 
@@ -33,8 +34,7 @@ A record lives at `data/runs/<process>/<date>-<target>.toml`. For example, the r
 `device-capture` run on Crystallizer is
 `data/runs/device-capture/2026-12-12-soundtoys-crystallizer.toml`.
 
-- `<process>` is the skill, script or other agentic process that ran, as a slug. A plan session
-  that no skill runs uses `plan-session`.
+- `<process>` is the skill, script or other agentic process that ran, as a slug.
 - `<date>` is the day the run started, from `run.at`.
 - `<target>` is what the run worked on, as a slug. It's usually a unit id, a song folder or a
   session's branch name.
@@ -95,7 +95,7 @@ These are the fields of each `rec` line:
 | Field | Required | Holds |
 |---|---|---|
 | `what` | Yes | The change, in one sentence |
-| `area` | Yes | Where the change goes: `skill`, `code` or `data` |
+| `area` | Yes | Where the change goes: `skill` (the skill with its includes, hooks and settings), `code` (scripts) or `data` (datasets, databases) |
 | `outcome` | Yes | `acted`, `declined` or `open` |
 | `why` | No | The reason for the outcome, in one sentence |
 | `commit` | Only when `acted` | The commit that made the change |

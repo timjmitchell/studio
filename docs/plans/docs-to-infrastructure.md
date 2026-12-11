@@ -217,7 +217,8 @@ didn't, and each plan fixes the ones in its scope.
 ## 7. Working through the plans
 
 The plans run over many sessions, not one. Each session does one row of the table below, in its
-own worktree and branch, and ends with an observability record and a pull request for Tim.
+own worktree and branch, and ends with a pull request for Tim. A session that runs a skill also
+writes an observability record for each run.
 
 | Session | Work | Plan |
 |---|---|---|
@@ -298,7 +299,8 @@ set or the rules in §1 to §3 of this index is also logged in §8 below.
 
 ### 7.4 Ending a session
 
-1. Write the observability record, following the run-review include.
+1. Write an observability record for each skill the session ran, following the run-review
+   include.
 2. Update the checklist and its notes.
 3. Run `uv run scripts/check.py`, commit, push, and open a pull request for Tim.
 4. Tell Tim which items are done, what changed in the plan, and which session comes next.

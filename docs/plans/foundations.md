@@ -16,7 +16,7 @@ A skill's prose says what it is for, and its numbered steps declare the path the
 take. A **finding** is a gap between that and what happened, noticed by the agent during the run
 or spotted by the operator. Tim set this framing on 2026-12-11. For example, the agent reads an
 error in a dataset and makes the wrong choice, or it spends time and tokens searching for context
-that isn't clearly indexed. A plan session is measured against its plan instead.
+that isn't clearly indexed.
 
 ### 1.1 Shape
 
@@ -47,7 +47,8 @@ The fields mean this:
   `no-path` (the skill doesn't cover the case). `noticed_by` is `agent` or `operator`.
 - `rec` holds one line per recommendation the agent made, whether or not it was acted on. `from`
   names the findings it answers.
-- `area` is where the lesson goes: the `skill`, the `code` or the `data`.
+- `area` is where the recommendation goes: the `skill` (with its includes, hooks and settings),
+  the `code` (scripts) or the `data` (datasets, databases).
 - `outcome` is `acted`, `declined` or `open`. `why` is optional.
 - `commit` appears only when the outcome is `acted`, and names the commit that made the change.
 
@@ -59,8 +60,8 @@ context size × requests, and cache writes show what new material a run pulled i
 The counts that make up the curation baseline are derived from the `rec` lines, and the counts of
 findings by gap from the `finding` lines. They aren't stored.
 
-A plan session that no skill runs uses `plan-session` as its process. Pull requests are merged
-with a merge commit, never squashed, so the commits that records name stay in the history.
+Records are written for runs of skills. Pull requests are merged with a merge commit, never
+squashed, so the commits that records name stay in the history.
 
 ### 1.2 Decisions
 
@@ -77,12 +78,13 @@ The run review is the first include, at `.claude/skills/_includes/run-review.md`
 build-and-maintain skill ends with these steps:
 
 1. Recall the run from `runs.py turns`, not from memory.
-2. List the findings: each gap between what the skill says should happen and what happened.
-3. List every recommendation the run made, with its outcome so far and the findings it answers.
-4. Judge where each recommended improvement would go: the skill, the code or the data.
-5. Propose the improvements to Tim. Apply only the ones he approves, each as its own commit, and
+2. Judge how the run went against the skill's goal and instructions, and set `result`.
+3. List the findings: each gap between what the skill says should happen and what happened.
+4. List every recommendation the run made, with its outcome so far and the findings it answers.
+5. Judge where each recommendation would go: the skill, the code or the data.
+6. Propose the recommendations to Tim. Apply only the ones he approves, each as its own commit, and
    set their outcome to `acted` with the commit.
-6. Write the record to `data/runs/<process>/`, fill in its tokens with `runs.py tokens`, and check
+7. Write the record to `data/runs/<process>/`, fill in its tokens with `runs.py tokens`, and check
    it.
 
 skill-authoring.md keeps a skill's history out of the skill itself, so `data/runs/` is where that
@@ -276,29 +278,32 @@ Agents check items off and add notes as
   - 2026-12-10 · S1 · branch `s1-plan-rewrite`. One file per target app, in `data/provenance/`.
     §2.2 says so.
 - [x] `data/runs/README.md` holds the observability record spec
-  - 2026-12-11 · S2 · commit `8581ea3`. Rewritten after Tim's reframe: a record measures the run
-    against what the skill says should happen. It holds findings (step, expected, happened, gap,
-    noticed_by), a `result`, and tokens for the run and for each finding.
-  - 2026-12-10 · S2 · branch `s2-foundations` · commit `d7b8d6b`. It adds the path rules (a `-2` suffix for a second run
-    on the same day), the `run:<process>/<file>` id that `wasGeneratedBy` uses, and
-    `plan-session` as the process of a plan session. It asks for merge commits, not squashes, so
-    the commits records name survive. Tim agreed to the last two; see 8.2.
+  - 2026-12-11 · S2 · branch `s2-foundations` · commits `d7b8d6b`, `8581ea3` and the one that
+    closes this item. After Tim's reframe, a record measures a run of a skill against what the
+    skill says should happen. It holds a `result`, findings (step, expected, happened, gap,
+    noticed_by) and recommendations that name their findings. Tokens are read from the session
+    transcript for the run and each finding. The spec also sets the path rules (a `-2` suffix for
+    a second run on the same day), the `run:<process>/<file>` id that `wasGeneratedBy` uses, and
+    merge commits rather than squashes. Records are for runs of skills only; plan sessions don't
+    write them (see 8.2).
 - [x] `scripts/runs.py check` and `summary` work
-  - 2026-12-11 · S2 · commit `8581ea3`. After Tim's reframe, `runs.py` also has `session`,
-    `turns` and `tokens`, which read token use from the session transcript. `check` compares the
-    figures with the transcript where it's on the machine, and says it skipped that in CI. Tested
-    on S2's record, including a changed figure, which `check` caught.
-  - 2026-12-10 · S2 · branch `s2-foundations` · commit `d7b8d6b`. `check` also confirms that the folder and file name
-    match `process`, `at` and `target`, that `version` is a real commit, and that only `acted`
-    lines carry a commit. Tested on good and bad records in the scratchpad, and on S2's own record
-    `data/runs/plan-session/2026-12-10-s2-foundations.toml`. `summary` prints an area-by-outcome
-    table and the share acted on.
-- [ ] `.claude/skills/_includes/run-review.md` is written
-  - 2026-12-11 · S2. Reopened after Tim's reframe. The steps for findings, `runs.py turns` and
-    `runs.py tokens` are still to go in, after Tim's own edits to the include.
-  - 2026-12-10 · S2 · branch `s2-foundations` · commit `d7b8d6b`. It has the four steps from §1.3, plus a fifth:
-    run `runs.py check` on the record before committing it. No skill links it yet; S4's
-    `device-capture` is the first.
+  - 2026-12-11 · S2 · commit `8581ea3`. It has `check`, `session`, `turns`, `tokens` and
+    `summary`. `check` confirms the fields, the folder and file name, that `version` and each
+    `acted` commit exist, that `from` names findings, and that tokens match the transcript where
+    it's on the machine; in CI it says it skipped that. It was tested on good and bad records in
+    the scratchpad, and on a trial record of this session, which caught a changed token figure.
+    `turns` shows messages sent mid-turn too, which the transcript stores as `queue-operation`
+    lines.
+- [x] `.claude/skills/_includes/run-review.md` is written
+  - 2026-12-11 · S2 · branch `s2-foundations`. It has eight steps, with Tim's wording for judging
+    the run and for where a recommendation goes. No skill links it yet; S4's `device-capture` is
+    the first. These recommendations from S2 are still open:
+    - Start a fresh session for each plan session rather than resuming one after more than an
+      hour. S2 resumed after 12 hours, and one request wrote 125,373 tokens of context again.
+    - Have `runs.py tokens` set `run.at` from the transcript. S2 guessed its start time and was
+      30 minutes out.
+    - Widen ruff's rules one family at a time, starting with bugbear (B).
+    - Add a provenance check to `check.py` once the first provenance data exists.
 - [x] `data/provenance/README.md` holds the PROV-O spec
   - 2026-12-10 · S2 · branch `s2-foundations` · commit `d7b8d6b`. It gives the seven terms from §2.3 and the id forms for
     runs, agents, people and sources. Writes outside the repo are `[[write]]` entries in
@@ -347,3 +352,7 @@ Agents check items off and add notes as
   happen, as findings with a gap of `off-path`, `path-failed` or `no-path`, noticed by the agent or
   the operator. A run gains a `result`, and token use is measured from the session transcript, not
   estimated. Tim decided this on 2026-12-11. Changed §1, §1.1, §1.3 and §1.4.
+- 2026-12-11 · S2 · Plan sessions don't write observability records, because a record measures a
+  run against a skill and a plan session has none. Their progress is in the checklist notes and
+  the change logs. The process name `plan-session` was dropped, and the index's §7 and §7.4 now
+  ask for a record for each skill a session runs. Tim decided this on 2026-12-11. Changed §1.1.
