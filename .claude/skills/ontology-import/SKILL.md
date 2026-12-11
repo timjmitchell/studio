@@ -46,7 +46,10 @@ request. The plan behind this skill is
    `data/runs/ontology-import/`. A registered source is a re-import: go to step 9 once Tim says
    which scope.
 2. Find the source's file URLs and the page where its publisher states the licence. A source with
-   two namespaces, such as SKOS and SKOS-XL, gets one id per namespace.
+   two namespaces, such as SKOS and SKOS-XL, gets one id per namespace. When the publisher has
+   more than one version, such as a release, a pre-release and a moving main branch, pick the
+   one the studio's tools will check against, such as the version a validator pins, and use a
+   tag's URL, not a branch's, so the file can't change under the registry.
 3. Run `uv run scripts/ontologies.py fetch --url URL --dest <scratchpad>/ontologies/<id>/` for each
    file. Give each file its own new folder.
 4. Run `uv run scripts/ontologies.py analyse FILE [FILE …]`. It gives the counts, the branches of
@@ -64,6 +67,10 @@ request. The plan behind this skill is
    A term that would be `mechanics` and also anchors a field the studio's data already uses is
    `matches`. For each `mechanics` term, write one line on what the studio would use it for, such
    as "hiddenLabel: misspellings search should still find", so Tim can pick terms, not a bucket.
+   A source that is machinery the studio adopts, such as SSSOM for mappings, is all `mechanics`.
+   Fields the studio's data uses for the same job are interim, and the source replaces them, so
+   they are what converts, not `matches`. Sort such a source's terms into groups by what the
+   studio would do with them, and report the groups.
 7. Read the licence statement, and note the licence's name, its URL and what it allows. The repo
    is public, so note what the licence asks of a copy that is redistributed, such as a link, a
    copyright notice or the document's status.
@@ -74,12 +81,16 @@ request. The plan behind this skill is
    2. the counts by kind and by judgement, and the share in scope;
    3. examples of each judgement;
    4. the collisions: each term whose label is also one of Tim's labels, or shares a word with
-      one, but means something else, and would appear without its prefix. In data the prefix
-      settles it, and in prose say "SKOS note" or "SKOS notation"; propose no renames for these;
+      one, but means something else, and would appear without its namespace prefix (the `skos:`
+      in `skos:note`). In data the namespace prefix settles it, and in prose say "SKOS note" or
+      "SKOS notation". A field name written as a bare key, such as SSSOM's `confidence`, is
+      settled by the file it's in. Propose no renames for these;
    5. the source and its licence;
    6. your recommended scope: the whole source, a named subset (some branches, or the named
       terms), matches only, or skip. Write it in the scope grammar of
-      `uv run scripts/ontologies.py extract`, such as `terms:Concept,prefLabel`.
+      `uv run scripts/ontologies.py extract`, such as `terms:Concept,prefLabel`, and check it
+      with `uv run scripts/ontologies.py extract FILE --scope …`, a dry run that lists the terms
+      it selects and writes nothing.
 
    Stop here until Tim approves the source, the licence and a scope. When he skips the source,
    go to step 11.

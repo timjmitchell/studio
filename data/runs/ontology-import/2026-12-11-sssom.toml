@@ -1,0 +1,20 @@
+run = { at = 2026-12-11T11:32:45, process = "ontology-import", version = "4505278", model = "claude-opus-5-5", operator = "Tim", target = "sssom", result = "met", session = "4228e59b-6b33-4d8a-8fd4-55dc5b183824", turns = [1, 57], tokens = { input = 132, cache_write = 151262, cache_read = 7315075, output = 63231, requests = 57 } }
+
+finding = [
+  { id = "f1", step = "4", expected = "The analysis runs on each downloaded file", happened = "The script read only RDF, and SSSOM publishes its schema only as LinkML YAML, so a reader had to be added before the analysis", gap = "no-path", noticed_by = "agent", turns = [12, 20], tokens = { input = 20, cache_write = 31864, cache_read = 927976, output = 15791, requests = 9 } },
+  { id = "f2", step = "6", expected = "The judgements let Tim see which terms are worth bringing in", happened = "Every term fell under mechanics, and the agent judged eight SSSOM fields as matches because interim fields SSSOM replaces already used them", gap = "path-failed", noticed_by = "operator", turns = [24, 26], tokens = { input = 6, cache_write = 8153, cache_read = 385513, output = 6663, requests = 3 } },
+  { id = "f3", step = "2", expected = "The step finds the file to import", happened = "SSSOM has a release, an alpha and a moving main branch, the skill said nothing on choosing, and the validator's version pin that settled it was found late", gap = "no-path", noticed_by = "agent", turns = [31, 33], tokens = { input = 8, cache_write = 2327, cache_read = 427488, output = 2166, requests = 3 } },
+  { id = "f4", step = "8.4", expected = "The collisions report helps Tim avoid terms being misread", happened = "Tim had to ask what prefix meant, because the agent used it for both the namespace prefix and part of a field name, and SSSOM's fields are bare keys", gap = "path-failed", noticed_by = "operator", turns = [29, 30], tokens = { input = 6, cache_write = 339, cache_read = 280599, output = 2090, requests = 2 } },
+  { id = "f5", step = "4", expected = "Downloads are parsed only through scripts/ontologies.py", happened = "The agent parsed the downloads with ad hoc isolated Python to inspect the schema and to check scope names", gap = "off-path", noticed_by = "agent", turns = [12, 14], tokens = { input = 6, cache_write = 10099, cache_read = 283294, output = 5231, requests = 3 } },
+]
+
+rec = [
+  { what = "Read LinkML YAML in ontologies.py, and extract required, multivalued, values and borrowed URIs", area = "code", outcome = "acted", commit = "73d82b2", from = ["f1"] },
+  { what = "Judge a source the studio adopts as machinery as mechanics in use groups, with the interim fields it replaces as what converts", area = "skill", outcome = "acted", commit = "3d2c86a", from = ["f2"] },
+  { what = "Pick the version the studio's tools check against, and pin a tag's URL, in step 2", area = "skill", outcome = "acted", commit = "fc5e8df", from = ["f3"] },
+  { what = "Say namespace prefix in step 8.4, and settle bare keys by the file they're in", area = "skill", outcome = "acted", commit = "bd29d87", from = ["f4"] },
+  { what = "Add extract FILE --scope as a dry run on an unregistered download, and name it in step 8.6", area = "code", outcome = "acted", commit = "0ad0108", from = ["f5"] },
+  { what = "Add not:A,B to the scope grammar", area = "code", outcome = "acted", commit = "457991b" },
+  { what = "Import SSSOM v1.1.0a6 with the named 63-term subset", area = "data", outcome = "acted", commit = "b86e3df" },
+  { what = "Import semapv v2026-06-02 with the Matching, MappingReview, Normalization and SimilarityMeasure scope", area = "data", outcome = "acted", commit = "b86e3df" },
+]

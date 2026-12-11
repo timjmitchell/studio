@@ -36,3 +36,25 @@ fetched = 2026-12-11
 format = "rdf-xml"
 scope = ["all"]
 prefix = "skosxl"
+
+[[ontology]]
+id = "sssom"
+name = "SSSOM Simple Standard for Sharing Ontological Mappings (LinkML schema)"
+url = "https://raw.githubusercontent.com/mapping-commons/sssom/v1.1.0a6/src/sssom_schema/schema/sssom_schema.yaml"
+licence = "BSD 3-Clause (https://github.com/mapping-commons/sssom/blob/master/LICENSE), stated in the repository's README under Copying"
+version = "1.1.0a6, the schema the sssom validator 0.4.23 pins"
+fetched = 2026-12-11
+format = "sssom-yaml"
+scope = ["terms:Mapping,MappingSet,subject_id,predicate_id,object_id,comment,reviewer_id,subject_source,mapping_justification,mapping_set_id,mappings,curie_map,Prefix,prefix_name,prefix_url,NoTermFound,predicate_modifier,author_id,author_label,reviewer_label,creator_id,creator_label,mapping_date,publication_date,confidence,license,mapping_set_version,mapping_set_title,mapping_set_description,mapping_set_source,mapping_source,see_also,other,issue_tracker_item,subject_label,object_label,predicate_label,subject_type,object_type,predicate_type,object_source,subject_source_version,object_source_version,subject_category,object_category,mapping_cardinality,mapping_provider,match_string,subject_match_field,object_match_field,subject_preprocessing,object_preprocessing,similarity_measure,similarity_score,mapping_tool,mapping_tool_version,curation_rule,curation_rule_text,record_id,review_date,mapping_tool_id,derived_from,sssom_version"]
+prefix = "sssom"
+
+[[ontology]]
+id = "semapv"
+name = "Semantic Mapping Vocabulary (semapv)"
+url = "https://raw.githubusercontent.com/mapping-commons/semantic-mapping-vocabulary/v2026-06-02/semapv.owl"
+licence = "CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), stated in the ontology header as dcterms:license"
+version = "v2026-06-02 release"
+fetched = 2026-12-11
+format = "rdf-xml"
+scope = ["branch:Matching", "terms:MappingReview", "branch:Normalization", "branch:SimilarityMeasure"]
+prefix = "semapv"

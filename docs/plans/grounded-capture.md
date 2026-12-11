@@ -68,8 +68,12 @@ The import brings in only the scope Tim chose.
 - `uv run scripts/ontologies.py extract ID --scope …` writes `data/ontologies/<id>/terms.toml`.
   It holds one `[[concept]]` per class or concept, with `uri`, `prefLabel`, `definition` and
   `broader`, and one `[[property]]` per property, with `subPropertyOf`, `domain`, `range`,
-  `inverseOf` and `characteristics` where the source gives them, for the chosen scope only.
-  - It uses `rdflib` for RDF, and the SSSOM spec's own YAML for SSSOM.
+  `inverseOf` and `characteristics` where the source gives them, for the chosen scope only. A
+  property also carries `required`, `multivalued` and `values` (the values it allows), and a term
+  carries `equivalentProperty` or `equivalentClass` for a URI it borrows, where the source gives
+  them.
+  - It uses `rdflib` for RDF. It reads a LinkML schema, such as the SSSOM spec's own YAML, into
+    the same graph, and names each field `<prefix>:<field name>`, such as `sssom:subject_id`.
   - Each file gets a `[provenance]` table, as [foundations §2.1](foundations.md#21-ontology-datasets)
     sets out.
 
@@ -310,7 +314,19 @@ have separate checklists, so sessions running side by side don't edit the same l
     hiddenLabel, which he wants. He judged the collisions (SKOS note, notation, mapping, scope)
     settled by the prefix and the context. He didn't keep the analysis. [V7] stays open. The
     record is `data/runs/ontology-import/2026-12-11-skos.toml`.
-- [ ] SSSOM and semapv: analysis reported, Tim's scope decided, imported, observability record written
+- [x] SSSOM and semapv: analysis reported, Tim's scope decided, imported, observability record written
+  - 2026-12-11 · SB · branch `sb-import-sssom` · commits `73d82b2` (LinkML reader), `b86e3df`
+    (import), `8ec5b95` (analysis). SSSOM is v1.1.0a6, the schema the `sssom` validator 0.4.23
+    pins, under BSD-3-Clause; semapv is v2026-06-02 under CC0. Every term of both is mechanics:
+    Tim pointed out that `maps_to` and `match` are interim fields SSSOM replaces, so they convert
+    rather than anchor. The agent recommended named subsets, and Tim chose them: 63 of 90 SSSOM
+    terms (no registry or extension terms) and 46 of 62 semapv terms (Matching, MappingReview,
+    Normalization, SimilarityMeasure). All 20 justification values resolve to imported semapv
+    terms, which phase 2's check needs. The collisions (`confidence`, `license`, "mapping",
+    `*_version`) are settled by the file and the context. Tim kept the analysis, in
+    `docs/research/ontologies/sssom-analysis.md`. The second run needed four skill changes and
+    three script changes, so the skill is still a draft until a run needs none. The record is
+    `data/runs/ontology-import/2026-12-11-sssom.toml`.
 - [ ] MusicBrainz: licence checked, analysis reported, Tim's scope decided, imported, observability record written
 - [ ] Queen Mary archives: searched, then imported or listed as not found, observability record written
 - [ ] `vocab.py check` resolves concepts.toml matches against the local terms, and the count is noted here
@@ -371,3 +387,7 @@ have separate checklists, so sessions running side by side don't edit the same l
   is 33 properties and 5 classes. The registry gains a `prefix` field, which `vocab.py check` needs
   to resolve terms such as `skos:exactMatch`. A source with two namespaces gets one id for each,
   so SKOS and SKOS-XL are `skos` and `skos-xl`. Tim agreed on 2026-12-11. Changed §1.2.
+- 2026-12-11 · SB · `ontologies.py` reads LinkML YAML, because SSSOM publishes its schema in no
+  other form. `terms.toml` gains `required`, `multivalued`, `values`, `equivalentProperty` and
+  `equivalentClass`, which phase 2's mapping-set check needs. The scope grammar gains `not:A,B`,
+  and `extract FILE --scope` is a dry run. Tim agreed on 2026-12-11. Changed §1.2.
