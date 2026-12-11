@@ -36,6 +36,7 @@ A scope is a list of these, and a term is in scope if any one selects it:
     properties       every property
     terms:A,B,…      the named terms, by local name
     branch:A         A and every term below it (subClassOf, subPropertyOf, skos:broader)
+    not:A,B,…        leave out the named terms, whatever else selects them
 
 The script re-runs itself with python -I before it parses anything, so a downloaded file can
 never load code from the current folder.
@@ -453,10 +454,15 @@ def cmd_analyse(args) -> int:
 
 def in_scope(src: Source, scope: list[str]) -> set:
     by_name = {split(str(t))[1]: t for t in src.terms}
-    chosen = set()
+    chosen, left_out = set(), set()
     for s in scope:
         kind, _, arg = s.partition(":")
-        if s == "all":
+        if kind == "not":
+            for name in filter(None, (n.strip() for n in arg.split(","))):
+                if name not in by_name:
+                    sys.exit(f"scope {s!r}: the source defines no term {name!r}")
+                left_out.add(by_name[name])
+        elif s == "all":
             chosen |= set(src.terms)
         elif s == "classes":
             chosen |= {t for t in src.terms if src.kind[t] in ("class", "concept")}
@@ -468,8 +474,8 @@ def in_scope(src: Source, scope: list[str]) -> set:
                     sys.exit(f"scope {s!r}: the source defines no term {name!r}")
                 chosen |= src.below(by_name[name]) if kind == "branch" else {by_name[name]}
         else:
-            sys.exit(f"unknown scope {s!r}. Use all, classes, properties, terms:A,B or branch:A.")
-    return chosen
+            sys.exit(f"unknown scope {s!r}. Use all, classes, properties, terms:A,B, branch:A or not:A,B.")
+    return chosen - left_out
 
 
 def allowed_values(g: Graph, t) -> list[str]:
