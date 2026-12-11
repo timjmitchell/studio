@@ -183,10 +183,16 @@ class Source:
             self.ns = namespaces
         else:
             counts = Counter(split(str(s))[0] for s in typed if (s, RDF.type, OWL.Ontology) not in g)
-            top = counts.most_common(1)[0][1] if counts else 0
-            # Every namespace with at least a third as many terms as the largest one, so two files
-            # loaded together (SKOS and SKOS-XL) both count.
-            self.ns = [n for n, c in counts.items() if c * 3 >= top]
+            # Each declared ontology's own namespace, so two files loaded together (SKOS and
+            # SKOS-XL) both count. With no declaration, the namespace with the most terms.
+            onts = [str(o).rstrip("#/") for o in g.subjects(RDF.type, OWL.Ontology)]
+            self.ns = sorted(n for n in counts if n.rstrip("#/") in onts)
+            if not self.ns and counts:
+                self.ns = [counts.most_common(1)[0][0]]
+        bound = {str(n) for _, n in g.namespaces()}
+        for n in self.ns:
+            if n not in bound:  # SKOS-XL binds no prefix for itself: skos-xl# → skosxl
+                g.bind(re.sub(r"[^a-z0-9]", "", n.rstrip("#/").rsplit("/", 1)[-1].lower()), n)
         self.terms = sorted(s for s in typed if split(str(s))[0] in self.ns)
         self.kind = {t: self._kind(t) for t in self.terms}
         self.parents = {t: self._parents(t) for t in self.terms}
@@ -383,6 +389,8 @@ def cmd_extract(args) -> int:
         f"# {e['name']}: the terms in scope, extracted from {path.name} by",
         f"# `uv run scripts/ontologies.py extract {e['id']}`. Don't edit by hand: change the scope in",
         "# data/ontologies/sources.toml and extract again.",
+        f"# Licence: {e['licence']}",
+        *(["# See NOTICE in this folder."] if (ONTOLOGIES / e["id"] / "NOTICE").exists() else []),
         "",
         f"id = {toml_str(e['id'])}",
         f"prefix = {toml_str(e.get('prefix', ''))}",
