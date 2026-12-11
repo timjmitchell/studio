@@ -222,7 +222,7 @@ own worktree and branch, and ends with an observability record and a pull reques
 | Session | Work | Plan |
 |---|---|---|
 | S1 | Rewriting the plans after the phase 0 walk-through (done on branch `s1-plan-rewrite`) | This index |
-| S2 | Phase 0: the observability record, the PROV-O spec, the data conventions and the check command | [foundations.md](foundations.md) §1 to §4 |
+| S2 | Phase 0: the observability record, the PROV-O spec, the data conventions and the check command (done on branch `s2-foundations`) | [foundations.md](foundations.md) §1 to §4 |
 | S3 | Phase 0: setup docs renamed to user notes | foundations.md §5 |
 | S4 | `device-capture` on Crystallizer | [grounded-capture.md](grounded-capture.md) §2 |
 | S5 | `device-capture` on the Neve 1073 | grounded-capture.md §2 |

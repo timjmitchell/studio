@@ -239,15 +239,52 @@ Agents check items off and add notes as
 - [x] Tim has answered what is left of [V2]
   - 2026-12-10 · S1 · branch `s1-plan-rewrite`. One file per target app, in `data/provenance/`.
     §2.2 says so.
-- [ ] `data/runs/README.md` holds the observability record spec
-- [ ] `scripts/runs.py check` and `summary` work
-- [ ] `.claude/skills/_includes/run-review.md` is written
-- [ ] `data/provenance/README.md` holds the PROV-O spec
-- [ ] `data/README.md` holds the data conventions, with the starting list of relations
-- [ ] The catalog schema is written down, beside the Crystallizer catalog
-- [ ] `uv run scripts/check.py` runs every check, and the GitHub Actions workflow runs it on a pull request
-- [ ] Check passed: S2's own pull request passes the workflow
-- [ ] Song-model §4.8 and studio-vocabulary §5.5 are cut to their rationale and a link to the two specs
+- [x] `data/runs/README.md` holds the observability record spec
+  - 2026-12-10 · S2 · branch `s2-foundations` · commit `d7b8d6b`. It adds the path rules (a `-2` suffix for a second run
+    on the same day), the `run:<process>/<file>` id that `wasGeneratedBy` uses, and
+    `plan-session` as the process of a plan session. It asks for merge commits, not squashes, so
+    the commits records name survive. The last two are proposals for Tim; see 8.2.
+- [x] `scripts/runs.py check` and `summary` work
+  - 2026-12-10 · S2 · branch `s2-foundations` · commit `d7b8d6b`. `check` also confirms that the folder and file name
+    match `process`, `at` and `target`, that `version` is a real commit, and that only `acted`
+    lines carry a commit. Tested on good and bad records in the scratchpad, and on S2's own record
+    `data/runs/plan-session/2026-12-10-s2-foundations.toml`. `summary` prints an area-by-outcome
+    table and the share acted on.
+- [x] `.claude/skills/_includes/run-review.md` is written
+  - 2026-12-10 · S2 · branch `s2-foundations` · commit `d7b8d6b`. It has the four steps from §1.3, plus a fifth:
+    run `runs.py check` on the record before committing it. No skill links it yet; S4's
+    `device-capture` is the first.
+- [x] `data/provenance/README.md` holds the PROV-O spec
+  - 2026-12-10 · S2 · branch `s2-foundations` · commit `d7b8d6b`. It gives the seven terms from §2.3 and the id forms for
+    runs, agents, people and sources. Writes outside the repo are `[[write]]` entries in
+    `data/provenance/<app unit id>.toml`. It adds `entity` and `wasRevisionOf`, which §2 doesn't
+    list; see 8.2. No dataset carries provenance yet, so nothing checks it.
+- [x] `data/README.md` holds the data conventions, with the starting list of relations
+  - 2026-12-10 · S2 · branch `s2-foundations` · commit `d7b8d6b`. It starts with 12 relations, taken from the inventory's
+    fields (`place`, `in`, `part_of`, `runs_on`, `controls`, `emulates`), the connections file
+    (`connects_to`), the Crystallizer catalog (`recreates`), the §3.1 example (`selects`) and
+    SKOS. Only the SKOS ones have a settled predicate. The rest are `?` or a 🔶 guess from RO and
+    BFO. A single-valued field such as `part_of` is a shorthand for an edge, so the inventory
+    doesn't change.
+- [x] The catalog schema is written down, beside the Crystallizer catalog
+  - 2026-12-10 · S2 · branch `s2-foundations` · commit `d7b8d6b`. It's `data/catalogs/README.md`. It keeps `kind` (thing,
+    feature, control) from the old catalog, and adds `line` beside `section`. The field names
+    for integration entries are left for the ES-8 run in S6. device-catalogs.md now points to it.
+    The Crystallizer catalog is unchanged until S4 rebuilds it.
+- [x] `uv run scripts/check.py` runs every check, and the GitHub Actions workflow runs it on a pull request
+  - 2026-12-10 · S2 · branch `s2-foundations` · commit `d7b8d6b`. It runs ruff, the inventory, vocab, runs and theory
+    checks. `ruff.toml` selects only E9 and F, and check.py pins ruff 0.17.7, because that
+    version's defaults flag 51 style issues across the agents. Two dead assignments in
+    `theory.py` were removed. The workflow checks out full history, so `runs.py` can find the
+    commits records name. None of the checks reads a path that exists only on the studio Mac.
+- [x] Check passed: S2's own pull request passes the workflow
+  - 2026-12-10 · S2 · branch `s2-foundations` · PR #20. Run 48718040063 passed all five checks
+    on GitHub's Ubuntu runner.
+- [x] Song-model §4.8 and studio-vocabulary §5.5 are cut to their rationale and a link to the two specs
+  - 2026-12-10 · S2 · branch `s2-foundations` · commit `d7b8d6b`. Both keep the reasons and link
+    `data/runs/` and `data/provenance/`. Studio-vocabulary's three other lineage-log references
+    were updated, and [V2] now records Tim's answer. Song-model §4.7 still mentions the lineage
+    log; song-datasets §3 rewrites it.
 - [ ] Setup docs are renamed to user notes, and nothing outside the plans and git history refers to `data/setup`
 
 ### 8.2 Changes to the plan
@@ -256,3 +293,9 @@ Agents check items off and add notes as
   records (§1) and PROV-O records (§2). Integration records were dropped in favour of catalog
   entries with edges (§3.1). The data conventions (§3), the check command (§4) and the user notes
   rename (§5) were added. Tim decided all of this on 2026-12-10.
+- 2026-12-10 · S2 · Proposed, waiting for Tim's review of PR #20. The provenance spec adds
+  `entity` and `wasRevisionOf` for writes outside the repo (§2.2). `wasRevisionOf` names the
+  prior copy the write rules keep. The check command also runs `scripts/check_theory.py` (§4).
+  Ruff uses a pinned version and a chosen rule set (§4). The process name `plan-session` and the
+  merge-commit rule were added to the records spec (§1.1). The body of §1, §2 and §4 changes once
+  Tim agrees.

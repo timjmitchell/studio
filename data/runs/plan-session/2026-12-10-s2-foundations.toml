@@ -1,0 +1,13 @@
+run = { at = 2026-12-10T20:30:00, process = "plan-session", version = "f33ac0a", model = "claude-opus-5-5", operator = "Tim", target = "s2-foundations" }
+
+rec = [
+  { what = "Pin ruff to 0.17.7 and select only syntax errors and pyflakes (E9, F) in ruff.toml", area = "code", outcome = "open", why = "Made in d7b8d6b for Tim to review in PR #20. Ruff 0.17's defaults flag 51 style issues across the agents" },
+  { what = "Add scripts/check_theory.py to check.py, since it needs no studio", area = "code", outcome = "open", why = "Made in d7b8d6b for Tim to review. Foundations §4 doesn't list it" },
+  { what = "Remove the two dead assignments ruff found in theory.py", area = "code", outcome = "open", why = "Made in d7b8d6b for Tim to review. check_theory.py still passes" },
+  { what = "Add wasRevisionOf and an entity field to the PROV-O spec for writes outside the repo", area = "data", outcome = "open", why = "Made in d7b8d6b for Tim to review. wasRevisionOf names the prior copy the write rules keep" },
+  { what = "Use plan-session as the process name for plan sessions that no skill runs", area = "data", outcome = "open", why = "Made in data/runs/README.md for Tim to review" },
+  { what = "Merge pull requests with a merge commit, never a squash, so the commits records name stay in history", area = "data", outcome = "open", why = "Written into data/runs/README.md. runs.py check fails on a squashed commit" },
+  { what = "Fix studio-vocabulary's three remaining lineage-log references and record the answer to V2", area = "data", outcome = "open", why = "Made in d7b8d6b, beyond the §5.5 cut the session asked for" },
+  { what = "Widen ruff's rules one family at a time, starting with bugbear (B), with the fixes in the same pull request", area = "code", outcome = "open" },
+  { what = "Add a provenance check to check.py once the first [provenance] table or data/provenance/<app>.toml exists", area = "code", outcome = "open" },
+]
