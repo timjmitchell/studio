@@ -10,7 +10,7 @@ scripting Logic) lives in [Logic Pro setup](../../../data/setup/logic-pro.md).
 
 | | |
 |---|---|
-| Logic project | `/Volumes/Samsung_X5/Hot Fog/arbitrary-overlord.logicx` |
+| Logic project | `/Volumes/Samsung_X5/Hot Fog/arbitrary-overlord/arbitrary-overlord.logicx` |
 | Project alternative | `arb-overlord-feb` |
 | Tempo | 122.02 BPM |
 | Time signature | 4/4 |

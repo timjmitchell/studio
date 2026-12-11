@@ -20,7 +20,6 @@ song: key, tuning, tempo, Logic project, Drive links, and recordings.
 
 ## Other songs
 
-These songs have lyrics only so far.
-
-- [Cavern Lord](cavern-lord/cavern-lord-lyrics.md)
-- [Snake Lender](snake-lender/snake-lender-lyrics.md)
+- [Cavern Lord](cavern-lord/cavern-lord.md)
+- [Snake Lender](snake-lender/snake-lender.md)
+- [Bringin' On the Heartbreak](def-lepard-heartbreak/def-lepard-heartbreak.md) (Def Leppard cover)

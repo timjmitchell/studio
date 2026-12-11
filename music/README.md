@@ -29,7 +29,7 @@ Every song folder has `<song>.md` with YAML frontmatter:
 | `version` | `cover` or `original` (our take on the song) |
 | `status` | `idea` · `demo` · `arranging` · `tracking` · `mixing` · `done` |
 | `key`, `tuning`, `capo`, `tempo`, `time_signature` | The musical facts of *our* version |
-| `logic` | The Logic Pro project: `project` (path on Samsung_X5), `alternative` (the current project alternative) and `backup` (its copy on RAID) |
+| `logic` | The Logic Pro project: `project` (path on Samsung_X5), `alternative` (the current project alternative), `other` (any further Logic project for the song) and `backup` (its copy on RAID) |
 | `luna` | The LUNA session: `session` (path on Samsung_X5) and `backup` (its copy on RAID) |
 | `ableton` | The Ableton set: `set` (path on Samsung_X5) and `backup` (its copy on RAID) |
 | `drive`, `lyrics` | Where the Drive folders and the canonical lyrics live |

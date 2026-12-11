@@ -12,7 +12,7 @@ tuning_name: Drop C# (drop D, half-step down)
 tempo: { intro: 115, main: 180 }
 time_signature: 4/4
 logic:
-  project: /Volumes/Samsung_X5/Hot Fog/arbitrary-overlord.logicx
+  project: /Volumes/Samsung_X5/Hot Fog/arbitrary-overlord/arbitrary-overlord.logicx
   alternative: arb-overlord-feb
 lyrics: https://docs.google.com/document/d/1vOwBTDSK5aX5LGf7vQo2pRzXUWDuSnrXIVeyNK5UA04/edit
 drive:
@@ -41,7 +41,7 @@ drive:
 - Older draft, not current: [Obsidian note: Areas/Arbitrary Overlord](obsidian://open?vault=Main%20Remote&file=Areas%2FArbitrary%20Overlord). It's worth keeping for the background idea ("Dragon" = probability, the tail = the long tail of the improbable).
 
 **Logic**
-- [arbitrary-overlord.logicx](file:///Volumes/Samsung_X5/Hot%20Fog/arbitrary-overlord.logicx) on Samsung_X5. The working alternative is `arb-overlord-feb`; pick it from File > Project Alternatives.
+- [arbitrary-overlord.logicx](file:///Volumes/Samsung_X5/Hot%20Fog/arbitrary-overlord/arbitrary-overlord.logicx) on Samsung_X5. The working alternative is `arb-overlord-feb`; pick it from File > Project Alternatives.
 - [Session notes](session-notes.md): tracks, alternatives, scripting snippets
 
 **Google Drive**

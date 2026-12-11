@@ -10,6 +10,10 @@ tuning: []                        # low → high
 capo:
 tempo:
 time_signature:
+logic:
+  project: /Volumes/Samsung_X5/Oneman Band/seven-seas-echo-bunnymen/seven-seas.logicx
+  alternative:
+  other: /Volumes/Samsung_X5/Oneman Band/seven-seas-echo-bunnymen/seven-seas-midi.logicx   # ❓ which is current
 ---
 
 # Seven Seas

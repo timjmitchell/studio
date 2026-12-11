@@ -10,6 +10,9 @@ tuning: []                        # low → high
 capo:
 tempo:
 time_signature:
+logic:
+  project: /Volumes/Samsung_X5/Oneman Band/when-in-rome-the-promise.logicx
+  alternative:
 ---
 
 # The Promise
