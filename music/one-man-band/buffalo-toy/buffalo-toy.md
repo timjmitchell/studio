@@ -1,7 +1,7 @@
 ---
 type: song
-title: "Colorfast"
-artist:                 # original artist (the Work's credit) # ❓ artist unknown; session folder is Buffalo-toy-Colorfast
+title: "Buffalo Toy"
+artist: "Overwhelming Colorfast"                # original artist (the Work's credit)
 project: one-man-band
 version: cover
 status:                           # idea | demo | arranging | tracking | mixing | done
@@ -16,6 +16,6 @@ logic:
   backup:                         # ❓ no copy found on RAID
 ---
 
-# Colorfast
+# Buffalo Toy
 
-This is a cover of **Colorfast**, for one-man-band.
+This is a cover of **Buffalo Toy** by Overwhelming Colorfast, for one-man-band.

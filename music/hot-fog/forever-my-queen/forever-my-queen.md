@@ -11,7 +11,7 @@ tuning_name:
 tempo: {}
 time_signature:
 logic:
-  project: /Volumes/Samsung_X5/Hot Fog/Hot Fog Post/Forever My Queen2.logicx   # ❓ which is current
+  project: /Volumes/Samsung_X5/Hot Fog/Hot Fog Post/Forever My Queen2.logicx
   alternative:
   other: /Volumes/Samsung_X5/Hot Fog/Hot Fog Post/Forever My Queen - New Guitars.logicx
   backup: /Volumes/RAID/Sessions/Hot Fog Post Logic Sesh/Forever My Queen2.logicx

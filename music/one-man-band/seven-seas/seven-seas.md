@@ -13,7 +13,7 @@ time_signature:
 logic:
   project: /Volumes/Samsung_X5/Oneman Band/seven-seas-echo-bunnymen/seven-seas.logicx
   alternative:
-  other: /Volumes/Samsung_X5/Oneman Band/seven-seas-echo-bunnymen/seven-seas-midi.logicx   # ❓ which is current
+  other: /Volumes/Samsung_X5/Oneman Band/seven-seas-echo-bunnymen/seven-seas-midi.logicx
   backup:                         # ❓ no copy found on RAID
 ---
 

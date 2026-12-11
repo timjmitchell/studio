@@ -1,7 +1,7 @@
 ---
 type: song
 title: "Bring On the Dancing Horses"
-artist: "Echo & the Bunnymen"                # original artist (the Work's credit) # 🔶 from the folder name Echo-dancing-horses
+artist: "Echo & the Bunnymen"                # original artist (the Work's credit)
 project: one-man-band
 version: cover
 status:                           # idea | demo | arranging | tracking | mixing | done

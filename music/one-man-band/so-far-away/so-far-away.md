@@ -1,7 +1,7 @@
 ---
 type: song
 title: "So Far Away"
-artist: "Carole King"                # original artist (the Work's credit) # 🔶 from the folder name Far Away Carole King
+artist: "Carole King"                # original artist (the Work's credit)
 project: one-man-band
 version: cover
 status:                           # idea | demo | arranging | tracking | mixing | done

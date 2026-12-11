@@ -11,7 +11,7 @@ capo:
 tempo:
 time_signature:
 logic:
-  project: /Volumes/Samsung_X5/Oneman Band/Rivers and Roads - Head and Heart/Rivers and Roads - Head and Heart.logicx   # ❓ which is current; both saved 2026-09-29
+  project: /Volumes/Samsung_X5/Oneman Band/Rivers and Roads - Head and Heart/Rivers and Roads - Head and Heart.logicx
   alternative:
   other: /Volumes/Samsung_X5/Oneman Band/rivers-and-roads/rivers-and-roads.logicx
   backup:                         # ❓ no copy found on RAID

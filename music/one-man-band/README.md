@@ -14,11 +14,11 @@ has its own folder. Each folder has a song doc (`<song>.md`), plus lyrics and ch
 | [Birds Fly (Whisper to a Scream)](birds-fly/birds-fly.md) | The Icicle Works |
 | [Bittersweet](bittersweet/bittersweet.md) | Hoodoo Gurus |
 | [Bring On the Dancing Horses](bring-on-the-dancing-horses/bring-on-the-dancing-horses.md) | Echo & the Bunnymen |
+| [Buffalo Toy](buffalo-toy/buffalo-toy.md) | Overwhelming Colorfast |
 | [Can't Find My Way Home](cant-find-my-way-home/cant-find-my-way-home.md) | Blind Faith |
 | [Car](car/car.md) | Built to Spill |
 | [Ceremony](ceremony/ceremony.md) | Joy Division |
 | [Change](change/change.md) | John Waite |
-| [Colorfast](colorfast/colorfast.md) | ❓ |
 | [Common People](common-people/common-people.md) | Pulp |
 | [Daniel](daniel/daniel.md) | Elton John |
 | [Deep Red Bells](deep-red-bells/deep-red-bells.md) | Neko Case |
