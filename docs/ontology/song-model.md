@@ -824,82 +824,25 @@ descriptor (its list of resources), DCAT (Dataset and Distribution), PROV-O and 
 
 ### 4.8 Lineage log
 
-The lineage log is a flat list of events, one per thing that happened, newest last. It is the
-dataset's data lineage: what each File and fact came from, what produced or changed it, who did
-it, and why something was decided, retired or skipped (Tim, 2026-12-06). It's meant to
-be light: enough to see what an agent or Tim did to a dataset, when, and why, without the weight
-of architecture decision records (Tim, 2026-12-06). Each event has four required fields and an
-optional `kind`:
+The song model first proposed a lineage log: an append-only list of events in the descriptor,
+recording where each File and fact came from, what changed it, and why something was decided,
+retired or skipped (Tim, 2026-12-06). Its aim was to make agent work on a dataset light to
+follow, without the weight of architecture decision records, and to cover what git can't see:
+decisions, observations, things skipped, and writes to Files outside the repo.
 
-| Field | Means | Examples |
-|---|---|---|
-| `at` | when (ISO date and time) | `2026-12-06T12:00:00` |
-| `by` | who: Tim, or the agent and the session or skill it ran in | `Tim`; `agent:dataset-check` |
-| `kind` | optional: what sort of event, from a short suggested list | `decide`, `propose`, `observe`, `write`, `skip` |
-| `about` | what it concerns: File paths, roles, layers, Units, question ids | `["Car capo 1.s3p", "scaler-3"]` |
-| `note` | one sentence, in plain words | "Retired: Scaler stays in concert key; transpose with Semi" |
+Tim retired the log on 2026-12-10 (**[Q39]**), and its job split in two:
 
-An event can also give `used` and `generated` (the provenance of a generated File). Nothing else
-is required, and `kind` stays optional so entries keep one shape without forcing a category
-(Tim, 2026-12-06).
+- Each run of an agent writes an agent observability record, which lists every recommendation it
+  made and what came of it. A decision exists only when Tim acts on a recommendation and the
+  change is made, so it always comes with a commit. The spec is
+  [data/runs/README.md](../../data/runs/README.md).
+- A write to a File outside the repo, such as a Scaler preset, gets a PROV-O record. The spec is
+  [data/provenance/README.md](../../data/provenance/README.md).
 
-Git already records every change to a File in the repo: who, when and the diff. So the log
-doesn't repeat it. It holds what git can't see: decisions, observations, things skipped, and writes
-to Files outside the repo (Scaler and EZkeys presets, Logic projects, Drive bounces). A commit can
-be cited in `note` when an event goes with one.
-
-Because git carries the lineage, agent work on a dataset goes through branches and pull requests
-(Tim, 2026-12-06):
-
-- Each run works in its own git worktree and branch, never in Tim's working copy, which he edits
-  directly and which may hold uncommitted work.
-- The pull request is the confirmation step. Its diff is the dry run, its description says what was
-  observed and what is proposed, and merging it is Tim's acceptance. A change he rejects is a
-  closed pull request, which is lineage too.
-- Commits carry trailers that make the lineage queryable with `git log`, for example
-  `Dataset: car` and `Kind: write`. In-repo events then need no entry in the lineage log.
-- Agents never merge. Opening branches and pull requests for dataset work needs Tim's standing
-  agreement, since the repo's rule today is to commit only when asked (**[Q41]**).
-
-These rules keep it honest:
-
-- The log only grows. A later event about the same thing wins, so a new `decide` replaces an
-  earlier one without editing it.
-- An agent logs its own `observe`, `write` and `skip` events as it works, and `propose` when it
-  suggests a decision. Only Tim's word makes a `decide` event.
-- The descriptor's state is derived from the log, git and what the check observes: a File with a
-  `decide` event saying it isn't needed shows as `not-needed`, and the check stops flagging it.
-
-The log maps onto the two lineage standards for when the ontology formalizes it. In PROV-O an
-event is a `prov:Activity`, `by` is a `prov:Agent` (an agent working for Tim is
-`prov:actedOnBehalfOf`), and `used` and `generated` are `prov:used` and `prov:wasGeneratedBy`. In
-OpenLineage, the song dataset and its Files are *datasets*, a writer or skill is a *job*, and a
-`write` event is a *run* with inputs (`used`) and outputs (`generated`).
-
-```toml
-[[event]]
-at = 2026-12-06T12:00:00
-by = "Tim"
-kind = "decide"
-about = ["~/Library/Scaler Music/Scaler 3/Presets/User/Car capo 1.s3p", "scaler-3"]
-note = "Retired: Scaler presets stay in the concert key; transpose with Semi, not the instruments"
-
-[[event]]
-at = 2026-12-06T12:01:00
-by = "agent:scaler3"
-kind = "write"
-about = ["scaler-3"]
-used = ["progression.toml"]
-generated = ["Car.s3p", "Car.aupreset"]
-note = "Rewrote Car in concert G minor with timed lane loops"
-
-[[event]]
-at = 2026-12-06T15:30:00
-by = "agent:dataset-check"
-kind = "propose"
-about = ["car-q3"]
-note = "EZkeys could move to concert like Scaler; waiting on Tim"
-```
+A choice that settles a state is written into the descriptor itself, such as
+`status = "not-needed"` or `status = "retired"`, so the check stops flagging it without reading a
+log. Agent work on a dataset still goes through a worktree, a branch and a pull request, whose
+diff is the dry run and whose merge is Tim's acceptance. Agents never merge (**[Q41]**).
 
 ---
 

@@ -100,7 +100,7 @@ what the repo already records, from the 2011 paper and the 2026-12-07 audit in c
 | MusicBrainz | Work (name, type, aliases, lyrics language, ISWC), Recording (title, artist, length, ISRC), Instrument (a type in the spirit of Hornbostel–Sachs: Wind, String, Percussion, Electronic, Family, Ensemble, Other), work credits (composer, arranger, instrumentator, orchestrator, lyricist), work-to-work relations (part of, derivative), and genre tags | Nothing about musical content: no key, tempo, chords, song structure or feel. The instrument list is close to flat | Work and Recording identity, the instrument list as a match target for `instrument-kind`, and the arranger and orchestrator credits. Whether "arrangement of" and a "cover" attribute exist under those names, as [model §4.4](../ontology/model.md#44-starting-concepts-for-music) says, is to check | ✅ 2026-12-10, main pages |
 | Plug-in categories (AU and VST3) | Every plug-in declares its own category in its bundle. On this Mac, 385 AU components carry a type code: `aufx` (effect, 307), `aumu` (instrument, 55), `aumf` (music effect, 20), `aumi` (MIDI processor, 2) and `adec` (1). 208 of 394 VST3 bundles list subcategories in `moduleinfo.json`: Fx (201), Distortion (44), Dynamics (43), EQ (41), Channel Strip (22), Reverb (14), Delay (11), Modulation (9), Mastering (8), Filter, Restoration, Pitch Shift, Microphone and Analyzer | The AU type only separates effects from instruments, and AU `tags` are almost never filled in. VST3 categories are a short fixed list 🔶 that the developer picks, so they say nothing about design or emulation. The other 186 VST3 bundles keep their categories inside the plug-in binary 🔶 | AU type and VST3 subcategory as facts on each plug-in, read by the plug-in probe. They map to `virtual-instrument`, `audio-effect` and the effect-type tree in [model §4.6](../ontology/model.md#46-starting-concepts-for-effect-types). They are developer claims, like a catalog's `[[claim]]` | 🧪 2026-12-10, read from `/Library/Audio/Plug-Ins` |
 | SAFE (Semantic Audio Feature Extraction) | A research project from the semanticaudio group ([github.com/semanticaudio/SAFE](https://github.com/semanticaudio/SAFE), GPL-3.0, last pushed 2015-09-22). Five plug-ins (compressor, distortion, equaliser, harmonics, reverb) let a user type words for the sound they made, like "bright", "flabby" or "fuzzy". Each save records the words, the parameter values, audio features of the signal, and optional genre and instrument. The manual says the shared data builds "semantic plug-in settings", so a user can load settings by typing the words they want | It covers timbre words for five effect types only, as crowd-sourced data. It isn't an ontology, and has no hierarchy or definitions. The repo holds code and database schemas, not the collected descriptors. Where the published dataset lives, and its licence, are to check | Its descriptors as candidate labels for sound words, each with the effect type and the parameters it was used with. It is the only source found so far that links a sound word to device settings | 🧪 2026-12-10: repo, manual and SQL schema read |
-| PROV-O | Provenance: entities (a record, a file, a source), activities (reading, probing, testing, proposing, deciding) and agents (people and software), linked by `wasDerivedFrom`, `hadPrimarySource`, `wasGeneratedBy`, `used`, `wasAttributedTo`, `wasAssociatedWith` and `actedOnBehalfOf` | It records where something came from and who did what. It says nothing about what the thing means | The three core classes and those properties, as the shape behind the records in §5.5. The [lineage log](../ontology/song-model.md#48-lineage-log) already maps to them | Used in the repo since 2026-12-06. Not re-read on the web 2026-12-10 |
+| PROV-O | Provenance: entities (a record, a file, a source), activities (reading, probing, testing, proposing, deciding) and agents (people and software), linked by `wasDerivedFrom`, `hadPrimarySource`, `wasGeneratedBy`, `used`, `wasAttributedTo`, `wasAssociatedWith` and `actedOnBehalfOf` | It records where something came from and who did what. It says nothing about what the thing means | The three core classes and those properties, as the shape behind the records in §5.5. The [provenance spec](../../data/provenance/README.md) uses them | Used in the repo since 2026-12-06. Not re-read on the web 2026-12-10 |
 | DDEX | Rights, release and delivery data. Musical works sit in the MWDR family (MWN), and sound recordings in RDR, RIN and ERN. ISRC identifies recordings | Nothing found on musical content. Contributor roles and instrumentation in performances may exist in its value lists, and are to check | Only the split between Musical Work and Sound Recording, and ISRC and ISWC. MusicBrainz already carries all of that | ✅ 2026-12-10, overview pages only |
 
 The check shows where the top of the funnel is full and where it is thin. The mechanics (SKOS and
@@ -207,7 +207,7 @@ them. The request is "make the keys darker in the chorus of Car".
 | 4. Translate time | Song bars become Logic bars | `song_bar_1` on the Session's timeline. For Car, song bar 1 is Logic bar 11 | ✅ for Car |
 | 5. Find the device terms | "Darker" becomes a high cut or a tone control. That is a Logic *Channel EQ* on the channel, or the instrument's own tone control | Catalogs and mappings. Plug-in categories find the EQs, and data like SAFE's would say which settings sound darker | No Logic or EZkeys catalog yet ❓ |
 | 6. Find the capability | Writing EQ automation over those bars in Logic | Integration data | To check in [agents/control.md](../../agents/control.md) ❓ |
-| 7. Act safely | Dry run, Tim confirms, write, read back, record a lineage event | The safety rails in CLAUDE.md, the lineage log | Rails ✅. Lineage log proposed |
+| 7. Act safely | Dry run, Tim confirms, write, read back, record provenance | The safety rails in CLAUDE.md, the PROV-O records (§5.5) | Rails ✅. Provenance spec written 2026-12-10 |
 
 The steps that fail today fail in the vocabulary as often as in the integrations. There is no
 concept for "darker", and nothing maps it to the device terms that would carry it out.
@@ -282,8 +282,8 @@ runs a Q&A on gear kinds ([V1]).
 6. Report where the term appears, under which words, the relations already recorded, and any
    collisions or false friends. Then list the outcomes from §5.2 that fit, with what each would
    cost and what it would risk.
-7. Tim decides, and the decision is recorded as a lineage event (§5.5), including a decision to
-   define nothing.
+7. Tim decides, and the run's observability record keeps the outcome (§5.5), including a decision
+   to define nothing.
 
 ### 5.4 Facts first, then kinds
 
@@ -312,52 +312,25 @@ and VCAs exist. None of the three manuals describes the timeline as tape.
 
 ### 5.5 Provenance for what persists
 
-Vocabulary work writes data that every future agent will read and trust. That covers concepts,
-labels, mappings, kinds, catalog entries and the decisions behind them. Each write that persists
-as data should record where it came from and who decided it, as one clean set of records shaped
-by PROV-O (§3). The rule is Tim's (2026-12-10): provenance goes on writing something that persists
-as data for all future agents, and nowhere else. Conversations, lookups and one-off answers don't
-get it.
+Vocabulary work writes data that every future agent will read and trust: concepts, labels,
+mappings, kinds and catalog entries. Anyone using a vocabulary expects to see where each concept
+and label came from, so this data records its sources and who made it, shaped by PROV-O (§3). The
+rule is Tim's (2026-12-10): provenance goes on writing something that persists as data for all
+future agents, and nowhere else. Conversations, lookups and one-off answers don't get it.
 
-The [lineage log](../ontology/song-model.md#48-lineage-log) in the song model already has the
-shape. Each event has `at`, `by`, an optional `kind`, `about` and `note`, and can give `used` and
-`generated`. In PROV-O terms, the record written is an entity, the event is an activity, and Tim or
-the agent is the agent. An agent working for Tim `actedOnBehalfOf` him, and a manual page it read
-is a source (`hadPrimarySource`). The same events can cover vocabulary curation instead of
-starting a second format. For example, these are the events behind one mapping and one decision
-not to define a term:
+This section first proposed reusing the song model's lineage events for vocabulary curation. Tim
+retired the lineage log on 2026-12-10, and its job split in two:
 
-```toml
-[[event]]
-at = 2026-12-10T15:00:00
-by = "agent:coverage-check"
-kind = "propose"
-about = ["mapping:ezkeys-2:MidiLoop~superior-drummer-3:MidiLoop"]
-used = ["data/manuals/plugins/Superior-Drummer-3-Manual.md", "~/Music/Superior Drummer 3/everthing.sd3p"]
-note = "Both place a MidiLoop on the Song Track by its Offset; proposed as a close match"
+- An ontology dataset carries its own PROV-O provenance: a `[provenance]` table for the dataset,
+  and a `prov` table on each concept or label that came from somewhere specific. The spec is
+  [data/provenance/README.md](../../data/provenance/README.md).
+- Each run of an agent writes an observability record that lists every recommendation it made and
+  what came of it. A decision not to define a term is a declined recommendation to define it,
+  with Tim's reason. The spec is [data/runs/README.md](../../data/runs/README.md).
 
-[[event]]
-at = 2026-12-10T15:20:00
-by = "Tim"
-kind = "decide"
-about = ["term:darker"]
-note = "Don't define 'darker' yet; keep it as a direction until sound words are settled"
-```
-
-The song model's rules carry over. The log only grows, and a later event about the same thing wins.
-Agents log their own `observe`, `propose` and `write` events, and only Tim's word makes a `decide`
-event. Git already records changes inside the repo, so an event holds what git can't show: the
-sources, the reasoning and the decision.
-
-Three things keep it light:
-
-- The repo's confidence marks stay in prose for people to read. They map onto provenance: ✅ is a
-  record derived from a primary source, 🧪 is a dated test, and 🔶 is an agent's inference with no
-  primary source.
-- SSSOM mappings keep their own fields for the author, the reviewer and the justification, because
-  the standard defines them. A mapping is still an entity that events can be about.
-- A record points to its events, or the events point to it. Nothing copies provenance into every
-  field.
+SSSOM mappings keep their own fields for the author, the reviewer and the justification, because
+the standard defines them. The confidence marks stay in prose for people to read, and data
+carries none.
 
 ## 6. What we have
 
@@ -454,7 +427,9 @@ doc doesn't make them.
 - **[V2]** Is there one lineage log for every dataset that persists, or one per dataset? §5.5
   proposes lineage events for term decisions, including a decision to define nothing. For
   example, the vocabulary, the inventory and each song dataset could each keep their own log, or
-  share one.
+  share one. Tim answered this on 2026-12-10, and the lineage log was retired. Ontology datasets
+  carry their own provenance, and writes outside the repo get one PROV-O file per target app
+  (§5.5).
 - **[V3]** How many devices must share an idea before a common concept is worth more than
   device-to-device mappings?
 - **[V4]** Should the published ontologies be mirrored locally, like the manuals, from an archive

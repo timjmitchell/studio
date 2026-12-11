@@ -1,0 +1,22 @@
+# Runs `uv run scripts/check.py` on every pull request: ruff, the inventory, vocabulary,
+# observability record and theory checks. See docs/plans/foundations.md §4.
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Full history: runs.py checks that the commits records name exist.
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run scripts/check.py

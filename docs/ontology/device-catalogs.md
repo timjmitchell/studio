@@ -2,7 +2,9 @@
 
 > 🚧 This is a proposal (2026-12-08), like everything in [docs/ontology/](README.md). The first
 > catalog is [Soundtoys Crystallizer](../../data/catalogs/soundtoys-crystallizer.toml). The
-> mappings and the generator aren't built yet.
+> mappings and the generator aren't built yet. Since 2026-12-10 the catalog schema is
+> [data/catalogs/README.md](../../data/catalogs/README.md), which reshapes catalogs as SKOS
+> concept schemes. Where this doc and the schema differ, the schema holds.
 
 A device catalog is an index of one studio device's entities, like the index at the back of a
 book. It lists the things and named features the device has, in the developer's words, and points

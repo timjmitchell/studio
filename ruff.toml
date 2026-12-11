@@ -1,0 +1,12 @@
+# Ruff settings for `uv run scripts/check.py`, which pins the ruff version.
+#
+# The rule set is pyflakes (F) and syntax errors (E9): the checks that find real bugs, such as
+# undefined names, unused imports and dead assignments. Ruff's own defaults change between
+# versions, so the rules are chosen here rather than left to the default. Style rules can be
+# added later, one family at a time, with the fixes in the same pull request.
+
+target-version = "py311"
+extend-exclude = [".claude/worktrees"]
+
+[lint]
+select = ["E9", "F"]
