@@ -216,3 +216,44 @@ and the other song folders follow only after Tim has read the run reviews.
 This phase depends on phase 0, and it uses the Logic, SD3 and Guitar Pro 8 integration data from
 phase 1. Phase 1 moves song-model's device facts for those three devices. The Scaler and EZkeys
 facts move in step C, when those writers change.
+
+## 8. Progress
+
+Agents check items off and add notes as
+[the index §7](docs-to-infrastructure.md#7-working-through-the-plans) sets out.
+
+### 8.1 Step A
+
+- [ ] Tim has answered [Q45], [Q38], [Q40] and [Q36]
+- [ ] `agents/song/dataset.py` and the schema in `agents/song/README.md` are written
+- [ ] `song.py check` works
+- [ ] `song.py draft` works
+- [ ] The `dataset-check` skill is written to skill-authoring.md
+- [ ] Car: descriptor written, `check` gives the expected findings, run review written
+- [ ] Mama: descriptor written, `check` gives the expected findings, run review written
+- [ ] carry-on: descriptor written, `check` gives the expected findings, run review written
+
+### 8.2 Step B
+
+- [ ] Tim has answered [Q18], [Q19], [Q23] and [Q24]
+- [ ] `docs/theory/leadsheet.md` holds the spec
+- [ ] `agents/song/leadsheet.py` works
+- [ ] Car's lead sheet written, and `compare-progression` shows no differences
+- [ ] Mama's lead sheet written, and `compare-progression` shows no differences
+- [ ] `song.py check` runs the lead-sheet checks
+
+### 8.3 Step C
+
+- [ ] Baselines captured for `scaler3.py`, `ezkeys.py` and `sections_mid.py`
+- [ ] The Chord Duration test is done on a test copy, and Tim has read the result
+- [ ] `scaler3.py` uses the loader and writes `chordDuration`
+- [ ] `ezkeys.py` uses the loader, reads the transpose and places at `song_bar_1`
+- [ ] `sections_mid.py` uses the loader and writes empty regions
+- [ ] Each writer matches its baseline, apart from the intended fixes
+- [ ] `progression.toml` and `load_spec` are retired for Car and Mama
+- [ ] The Scaler and EZkeys device facts are moved from song-model into their setup docs
+- [ ] The docs in §5 are cut down or updated
+
+### 8.4 Changes to the plan
+
+None yet.

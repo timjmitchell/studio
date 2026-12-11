@@ -242,3 +242,70 @@ The phase is done when five things hold:
 
 This phase depends on phase 0. Phase 2 starts once the first catalogs exist. `inventory.py` is
 also changed in phase 3, so the edits to it go in sequence.
+
+## 7. Progress
+
+Agents check items off and add notes as
+[the index §7](docs-to-infrastructure.md#7-working-through-the-plans) sets out. The two skills
+have separate checklists, so sessions running side by side don't edit the same lines.
+
+### 7.1 ontology-import
+
+- [ ] `scripts/ontologies.py analyse`, `fetch` and `extract` work
+- [ ] `data/ontologies/sources.toml` exists
+- [ ] `.claude/skills/ontology-import/SKILL.md` is written to skill-authoring.md
+- [ ] SKOS: analysis reported, Tim's scope decided, imported, run review written
+- [ ] SSSOM and semapv: analysis reported, Tim's scope decided, imported, run review written
+- [ ] MusicBrainz: licence checked, analysis reported, Tim's scope decided, imported, run review written
+- [ ] Queen Mary archives: searched, then imported or skipped with an event, run review written
+- [ ] `vocab.py check` resolves concepts.toml matches against the local terms, and the count is noted here
+
+### 7.2 device-capture tools
+
+- [ ] `inventory.py plugins` writes `[[bundle]]` rows
+- [ ] `scripts/catalog.py build` drafts a catalog
+- [ ] `inventory.py check` validates catalogs and integration records
+- [ ] `inventory.py check --versions` flags `on_version` mismatches
+- [ ] `inventory.py capabilities --md` regenerates control.md §1 rows between markers
+- [ ] `.claude/skills/device-capture/SKILL.md` is written to skill-authoring.md
+
+### 7.3 device-capture runs
+
+- [ ] Crystallizer: catalog rebuilt and compared with the hand-built one
+- [ ] Crystallizer: integration record written
+- [ ] Crystallizer: run review written
+- [ ] Neve 1073: inventory unit added, with Tim confirming
+- [ ] Neve 1073: four bundles probed, catalog written
+- [ ] Neve 1073: integration record written, including Unison
+- [ ] Neve 1073: run review written
+- [ ] SD3: integration half moved out of the trial TOML
+- [ ] SD3: catalog written, with its 5 vocab terms
+- [ ] SD3: song-model device facts moved into the setup doc
+- [ ] SD3: run review written
+- [ ] UAD Console: integration record corrected (`engine-set`, `subscribe`, `ua-midi-control`)
+- [ ] UAD Console: catalog written, with its reviewed and draft vocab terms
+- [ ] UAD Console: `check --versions` flags the engine schema
+- [ ] UAD Console: stale facts in software.toml, uad-console.md and control.md fixed
+- [ ] UAD Console: run review written
+- [ ] Guitar Pro 8: catalog written from the 58 draft terms
+- [ ] Guitar Pro 8: integration record written
+- [ ] Guitar Pro 8: song-model device facts moved into the setup doc
+- [ ] Guitar Pro 8: run review written
+- [ ] Logic Pro: catalog written for the parts the DAW survey covers
+- [ ] Logic Pro: integration record written from control.md, setup §6 and logic-pro-mcp
+- [ ] Logic Pro: logic-pro-mcp findings retested on en-US Logic 13, with 🧪 dates
+- [ ] Logic Pro: song-model device facts moved into the setup doc
+- [ ] Logic Pro: run review written
+
+### 7.4 Phase check
+
+- [ ] `inventory.py check` passes
+- [ ] Every pilot device has a catalog and an integration record
+- [ ] The curation baseline for each kind of device is summarised here
+- [ ] Device architecture §5 to §7 point to the new data for the pilot devices
+- [ ] The device architecture's claim about the starting-conditions pattern is corrected
+- [ ] The pilot devices' vocab/ files are retired
+
+### 7.5 Changes to the plan
+
+None yet.

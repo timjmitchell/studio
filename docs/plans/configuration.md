@@ -95,3 +95,24 @@ Two things wait for later pilots:
 
 This phase depends on phases 0 and 1. It shares `inventory.py` with phases 1 and 2, so the edits to
 that file go in sequence.
+
+## 8. Progress
+
+Agents check items off and add notes as
+[the index §7](docs-to-infrastructure.md#7-working-through-the-plans) sets out.
+
+### 8.1 Checklist
+
+- [ ] Tim has answered [A3], and whether device mappings move
+- [ ] The UAD Console setup TOML holds only configuration
+- [ ] The SD3 setup TOML holds only configuration
+- [ ] Whether Logic, Guitar Pro 8, the Neve 1073 and Crystallizer need a setup TOML is decided and noted here
+- [ ] `inventory.py check` validates the setup TOMLs
+- [ ] SD3's mappings are moved, and `sd3.py` reads the new paths
+- [ ] Check passed: `sd3.py remap-mid` output is byte for byte the same
+- [ ] The pilot outcome is recorded where Tim chose
+- [ ] The inventory skill runs `check --versions` after reading versions
+
+### 8.2 Changes to the plan
+
+None yet.

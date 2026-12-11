@@ -170,3 +170,95 @@ didn't, and each plan fixes the ones in its scope.
 - gear-vocabulary.md says "Nothing uses it yet", but `inventory.py` parses it.
 - The doc's VST3 figure of 208 of 394 bundles with subcategories didn't reproduce. Only 7 of 170
   bundles have `moduleinfo.json`. The doc's figure needs re-checking.
+
+## 7. Working through the plans
+
+The plans run over many sessions, not one. Each session does one row of the table below, in its
+own worktree and branch, and ends with a run review and a branch for Tim to review.
+
+| Session | Work | Plan |
+|---|---|---|
+| S1 | Phase 0, after Tim answers its questions | [foundations.md](foundations.md) |
+| S2 | `device-capture` on Crystallizer | [grounded-capture.md](grounded-capture.md) §2 |
+| S3 | `device-capture` on the Neve 1073 | grounded-capture.md §2 |
+| S4 | `device-capture` on Superior Drummer 3 | grounded-capture.md §2 |
+| S5 | `device-capture` on UAD Console | grounded-capture.md §2 |
+| S6 | `device-capture` on Guitar Pro 8 | grounded-capture.md §2 |
+| S7 | `device-capture` on Logic Pro: the catalog | grounded-capture.md §2 |
+| S8 | `device-capture` on Logic Pro: the integration record, from logic-pro-mcp and retests | grounded-capture.md §2 |
+| SA | `ontology-import` on SKOS | grounded-capture.md §1 |
+| SB | `ontology-import` on SSSOM and semapv | grounded-capture.md §1 |
+| SC | `ontology-import` on MusicBrainz | grounded-capture.md §1 |
+| SD | `ontology-import` on the Queen Mary archives | grounded-capture.md §1 |
+| S9 | SSSOM mapping sets | [mappings-and-coverage.md](mappings-and-coverage.md) §1 |
+| S10 | The coverage check | mappings-and-coverage.md §2 |
+| S11 | Configuration, after Tim answers [A3] | [configuration.md](configuration.md) |
+| S12 | `dataset-check` | [song-datasets.md](song-datasets.md) §2 |
+| S13 | The lead sheet and loader, after [Q18], [Q19], [Q23] and [Q24] | song-datasets.md §3 |
+| S14 | The writers | song-datasets.md §4 |
+
+Sessions SA to SD can run alongside S2 to S8. The vocabulary corrections in mappings-and-coverage
+§3 can go in during any session.
+
+### 7.1 Starting a session
+
+1. Read this index, then the plan for the session.
+2. Read the plan's Progress section: what's checked off, the notes under each item, and the
+   changes to the plan.
+3. Read the earlier run reviews in `docs/skill-runs/` for the skill the session uses.
+4. Create a new worktree and branch. Name the branch after the session, for example
+   `s2-capture-crystallizer`.
+5. Tell Tim which checklist items the session will work on.
+
+### 7.2 Checking items off
+
+Each plan ends with a Progress section that holds a checklist. Check off an item only when its
+work is done and its check has passed on real data. Under the item, add one indented note that
+tells the next agent what it needs. The note uses this pattern:
+
+```markdown
+- [x] Crystallizer catalog rebuilt and compared with the hand-built one
+  - 2026-12-12 · S2 · branch `s2-capture-crystallizer` · commit `abc1234`. The generator found 24
+    of the 26 hand-built entries. It missed *Splice* and *Reverse*, which the manual names only in
+    a table. Tim kept 30 of the 41 drafted entries. The run review is in
+    `docs/skill-runs/device-capture.md`.
+```
+
+The note gives the date, the session, the branch and the commit. It then says what was done,
+where the result is, what was surprising, and anything left open. An item that is partly done
+stays unchecked, and its note says what remains. An item that turns out not to be needed is
+struck through, with a note saying why and who decided.
+
+### 7.3 Changing the plan
+
+A plan is a starting point, and a session will find things the plan didn't foresee. When the work
+calls for a change, follow these steps:
+
+1. Stop and tell Tim what you found, and propose the change.
+2. If Tim agrees, edit the plan's body so it says what is now true.
+3. Add an entry under "Changes to the plan" at the end of the plan's Progress section.
+4. Add, remove or reword checklist items to match.
+
+A change entry follows this pattern:
+
+```markdown
+- 2026-12-12 · S2 · `[[bundle]]` gains a `variant` field, because the Neve 1073's four bundles
+  differ by DSP or native and legacy or current. Tim agreed on 2026-12-12. Changed foundations §3.1.
+```
+
+A change that touches another plan is logged in both plans. A change to the approach, the pilot
+set or the rules in §1 to §3 of this index is also logged in §8 below.
+
+### 7.4 Ending a session
+
+1. Run the run review.
+2. Update the checklist and its notes.
+3. Commit with the trailers in [foundations §1.3](foundations.md#13-git-trailers), and leave the
+   branch for Tim.
+4. Tell Tim which items are done, what changed in the plan, and which session comes next.
+
+## 8. Changes to the approach
+
+Changes to §1 to §3 of this index are logged here, one dated entry each, in the pattern of §7.3.
+
+None yet.

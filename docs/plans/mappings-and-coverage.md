@@ -133,3 +133,30 @@ until after this phase. By then the kinds can be derived from grounded data, as
 ## 6. Dependencies
 
 This phase depends on phases 0 and 1. It can run alongside phase 1's later devices.
+
+## 7. Progress
+
+Agents check items off and add notes as
+[the index §7](docs-to-infrastructure.md#7-working-through-the-plans) sets out.
+
+### 7.1 Checklist
+
+- [ ] `docs/ontology/mappings/` holds the pilot catalog-to-concepts set
+- [ ] The device-to-device set for Logic, Console and SD3 is written
+- [ ] `vocab.py sssom` exports TSV, and `sssom validate` passes
+- [ ] `vocab.py check` validates predicates and justifications
+- [ ] Check passed: the 29 reviewed mappings round-trip
+- [ ] Tim has answered [V1]
+- [ ] `vocab.py coverage` works over the pilot data
+- [ ] The coverage-check skill is written to skill-authoring.md
+- [ ] Check passed: "monitor mix", "cue", "darker" and "MidiLoop" give the expected results
+- [ ] The coverage-check run review is written
+- [ ] model.md corrections made (Q2, §4.1, §4.2)
+- [ ] concepts.toml corrections made (Studio Ontology note, Q47)
+- [ ] gear-vocabulary.md and studio-vocabulary corrections made (the "Nothing uses it yet" line, counts, VST3 figure)
+- [ ] The "Monitoring" collision and the preferences.md duplication are settled with Tim
+- [ ] Gear-vocabulary split done, with `kinds` and `units --kind` output unchanged
+
+### 7.2 Changes to the plan
+
+None yet.

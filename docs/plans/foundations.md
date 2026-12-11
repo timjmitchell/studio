@@ -161,3 +161,27 @@ This needs Tim's agreement, because the device skill currently calls vocab/ "the
 ## 5. Dependencies
 
 Phase 0 depends on nothing. Every later phase depends on it.
+
+## 6. Progress
+
+Agents check items off and add notes as
+[the index §7](docs-to-infrastructure.md#7-working-through-the-plans) sets out.
+
+### 6.1 Checklist
+
+- [ ] Tim has answered [Q39], [V2], [Q41], [A1] and [A4]
+- [ ] Tim has confirmed that the evidence fields stay on their records (§1.4)
+- [ ] Tim has agreed that the vocab/ terms join the catalogs (§3.2)
+- [ ] If [Q41] is yes, the standing agreement is recorded in CLAUDE.md
+- [ ] `data/lineage/README.md` holds the lineage spec, including the PROV-O mapping of the evidence fields
+- [ ] Song-model §4.8 and studio-vocabulary §5.5 are cut to their rationale and a link
+- [ ] `scripts/lineage.py append` works
+- [ ] `scripts/lineage.py check` works
+- [ ] Check passed: Car's 2026-12-06 decision back-filled into a scratch log passes `check`
+- [ ] `.claude/skills/_includes/run-review.md` is written
+- [ ] The integration schema draft is written down, in `data/integrations/README.md`
+- [ ] The catalog schema draft is written down, beside the Crystallizer catalog
+
+### 6.2 Changes to the plan
+
+None yet.
