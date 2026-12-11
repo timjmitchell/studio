@@ -1,14 +1,14 @@
 # Logic control log
 
 This log keeps the dated tests, failures and research behind the
-[Logic Pro setup](../../data/setup/logic-pro.md). On 2026-12-05 the setup doc was cut down to
+[Logic Pro setup](../../data/user-notes/logic-pro.md). On 2026-12-05 the user note was cut down to
 the methods we use. The whole earlier doc is archived below, unchanged: sections 1–3 as of the
 last commit, sections 4–6 as of 2026-12-05. Paths and anchors inside the archive point at the
 old layout.
 
 ## Conclusions (2026-12-05)
 
-These are the decisions the tests led to. The setup doc holds the methods themselves.
+These are the decisions the tests led to. The user note holds the methods themselves.
 
 - MIDI goes into a session through a copy of the midi-import template: import at bar 1, move
   each region onto its template track, then fix the tempo, time signatures, markers and the bass

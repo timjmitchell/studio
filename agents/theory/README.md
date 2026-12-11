@@ -43,7 +43,7 @@ These runs were checked by hand on 2026-12-04 🧪:
   says E and every section starts and ends on an E major chord. It's E with ♭III, ♭VI and ♭VII
   (G, C, D) borrowed, the usual rock mixture, and the script counts those as a G major scale. Its
   GP5 and MIDI are the same transcription (see the
-  [Guitar Pro setup](../../data/setup/guitar-pro-8.md#1-files)).
+  [Guitar Pro setup](../../data/user-notes/guitar-pro-8.md#1-files)).
 - A MIDI file whose first bar is a pickup (3/8 at tick 0) was read as 4/4, which put every bar
   1.5 beats late and the inferred chords off. Fixed 2026-12-04: the file's own time signature at
   tick 0 now replaces the 4/4 default. Some Might Say's output is unchanged.

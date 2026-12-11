@@ -7,7 +7,7 @@ Scaler 3. It writes a MIDI file to drag onto the EZkeys Song Track, or an `.ezk2
 - **Status:** first pass, 2026-12-05. The MIDI file for Car was written and read back 🧪. A
   project written from the Carry On template reads back correctly, but hasn't been loaded in
   EZkeys yet ❓.
-- **Setup doc:** [EZkeys 2](../../data/setup/ezkeys-2.md) (file format, where things live)
+- **User note:** [EZkeys 2](../../data/user-notes/ezkeys-2.md) (file format, where things live)
 - **Script:** `ezkeys.py` (needs `mido` for `mid`). Usage is in its docstring. It reads the
   progression with `agents/scaler/scaler3.py`'s parser, so voicings and sections mean the same
   thing in both.

@@ -1,6 +1,6 @@
 # This file lists facts about Tim's UAD Console. 🚧 It's a draft (2026-12-06): SD3 and UAD
-# Console are trying this shape before the other setup docs move to it. See
-# data/setup/README.md.
+# Console are trying this shape before the other user notes move to it. See
+# data/user-notes/README.md.
 #
 # Only facts go here. uad-console.md says how Tim uses Console, what he has decided and how
 # Console works. The inventory has Console's identity and versions (data/inventory/software.toml,

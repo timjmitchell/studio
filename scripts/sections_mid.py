@@ -7,7 +7,7 @@
 Reads a progression TOML (agents/scaler/README.md). Each section in the timeline becomes its own
 MIDI track holding that section's chords (block chords in their voicings) at its bars, and a marker
 meta event at its start. Imported into Logic, each track becomes one region named after the
-section, at its bar; markers are then made from the regions (data/setup/logic-pro.md §6.3,
+section, at its bar; markers are then made from the regions (data/user-notes/logic-pro.md §6.3,
 "Bring in named sections" and "Markers from section regions"). No tempo is written, so the
 project's own tempo map stays in charge.
 

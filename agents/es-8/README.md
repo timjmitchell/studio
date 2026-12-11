@@ -14,4 +14,4 @@ split brackets mean in detail (separate outputs or a mix) is inferred, not yet c
 To get an export, Tim clicks **Librarian → EXPORT** in the ES-8 Editor. The Editor reads the
 unit and saves a `.bel` file. `es8.py` reads the newest `.bel` in `~/Downloads` by default. The
 file format, the patch naming code and the bank plan are in the
-[ES-8 setup](../../data/setup/boss-es-8.md).
+[ES-8 setup](../../data/user-notes/boss-es-8.md).

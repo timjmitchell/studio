@@ -11,7 +11,7 @@ are in [foundations §3](../docs/plans/foundations.md#3-data-conventions).
 | [catalogs/](catalogs/README.md) | One catalog per device: its vocabulary, in the developer's words |
 | [runs/](runs/README.md) | Agent observability records, one per run |
 | [provenance/](provenance/README.md) | PROV-O records for writes outside the repo, and the provenance spec |
-| [setup/](setup/README.md) | Tim's notes on each device |
+| [user-notes/](user-notes/README.md) | Tim's notes on each device |
 | [manuals/](manuals/INDEX.md) | Developer manuals, converted to Markdown |
 
 ## Ids

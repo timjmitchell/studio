@@ -229,7 +229,7 @@ def markdown(data: dict) -> str:
     lines += [f"**Channels:** {n_strips} visible strips · driver (I/O Matrix) {drv.get('input_routes', '?')} in / "
               f"{drv.get('output_routes', '?')} out · I/O preset: {drv.get('io_preset') or ('Default' if drv.get('io_default') else '(untitled)')}"
               f" · Console session: {drv.get('console_session', '?')}{' (unsaved changes)' if drv.get('session_dirty') else ''}"
-              " (see data/setup/uad-console.md, Channels and names)", ""]
+              " (see data/user-notes/uad-console.md, Channels and names)", ""]
     for dev in data["devices"]:
         lines += [f"## {dev['name']}", ""]
         roles = []

@@ -8,7 +8,7 @@
 > | **This doc** | Rules for sources, derivation, conventions, what goes where, queries and execution |
 > | [inventory/](../../data/inventory/README.md) | The structured data (TOML) for units, ports and connections, and the one door to each device (`inventory.py show`) |
 > | [studio-overview.md](overview.md) | One-page human summary |
-> | [UAD Console setup](../../data/setup/uad-console.md) | How Console and the monitor mixes are set up, from the live engine and Tim |
+> | [UAD Console setup](../../data/user-notes/uad-console.md) | How Console and the monitor mixes are set up, from the live engine and Tim |
 > | [Manuals to add](../../data/manuals/to-add.md) | Owned gear and software with no manual yet |
 > | [model.md](../ontology/model.md) | Theory (concepts, principles, entities, the cascade) |
 
@@ -48,7 +48,7 @@ Every fact carries its source:
 |---|---|---|
 | 🏷 | **Probe**: read off the machine (`system_profiler`, `ioreg`, CoreMIDI, plugin folders, `Info.plist`, `df`, the UA engine, Console files) | Yes, by script |
 | 📘 | **Manual**: `data/manuals/` | Yes |
-| 📄 | **Repo note**: setup docs, rig plan, song docs | Yes |
+| 📄 | **Repo note**: user notes, rig plan, song docs | Yes |
 | 🔎 | **Lookup**: developer site or web | Mostly |
 | 👤 | **Tim**: only he knows | No |
 | ❓ | Open: needs an answer | |
@@ -88,7 +88,7 @@ from a script, not a hand-kept list.
 
 **R3.** Live state beats saved state, and saved state beats notes. Notes are dated
 observations, never the source of truth for current settings.
-> *Example:* the MIDI Guitar 3 notes (now its setup doc) said version 3.0.55 was installed, but the app is
+> *Example:* the MIDI Guitar 3 notes (now its user note) said version 3.0.55 was installed, but the app is
 > now 3.0.74. They also said "guitar on x8 input 4", but the live Console names that input
 > "A4 Mic" and has the guitar DI on Twin X input 2.
 
@@ -236,7 +236,7 @@ detail, including the engine's command list, MIDI and key commands, is in
 |---|---|---|---|---|
 | **UA Mixer Engine**, TCP 127.0.0.1:4710, null-terminated `get <path>` → JSON | Console: devices, inputs, sends, monitor mixes, mirrors, monitor section | ✅ 2026-10-11 | ❓ `set` not tried | Paths: `/devices/N`, `/devices/N/inputs/M`, `/devices/N/outputs/M` |
 | **Console files**: `Sessions/*.uadmix`, `IOPresets/*.uadio` (XML) | Saved Console configurations | ✅ | as files, then load in Console | 33 saved sessions |
-| **Logic via AppleScript UI** | Control bar, transport, click, track list, project path | ✅ | ✅ click toggle (2026-10-06) | [Session notes](../../music/hot-fog/arbitrary-overlord/session-notes.md), [Logic Field Notes §4](../../data/setup/logic-pro.md) |
+| **Logic via AppleScript UI** | Control bar, transport, click, track list, project path | ✅ | ✅ click toggle (2026-10-06) | [Session notes](../../music/hot-fog/arbitrary-overlord/session-notes.md), [Logic Field Notes §4](../../data/user-notes/logic-pro.md) |
 | **MCU** over the Network DAW Control Session | DAW faders, track names, transport | ❓ | ❓ | Console has it set as an MCU surface; see [uad-midi-ai](../research/uad-midi-ai.md) |
 | **MIDI PC / CC / SysEx** (VE-500, UM-ONE, Launchkey) | VE-500 patches and parameters; DIN gear | ❓ | ❓ | [VE-500 MIDI Implementation](../../data/manuals/boss-roland/Boss-VE-500-MIDI-Implementation.md) |
 | **Files** | Repo records, format conversions | ✅ | ✅ | `scripts/` |
@@ -250,7 +250,7 @@ State for undo, and log an Event.
    the rest of the studio: pedalboard, MIDI, controllers.
 2. The first-pass notes (2026-10-11) were retired on 2026-12-04. Units went to `inventory/`,
    the developer glossary to [docs/ontology/](../ontology/README.md), the Console and
-   monitor-mix notes to the [UAD Console setup](../../data/setup/uad-console.md), plugin
+   monitor-mix notes to the [UAD Console setup](../../data/user-notes/uad-console.md), plugin
    families to [plugins.md](plugins.md), the parking lot to
    [manuals to add](../../data/manuals/to-add.md), and the open questions to §10 below. The
    old notes are in git history before that date.
@@ -262,7 +262,7 @@ State for undo, and log an Event.
 4a. Add a drift check that compares each snapshot's Console input names (and signal present
    on the meters) with the inventory's connections, and lists mismatches: stale labels,
    unlabelled inputs with signal, labelled inputs that are silent.
-5. Fix the stale notes: the MIDI Guitar 3 version and input in its setup doc.
+5. Fix the stale notes: the MIDI Guitar 3 version and input in its user note.
 6. Make `sources.toml` the Product registry by adding mirrored HTML manuals and owned gear
    without manuals.
 7. Test a safe write on the UA engine, with Tim watching Console: `set` one harmless value,

@@ -9,7 +9,7 @@ status = "owned"
 product = { developer = "Apple", model = "Logic Pro", version = "11.2.2" }
 functions = ["record", "play", "mix", "host"]
 runs_on = "mac-studio"
-setup = "data/setup/logic-pro.md"
+user_notes = "data/user-notes/logic-pro.md"
 
 ports = [
   { id = "main-out", label = "Main output (Output 1-2)", direction = "out", signal = "audio", medium = "virtual" },
@@ -110,7 +110,7 @@ functions = ["convert", "host"]
 runs_on = "mac-studio"
 notes = "Polyphonic guitar → MIDI; hosts software instruments. Clean input: x8 input 4 (ES-8 TUNER → Peterson → JHS Clover → snake 4). MIDI Guitar 2 (2.2.1) also installed."
 manual = "data/manuals/plugins/MIDI-Guitar-3/"
-setup = "data/setup/midi-guitar-3.md"
+user_notes = "data/user-notes/midi-guitar-3.md"
 
 [[unit]]
 id = "superior-drummer-3"
@@ -122,7 +122,7 @@ functions = ["generate"]
 runs_on = "mac-studio"
 notes = "Kits, grooves and MIDI scripted by agents/sd3/sd3.py. EZdrummer and EZbass also installed; EZkeys 2 has its own unit."
 manual = "data/manuals/plugins/Superior-Drummer-3-Manual.md"
-setup = "data/setup/superior-drummer-3.md"
+user_notes = "data/user-notes/superior-drummer-3.md"
 
 [[unit]]
 id = "ezkeys-2"
@@ -134,7 +134,7 @@ functions = ["generate"]
 runs_on = "mac-studio"
 notes = "Keys instrument (pianos, Rhodes, organs…) with a Song Track of MIDI and chords. AU and VST3, plus standalone app. Same plain-text state format as SD3."
 manual = "data/manuals/plugins/EZkeys-2-Operation-Manual.md"
-setup = "data/setup/ezkeys-2.md"
+user_notes = "data/user-notes/ezkeys-2.md"
 
 [[unit]]
 id = "melodyne-5"
@@ -155,7 +155,7 @@ product = { developer = "Plugin Boutique", model = "Scaler 3", version = "3.4.0"
 runs_on = "mac-studio"
 notes = "Standalone Scaler 3.app plus AU/VST/VST3/AAX. Scaler 2 is its own unit (scaler-2)."
 manual = "data/manuals/plugins/Scaler-3-User-Guide.md"
-setup = "data/setup/scaler-3.md"
+user_notes = "data/user-notes/scaler-3.md"
 
 [[unit]]
 id = "scaler-2"
@@ -164,9 +164,9 @@ kinds = ["composition-tool"]
 status = "owned"
 product = { developer = "Plugin Boutique", model = "Scaler 2", version = "2.9.1" }
 runs_on = "mac-studio"
-notes = "AU/VST3 in Logic. Presets (.aupreset) and chord sets are XML an agent can read and write; see the setup doc."
+notes = "AU/VST3 in Logic. Presets (.aupreset) and chord sets are XML an agent can read and write; see the user note."
 manual = "data/manuals/plugins/Scaler-2-Manual.md"
-setup = "data/setup/scaler-2.md"
+user_notes = "data/user-notes/scaler-2.md"
 
 [[unit]]
 id = "guitar-pro-8"
@@ -177,7 +177,7 @@ product = { developer = "Arobas Music", model = "Guitar Pro 8", version = "8.1.5
 runs_on = "mac-studio"
 notes = "Guitar Pro 7 also installed."
 manual = "data/manuals/daw-video/Guitar-Pro-8-user-guide.md"
-setup = "data/setup/guitar-pro-8.md"
+user_notes = "data/user-notes/guitar-pro-8.md"
 
 [[unit]]
 id = "uad-console"
@@ -193,7 +193,7 @@ notes = """The front end of the Apollos' DSP mixer: monitor mixes, inputs, Uniso
 11.9.0 (the UAD software); the engine's root `Version` property 12.0.0, protocol 1.0.0. State is read live from the
 engine (TCP 4710) and from its files in ~/Documents/Universal Audio/."""
 manual = "data/manuals/controllers-interfaces/UAD-Console/"
-setup = "data/setup/uad-console.md"
+user_notes = "data/user-notes/uad-console.md"
 
 [[unit]]
 id = "ua-midi-control"

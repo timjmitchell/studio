@@ -10,7 +10,7 @@ functions = ["control"]
 place = "desk"
 notes = "CoreMIDI ports: 'Launchkey Mini MK4 25 MIDI' (keys, pads) and '… DAW' (control-surface mode)."
 manual = "data/manuals/controllers-interfaces/Novation-Launchkey-Mk4-Mini-25-User-Guide.md"
-setup = "data/setup/launchkey-mini-mk4.md"
+user_notes = "data/user-notes/launchkey-mini-mk4.md"
 
 ports = [
   { id = "usb", label = "USB-C", direction = "bidirectional", signal = "data", connector = "usb-c" },

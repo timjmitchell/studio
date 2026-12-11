@@ -3,7 +3,7 @@
 # ///
 """Read and write Scaler 3 presets (.s3p for the standalone app, .aupreset for Logic).
 
-The format is undocumented; the notes are in data/setup/scaler-3.md. An .s3p file is the raw
+The format is undocumented; the notes are in data/user-notes/scaler-3.md. An .s3p file is the raw
 plug-in state; an .aupreset is an XML plist whose `jucePluginState` holds the same bytes. So
 every command accepts either.
 

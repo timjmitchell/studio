@@ -882,7 +882,7 @@ Documents. What a Document holds is described by **facets**, not separate types.
 | `staff` | MusicXML, score |
 | `performance` | MIDI |
 | `structure` | section map |
-| `reference` | manual, setup doc, research |
+| `reference` | manual, user note, research |
 
 | Property | Notes |
 |---|---|
@@ -890,7 +890,7 @@ Documents. What a Document holds is described by **facets**, not separate types.
 | `facets` | list from the table above |
 | `canonical` | `true` for the version that wins (e.g. the Google Doc lyrics) |
 | `file` or `url` | → File, or an external link (Google Doc, Obsidian) |
-| `confidence` | for reference docs: manual (the developer's view) vs setup doc (Tim's view) |
+| `confidence` | for reference docs: manual (the developer's view) vs user note (Tim's view) |
 
 ### Session
 
@@ -964,7 +964,7 @@ Devices with no Units; this doc still calls them reference Products in places (*
 | `documented_version` | the version the manual describes |
 | `constraints` | fixed assignments and budgets the agent must respect, e.g. UA: ALT 1/2 → line 1-2 / 3-4; monitor mixes vs virtual channels share the driver's I/O channel count |
 
-What Tim has observed, tested or decided about a Device belongs in its Unit's setup doc (§6.5),
+What Tim has observed, tested or decided about a Device belongs in its Unit's user note (§6.5),
 even when it would hold for every copy (e.g. SD3's undocumented file format). Each Device's exact
 terms form its own vocabulary, mapped to the reference concepts with SSSOM (§4.1a,
 [README](README.md)).
@@ -1137,15 +1137,15 @@ more forms, with its own installed version. **[Q4]**
 | `presets` | → Preset |
 | `current_state` | → State (declared or last observed) |
 | `nickname` | what you call it, if different ("the X5") |
-| `setup` | → the setup doc, `data/setup/<unit id>.md`: Tim's view of this Unit (see below) |
+| `user_notes` | → the user note, `data/user-notes/<unit id>.md`: Tim's view of this Unit (see below) |
 
-A **setup doc** is a view, not an entity. It gathers everything about one Unit in one place:
+A **user note** is a view, not an entity. It gathers everything about one Unit in one place:
 the Product and its manuals, how the Unit is configured, its sessions and presets, how to
 read its live state and control it, the agents that act on it, and what it pairs with. Each
 of those is its own concept (Product, State, Preset, Connection); nothing is stored *as* a
-setup. A setup doc is the entry point for an agent working with that Unit (decided
+setup. A user note is the entry point for an agent working with that Unit (decided
 2026-12-04). It covers exactly one Unit: a group of Units, such as "the drum setup", is a Rig
-or a Scenario, and its doc links to the setup docs. The Product is the developer's view and
+or a Scenario, and its doc links to the user notes. The Product is the developer's view and
 the setup is Tim's.
 
 ### 6.6 Signal
@@ -1321,7 +1321,7 @@ Product can have several. Like every concept, each function has everyday words a
 | `host` | runs or contains other Units | run, load | Mac Studio, Logic, Apollo (Unison/DSP), MIDI Guitar 3 (hosts synths) |
 | `store` | holds files | save, back up | Samsung_X5, ThunderBay RAID, Google Drive, iCloud |
 | `author` | reads and writes song data | write, chart, tab out | Guitar Pro, Scaler, Google Docs, Logic score editor |
-| `document` | describes another thing | look it up | manuals, setup docs |
+| `document` | describes another thing | look it up | manuals, user notes |
 
 `emulate` is deliberately *not* a function. It's a relationship to a reference device
 (§6.3), and works alongside whatever the product does (`process`, `generate`).
@@ -1393,7 +1393,7 @@ embodiment: physical
 kind: effect-device        # vocal processor
 functions: [process, mix, convert, control]
 control_surfaces: [midi-pc, midi-cc, editor-app]
-components: [input-stage, vocal-fx (lead-fx, multi-fx, reverb, harmony…), mixer]   # setup doc §1
+components: [input-stage, vocal-fx (lead-fx, multi-fx, reverb, harmony…), mixer]   # user note §1
 ports:                     # port names from the Owner's Manual panel diagram
   - { name: MIC IN,       direction: in,  connector: xlr,       protocols: [analog-balanced],   audio_level: mic }         # phantom power available
   - { name: INST INPUT,   direction: in,  connector: ts,        protocols: [analog-unbalanced], audio_level: instrument }  # drives HARMONY/VOCODER chord detection
@@ -1594,7 +1594,7 @@ events: []                 # performances once it's played live
 | Parameter | Parameter Guides, MIDI Implementation docs (e.g. VE-500) | Not extracted |
 | State / Preset | UA engine (live), Console `.uadmix` files, VE-500 Editor, Logic sessions | Read on demand; not stored |
 | Emulation / reference products | UAD manual (plugin histories) | Missing |
-| Signal | MG3 and VE-500 setup docs (prose) | Not named |
+| Signal | MG3 and VE-500 user notes (prose) | Not named |
 | Place | `place` fields in `data/inventory/` | Mostly `"?"` |
 | Format | `docs/research/music-formats/investigation.md` | Not tied to Products |
 | Technique | `docs/research/named-techniques.md` (seed log) | |

@@ -2,7 +2,7 @@
 
 This is the **query surface** for studio agents and the one door to every device. It records
 what's here, its ports, and how it's wired. To work with a device, find it, then `show` it: the
-output lists every level there is for it, from the setup doc and catalog to the manual and the
+output lists every level there is for it, from the user note and catalog to the manual and the
 studio preferences that involve it. The rules
 for deriving this data are in [docs/studio/inventory.md](../../docs/studio/inventory.md); the open
 questions are at its end ([§10](../../docs/studio/inventory.md#10-open-questions)).

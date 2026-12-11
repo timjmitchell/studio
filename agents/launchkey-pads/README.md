@@ -16,7 +16,7 @@ SD3 projects and kit presets). Making an SD3 kit answer to those notes is the
 [sd3](../sd3/README.md) agent's job.
 
 Product knowledge it relies on stays with the manuals:
-[Launchkey setup](../../data/setup/launchkey-mini-mk4.md)
+[Launchkey setup](../../data/user-notes/launchkey-mini-mk4.md)
 (Components, Custom modes) and the
 [Launchkey User Guide](../../data/manuals/controllers-interfaces/Novation-Launchkey-Mk4-Mini-25-User-Guide.md)
 ("Pad Custom Modes").

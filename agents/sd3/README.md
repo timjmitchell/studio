@@ -15,7 +15,7 @@ some of the moved notes (see the method below).
 | [sd3.py](sd3.py) | The tool: `kit`, `grooves`, `to-mid`, `from-mid`, `map`, `adapt`, `remap-mid`, `wrap` / `unwrap`. Usage in its docstring |
 
 Product knowledge it relies on stays with the manuals:
-[SD3 setup](../../data/setup/superior-drummer-3.md) (file formats,
+[SD3 setup](../../data/user-notes/superior-drummer-3.md) (file formats,
 where things live).
 
 `sd3.py` never overwrites: every write refuses if the output exists.
@@ -97,7 +97,7 @@ can be read by cutting the AU preset plist that holds `jucePluginState` out of
 `Alternatives/000/ProjectData`. This route rewrites each file; adapting the kit (above) covers
 every file at once.
 
-An alternative, not used here, is a MIDI In preset per kit ([SD3 setup, MIDI In / E-Drums preset files](../../data/setup/superior-drummer-3.md#midi-in--e-drums-preset-files--format-)). It only remaps live input, not the
+An alternative, not used here, is a MIDI In preset per kit ([SD3 setup, MIDI In / E-Drums preset files](../../data/user-notes/superior-drummer-3.md#midi-in--e-drums-preset-files--format-)). It only remaps live input, not the
 Song Track.
 
 

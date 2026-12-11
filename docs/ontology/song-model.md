@@ -239,7 +239,7 @@ own term for it:
 | Logic *track* | solution (Logic Pro) | a lane in a Session that holds regions and feeds a channel strip; Tim's template has a track named *Song* for sections and chords |
 | GP *Track* | solution (Guitar Pro) | one instrument's staff in a file, with its own tuning and capo; maps to a part |
 | MIDI *track* | solution (SMF format) | a chunk of events in a MIDI file; maps to a part or, in `sections_mid.py` output, to a section |
-| Scaler *Main Track* | solution (Scaler 3) | the Arrange page timeline (data/setup/scaler-3.md §3) |
+| Scaler *Main Track* | solution (Scaler 3) | the Arrange page timeline (data/user-notes/scaler-3.md §3) |
 | EZkeys / SD3 *Song Track* | solution (Toontrack) | the plug-in's own arrangement timeline of MIDI loops |
 | Logic *Chord track* | solution (Logic Pro 11) | the global track of chords that Session Players follow ✅ (User Guide, "Global Chord track and region chords") |
 
@@ -297,7 +297,7 @@ Several devices can store chord information aligned to the time grid. Scaler, EZ
 with timing but no notes, and their grooves and performances are MIDI that follows it. Logic keeps
 the grid and the harmony as global tracks (Signature, Tempo, Arrangement and Marker, Chord), and
 its Session Players follow the Chord track. SD3 has the grid and grooves but no harmony. EZbass has
-no setup doc or mirrored manual yet, so its fit is ❓.
+no user note or mirrored manual yet, so its fit is ❓.
 
 Lyrics are also song components, and the vocal part's events are syllables at positions, and pitches
 form the melody. "This chord over this word" is the harmony layer and the vocal part
@@ -338,7 +338,7 @@ the lead sheet say which source they came from, and a disagreement between sourc
 | Words | `lyrics.md` or the Google Doc for the text; GP vocal-track syllables and MIDI lyric events for timing; a chart for which chord a word falls under | the chart gives order, the transcriptions give position |
 
 Two sources only count as two if they're independent. A MIDI file can be an export of the GP file
-(Steppin' Stone, data/setup/guitar-pro-8.md §1), so compare track names and markers first. Each
+(Steppin' Stone, data/user-notes/guitar-pro-8.md §1), so compare track names and markers first. Each
 source also has a bar map onto song bars (Mama's GP5 runs 2 bars behind from the solo on).
 
 Some of this crossover already exists in the theory agent. `theory.py sources` lines up a chart,
@@ -381,7 +381,7 @@ pitch after its transpose, the target's ticks and data structures.
 
 ## 3. What exists today
 
-This section describes what exists today: the file that holds a song's chords, and the decisions already in force for the devices that play them. Several of the decisions are device facts that belong in the devices' setup docs (`data/setup/<unit>.md`) once the migration (§6) rewrites them.
+This section describes what exists today: the file that holds a song's chords, and the decisions already in force for the devices that play them. Several of the decisions are device facts that belong in the devices' user notes (`data/user-notes/<unit>.md`) once the migration (§6) rewrites them.
 
 ### 3.1 The progression file
 
@@ -478,7 +478,7 @@ How the imports fit under each option:
   whether GP8 keeps the chord symbols on import is ❓.
 - Logic can import MusicXML as MIDI regions on tracks matched by name ✅. Whether `<harmony>`
   symbols land on Logic's Chord track is ❓; today's route is block-chord MIDI regions on the Song
-  track (data/setup/logic-pro.md §6.3).
+  track (data/user-notes/logic-pro.md §6.3).
 - MusicXML from elsewhere (a Logic score export, a transcription) would be read as a source, the
   same as a GP or MIDI file, not as the master.
 
@@ -516,7 +516,7 @@ Car's four charts stay alternatives within one song, as model **[Q12]** defaults
 
 A DAW, a plug-in or a standalone instrument can store song data in its own files, most often as
 user presets. For example, Scaler 3 has 7 Sketch Lanes of 8 chords, and a lane plays each chord
-for the Chord Duration ✅ (data/setup/scaler-3.md §3). Chord Duration is saved in two places
+for the Chord Duration ✅ (data/user-notes/scaler-3.md §3). Chord Duration is saved in two places
 that disagree, which §7 takes up.
 
 A **preset** stays a named, saved State (model §6.4). `Car.s3p`, `Car Rhodes chords.ezk2p` and
@@ -872,7 +872,7 @@ capabilities, and how it interprets music decisions and recordings (Tim, 2026-12
 already exists, kept in four places:
 
 - The developer's manual, converted to Markdown, in `data/manuals/`.
-- Tim's setup doc for the device, in `data/setup/`: how it's set up, read and controlled.
+- Tim's user note for the device, in `data/user-notes/`: how it's set up, read and controlled.
 - Mapping data files that scripts and skills read, such as the SD3 kit map
   (`agents/sd3/midi-maps/yamaha-for-midi.toml`), the drum roles (`agents/sd3/roles.toml`) and the
   developer-term glossary ([glossary.md](glossary.md)).
@@ -923,9 +923,9 @@ that it used to lay out the lanes, so the two can't disagree.
 | MusicXML / MIDI exports | interchange | everything in the lead sheet; voiced parts as notes | nothing | provenance and unknowns (MusicXML); symbols and sections (MIDI keeps only markers and notes) | the export file, regenerated, never edited |
 | Theory agent | reader (checks and analysis) | all of it | key estimates, part centres and modes, positions (advice view) | — | `data/theory/*.toml` |
 
-### 5.5 What each setup doc gets
+### 5.5 What each user note gets
 
-Each software's setup doc would get one section with the same four parts, so it describes the
+Each software's user note would get one section with the same four parts, so it describes the
 software in relation to the master:
 
 1. What it reads from the song records, and through which writer.
@@ -933,7 +933,7 @@ software in relation to the master:
 3. What it can't represent, and what the writer does about it (drop, approximate, refuse).
 4. Where its settings live, and which of them the writer reads instead of asking.
 
-The notes below are the content for those sections, from what the setup docs already say.
+The notes below are the content for those sections, from what the user notes already say.
 
 In Scaler 3 with DAW Sync on, the Main Track's bar 1 plays at host bar 1 ✅, so the writer
 puts song bar 1 at the Session's `song_bar_1` (beat 40 for Car) and has no `start_bar` of its
@@ -1003,11 +1003,11 @@ Nothing is written until the design is agreed.
      section; describe the Scaler preset's entry and its lane rule.
    - [agents/ezkeys/README.md](../../agents/ezkeys/README.md): read the lead sheet; transpose
      from the template.
-   - [data/setup/scaler-3.md](../../data/setup/scaler-3.md) §3 and §5,
-     [ezkeys-2.md](../../data/setup/ezkeys-2.md) §3,
-     [superior-drummer-3.md](../../data/setup/superior-drummer-3.md) §2.2,
-     [logic-pro.md](../../data/setup/logic-pro.md) §5 and §6.3,
-     [guitar-pro-8.md](../../data/setup/guitar-pro-8.md) §1: add the four-part section from §5.5
+   - [data/user-notes/scaler-3.md](../../data/user-notes/scaler-3.md) §3 and §5,
+     [ezkeys-2.md](../../data/user-notes/ezkeys-2.md) §3,
+     [superior-drummer-3.md](../../data/user-notes/superior-drummer-3.md) §2.2,
+     [logic-pro.md](../../data/user-notes/logic-pro.md) §5 and §6.3,
+     [guitar-pro-8.md](../../data/user-notes/guitar-pro-8.md) §1: add the four-part section from §5.5
      and replace progression references.
    - `scripts/sections_mid.py` docstring.
    - The song docs for Car, The Killing Moon and Mama: frontmatter cut to title, artist, project,

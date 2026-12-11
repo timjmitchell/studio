@@ -9,7 +9,7 @@ This page lists each developer's own terms and the reference concept in
 or an observed file when the format is undocumented. The method is described in
 [model §4.1a](model.md#41a-reference-and-solution-architecture-layers), and the mappings will
 be exported as SSSOM. For the UA cue rules and how Tim monitors, see the
-[UAD Console setup](../../data/setup/uad-console.md).
+[UAD Console setup](../../data/user-notes/uad-console.md).
 
 | Term | Product | Meaning there | Maps to (relation) | Source |
 |---|---|---|---|---|

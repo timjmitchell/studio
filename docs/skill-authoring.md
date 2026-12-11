@@ -98,7 +98,7 @@ Add up the skill body and every pointer the session follows, at the size of what
 Count every pointer cited as an authority, whether or not you marked it required. Then cut the load:
 
 - Link the narrowest thing that answers the question: one section of a manual, not the whole
-  manual; one setup doc, not the folder.
+  manual; one user note, not the folder.
 - List what the skill loads in a table: what it reads, at what path, and whether it is required.
   Write the table while you write the skill.
 
@@ -127,7 +127,7 @@ drives) are always fragile.
 ### What belongs in a skill
 
 Write each line as the rule in force, in the present tense, addressed to the session: "Read the
-setup doc before the manual." For every line, judge what the session does differently because it
+user note before the manual." For every line, judge what the session does differently because it
 read it. Where the answer is nothing, cut the line or rewrite it as the instruction it implies.
 
 Put the skill's history, its design decisions and its test reports in `git log` and the docs, not in
@@ -176,7 +176,7 @@ Write each instruction as an action for the session, with the verb first. Put th
 the action or after it. When a sentence says what something else does, make that thing the subject
 and give it a verb for what it does.
 
-- "Read the unit's setup doc before its manual."
+- "Read the unit's user note before its manual."
 - "Run `uv run scripts/inventory.py check` after every edit to the inventory."
 - "Ask Tim before any write to the UA engine, and show a dry run."
 - "Use a blocking hook when nobody can undo the wrong act afterwards."
@@ -194,7 +194,7 @@ Put one idea in each sentence, and make every clause add something new. When a s
 rules, split it. Cut a rule's reason, unless the session needs the reason to handle a case the rule
 does not cover.
 
-- "The device skill reads the setup doc first. The inventory skill reads it only when a fact
+- "The device skill reads the user note first. The inventory skill reads it only when a fact
   differs."
 - "For each unit, judge whether its first kind is the one Tim calls it by. The answer decides the
   order of its `kinds` list."

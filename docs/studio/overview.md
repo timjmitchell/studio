@@ -4,7 +4,7 @@ This page summarizes the studio: where things are, what's in it, and how signal 
 through it. The structured data is in [inventory/](../../data/inventory/README.md), and the open
 questions are at the end of the [inventory rules](inventory.md#10-open-questions). How UAD
 Console and the monitor mixes are set up is in the
-[UAD Console setup](../../data/setup/uad-console.md).
+[UAD Console setup](../../data/user-notes/uad-console.md).
 
 *Last updated 2026-10-11.*
 

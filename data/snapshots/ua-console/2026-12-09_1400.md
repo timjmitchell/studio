@@ -5,7 +5,7 @@
 Read-only from the UA Mixer Engine by `agents/console/ua_snapshot.py`. Data: `data/snapshots/ua-console/2026-12-09_1400.toml`.
 Terms: *main mix* = MONITOR; a *monitor mix* = a UA cue (see docs/ontology/model.md §4.7).
 
-**Channels:** 11 visible strips · driver (I/O Matrix) 44 in / 42 out · I/O preset: Default · Console session: extAppSyncSession (unsaved changes) (see data/setup/uad-console.md, Channels and names)
+**Channels:** 11 visible strips · driver (I/O Matrix) 44 in / 42 out · I/O preset: Default · Console session: extAppSyncSession (unsaved changes) (see data/user-notes/uad-console.md, Channels and names)
 
 ## Apollo x8
 

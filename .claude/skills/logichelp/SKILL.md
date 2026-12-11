@@ -10,7 +10,7 @@ Answer the user's Logic Pro question from the manuals at `data/manuals/daw-video
 - `logic-pro-mac-user-guide.md` — main app (mixing, arranging, automation, etc.)
 - `logic-pro-mac-instruments-user-guide.md` — software instruments (Sculpture, ES2, Drum Kit Designer, etc.)
 - `logic-pro-mac-effects-user-guide.md` — effect plug-ins (Space Designer, ChromaVerb, amps, etc.)
-- `data/setup/logic-pro.md` — the Logic Pro setup, Tim's own notes (Varispeed, Flex & Follow, alternatives,
+- `data/user-notes/logic-pro.md` — the Logic Pro setup, Tim's own notes (Varispeed, Flex & Follow, alternatives,
   key commands, scripting Logic). It's small; check it first, since it records what's been
   tested on this machine.
 
@@ -37,7 +37,7 @@ for non-Logic gear or a repo-wide search, use the `kb` skill instead.
 
 3. Narrow to the Logic guide(s). From the ranked hits, pick the
    `daw-video/logic-pro-mac-*.md` file(s) the question belongs to — effects vs
-   instruments vs main guide — plus `data/setup/logic-pro.md` if it covers the
+   instruments vs main guide — plus `data/user-notes/logic-pro.md` if it covers the
    topic. (Non-Logic hits like a Boss pedal or a plugin are
    the `kb` skill's territory; ignore them here unless the user's question
    genuinely spans them.)

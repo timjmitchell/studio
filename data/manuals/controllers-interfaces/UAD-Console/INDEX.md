@@ -2,7 +2,7 @@
 
 Mirrored from https://help.uaudio.com/hc/en-us/sections/25052396869908 by `scripts/fetch_uad_console_docs.py` via the Zendesk API. Re-run to pick up updated articles.
 
-See also: [Setup](../../../setup/uad-console.md).
+See also: [Setup](../../../user-notes/uad-console.md).
 
 - [About the UAD Console for Apollo Manual](00-about-the-uad-console-for-apollo-manual.md) · updated 2026-04-08
 - [UAD Console Overview](01-uad-console-overview.md) · updated 2026-03-03

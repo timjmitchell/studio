@@ -17,10 +17,10 @@ are untested; see [control.md §6](../control.md#6-next-tests).
 | [streamdeck/sdctl.py](streamdeck/sdctl.py) | Runs and checks the bridge: `status` (ends with a `Next:` line), `start` / `restart` / `stop` in the order that works, `log`, and `map [--write]` to keep map.toml in step with Console. The [stream-deck-uad-console skill](../../.claude/skills/stream-deck-uad-console/SKILL.md) drives it |
 
 What Console is, where its files live and what's in them are in the
-[UAD Console setup](../../data/setup/uad-console.md).
+[UAD Console setup](../../data/user-notes/uad-console.md).
 
 The snapshots stay in [data/snapshots/ua-console/](../../data/snapshots/ua-console/), with the
-other data. The engine protocol and what's settable are in [UAD Console setup, Control](../../data/setup/uad-console.md#control).
+other data. The engine protocol and what's settable are in [UAD Console setup, Control](../../data/user-notes/uad-console.md#control).
 
 ⚠️ Use one connection, and throttle it. A burst of new connections crashed the engine (and Console)
 once ([inventory.md R15](../../docs/studio/inventory.md)). Both scripts reuse one connection.

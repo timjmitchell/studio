@@ -21,7 +21,7 @@ a README (what it does, its status, how to run it), its scripts and its config.
   MIDI to gear, files on the external drives): confirm with Tim, show a dry run, read back the
   result, and keep the prior state so it can be undone.
 - Product knowledge from the developer stays with the manuals in `data/manuals/`. What Tim
-  has observed, tested or decided about a device stays in its setup doc in `data/setup/`. Notes on a specific manipulation that only makes sense as
+  has observed, tested or decided about a device stays in its user note in `data/user-notes/`. Notes on a specific manipulation that only makes sense as
   part of an agent's process (e.g. the SD3 adapt method, Logic UI-scripting recipes) live
   here.
 - Outputs go to `data/` (e.g. `data/snapshots/`). Config that belongs to the agent (e.g.
