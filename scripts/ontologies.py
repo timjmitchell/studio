@@ -23,6 +23,9 @@ Usage:
     uv run scripts/ontologies.py extract ID [--scope SCOPE ...] [--run RUN]
         write data/ontologies/<id>/terms.toml for the chosen scope; with no --scope it uses
         the registry's scope. RUN is the run id for wasGeneratedBy
+    uv run scripts/ontologies.py extract FILE --scope SCOPE [...]
+        a dry run on a download that isn't registered yet: list the terms the scope selects,
+        by kind and local name, and write nothing
 
 A source file is RDF (.rdf, .owl, .ttl, …) or a LinkML schema (.yaml, .yml), the format the SSSOM
 spec publishes. A LinkML schema is read into the same graph an RDF file gives: classes become
@@ -497,7 +500,23 @@ def toml_list(xs) -> str:
     return "[" + ", ".join(toml_str(str(x)) for x in xs) + "]"
 
 
+def dry_run(path: Path, scope: list[str]) -> int:
+    """List what a scope selects from an unregistered download, and write nothing."""
+    src = Source(load_graph([path]))
+    chosen = sorted(in_scope(src, scope), key=lambda t: (src.kind[t], split(str(t))[1]))
+    by_kind = Counter(src.kind[t] for t in chosen)
+    print(f"{path.name}: scope {scope} selects {len(chosen)} of {len(src.terms)} terms "
+          f"({', '.join(f'{n} {k}' for k, n in by_kind.most_common())}). Nothing written.")
+    for k in by_kind:
+        print(f"{k}: {', '.join(split(str(t))[1] for t in chosen if src.kind[t] == k)}")
+    return 0
+
+
 def cmd_extract(args) -> int:
+    if Path(args.id).expanduser().is_file():
+        if not args.scope:
+            sys.exit("A dry run on a file needs --scope.")
+        return dry_run(Path(args.id).expanduser(), args.scope)
     e = entry(args.id)
     path = local_file(e)
     if not path.exists():
