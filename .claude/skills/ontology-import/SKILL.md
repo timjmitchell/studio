@@ -64,7 +64,9 @@ request. The plan behind this skill is
    A term that would be `mechanics` and also anchors a field the studio's data already uses is
    `matches`. For each `mechanics` term, write one line on what the studio would use it for, such
    as "hiddenLabel: misspellings search should still find", so Tim can pick terms, not a bucket.
-7. Read the licence statement, and note the licence's name, its URL and what it allows.
+7. Read the licence statement, and note the licence's name, its URL and what it allows. The repo
+   is public, so note what the licence asks of a copy that is redistributed, such as a link, a
+   copyright notice or the document's status.
 8. Report to Tim in chat, one question at a time, and wait for his answer to each:
    1. what kind of source it is, machinery for vocabularies (labels, mappings, provenance) or
       terms of a domain (music, instruments, the studio), and what importing it lets the studio's
@@ -86,10 +88,12 @@ request. The plan behind this skill is
       header lists, and Tim's scope.
    2. Run `uv run scripts/ontologies.py fetch ID`. It keeps the original file in
       `data/ontologies/<id>/`.
-   3. Run `uv run scripts/ontologies.py extract ID --run run:ontology-import/<date>-<target>`, with
+   3. Write `data/ontologies/<id>/NOTICE` with what the licence asks of a redistributed copy,
+      before you extract, so `terms.toml` points to it.
+   4. Run `uv run scripts/ontologies.py extract ID --run run:ontology-import/<date>-<target>`, with
       the run id of this run's record.
-   4. Read `terms.toml`, and confirm it holds the terms of the scope and nothing else.
-   5. Commit the import on its own.
+   5. Read `terms.toml`, and confirm it holds the terms of the scope and nothing else.
+   6. Commit the import on its own.
 10. Ask Tim whether to keep the analysis. When he says yes, save it to
     `docs/research/ontologies/<id>-analysis.md`, with your judgements added to the script's table.
 11. Follow the run review in [run-review.md](../_includes/run-review.md). Its target is the first
