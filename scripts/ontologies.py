@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["rdflib>=7,<8"]
+# dependencies = ["rdflib>=7,<8", "pyyaml>=6,<7"]
 # ///
 """Fetch, analyse and extract published ontologies into data/ontologies/.
 
@@ -23,6 +23,12 @@ Usage:
     uv run scripts/ontologies.py extract ID [--scope SCOPE ...] [--run RUN]
         write data/ontologies/<id>/terms.toml for the chosen scope; with no --scope it uses
         the registry's scope. RUN is the run id for wasGeneratedBy
+
+A source file is RDF (.rdf, .owl, .ttl, …) or a LinkML schema (.yaml, .yml), the format the SSSOM
+spec publishes. A LinkML schema is read into the same graph an RDF file gives: classes become
+owl:Class, slots become properties named <default prefix>:<slot name>, enums become value lists,
+and a URI the schema borrows from another vocabulary (class_uri, slot_uri) is kept as an
+owl:equivalentClass or owl:equivalentProperty.
 
 A scope is a list of these, and a term is in scope if any one selects it:
     all              every term the source defines
@@ -50,7 +56,9 @@ from pathlib import Path
 if not sys.flags.isolated:
     os.execv(sys.executable, [sys.executable, "-I", *sys.argv])
 
-from rdflib import OWL, RDF, RDFS, Graph, Literal, Namespace, URIRef  # noqa: E402
+import yaml  # noqa: E402
+from rdflib import OWL, RDF, RDFS, XSD, BNode, Graph, Literal, Namespace, URIRef  # noqa: E402
+from rdflib.collection import Collection  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ONTOLOGIES = ROOT / "data/ontologies"
@@ -60,8 +68,10 @@ CONCEPTS = ROOT / "docs/ontology/concepts.toml"
 SKOS = Namespace("http://www.w3.org/2004/02/skos/core#")
 DCT = Namespace("http://purl.org/dc/terms/")
 DC = Namespace("http://purl.org/dc/elements/1.1/")
+LINKML = Namespace("https://w3id.org/linkml/")
 
 REGISTRY_FIELDS = ("id", "name", "url", "licence", "version", "fetched", "format", "scope", "prefix")
+LINKML_SUFFIXES = {".yaml", ".yml"}
 FORMATS = {".rdf": "xml", ".owl": "xml", ".xml": "xml", ".ttl": "turtle", ".nt": "nt", ".jsonld": "json-ld", ".n3": "n3"}
 ACCEPT = "application/rdf+xml, text/turtle;q=0.9, application/ld+json;q=0.8, */*;q=0.1"
 
@@ -142,8 +152,102 @@ def cmd_fetch(args) -> int:
 def load_graph(paths: list[Path]) -> Graph:
     g = Graph()
     for p in paths:
-        g.parse(p, format=FORMATS.get(p.suffix.lower()))
+        if p.suffix.lower() in LINKML_SUFFIXES:
+            read_linkml(g, p)
+        else:
+            g.parse(p, format=FORMATS.get(p.suffix.lower()))
     return g
+
+
+# Prefixes a LinkML schema may use without declaring them (they come from its default CURIE maps).
+WELL_KNOWN = {"owl": str(OWL), "rdf": str(RDF), "rdfs": str(RDFS), "xsd": str(XSD),
+              "skos": str(SKOS), "dcterms": str(DCT), "linkml": str(LINKML)}
+# linkml:types ranges, as XSD datatypes.
+LINKML_TYPES = {"string": XSD.string, "integer": XSD.integer, "boolean": XSD.boolean, "float": XSD.float,
+                "double": XSD.double, "decimal": XSD.decimal, "date": XSD.date, "datetime": XSD.dateTime,
+                "time": XSD.time, "uri": XSD.anyURI, "uriorcurie": XSD.anyURI, "ncname": XSD.NCName}
+
+
+def camel(name: str) -> str:
+    """LinkML's rule for class and enum names: "mapping set" → MappingSet, entity_type_enum → EntityTypeEnum."""
+    return "".join(w[:1].upper() + w[1:] for w in re.split(r"[\s_]+", name) if w)
+
+
+def read_linkml(g: Graph, path: Path) -> None:
+    """Add a LinkML schema's classes, slots and enums to g, in the shape an OWL file gives."""
+    d = yaml.safe_load(path.read_text())
+    prefixes = {**WELL_KNOWN, **{k: (v if isinstance(v, str) else v["prefix_reference"])
+                                 for k, v in (d.get("prefixes") or {}).items()}}
+    for k, v in prefixes.items():
+        g.bind(k, v)
+    ns = prefixes[d["default_prefix"]] if d.get("default_prefix") in prefixes else d["id"]
+
+    def expand(curie: str) -> URIRef:
+        pre, _, local = curie.partition(":")
+        return URIRef(prefixes[pre] + local) if local and pre in prefixes else URIRef(curie)
+
+    onto = URIRef(d["id"])
+    g.add((onto, RDF.type, OWL.Ontology))
+    g.add((onto, DCT.title, Literal(d.get("title") or d.get("name") or d["id"])))
+    if d.get("version"):
+        g.add((onto, OWL.versionInfo, Literal(str(d["version"]))))
+    if d.get("license"):
+        g.add((onto, DCT.license, Literal(d["license"])))
+
+    def describe(node, name, spec):
+        g.add((node, RDFS.label, Literal(name)))
+        if spec.get("description"):
+            g.add((node, RDFS.comment, Literal(spec["description"].strip())))
+
+    def value_list(values: list[str]) -> BNode:
+        node = BNode()
+        Collection(g, node, [Literal(v) for v in values])
+        return node
+
+    classes = {name: URIRef(ns + camel(name)) for name in d.get("classes") or {}}
+    enums = {name: URIRef(ns + camel(name)) for name in d.get("enums") or {}}
+    types = {name: expand(spec["uri"]) if spec.get("uri") else URIRef(ns + camel(name))
+             for name, spec in (d.get("types") or {}).items()}
+    for name, spec in (d.get("enums") or {}).items():
+        g.add((enums[name], OWL.oneOf, value_list([str(v) for v in spec.get("permissible_values") or {}])))
+
+    slots = dict(d.get("slots") or {})
+    domains = defaultdict(set)
+    for cname, spec in (d.get("classes") or {}).items():
+        node = classes[cname]
+        g.add((node, RDF.type, OWL.Class))
+        describe(node, cname, spec)
+        if spec.get("class_uri") and expand(spec["class_uri"]) != node:
+            g.add((node, OWL.equivalentClass, expand(spec["class_uri"])))
+        for parent in [spec.get("is_a"), *(spec.get("mixins") or [])]:
+            if parent in classes:
+                g.add((node, RDFS.subClassOf, classes[parent]))
+        for sname in spec.get("slots") or []:
+            domains[sname].add(node)
+        for sname, sspec in (spec.get("attributes") or {}).items():
+            slots.setdefault(sname, sspec or {})
+            domains[sname].add(node)
+
+    for sname, spec in slots.items():
+        node = URIRef(ns + sname.replace(" ", "_"))
+        g.add((node, RDF.type, RDF.Property))
+        describe(node, sname, spec)
+        if spec.get("slot_uri") and expand(spec["slot_uri"]) != node:
+            g.add((node, OWL.equivalentProperty, expand(spec["slot_uri"])))
+        if spec.get("is_a"):
+            g.add((node, RDFS.subPropertyOf, URIRef(ns + spec["is_a"].replace(" ", "_"))))
+        for c in domains.get(sname, ()):
+            g.add((node, RDFS.domain, c))
+        rng = spec.get("range") or d.get("default_range")
+        target = classes.get(rng) or enums.get(rng) or types.get(rng) or LINKML_TYPES.get(rng)
+        if target is not None:
+            g.add((node, RDFS.range, target))
+        for flag in ("required", "multivalued"):
+            if spec.get(flag):
+                g.add((node, LINKML[flag], Literal(True)))
+        allowed = [a["equals_string"] for a in spec.get("any_of") or [] if "equals_string" in a]
+        if allowed:
+            g.add((node, LINKML.any_of, value_list(allowed)))
 
 
 def resolve(arg: str) -> Path:
@@ -293,8 +397,8 @@ def cmd_analyse(args) -> int:
         if by_kind[k]:
             deep = max((src.depth(t) for t in src.terms if src.kind[t] == k), default=0)
             out.append(f"| {k} | {by_kind[k]} | {deep if k in ('class', 'property', 'concept') else ''} |")
-    lists = list(g.subjects(OWL.oneOf, None))
-    out.append(f"| value list (owl:oneOf) | {len(lists)} | |")
+    lists = [*g.subjects(OWL.oneOf, None), *g.subjects(LINKML.any_of, None)]
+    out.append(f"| value list (owl:oneOf, LinkML any_of) | {len(lists)} | |")
     chars = Counter(CHARACTERISTICS[c] for t in src.terms for c in g.objects(t, RDF.type) if c in CHARACTERISTICS)
     if chars:
         out += ["", "Property characteristics: " + ", ".join(f"{v} {k}" for k, v in chars.most_common()) + "."]
@@ -368,6 +472,17 @@ def in_scope(src: Source, scope: list[str]) -> set:
     return chosen
 
 
+def allowed_values(g: Graph, t) -> list[str]:
+    """The values a property allows: its range's owl:oneOf list, or a LinkML any_of list."""
+    out = []
+    for node in [*g.objects(t, RDFS.range), *g.objects(t, LINKML.any_of)]:
+        for lst in g.objects(node, OWL.oneOf):
+            out += [str(v) for v in Collection(g, lst)]
+        if (node, RDF.first, None) in g:
+            out += [str(v) for v in Collection(g, node)]
+    return out
+
+
 def toml_str(s: str) -> str:
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ") + '"'
 
@@ -430,6 +545,14 @@ def cmd_extract(args) -> int:
             chars = sorted(CHARACTERISTICS[c] for c in g.objects(t, RDF.type) if c in CHARACTERISTICS)
             if chars:
                 lines.append(f"characteristics = {toml_list(chars)}")
+            for field in ("required", "multivalued"):
+                if g.value(t, LINKML[field]) is not None:
+                    lines.append(f"{field} = true")
+            if values := allowed_values(g, t):
+                lines.append(f"values = {toml_list(values)}")
+        equiv = OWL.equivalentProperty if k == "property" else OWL.equivalentClass
+        if same := sorted(o for o in g.objects(t, equiv) if isinstance(o, URIRef)):
+            lines.append(f"{'equivalentProperty' if k == 'property' else 'equivalentClass'} = {toml_list(same)}")
         disjoint = sorted(o for o in g.objects(t, OWL.disjointWith) if isinstance(o, URIRef))
         if disjoint:
             lines.append(f"disjointWith = {toml_list(disjoint)}")
