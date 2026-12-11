@@ -303,19 +303,23 @@ def cmd_analyse(args) -> int:
             "skos:broader inside the source. A parent outside the source is shown after the root.", ""]
     kids = src.children()
 
-    def tree(t, indent):
+    def tree(t, indent, path=()):
         out.append(f"{'  ' * indent}- {src.curie(t)} ({src.kind[t]})")
         for c in sorted(kids.get(t, [])):
-            tree(c, indent + 1)
+            if c in path:  # a cycle in the source: show it once, don't recurse
+                out.append(f"{'  ' * (indent + 1)}- {src.curie(c)} (cycle)")
+            else:
+                tree(c, indent + 1, (*path, t))
 
     for t in src.terms:
         inside = [p for p in src.parents[t] if p in src.kind]
         if not inside and src.kind[t] in ("class", "property", "concept"):
             outside = [src.curie(p) for p in src.parents[t]]
             if kids.get(t) or outside:
+                root_line = len(out)
                 tree(t, 0)
                 if outside:
-                    out[-len(src.below(t))] += f" ⊂ {', '.join(outside)}"
+                    out[root_line] += f" ⊂ {', '.join(outside)}"
     leaves = [src.curie(t) for t in src.terms if src.kind[t] in ("class", "property", "concept")
               and not src.parents[t] and not kids.get(t)]
     out += ["", f"Terms with no parent and no children ({len(leaves)}): {', '.join(leaves)}."]
