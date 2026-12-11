@@ -80,7 +80,9 @@ request. The plan behind this skill is
    and recommend the scope on its own merits.
 7. Read the licence statement, and note the licence's name, its URL and what it allows. The repo
    is public, so note what the licence asks of a copy that is redistributed, such as a link, a
-   copyright notice or the document's status.
+   copyright notice or the document's status. When the original file also holds parts under
+   another licence, such as MusicBrainz's tags and annotations in its CC0 dump, say so in the
+   report, ask Tim whether to keep the file unmodified, and cover each licence in the NOTICE.
 8. Report to Tim in chat, one question at a time, and wait for his answer to each:
    1. what kind of source it is, machinery for vocabularies (labels, mappings, provenance) or
       terms of a domain (music, instruments, the studio), and what importing it lets the studio's
