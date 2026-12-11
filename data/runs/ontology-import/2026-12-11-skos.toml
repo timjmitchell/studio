@@ -1,0 +1,21 @@
+run = { at = 2026-12-11T11:09:58, process = "ontology-import", version = "26cac65", model = "claude-opus-5-5", operator = "Tim", target = "skos", result = "met", session = "0f2c1e7b-56bf-4ff6-973c-447e45d90f0e", turns = [13, 37], tokens = { input = 64, cache_write = 30903, cache_read = 3513089, output = 25932, requests = 25 } }
+
+finding = [
+  { id = "f1", step = "4", expected = "The analysis counts and lists the terms of both files loaded together", happened = "The script dropped SKOS-XL's terms as a minor namespace and printed them as full URIs, because the file binds no prefix for itself", gap = "path-failed", noticed_by = "agent", turns = [14, 17], tokens = { input = 8, cache_write = 7104, cache_read = 497558, output = 2575, requests = 4 } },
+  { id = "f2", step = "8", expected = "The report gives Tim what he needs to judge whether the source is useful", happened = "Tim had to ask what the run was for before he could judge it, because the report started with counts", gap = "no-path", noticed_by = "operator", turns = [21, 23], tokens = { input = 10, cache_write = 4244, cache_read = 412549, output = 2850, requests = 3 } },
+  { id = "f3", step = "6", expected = "The judgements let Tim see which terms are worth bringing in", happened = "Tim wanted Collection, OrderedCollection and hiddenLabel, which the agent had put under unused mechanics", gap = "path-failed", noticed_by = "operator", turns = [23, 24], tokens = { input = 8, cache_write = 61, cache_read = 280695, output = 2391, requests = 2 } },
+  { id = "f4", step = "8.3", expected = "The collisions report helps Tim avoid terms being misread", happened = "The agent proposed prose rules and a rename that Tim judged unnecessary, because the prefix and the context already settle them", gap = "no-path", noticed_by = "operator", turns = [24, 25], tokens = { input = 8, cache_write = 72, cache_read = 283151, output = 2445, requests = 2 } },
+  { id = "f5", step = "7", expected = "The licence step covers what the import needs to comply", happened = "The repo is public, and the skill said nothing about a licence's conditions on redistributed copies, so the agent added NOTICE files on its own", gap = "no-path", noticed_by = "agent", turns = [18, 20], tokens = { input = 6, cache_write = 4985, cache_read = 390805, output = 5074, requests = 3 } },
+]
+
+rec = [
+  { what = "Take each declared ontology's namespace, and bind a prefix where the file declares none", area = "code", outcome = "acted", commit = "1438496", from = ["f1"] },
+  { what = "Open the report with what kind of source it is and what importing it makes possible", area = "skill", outcome = "acted", commit = "bbf1b28", from = ["f2"] },
+  { what = "Give each mechanics term a line on what the studio would use it for", area = "skill", outcome = "acted", commit = "2778db1", from = ["f3"] },
+  { what = "Report a collision only where a term would appear without its prefix", area = "skill", outcome = "acted", commit = "1bbc454", from = ["f4"] },
+  { what = "Say vocabulary mapping and SKOS note in prose, and rename the registry's scope field", area = "skill", outcome = "declined", why = "Tim said the namespace in data and the context in prose already settle it", from = ["f4"] },
+  { what = "Check a licence's redistribution terms and write a NOTICE in the source folder", area = "skill", outcome = "acted", commit = "edf2282", from = ["f5"] },
+  { what = "Import SKOS core with scope all", area = "data", outcome = "acted", commit = "1d438db" },
+  { what = "Import SKOS-XL with scope all", area = "data", outcome = "acted", commit = "1d438db" },
+  { what = "Let terms.toml hold property entries, give the registry a prefix field, and give each namespace its own id", area = "data", outcome = "acted", commit = "8cd2885" },
+]
