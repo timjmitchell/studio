@@ -5,9 +5,9 @@ covers Scaler 3 so far; the Scaler 2 steps are documented but not yet scripted.
 
 - **Status:** Scaler 3 write and dump work 🧪 2026-12-04 (The Killing Moon loaded in Logic and in
   the standalone app; Mama, I'm Coming Home loaded in Logic in E♭ major 🧪 2026-12-05). Scaler 2 presets were written by one-off scripts; the method is in the
-  [Scaler 2 setup](../../data/setup/scaler-2.md) §5.
-- **Setup docs:** [Scaler 3](../../data/setup/scaler-3.md) (file format, where things live),
-  [Scaler 2](../../data/setup/scaler-2.md)
+  [Scaler 2 setup](../../data/user-notes/scaler-2.md) §5.
+- **User notes:** [Scaler 3](../../data/user-notes/scaler-3.md) (file format, where things live),
+  [Scaler 2](../../data/user-notes/scaler-2.md)
 - **Script:** `scaler3.py` (stdlib only). Usage is in its docstring.
 
 ## Progression TOML
@@ -54,7 +54,7 @@ uv run agents/scaler/scaler3.py dump "$HOME/Library/Scaler Music/Scaler 3/Preset
 ```
 
 Presets are written in the concert key, and Tim transposes in Scaler with Semi if needed
-(2026-12-06, see the [setup doc](../../data/setup/scaler-3.md) §4). `--capo N` still writes a
+(2026-12-06, see the [user note](../../data/user-notes/scaler-3.md) §4). `--capo N` still writes a
 written key: every note and the scale move down N semitones, and Scaler names the chords from
 the notes (Car in G minor with `--capo 1` shows F♯ minor). The progression TOML stays in concert
 pitch.

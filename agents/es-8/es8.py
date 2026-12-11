@@ -4,7 +4,7 @@
 """Read a Boss ES-8 Editor export (.bel) and list its patches. Read-only.
 
 A .bel file is plain JSON: `system` (61 ID_SYSTEM_* settings) and `patch` (800 patches,
-index = bank * 8 + number - 1). The decoding is written up in data/setup/boss-es-8.md §5.
+index = bank * 8 + number - 1). The decoding is written up in data/user-notes/boss-es-8.md §5.
 
 Usage:
     uv run agents/es-8/es8.py [FILE]               every used patch: name, chain, loops on, output

@@ -30,7 +30,7 @@ built_by = "agent"
 
 [studio]
 inventory = "soundtoys-crystallizer"   # data/inventory/software.toml
-setup = "?"                # no setup doc
+user_notes = "?"                # no user note
 au = "/Library/Audio/Plug-Ins/Components/Crystallizer.component"   # 🏷 5.5.3.18786, type aufx, manufacturer SToy, subtype "CR  "
 vst3 = "/Library/Audio/Plug-Ins/VST3/Soundtoys/Crystallizer.vst3"  # 🏷 5.5.3.18786
 vst2 = "/Library/Audio/Plug-Ins/VST/Soundtoys/Crystallizer.vst"    # 🏷

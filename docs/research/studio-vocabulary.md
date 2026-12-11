@@ -278,7 +278,7 @@ runs a Q&A on gear kinds ([V1]).
    the kb skill.
 4. Look it up in the published taxonomies: the `match` fields already recorded, then the standards
    themselves.
-5. Look at how the repo uses it: song docs, setup docs and preferences.
+5. Look at how the repo uses it: song docs, user notes and preferences.
 6. Report where the term appears, under which words, the relations already recorded, and any
    collisions or false friends. Then list the outcomes from §5.2 that fit, with what each would
    cost and what it would risk.

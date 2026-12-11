@@ -2,7 +2,7 @@
 
 This page lists what an agent can *act on* in the studio (Console, Logic, MIDI gear, files)
 and how far each path has been proven. It is a summary: how to control each device is in its
-setup doc in [data/setup/](../data/setup/README.md). This expands the execution-surfaces table in
+user note in [data/user-notes/](../data/user-notes/README.md). This expands the execution-surfaces table in
 [inventory.md §8](../docs/studio/inventory.md#execution-surfaces). Investigation started 2026-10-12. Everything
 here was found by **read-only** probing. No write has been tried yet, except the Logic click
 toggle (2026-10-06).
@@ -17,17 +17,17 @@ Confidence: ✅ documented · 🔶 inferred · 🧪 tested (with date) · ❓ to
 | Console | MIDI (Console's MIDI panel) | — | ✅ tap tempo, Plug-In Scenes only | none | Narrow; useful for live scene recall |
 | Console | Keyboard shortcuts | — | ✅ a few (monitor vol/mute, windows) | none | Fallback only |
 | Console | Files (`.uadmix`, `.uadio`, `UA Mixer Engine.ini`) | 🧪 | via engine `OpenSession` / I/O preset load ❓ | — | For saved state, not live moves |
-| **Logic** | Accessibility / System Events UI | 🧪 | 🧪 transport, click; loop a section (Marker List row + U, 2026-12-04) | reads back | Main path. Key commands first, then menus, then Accessibility values, each read back ([setup §6](../data/setup/logic-pro.md#6-control-from-an-agent)) |
+| **Logic** | Accessibility / System Events UI | 🧪 | 🧪 transport, click; loop a section (Marker List row + U, 2026-12-04) | reads back | Main path. Key commands first, then menus, then Accessibility values, each read back ([setup §6](../data/user-notes/logic-pro.md#6-control-from-an-agent)) |
 | Logic | MIDI into `Logic Pro Virtual In` / IAC + Controller Assignments | — | ❓ | none (one-way) | Robust trigger path for any key command |
 | Logic | Control surface protocol (MCU/HUI over IAC) | ❓ | ❓ | ✅ track names, faders, transport | Best for state feedback |
-| Logic | OSC (UDP 7000, Logic Remote / TouchOSC) | ❓ | ❓ | ❓ | Already listening; not used as an API ([setup §6.4](../data/setup/logic-pro.md#64-other-control-paths)) |
-| Logic | Open a MIDI file (`open -a "Logic Pro" file.mid`) | 🧪 tempo, time sig and position from the Control Bar; tracks and markers from a screenshot | 🧪 new untitled project with tempo, time sigs, markers, named tracks (2026-12-04) | window title, Control Bar | Only for checking what a file holds: GarageBand patches, no instrument choice. Sessions are built in the midi-import template ([setup §5.2](../data/setup/logic-pro.md#52-import-into-the-midi-import-template)) |
-| Logic | Key commands (keystrokes) | 🧪 bindings readable | 🧪 E, X, ⌘X, ⌘⌫, ↑/↓, U (2026-12-05) | read back via Accessibility or screenshot | **Preferred** (Tim): after checking Logic is frontmost with one window and the right pane focused ([setup §3](../data/setup/logic-pro.md#3-key-commands)) |
-| Logic | Project files (`.logicx`) | 🧪 metadata, plugin names, track, region and marker names | ✗ not used: `MetaData.plist` edits are ignored, and `ProjectData` name edits were dropped (2026-12-05) | — | Read-only ([setup §6.4](../data/setup/logic-pro.md#64-other-control-paths)) |
-| **Guitar Pro 8** | Accessibility / System Events (menus, toolbar, track mixer) + screen capture | 🧪 tracks, sections, play state, bar position | 🧪 open file, go to section, play/stop, solo | play-button value, screenshot | Works for playback and practice controls; no bar-number jump yet; `.gp5` section names can repeat, so click by index ([setup §3](../data/setup/guitar-pro-8.md#3-control-from-an-agent)) |
+| Logic | OSC (UDP 7000, Logic Remote / TouchOSC) | ❓ | ❓ | ❓ | Already listening; not used as an API ([setup §6.4](../data/user-notes/logic-pro.md#64-other-control-paths)) |
+| Logic | Open a MIDI file (`open -a "Logic Pro" file.mid`) | 🧪 tempo, time sig and position from the Control Bar; tracks and markers from a screenshot | 🧪 new untitled project with tempo, time sigs, markers, named tracks (2026-12-04) | window title, Control Bar | Only for checking what a file holds: GarageBand patches, no instrument choice. Sessions are built in the midi-import template ([setup §5.2](../data/user-notes/logic-pro.md#52-import-into-the-midi-import-template)) |
+| Logic | Key commands (keystrokes) | 🧪 bindings readable | 🧪 E, X, ⌘X, ⌘⌫, ↑/↓, U (2026-12-05) | read back via Accessibility or screenshot | **Preferred** (Tim): after checking Logic is frontmost with one window and the right pane focused ([setup §3](../data/user-notes/logic-pro.md#3-key-commands)) |
+| Logic | Project files (`.logicx`) | 🧪 metadata, plugin names, track, region and marker names | ✗ not used: `MetaData.plist` edits are ignored, and `ProjectData` name edits were dropped (2026-12-05) | — | Read-only ([setup §6.4](../data/user-notes/logic-pro.md#64-other-control-paths)) |
+| **Guitar Pro 8** | Accessibility / System Events (menus, toolbar, track mixer) + screen capture | 🧪 tracks, sections, play state, bar position | 🧪 open file, go to section, play/stop, solo | play-button value, screenshot | Works for playback and practice controls; no bar-number jump yet; `.gp5` section names can repeat, so click by index ([setup §3](../data/user-notes/guitar-pro-8.md#3-control-from-an-agent)) |
 | **Song PDFs** | Preview (`open -a Preview`) + System Events keys | 🧪 page from the window title | 🧪 open, go to page | window title | Use this to show Tim a chart, not the IDE (§5) |
-| **ES-8** | ES-8 Editor (via UM-ONE) + Librarian export (`.bel` JSON), screen capture | 🧪 all patches via `agents/es-8/es8.py`; current patch from a screenshot (2026-12-04) | ✗ not attempted (Editor WRITE / PC over MIDI) | screenshot | Read path works; see [ES-8 setup §5](../data/setup/boss-es-8.md#5-reading-and-controlling-from-an-agent) |
-| **TONEX Pedal** | USB MIDI port `ToneX`, channel 1 | ✗ sends nothing back | 🧪 program change and CC 12 on/off (2026-12-05) | Tim looks at the pedal | Write-only; restore the prior preset after a test ([setup §3](../data/setup/ik-tonex-pedal.md#3-control-from-an-agent)) |
+| **ES-8** | ES-8 Editor (via UM-ONE) + Librarian export (`.bel` JSON), screen capture | 🧪 all patches via `agents/es-8/es8.py`; current patch from a screenshot (2026-12-04) | ✗ not attempted (Editor WRITE / PC over MIDI) | screenshot | Read path works; see [ES-8 setup §5](../data/user-notes/boss-es-8.md#5-reading-and-controlling-from-an-agent) |
+| **TONEX Pedal** | USB MIDI port `ToneX`, channel 1 | ✗ sends nothing back | 🧪 program change and CC 12 on/off (2026-12-05) | Tim looks at the pedal | Write-only; restore the prior preset after a test ([setup §3](../data/user-notes/ik-tonex-pedal.md#3-control-from-an-agent)) |
 | **MIDI gear** | VE-500, Launchkey, UM-ONE (DIN) | ❓ | ❓ | VE-500 SysEx ❓ | Ports present (§4) |
 | **Files** | Repo, Samsung_X5, RAID, Drive | 🧪 | ✅ repo; ❓ external drives (confirm first) | — | §5 |
 
@@ -51,13 +51,13 @@ System Events, then `screencapture -x -o -R x,y,w,h <file>.png`.
 
 ## 2. UAD Console
 
-The details are in the [UAD Console setup, Control](../data/setup/uad-console.md#control): the UA
+The details are in the [UAD Console setup, Control](../data/user-notes/uad-console.md#control): the UA
 Mixer Engine's settable properties and commands (with their risk), the wire protocol, Console
 MIDI and keyboard shortcuts.
 
 ## 3. Logic Pro
 
-The details are in the [Logic Pro setup §6](../data/setup/logic-pro.md#6-control-from-an-agent):
+The details are in the [Logic Pro setup §6](../data/user-notes/logic-pro.md#6-control-from-an-agent):
 the order of methods and the checks before each key press, where things are in Accessibility,
 and tested recipes. Dead ends and dated tests are in the
 [Logic control log](../docs/research/logic-control-log.md).
@@ -102,7 +102,7 @@ first. VE-500 patch / parameter control: [MIDI Implementation](../data/manuals/b
 | `~/Documents/Universal Audio/` | Console `Sessions`, `IOPresets`, `Presets`, `Volt Sessions` | — | — |
 | Internal disk | system | **62 GB free of 460** ⚠️ | |
 
-- 🧪 `Hot Fog/` holds a Finder alias (`alluminum-sister alias`); aliases don't resolve by script ([Logic setup §6.1](../data/setup/logic-pro.md#61-accessibility-ui-scripting)).
+- 🧪 `Hot Fog/` holds a Finder alias (`alluminum-sister alias`); aliases don't resolve by script ([Logic setup §6.1](../data/user-notes/logic-pro.md#61-accessibility-ui-scripting)).
 - ❓ No file watcher installed (`fswatch` absent). Python `watchdog` via `uv` would do it,
   e.g. to notice new bounces or Logic saves.
 - Moving files on external drives is a write: confirm, dry run, keep a manifest to undo.

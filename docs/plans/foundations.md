@@ -335,7 +335,17 @@ Agents check items off and add notes as
     `data/runs/` and `data/provenance/`. Studio-vocabulary's three other lineage-log references
     were updated, and [V2] now records Tim's answer. Song-model §4.7 still mentions the lineage
     log; song-datasets §3 rewrites it.
-- [ ] Setup docs are renamed to user notes, and nothing outside the plans and git history refers to `data/setup`
+- [x] Setup docs are renamed to user notes, and nothing outside the plans and git history refers to `data/setup`
+  - 2026-12-11 · S3 · branch `s3-user-notes` · the commit that closes this item. `data/setup/`
+    is now `data/user-notes/` (a `git mv`, so history follows), and the inventory and the
+    Crystallizer catalog's `[studio]` table use `user_notes` instead of `setup`. `inventory.py`
+    reads the new field. The kb store is now `user-notes` (`--store user-notes`), and the old
+    `kb/indexes/setup.json` was deleted. Outside the plans, "setup doc" now reads "user note"
+    and the device skill's "setup files" reads "user notes". The two trial TOMLs keep the name
+    "setup TOML" until they split in phase 1. The inventory skill never named the folder, so it
+    didn't change. The fetch scripts for UAD Console and MIDI Guitar 3 and `ua_snapshot.py` now
+    write the new path, and old snapshots and the two mirrored manual indexes were updated to
+    match. The plans still say `data/setup` where they describe the rename.
 
 ### 8.2 Changes to the plan
 

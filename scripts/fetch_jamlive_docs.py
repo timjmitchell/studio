@@ -128,7 +128,7 @@ def main() -> None:
         rows.append((name, f"{title} (legacy MIDI Guitar 2 docs)"))
 
     rows.sort()
-    notes = ROOT / "data" / "setup" / "midi-guitar-3.md"  # hand-written setup doc, not mirrored
+    notes = ROOT / "data" / "user-notes" / "midi-guitar-3.md"  # hand-written user note, not mirrored
     see_also = f"See also: [Setup]({os.path.relpath(notes, DEST)}).\n\n" if notes.exists() else ""
     (DEST / "INDEX.md").write_text(
         "# MIDI Guitar 3 documentation (offline mirror)\n\n"

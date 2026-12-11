@@ -1,6 +1,6 @@
 ---
 name: kb
-description: Search studio's knowledge base — Tim's setup doc for each device (how it's set up, read, controlled, its presets and pairings), every gear manual (pedals, plugins, Boss/Roland, monitors, controllers, DAWs) plus rig plans and song/lyric docs. Routes via a thin local index, then opens only the documents needed to answer.
+description: Search studio's knowledge base — Tim's user note for each device (how it's set up, read, controlled, its presets and pairings), every gear manual (pedals, plugins, Boss/Roland, monitors, controllers, DAWs) plus rig plans and song/lyric docs. Routes via a thin local index, then opens only the documents needed to answer.
 ---
 
 # Studio knowledge base query
@@ -12,7 +12,7 @@ embeddings, no MCP. Same engine as the sibling `backoffice-pr`'s `/kb`.
 
 **Stores** (see [kb/stores.yaml](../../../kb/stores.yaml)):
 
-- `setup` — one doc per device (`data/setup/<unit id>.md`): Tim's view of it, the entry
+- `user-notes` — one note per device (`data/user-notes/<unit id>.md`): Tim's view of it, the entry
   point for working with that device. It links to the manuals, agents and paired devices.
 - `manuals` — every owned-gear manual: pedals, plugins, Boss/Roland, DAW/video,
   monitors, guitar-gear, loopers, controllers-interfaces.
@@ -47,7 +47,7 @@ uv run kb/query.py "<the question or key terms>" --limit 10 --json
 ```
 
 When the question is about a device (an app Tim is working in, a pedal, a plugin), find its
-setup doc first (`--store setup`) and follow its links. Scope with `--store manuals`,
+user note first (`--store user-notes`) and follow its links. Scope with `--store manuals`,
 `--store docs` or `--store music` when the intent is clear. Results
 score against title / section **headings** / tags / path / snippet, so a term
 routes into a large guide by its section headings — enough to pick documents

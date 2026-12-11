@@ -87,7 +87,7 @@ def main() -> None:
             print(f"  > {name}")
         rows.append((name, art["title"], art["updated_at"][:10]))
 
-    notes = ROOT / "data" / "setup" / "uad-console.md"  # hand-written setup doc (none yet), not mirrored
+    notes = ROOT / "data" / "user-notes" / "uad-console.md"  # hand-written user note (none yet), not mirrored
     see_also = f"See also: [Setup]({os.path.relpath(notes, DEST)}).\n\n" if notes.exists() else ""
     (DEST / "INDEX.md").write_text(
         "# UAD Console for Apollo manual (offline mirror)\n\n"

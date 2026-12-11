@@ -5,7 +5,7 @@
 
 Read-only: it only opens files under ~/Documents/Universal Audio/ and never talks to the
 UA Mixer Engine, so it's safe to run while Console is open. File notes are in
-data/setup/uad-console.md.
+data/user-notes/uad-console.md.
 
 Usage:
     uv run agents/console/ua_files.py sessions             all sessions: date, devices, channels, plugins

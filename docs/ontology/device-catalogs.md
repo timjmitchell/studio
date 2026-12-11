@@ -42,7 +42,7 @@ as the orchestration role it's playing ("strings").
   How to do something across the studio, or toward one of Tim's goals, is a skill or an agent.
 - Each entry has the term exactly as the developer writes it, its kind (thing, feature or
   control), its section in the manual, and a one-line meaning taken from that section.
-- An entry can point to Tim's studio: the files, presets, setup doc and preferences where he
+- An entry can point to Tim's studio: the files, presets, user note and preferences where he
   implements it.
 - A catalog records the developer's claims: the general concepts its sources say the device and
   each entry are or do, in their words, such as Crystallizer's "granular echo synthesizer", or
@@ -158,7 +158,7 @@ Console (blind, scored against the 12 hand-made terms), Ableton Live and Guitar 
 ## The plan
 
 1. Review the Crystallizer catalog and settle the format.
-2. Write the generator and the check, then catalog the devices with setup docs: Console, SD3,
+2. Write the generator and the check, then catalog the devices with user notes: Console, SD3,
    Logic Pro, EZkeys, Scaler and the Boss units.
 3. Split the hand-made vocabularies into catalogs and mapping sets, and move `vocab.py` to the
    mappings, with the SSSOM export.

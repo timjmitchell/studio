@@ -6,7 +6,7 @@
 
 EZkeys 2 keeps its state as plain text, in the same format as Superior Drummer 3: an .ezk2p is
 the text, and an .aupreset is an XML plist whose `jucePluginState` holds the same text. The
-format notes are in data/setup/ezkeys-2.md.
+format notes are in data/user-notes/ezkeys-2.md.
 
 Usage:
     uv run agents/ezkeys/ezkeys.py dump FILE

@@ -13,9 +13,9 @@ product = { developer = "Boss", model = "VE-500" }
 functions = ["process", "control"]
 place = "?"
 notes = """Observed on USB (2026-10-11): USB audio 2x2 + MIDI ports 'VE-500' / 'VE-500 CTRL', through a
-hub not yet identified. Editor 1.00 and driver 1.0.3 installed. L2–L3 partly captured in its setup doc."""
+hub not yet identified. Editor 1.00 and driver 1.0.3 installed. L2–L3 partly captured in its user note."""
 manual = "data/manuals/boss-roland/Boss-VE-500-Owners-Manual.md"
-setup = "data/setup/boss-ve-500.md"
+user_notes = "data/user-notes/boss-ve-500.md"
 
 ports = [
   { id = "usb", label = "USB", direction = "bidirectional", signal = "data", connector = "usb" },

@@ -22,7 +22,7 @@ settled.
 - The first kind is the one Tim would call the unit by, so an agent reads the FP-30X as "the
   piano" unless the task says otherwise.
 - The technical details of each kind sit on the unit, not on the kind. The FP-30X's MIDI and USB
-  ports are in the inventory, and what it sends is in its catalog and setup doc. The `controller`
+  ports are in the inventory, and what it sends is in its catalog and user note. The `controller`
   kind tells an agent those details exist.
 - The task picks which kind matters. "Play the piano part on the FP-30X" uses it as an
   instrument, and "drive Scaler from the FP-30X" uses it as a controller. The role a unit plays in
@@ -229,7 +229,7 @@ would move here or be dropped.
 ## What stays in the inventory
 
 The inventory keeps facts: ids, names, the developer, model and version, ports with the
-developer's labels, connections, places, what a unit runs on, and pointers to its setup doc,
+developer's labels, connections, places, what a unit runs on, and pointers to its user note,
 catalog and manual. A few fixed values stay too, because `inventory.py` uses them to check wiring
 and trace signal. They belong to the inventory's schema.
 

@@ -40,7 +40,7 @@ This is a cover of **Some Might Say** by Oasis (*(What's the Story) Morning Glor
 - To play MIDI over the stems, set Keep Project Tempo, then import
   [midi/some-might-say_no-tempo.mid](midi/some-might-say_no-tempo.mid) at
   *(the Logic bar of the band's first downbeat) − 8*. In the MIDI, the band comes in on
-  **bar 9**. See the [Logic Pro setup §5](../../../data/setup/logic-pro.md).
+  **bar 9**. See the [Logic Pro setup §5](../../../data/user-notes/logic-pro.md).
 
 ## Structure (from the MIDI markers, 4/4, bars)
 

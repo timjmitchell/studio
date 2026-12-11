@@ -13,9 +13,9 @@ so keep the layout human-friendly.
 | `music/<project>/<song>/` | **Songs**: one folder per song, per project (`hot-fog`, `one-man-band`, `club-business`) | `<song>.md` is the song doc (frontmatter) and the **source of truth** for that song. See `music/README.md` |
 | `docs/studio/` | **Studio docs**: [overview](docs/studio/overview.md) (one page: devices and routing), [inventory](docs/studio/inventory.md) (rules for deriving the inventory, and the open questions), [plugins](docs/studio/plugins.md) (families and what they emulate), `rigs/` (planned rigs, e.g. the one-man-band live rig) | Start with the overview |
 | `docs/ontology/` | **Ontology (under construction)**: [model](docs/ontology/model.md) (concepts, vocabulary, entities, the cascade) and the developer-term [glossary](docs/ontology/glossary.md). See its [README](docs/ontology/README.md) | Working material; keep it out of entry-point READMEs |
-| `data/inventory/` | **Structured inventory** (TOML): units, ports, connections. The one door to each device | Find a device, then `uv run scripts/inventory.py show <unit>` lists every level for it (setup doc, catalog, manual, preferences). Also `check / ports / trace / find` |
-| `docs/studio/preferences.md` | **Studio preferences** (draft): how Tim works across devices, the goal each choice serves, and the listening and recording setups | Device mechanics stay in `data/setup/` |
-| `data/setup/` | **Setup docs**: Tim's view of each device (`<unit id>.md`): how it's set up, read and controlled, its presets, agents and pairings | The entry point for working with a device. See its [README](data/setup/README.md) |
+| `data/inventory/` | **Structured inventory** (TOML): units, ports, connections. The one door to each device | Find a device, then `uv run scripts/inventory.py show <unit>` lists every level for it (user note, catalog, manual, preferences). Also `check / ports / trace / find` |
+| `docs/studio/preferences.md` | **Studio preferences** (draft): how Tim works across devices, the goal each choice serves, and the listening and recording setups | Device mechanics stay in `data/user-notes/` |
+| `data/user-notes/` | **User notes**: Tim's view of each device (`<unit id>.md`): how it's set up, read and controlled, its presets, agents and pairings | The entry point for working with a device. See its [README](data/user-notes/README.md) |
 | `data/manuals/` | **Manuals** for owned gear and software, from the developer, converted to Markdown | Registry: `data/manuals/sources.toml`. Mirrors: UAD Console, MIDI Guitar 3, music21 |
 | `docs/research/` | Research notes, music-format investigation, named techniques, papers | |
 | `kb/` | Retrieval index over `data/manuals`, `docs` and `music` | Rebuild: `uv run kb/index.py` |
@@ -33,8 +33,8 @@ Drive/Hot Fog/New- 3rd Album/Bounces`).
 
 - Look things up; don't guess. Use the `kb` skill for gear, manuals and songs, and
   `logichelp` for Logic Pro. Cite files as links. If the docs don't cover something, say so.
-- For a question about one device or app (Logic, SD3, the VE-500…), start at its setup doc in
-  `data/setup/`.
+- For a question about one device or app (Logic, SD3, the VE-500…), start at its user note in
+  `data/user-notes/`.
 - For studio questions (what's connected, why there's no sound, what can do X), read
   `docs/studio/overview.md`, then query `data/inventory/`, then read **live state** (below).
   Live state beats saved state, and saved state beats notes.
@@ -55,7 +55,7 @@ Drive/Hot Fog/New- 3rd Album/Bounces`).
   (XML). Global settings that sessions don't save (cue mirrors, cue count, sample rate,
   clock) are in `~/Library/Preferences/Universal Audio/UA Mixer Engine.ini` (XML).
 - **Logic Pro:** AppleScript via System Events (the `applescript` MCP server); snippets are in
-  the [Logic Pro setup §6](data/setup/logic-pro.md#6-control-from-an-agent) and the Arbitrary Overlord session notes.
+  the [Logic Pro setup §6](data/user-notes/logic-pro.md#6-control-from-an-agent) and the Arbitrary Overlord session notes.
 - **Machine probes:** `system_profiler`, `ioreg` (developer device names), CoreMIDI, plugin
   folders.
 

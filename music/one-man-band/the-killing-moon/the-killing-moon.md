@@ -39,7 +39,7 @@ one-man-band.
   Read it with `uv run scripts/gp_read.py <file>`.
 - [scaler2/](<scaler2/>) holds the Scaler 2 presets: one tab per section, with chord timings.
   `killing-moon2.aupreset` is the one to use, saved by Tim with the scale set to G major. See the
-  [Scaler 2 setup](../../../data/setup/scaler-2.md).
+  [Scaler 2 setup](../../../data/user-notes/scaler-2.md).
 - [progression.toml](<progression.toml>) holds the chords, voicings and timings per section, and
   [scaler3/](<scaler3/>) the Scaler 3 preset written from it (`.s3p` for the standalone app,
   `.aupreset` for Logic). See [agents/scaler/](../../../agents/scaler/README.md).

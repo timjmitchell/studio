@@ -25,11 +25,11 @@ stores:
       - "INDEX.md"
       - "**/INDEX.md"
 
-  # Setup docs: Tim's view of each device (one per inventory unit). The entry point
+  # User notes: Tim's view of each device (one per inventory unit). The entry point
   # for an agent working with a device.
-  - name: setup
+  - name: user-notes
     kind: markdown
-    root: "data/setup"
+    root: "data/user-notes"
     boost: 2.0
     globs: ["**/*.md"]
     exclude: []

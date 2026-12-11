@@ -7,7 +7,7 @@
 # to it, and a new concept is added only where none fits (see docs/ontology/README.md).
 #
 # This is a draft list, collected from model.md §4–§7 and song-model.md §2, so that every
-# developer term (glossary.md, mapping files, setup docs) has something to map to, and so the
+# developer term (glossary.md, mapping files, user notes) has something to map to, and so the
 # music side can carry over to any device. Nothing here is decided by being listed. Duplicates,
 # open names and gray areas are marked, not resolved.
 #
@@ -566,7 +566,7 @@ alt = [".gp", ".gp5"]
 side = "both"
 group = "notation"
 definition = "A Guitar Pro document: tracks of notation and tab, plus playback settings."
-defined_in = ["model §4.3 format", "data/setup/guitar-pro-8.md"]
+defined_in = ["model §4.3 format", "data/user-notes/guitar-pro-8.md"]
 status = "gap"
 note = "Side is decided per file, never per format (Tim, 2026-12-06). Each file's descriptor entry says whether it is music or for a device."
 
@@ -682,9 +682,9 @@ alt = ["my Apollo", "the install"]
 side = "studio"
 level = "gear"
 group = "devices"
-definition = "One device Tim has: a physical box with a serial number, or an install with its own version. Wiring, location, state and the setup doc attach to the unit."
+definition = "One device Tim has: a physical box with a serial number, or an install with its own version. Wiring, location, state and the user note attach to the unit."
 match = [{ term = "aufx:Device", relation = "close" }]
-defined_in = ["model §6.5 Unit", "data/setup/README.md"]
+defined_in = ["model §6.5 Unit", "data/user-notes/README.md"]
 status = "agreed"
 
 [[concept]]
@@ -881,7 +881,7 @@ alt = ["locator", "section marker"]
 side = "both"
 group = "sessions"
 definition = "A named point in time, often a section start: in song bars on a chart, in timeline bars on a device (Logic marker, MIDI marker event, GP section)."
-defined_in = ["data/setup/logic-pro.md §6.3"]
+defined_in = ["data/user-notes/logic-pro.md §6.3"]
 status = "gap"
 question = "Keep as its own concept, or fold into section occurrence?"
 

@@ -1,6 +1,6 @@
 ---
 name: device
-description: Work with one studio device or app (Logic, UAD Console, SD3, EZkeys, Scaler, Guitar Pro, MIDI Guitar 3, the VE-500, ES-8, TONEX, Launchkey…) - read its state, control it, get music into it, or troubleshoot it. Use before acting on any device. Gives the order to read things in - the setup files, the manual, the control path, the mapping files, then live state - and how to record what was learned.
+description: Work with one studio device or app (Logic, UAD Console, SD3, EZkeys, Scaler, Guitar Pro, MIDI Guitar 3, the VE-500, ES-8, TONEX, Launchkey…) - read its state, control it, get music into it, or troubleshoot it. Use before acting on any device. Gives the order to read things in - the user notes, the manual, the control path, the mapping files, then live state - and how to record what was learned.
 ---
 
 # Working with a device
@@ -14,10 +14,10 @@ result, and keep the prior state so it can be undone.
 ## 1. Find the unit
 
 Turn what Tim said into one unit id, the id used in `data/inventory/*.toml` and
-`data/setup/`.
+`data/user-notes/`.
 
 - A product or app name ("SD3", "Console", the app in front) matches the inventory unit's
-  `name` or `product`, or a setup doc's `apps` and `tags` frontmatter.
+  `name` or `product`, or a user note's `apps` and `tags` frontmatter.
 - A developer's term ("the Cue", "a Summing Stack") is in a device catalog in
   `docs/ontology/vocab/<unit>.toml`, which names the device.
 - A modelled brand or a description ("the Farfisa", "the compressor on track 4") resolves
@@ -30,17 +30,17 @@ Turn what Tim said into one unit id, the id used in `data/inventory/*.toml` and
   inventory skill can sort it out with Tim later.
 
 Then run `uv run scripts/inventory.py show <unit>`. The inventory is the one door to every
-device: `show` gives the unit's facts and wiring, and lists every level there is for it (setup
-files, catalog, manual, the studio preferences and setups that involve it). The steps below
+device: `show` gives the unit's facts and wiring, and lists every level there is for it (user
+notes, catalog, manual, the studio preferences and setups that involve it). The steps below
 go down those levels.
 
 For a question that spans devices (what's connected, why there's no sound), start with
 [docs/studio/overview.md](../../../docs/studio/overview.md) and
 `uv run scripts/inventory.py trace|find`, then come back here for each device involved.
 
-## 2. Read the setup files
+## 2. Read the user notes
 
-Read the unit's setup files in `data/setup/`:
+Read the unit's user notes in `data/user-notes/`:
 
 1. `<unit>.toml`, if it exists, for the facts: where its files live, formats, the read and
    control paths with how proven each is, what music it reads and writes, the mapping files

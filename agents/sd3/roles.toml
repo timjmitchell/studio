@@ -26,7 +26,7 @@
 # library grooves are unchanged (e.g. GM 54 may still choke a cymbal). Notes not listed here
 # are always left alone.
 # Per-kit choices: agents/sd3/kits/<preset name>.toml, e.g.  crash-2 = "Cymbal3 crash3"
-# Background: data/setup/superior-drummer-3.md, "Factory presets and library default maps".
+# Background: data/user-notes/superior-drummer-3.md, "Factory presets and library default maps".
 
 [role.kick]
 notes = [36, 35]

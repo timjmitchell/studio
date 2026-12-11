@@ -3,7 +3,7 @@
 > 🚧 This is a first draft (2026-12-07). It gathers preferences that were spread across the setup
 > docs, CLAUDE.md and agents' memory notes, and Tim is editing it.
 
-This page lists how Tim likes to work in the studio across the studio's devices. The preferences reflect a goal to achieve a musical outcome. This repo's goal is to turn the whole studio into an application surface for agents, so if we follow this application analogy, these are our "preferences" (or settings). The preferences describe relationships and workflows, and points to the device-specific mechanisms required to execute the preference in each device's [setup doc](../../data/setup/README.md). Agents can also access a vocabulary for our studio gear in [device catalogs](../ontology/device-catalogs.md). This vocabulary helps disambiguate concepts that are shared across many devices that may use different or even contradictory terms.
+This page lists how Tim likes to work in the studio across the studio's devices. The preferences reflect a goal to achieve a musical outcome. This repo's goal is to turn the whole studio into an application surface for agents, so if we follow this application analogy, these are our "preferences" (or settings). The preferences describe relationships and workflows, and points to the device-specific mechanisms required to execute the preference in each device's [user note](../../data/user-notes/README.md). Agents can also access a vocabulary for our studio gear in [device catalogs](../ontology/device-catalogs.md). This vocabulary helps disambiguate concepts that are shared across many devices that may use different or even contradictory terms.
 
 Each preference names its goal, the devices it ties together, and where its mechanics are. A ❓
 marks a mechanic nobody has pointed at yet.
@@ -32,7 +32,7 @@ The following describes preferences for how song data is converted into device f
     - It ties together Logic, Scaler (Main Track `start_bar`), the markers, and MIDI files
       prepared for import.
     - The mechanics are each Logic project's tempo map and markers, and Scaler's `start_bar`
-      ([scaler-3.md](../../data/setup/scaler-3.md)). Car is the worked example
+      ([scaler-3.md](../../data/user-notes/scaler-3.md)). Car is the worked example
       ([car.md](../../music/one-man-band/car/car.md)).
 
 
@@ -47,7 +47,7 @@ The following describes preferences for how song data is converted into device f
     - The goal is grooves that follow the song's harmony: the chords are the shell, and a
       groove replaces the placeholder block chords (Tim, 2026-12-05).
     - It ties together the song doc's chords and EZkeys' Song Track.
-    - The mechanics are in [ezkeys-2.md](../../data/setup/ezkeys-2.md) §3.
+    - The mechanics are in [ezkeys-2.md](../../data/user-notes/ezkeys-2.md) §3.
 
 ## Sessions and tracks
 
@@ -69,7 +69,7 @@ The following describes preferences for how song data is converted into device f
       `agents/sd3/midi-maps/yamaha-for-midi.toml` and `uv run agents/sd3/sd3.py remap-mid`.
 3. SD3 follows Logic's tempo, so nothing written into SD3 carries a tempo.
     - The goal is one tempo map per song, in the DAW.
-    - The mechanics are in [superior-drummer-3.md](../../data/setup/superior-drummer-3.md),
+    - The mechanics are in [superior-drummer-3.md](../../data/user-notes/superior-drummer-3.md),
       Decisions.
 
 ## Monitoring
@@ -88,7 +88,7 @@ The listening and recording setups, each with Tim's preferred routing, are liste
     - The goal is a monitor mix per performer that Console can balance against the live
       inputs.
     - It ties together Logic's buses and the x8's VIRTUAL 3/4.
-    - The mechanics are set up per session ([uad-console.md](../../data/setup/uad-console.md),
+    - The mechanics are set up per session ([uad-console.md](../../data/user-notes/uad-console.md),
       "DAW playback in a monitor mix").
 3. Three monitor mixes are active, and they mirror to the x8's rear line outputs.
     - The goal is a Console without unused cues, with all the wiring at the back and the x8's
@@ -125,7 +125,7 @@ monitoring, so live state that differs from them is drift from the default.
     - It's part of the default setup (Tim, 2026-10-11), and it was 🧪 tested at 23:15 that day.
     - At 23:34, opening arbitrary-overlord with Console Recall on cleared CUE 3's mirror and mono,
       so it wasn't routed after that. To restore it, set CUE 3's mirror to Line 3-4 and turn MONO
-      on ([logic-pro.md](../../data/setup/logic-pro.md) §4.1, Recall test).
+      on ([logic-pro.md](../../data/user-notes/logic-pro.md) §4.1, Recall test).
     - The CUE 3 blend at 22:05 was A1 Mic Dyn −18.2 dB and B1 PdlBrd −41.6 dB.
 3. Tim records or rehearses on in-ears, hearing his own stereo blend.
     - He listens on the PSM300 pack (`psm300-pack:rf`).
@@ -172,7 +172,7 @@ monitoring, so live state that differs from them is drift from the default.
       with the LED still showing its state (Tim, 2026-12-05).
     - It ties together the ES-8 and Logic (an External MIDI track to the UM-ONE, channel 1).
     - The mechanics are the ASSIGNs in the ES-8's patches
-      ([boss-es-8.md](../../data/setup/boss-es-8.md)).
+      ([boss-es-8.md](../../data/user-notes/boss-es-8.md)).
 
 ## Agents acting on the studio
 
@@ -182,11 +182,11 @@ monitoring, so live state that differs from them is drift from the default.
 2. An agent drives Logic with key commands, after checking focus, and uses menus only when it
    can't.
     - The goal is to work the way Tim works, which is also quicker (Tim, 2026-12-05).
-    - The mechanics are in [logic-pro.md](../../data/setup/logic-pro.md) §3 and §6.
+    - The mechanics are in [logic-pro.md](../../data/user-notes/logic-pro.md) §3 and §6.
 
 ## Open questions
 
-- ❓ Should the device-level choices in the setup docs' Decisions sections, such as keeping SD3's
+- ❓ Should the device-level choices in the user notes' Decisions sections, such as keeping SD3's
   `.sd3p` as the master copy, move here when they serve a studio goal, or stay with the device?
 - ❓ Which Console I/O preset goes with the default session?
 - ❓ Should this page become TOML once agents need to query it?

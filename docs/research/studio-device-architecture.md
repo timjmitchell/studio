@@ -117,10 +117,10 @@ to layer, and some layers mix shapes, which §7 takes up.
 | Integration | Manuals | [data/manuals/](../../data/manuals/), one folder per category | PDFs converted to Markdown, one `INDEX.md` per category and one at the top | In use |
 | Integration | Manual registry | [data/manuals/sources.toml](../../data/manuals/sources.toml) | TOML, one `[[manual]]` table per manual with file, name, developer, version and URL | In use |
 | Integration | Control paths with proof | [agents/control.md](../../agents/control.md) | Markdown tables, kept by hand | A summary |
-| Integration and configuration | Setup TOML, trial shape | [uad-console.toml](../../data/setup/uad-console.toml), [superior-drummer-3.toml](../../data/setup/superior-drummer-3.toml) | TOML facts with `id`, `proof`, `seen`, `on_version` and `check`, plus `[[agent]]` with `depends_on` and `[[check]]` | Two devices. Integration facts and Tim's choices sit in the same file |
+| Integration and configuration | Setup TOML, trial shape | [uad-console.toml](../../data/user-notes/uad-console.toml), [superior-drummer-3.toml](../../data/user-notes/superior-drummer-3.toml) | TOML facts with `id`, `proof`, `seen`, `on_version` and `check`, plus `[[agent]]` with `depends_on` and `[[check]]` | Two devices. Integration facts and Tim's choices sit in the same file |
 | Integration | Engine schema | [data/snapshots/ua-console/engine-schema.json](../../data/snapshots/ua-console/engine-schema.json) | JSON, generated from the live engine | Console only |
 | Configuration | Inventory of units, ports and connections | [data/inventory/](../../data/inventory/), one file per kind of gear plus `connections.studio.toml` | TOML, one table per unit with its ports, and connection tables between ports | In use, moving to facts only |
-| Configuration | Setup docs | [data/setup/](../../data/setup/), `<unit id>.md` | Markdown, one per device, Tim's view | Twelve devices, no Stream Deck doc |
+| Configuration | User notes | [data/user-notes/](../../data/user-notes/), `<unit id>.md` | Markdown, one per device, Tim's view | Twelve devices, no Stream Deck doc |
 | Configuration | Studio preferences and setups | [docs/studio/preferences.md](../studio/preferences.md) | Markdown prose | Draft |
 | Configuration | Rigs | [docs/studio/rigs/](../studio/rigs/) | Markdown, one per rig | Two |
 | Configuration | Device mappings | Next to the code that uses them: [map.toml](../../agents/console/streamdeck/map.toml), [roles.toml](../../agents/sd3/roles.toml), [agents/launchkey-pads/](../../agents/launchkey-pads/) | TOML for the Stream Deck channel map and the SD3 drum roles, Markdown for the Launchkey pad modes | In use |
@@ -144,12 +144,12 @@ rest moves into a vocabulary project, kept separate from this device work.
 
 ## 6. What's missing
 
-- Integration has no place or shape of its own. Its facts are spread across the setup docs, the
+- Integration has no place or shape of its own. Its facts are spread across the user notes, the
   two trial setup TOMLs and [agents/control.md](../../agents/control.md). Most devices have only a
-  Markdown setup doc, so their capabilities are prose that an agent has to interpret, and they sit
+  Markdown user note, so their capabilities are prose that an agent has to interpret, and they sit
   next to Tim's choices.
 - Configuration is spread across six places in two shapes. The inventory and the trial setup
-  files are TOML. The setup docs, preferences and rigs are Markdown. Device mappings are TOML or
+  files are TOML. The user notes, preferences and rigs are Markdown. Device mappings are TOML or
   Markdown, kept next to the code that uses them. There is no one place to look for everything configured for a device.
 - A capability that joins two or more devices has no record of its own. By the rule in §3 it is
   configuration, but today its parts live with the code, skills and READMEs that use it.
@@ -180,7 +180,7 @@ rest moves into a vocabulary project, kept separate from this device work.
   across devices. Integrations hold capabilities, with their surfaces, directions and proof.
 - [agents/control.md](../../agents/control.md) could be generated from the integration records
   instead of kept by hand.
-- Integration facts go stale. For example, [uad-console.toml](../../data/setup/uad-console.toml)
+- Integration facts go stale. For example, [uad-console.toml](../../data/user-notes/uad-console.toml)
   still marks
   `engine-set` as unproven (❓) and lists `ua-midi-control` as a control path. The bridge proved
   engine writes on 2026-12-09 and replaced UA Midi Control. A finding should update the record it
@@ -188,7 +188,7 @@ rest moves into a vocabulary project, kept separate from this device work.
 - Status checks should cover versions. For example, a plugin update from 4.4 should flag every
   capability proven only on 4.4.
 - Device mappings are configuration, but they live next to the code. For example, the Stream Deck
-  channel map is in `agents/console/streamdeck/`. Whether mappings move to `data/setup/` is open.
+  channel map is in `agents/console/streamdeck/`. Whether mappings move to `data/user-notes/` is open.
 - [docs/skill-authoring.md](../skill-authoring.md) could add the starting-conditions pattern and
   Anthropic's `compatibility` frontmatter field.
 

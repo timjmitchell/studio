@@ -4,7 +4,7 @@
 """Query and validate the structured studio inventory in data/inventory/*.toml.
 
 This is the one door to the studio's devices: find a unit, then `show` it to see every level
-there is for it (setup doc, catalog, manual, preferences). Units (with ports) and connections
+there is for it (user note, catalog, manual, preferences). Units (with ports) and connections
 (one file per rig) are loaded together.
 Port specs may use ranges, which are expanded:
     { id = "in-{n}", range = [1, 4], label = "MIC/LINE {n}" }  → in-1 … in-4
@@ -397,10 +397,10 @@ def show(units, conns, uid) -> int:
         print(f"  wired: {c['from']} → {c['to']}")
     print("Go deeper:")
     found = []
-    setup = u.get("setup") or rel(ROOT / "data" / "setup" / f"{uid}.md")
+    notes = u.get("user_notes") or rel(ROOT / "data" / "user-notes" / f"{uid}.md")
     for path, what in [
-        (setup, "setup doc: how this unit is set up, read and controlled"),
-        (rel(ROOT / "data" / "setup" / f"{uid}.toml"), "setup facts: file locations, read and control paths, checks"),
+        (notes, "user note: how this unit is set up, read and controlled"),
+        (rel(ROOT / "data" / "user-notes" / f"{uid}.toml"), "setup facts: file locations, read and control paths, checks"),
         (u.get("catalog") or rel(ROOT / "data" / "catalogs" / f"{uid}.toml"), "catalog: its nouns, with pointers into the manual and the studio"),
         (rel(ROOT / "docs" / "ontology" / "vocab" / f"{uid}.toml"), "vocabulary: its terms mapped to concepts (early sample)"),
     ]:

@@ -1,7 +1,7 @@
 # Writing docs
 
 These rules apply to every hand-written doc in this repo: READMEs, studio docs, research notes,
-setup docs, agent notes and song docs. They don't apply to converted manuals, generated
+user notes, agent notes and song docs. They don't apply to converted manuals, generated
 snapshots, lyrics, chord charts or tabs.
 
 The goal is plain, clear sentences. Each rule below names a habit to avoid and shows the fix.
