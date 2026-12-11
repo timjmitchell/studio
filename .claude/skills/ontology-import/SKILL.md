@@ -119,6 +119,8 @@ request. The plan behind this skill is
    6. Commit the import on its own.
 10. Ask Tim whether to keep the analysis. When he says yes, save it to
     `docs/research/ontologies/<id>-analysis.md`, with your judgements added to the script's table.
+    For a source with hundreds of terms, keep the judged rows that aren't `out-of-scope`,
+    summarise the rest, and give the `analyse ID` command that regenerates the full table.
 11. Follow the run review in [run-review.md](../_includes/run-review.md). Its target is the first
     source's id. Add these lines to the record's `rec` list:
     - your recommended scope for each source. It is `acted`, with the import's commit, when Tim
