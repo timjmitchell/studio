@@ -542,7 +542,7 @@ def transpose_text(text, n, key_pc, minor):
         if not toks:
             out.append(line)
             continue
-        new, col = "", 0
+        new = ""
         for start, tok, _ in toks:
             pos = max(start, len(new) + (1 if new else 0))
             new += " " * (pos - len(new)) + transpose_symbol(tok, n, key_pc, minor)
@@ -625,7 +625,6 @@ def cmd_chart_compare(a):
     base_seq = chart_sequence(base)
     for p, c in charts:
         seq = chart_sequence(c)
-        shift = c["capo"] + c["offset"]
         print(f"{p.name}: capo {c['capo'] or 'none'}, tuning offset {c['offset']:+d}, header key {c['key']}, "
               f"{len(seq)} chords")
     print()
