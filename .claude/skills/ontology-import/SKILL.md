@@ -65,12 +65,15 @@ request. The plan behind this skill is
    `matches`.
 7. Read the licence statement, and note the licence's name, its URL and what it allows.
 8. Report to Tim in chat, one question at a time, and wait for his answer to each:
-   1. the counts by kind and by judgement, and the share in scope;
-   2. examples of each judgement;
-   3. the collisions: each term whose label is also one of Tim's labels, or shares a word with
+   1. what kind of source it is, machinery for vocabularies (labels, mappings, provenance) or
+      terms of a domain (music, instruments, the studio), and what importing it lets the studio's
+      data or checks do;
+   2. the counts by kind and by judgement, and the share in scope;
+   3. examples of each judgement;
+   4. the collisions: each term whose label is also one of Tim's labels, or shares a word with
       one, but means something else;
-   4. the source and its licence;
-   5. your recommended scope: the whole source, a named subset (some branches, or the named
+   5. the source and its licence;
+   6. your recommended scope: the whole source, a named subset (some branches, or the named
       terms), matches only, or skip. Write it in the scope grammar of
       `uv run scripts/ontologies.py extract`, such as `terms:Concept,prefLabel`.
 
