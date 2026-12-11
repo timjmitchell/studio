@@ -20,6 +20,9 @@ Usage:
     uv run scripts/ontologies.py analyse FILE|ID [FILE|ID ...] [--ns NAMESPACE]
         count what the source holds, list its hierarchy's branches, and match each term's
         labels against docs/ontology/concepts.toml; prints a Markdown report
+    uv run scripts/ontologies.py show FILE|ID TERM
+        one term, named by local name or exact label: its fields, every chain of parents to the
+        top, and its children, each with its label; for drilling into a source's hierarchy
     uv run scripts/ontologies.py extract ID [--scope SCOPE ...] [--run RUN]
         write data/ontologies/<id>/terms.toml for the chosen scope; with no --scope it uses
         the registry's scope. RUN is the run id for wasGeneratedBy
@@ -27,18 +30,27 @@ Usage:
         a dry run on a download that isn't registered yet: list the terms the scope selects,
         by kind and local name, and write nothing
 
-A source file is RDF (.rdf, .owl, .ttl, …) or a LinkML schema (.yaml, .yml), the format the SSSOM
-spec publishes. A LinkML schema is read into the same graph an RDF file gives: classes become
+A source file is RDF (.rdf, .owl, .ttl, …), a LinkML schema (.yaml, .yml), the format the SSSOM
+spec publishes, or a MusicBrainz JSON dump (.tar.xz), which publishes no RDF. A LinkML schema is read into the same graph an RDF file gives: classes become
 owl:Class, slots become properties named <default prefix>:<slot name>, enums become value lists,
 and a URI the schema borrows from another vocabulary (class_uri, slot_uri) is kept as an
 owl:equivalentClass or owl:equivalentProperty.
+
+A MusicBrainz JSON dump is read in memory, and only its instrument entity is supported. Each
+instrument becomes a skos:Concept at https://musicbrainz.org/instrument/<mbid>: its name the
+prefLabel, its English aliases altLabels, its description the definition, its disambiguation a
+scopeNote, its Wikidata link an exactMatch, and its `subtype` and `children` relations to other
+instruments its broader concepts. The instrument types (Wind instrument, Family, …) become top
+concepts at urn:uuid:<type id>, because MusicBrainz publishes no URL for them, and an instrument
+with no instrument above it sits under its type. Annotations, tags, genres and ratings are
+supplementary data under CC BY-NC-SA 3.0, not the CC0 core data, and are never read.
 
 A scope is a list of these, and a term is in scope if any one selects it:
     all              every term the source defines
     classes          every class or concept
     properties       every property
-    terms:A,B,…      the named terms, by local name
-    branch:A         A and every term below it (subClassOf, subPropertyOf, skos:broader)
+    terms:A,B,…      the named terms, by local name, or by exact prefLabel when no local name matches
+    branch:A         A (named the same way) and every term below it (subClassOf, subPropertyOf, skos:broader)
     not:A,B,…        leave out the named terms, whatever else selects them
 
 The script re-runs itself with python -I before it parses anything, so a downloaded file can
@@ -49,8 +61,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import os
+import json
 import re
 import sys
+import tarfile
 import tomllib
 import urllib.request
 from collections import Counter, defaultdict
@@ -76,6 +90,9 @@ LINKML = Namespace("https://w3id.org/linkml/")
 
 REGISTRY_FIELDS = ("id", "name", "url", "licence", "version", "fetched", "format", "scope", "prefix")
 LINKML_SUFFIXES = {".yaml", ".yml"}
+MB_INSTRUMENT = "https://musicbrainz.org/instrument/"
+MB_TYPE = "urn:uuid:"
+CC0 = "https://creativecommons.org/publicdomain/zero/1.0/"
 FORMATS = {".rdf": "xml", ".owl": "xml", ".xml": "xml", ".ttl": "turtle", ".nt": "nt", ".jsonld": "json-ld", ".n3": "n3"}
 ACCEPT = "application/rdf+xml, text/turtle;q=0.9, application/ld+json;q=0.8, */*;q=0.1"
 
@@ -158,6 +175,8 @@ def load_graph(paths: list[Path]) -> Graph:
     for p in paths:
         if p.suffix.lower() in LINKML_SUFFIXES:
             read_linkml(g, p)
+        elif p.name.lower().endswith(".tar.xz"):
+            read_musicbrainz(g, p)
         else:
             g.parse(p, format=FORMATS.get(p.suffix.lower()))
     return g
@@ -257,6 +276,54 @@ def read_linkml(g: Graph, path: Path) -> None:
             g.add((node, LINKML.any_of, value_list(allowed)))
 
 
+def read_musicbrainz(g: Graph, path: Path) -> None:
+    """Add a MusicBrainz JSON dump's instruments to g as SKOS concepts. Reads the archive in memory."""
+    with tarfile.open(path, "r:xz") as tf:
+        names = tf.getnames()
+        dumps = [n for n in names if n.startswith("mbdump/")]
+        if dumps != ["mbdump/instrument"]:
+            sys.exit(f"{path.name}: holds {dumps}; only the instrument dump is supported.")
+        lines = tf.extractfile("mbdump/instrument").read().decode().splitlines()
+        stamp = tf.extractfile("TIMESTAMP").read().decode().strip() if "TIMESTAMP" in names else ""
+    g.bind("mbi", MB_INSTRUMENT)
+    g.bind("mbtype", MB_TYPE)
+    g.bind("wd", "http://www.wikidata.org/entity/")
+    for ns, title in ((MB_INSTRUMENT, "MusicBrainz instruments"), (MB_TYPE, "MusicBrainz instrument types")):
+        onto = URIRef(ns.rstrip("/:"))
+        g.add((onto, RDF.type, OWL.Ontology))
+        g.add((onto, DCT.title, Literal(title)))
+        g.add((onto, DCT.license, Literal(CC0)))
+        if stamp:
+            g.add((onto, OWL.versionInfo, Literal(f"JSON dump of {stamp}")))
+    for line in filter(None, lines):
+        d = json.loads(line)
+        node = URIRef(MB_INSTRUMENT + d["id"])
+        g.add((node, RDF.type, SKOS.Concept))
+        g.add((node, SKOS.prefLabel, Literal(d["name"])))
+        if d.get("description"):
+            g.add((node, SKOS.definition, Literal(d["description"])))
+        if d.get("disambiguation"):
+            g.add((node, SKOS.scopeNote, Literal(d["disambiguation"])))
+        for a in d.get("aliases") or []:
+            if a.get("locale") in (None, "en") and a["name"] != d["name"]:
+                g.add((node, SKOS.altLabel, Literal(a["name"])))
+        parents = set()
+        for r in d.get("relations") or []:
+            if r.get("target-type") == "instrument" and r["type"] in ("subtype", "children") \
+                    and r["direction"] == "backward":
+                parents.add(URIRef(MB_INSTRUMENT + r["instrument"]["id"]))
+            elif r.get("target-type") == "url" and r["type"] == "wikidata":
+                q = r["url"]["resource"].rstrip("/").rsplit("/", 1)[-1]
+                g.add((node, SKOS.exactMatch, URIRef("http://www.wikidata.org/entity/" + q)))
+        for p in parents - {node}:
+            g.add((node, SKOS.broader, p))
+        if not parents and d.get("type-id"):
+            t = URIRef(MB_TYPE + d["type-id"])
+            g.add((t, RDF.type, SKOS.Concept))
+            g.add((t, SKOS.prefLabel, Literal(d["type"])))
+            g.add((node, SKOS.broader, t))
+
+
 def resolve(arg: str) -> Path:
     p = Path(arg).expanduser()
     if p.exists():
@@ -268,7 +335,7 @@ def resolve(arg: str) -> Path:
 
 
 def split(uri: str) -> tuple[str, str]:
-    m = re.match(r"^(.*[#/])([^#/]*)$", uri)
+    m = re.match(r"^(.*[#/:])([^#/:]*)$", uri)  # ':' for urn:uuid:<id>
     return (m.group(1), m.group(2)) if m else (uri, "")
 
 
@@ -296,8 +363,8 @@ class Source:
             counts = Counter(split(str(s))[0] for s in typed if (s, RDF.type, OWL.Ontology) not in g)
             # Each declared ontology's own namespace, so two files loaded together (SKOS and
             # SKOS-XL) both count. With no declaration, the namespace with the most terms.
-            onts = [str(o).rstrip("#/") for o in g.subjects(RDF.type, OWL.Ontology)]
-            self.ns = sorted(n for n in counts if n.rstrip("#/") in onts)
+            onts = [str(o).rstrip("#/:") for o in g.subjects(RDF.type, OWL.Ontology)]
+            self.ns = sorted(n for n in counts if n.rstrip("#/:") in onts)
             if not self.ns and counts:
                 self.ns = [counts.most_common(1)[0][0]]
         bound = {str(n) for _, n in g.namespaces()}
@@ -415,7 +482,9 @@ def cmd_analyse(args) -> int:
     kids = src.children()
 
     def tree(t, indent, path=()):
-        out.append(f"{'  ' * indent}- {src.curie(t)} ({src.kind[t]})")
+        label = text(g, t, LABELS)
+        named = f" “{label}”" if label and words(label) != words(split(str(t))[1]) else ""
+        out.append(f"{'  ' * indent}- {src.curie(t)}{named} ({src.kind[t]})")
         for c in sorted(kids.get(t, [])):
             if c in path:  # a cycle in the source: show it once, don't recurse
                 out.append(f"{'  ' * (indent + 1)}- {src.curie(c)} (cycle)")
@@ -456,18 +525,61 @@ def cmd_analyse(args) -> int:
     return 0
 
 
+def cmd_show(args) -> int:
+    g = load_graph([resolve(args.source)])
+    src = Source(g)
+    t = term_named(src, args.term, f"show {args.term!r}")
+
+    def name(u) -> str:
+        label = text(g, u, LABELS)
+        return f"{src.curie(u)} “{label}”" if label and words(label) != words(split(str(u))[1]) else src.curie(u)
+
+    print(f"{name(t)} ({src.kind[t]})")
+    print(f"  uri: {t}")
+    for p in sorted({p for _, p, _ in g.triples((t, None, None))} - {RDF.type}, key=str):
+        vals = sorted(str(o) if isinstance(o, Literal) else name(o) for o in g.objects(t, p) if not isinstance(o, BNode))
+        if vals and p not in (SKOS.broader, RDFS.subClassOf, RDFS.subPropertyOf):
+            print(f"  {src.curie(p)}: {'; '.join(v if len(v) <= 300 else v[:297] + '…' for v in vals)}")
+
+    def chains(u, seen=()) -> list[list]:
+        ps = [p for p in src.parents.get(u, []) if p not in seen]
+        return [[u]] if not ps else [[u, *c] for p in ps for c in chains(p, (*seen, u))]
+
+    print("  parents, each chain to the top:" if src.parents.get(t) else "  parents: none")
+    for c in chains(t):
+        if len(c) > 1:
+            print("    " + " ⊂ ".join(name(u) for u in c[1:]))
+    kids = sorted(src.children().get(t, []), key=lambda u: text(g, u, LABELS).lower())
+    print(f"  children ({len(kids)}): " + (", ".join(name(u) for u in kids) or "none"))
+    return 0
+
+
 # ── Extract ─────────────────────────────────────────────────────────────────────────────────
 
+def term_named(src: Source, name: str, s: str):
+    """The term with this local name, or else the one term with this exact label."""
+    for t in src.terms:
+        if split(str(t))[1] == name:
+            return t
+    labelled = [t for t in src.terms if text(src.g, t, LABELS) == name]
+    if len(labelled) == 1:
+        return labelled[0]
+    if labelled:
+        sys.exit(f"{s}: {name!r} labels {len(labelled)} terms; name one by its local name: "
+                 + ", ".join(split(str(t))[1] for t in labelled))
+    sys.exit(f"{s}: the source defines no term {name!r}")
+
+
 def in_scope(src: Source, scope: list[str]) -> set:
-    by_name = {split(str(t))[1]: t for t in src.terms}
+    def find(name: str, s: str):
+        return term_named(src, name, f"scope {s!r}")
+
     chosen, left_out = set(), set()
     for s in scope:
         kind, _, arg = s.partition(":")
         if kind == "not":
             for name in filter(None, (n.strip() for n in arg.split(","))):
-                if name not in by_name:
-                    sys.exit(f"scope {s!r}: the source defines no term {name!r}")
-                left_out.add(by_name[name])
+                left_out.add(find(name, s))
         elif s == "all":
             chosen |= set(src.terms)
         elif s == "classes":
@@ -476,9 +588,8 @@ def in_scope(src: Source, scope: list[str]) -> set:
             chosen |= {t for t in src.terms if src.kind[t] == "property"}
         elif kind in ("terms", "branch"):
             for name in filter(None, (n.strip() for n in arg.split(","))):
-                if name not in by_name:
-                    sys.exit(f"scope {s!r}: the source defines no term {name!r}")
-                chosen |= src.below(by_name[name]) if kind == "branch" else {by_name[name]}
+                t = find(name, s)
+                chosen |= src.below(t) if kind == "branch" else {t}
         else:
             sys.exit(f"unknown scope {s!r}. Use all, classes, properties, terms:A,B, branch:A or not:A,B.")
     return chosen - left_out
@@ -511,7 +622,11 @@ def dry_run(path: Path, scope: list[str]) -> int:
     print(f"{path.name}: scope {scope} selects {len(chosen)} of {len(src.terms)} terms "
           f"({', '.join(f'{n} {k}' for k, n in by_kind.most_common())}). Nothing written.")
     for k in by_kind:
-        print(f"{k}: {', '.join(split(str(t))[1] for t in chosen if src.kind[t] == k)}")
+        names = []
+        for t in (t for t in chosen if src.kind[t] == k):
+            name, label = split(str(t))[1], text(src.g, t, LABELS)
+            names.append(f"{name} “{label}”" if label and words(label) != words(name) else name)
+        print(f"{k}: {', '.join(names)}")
     return 0
 
 
@@ -562,6 +677,8 @@ def cmd_extract(args) -> int:
             lines.append(f"definition = {toml_str(d)}")
         if notes := [str(o) for o in g.objects(t, SKOS.scopeNote) if getattr(o, "language", None) in (None, "en")]:
             lines.append(f"scopeNote = {toml_list(notes)}")
+        if alts := sorted(str(o) for o in g.objects(t, SKOS.altLabel) if getattr(o, "language", None) in (None, "en")):
+            lines.append(f"altLabel = {toml_list(alts)}")
         parents = src.parents[t]
         if parents:
             lines.append(f"{'subPropertyOf' if k == 'property' else 'broader'} = {toml_list(parents)}")
@@ -581,6 +698,8 @@ def cmd_extract(args) -> int:
         equiv = OWL.equivalentProperty if k == "property" else OWL.equivalentClass
         if same := sorted(o for o in g.objects(t, equiv) if isinstance(o, URIRef)):
             lines.append(f"{'equivalentProperty' if k == 'property' else 'equivalentClass'} = {toml_list(same)}")
+        if same := sorted(o for o in g.objects(t, SKOS.exactMatch) if isinstance(o, URIRef) and k == "concept"):
+            lines.append(f"exactMatch = {toml_list(same)}")
         disjoint = sorted(o for o in g.objects(t, OWL.disjointWith) if isinstance(o, URIRef))
         if disjoint:
             lines.append(f"disjointWith = {toml_list(disjoint)}")
@@ -612,6 +731,9 @@ def main() -> int:
     a = sub.add_parser("analyse")
     a.add_argument("sources", nargs="+")
     a.add_argument("--ns", action="append", help="a term namespace, if the guess is wrong")
+    sh = sub.add_parser("show")
+    sh.add_argument("source")
+    sh.add_argument("term")
     x = sub.add_parser("extract")
     x.add_argument("id")
     x.add_argument("--scope", action="append")
@@ -619,7 +741,7 @@ def main() -> int:
     args = ap.parse_args()
     if args.cmd == "fetch" and args.url and not args.dest:
         ap.error("--url needs --dest")
-    return {"list": cmd_list, "fetch": cmd_fetch, "analyse": cmd_analyse, "extract": cmd_extract}[args.cmd](args)
+    return {"list": cmd_list, "fetch": cmd_fetch, "analyse": cmd_analyse, "extract": cmd_extract, "show": cmd_show}[args.cmd](args)
 
 
 if __name__ == "__main__":

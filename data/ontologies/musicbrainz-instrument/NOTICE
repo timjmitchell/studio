@@ -1,0 +1,21 @@
+The original file in this folder, instrument.tar.xz, is copied unmodified from MusicBrainz, a
+project of the MetaBrainz Foundation. terms.toml is derived from it.
+
+Source:    MusicBrainz JSON dump 20261209-001001, instrument entity (schema 31)
+Original:  https://data.metabrainz.org/pub/musicbrainz/data/json-dumps/20261209-001001/instrument.tar.xz
+sha256:    9caf86cb79caabc077ebf6fbfe51fbe839d84ff7c79234680cfa5f3611c02a67
+Licences:  https://musicbrainz.org/doc/About/Data_License
+
+Data from MusicBrainz (https://musicbrainz.org).
+
+The instrument data (names, descriptions, aliases, types, disambiguation comments, MBIDs and
+relationships) is MusicBrainz core data, dedicated to the public domain under CC0 1.0:
+https://creativecommons.org/publicdomain/zero/1.0/. terms.toml holds only this data.
+
+The archive also holds tags and annotations. MusicBrainz classes these as supplementary data,
+licensed under Creative Commons Attribution-NonCommercial-ShareAlike 3.0:
+https://creativecommons.org/licenses/by-nc-sa/3.0/. They are kept here unmodified, as part of
+the original file, under that licence. Nothing in this repo extracts or uses them.
+
+The instrument types in terms.toml (Wind instrument, Family, …) have urn:uuid:<type id> URIs.
+MusicBrainz publishes no URL for a type, so the URN is formed from the type's MusicBrainz id.

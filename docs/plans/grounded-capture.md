@@ -74,6 +74,11 @@ The import brings in only the scope Tim chose.
   them.
   - It uses `rdflib` for RDF. It reads a LinkML schema, such as the SSSOM spec's own YAML, into
     the same graph, and names each field `<prefix>:<field name>`, such as `sssom:subject_id`.
+    It reads a MusicBrainz JSON dump's instruments as SKOS concepts, with `altLabel` from the
+    aliases and `exactMatch` from the Wikidata links, which `extract` writes too.
+  - `uv run scripts/ontologies.py show ID TERM` prints one term with its fields, every chain of
+    parents to the top, and its children. A scope or `show` can name a term by its label when
+    its local name is an id, as MusicBrainz's MBIDs are.
   - Each file gets a `[provenance]` table, as [foundations §2.1](foundations.md#21-ontology-datasets)
     sets out.
 
@@ -86,6 +91,7 @@ because catalogs are shaped as SKOS and mappings as SSSOM.
 1. SKOS core, with SKOS-XL.
 2. The SSSOM model and the semapv justification values.
 3. The MusicBrainz Instrument list, through its API or data dump, after its licence is checked.
+   Work and Recording identity was left out of session SC (see 7.5).
 4. Archive copies of the Music Ontology, Event, Timeline, Keys and Chord ontologies, and the Studio
    Ontology. This step stops at what can be found, and the observability record lists what
    wasn't.
@@ -327,7 +333,23 @@ have separate checklists, so sessions running side by side don't edit the same l
     `docs/research/ontologies/sssom-analysis.md`. The second run needed four skill changes and
     three script changes, so the skill is still a draft until a run needs none. The record is
     `data/runs/ontology-import/2026-12-11-sssom.toml`.
-- [ ] MusicBrainz: licence checked, analysis reported, Tim's scope decided, imported, observability record written
+- [x] MusicBrainz: licence checked, analysis reported, Tim's scope decided, imported, observability record written
+  - 2026-12-11 · SC · branch `sc-import-musicbrainz` · commits `7a1de40` (JSON-dump reader),
+    `194037f` (import), `5d5d956` (analysis). The instrument list is CC0 core data, from the
+    JSON dump of 2026-12-09; the kept archive also holds tags and annotations under CC BY-NC-SA
+    3.0, which the reader never reads, and its NOTICE covers both. Instruments only: Work and
+    Recording have no vocabulary file (see 7.5). The agent judged 26 of 1,071 terms `matches`
+    against Tim's notes, song docs, SD3's roles and the inventory, but Tim pointed out that those
+    are notes, not the controlled vocabulary, which is curated later from the published terms
+    and the device entities. So the agent recommended `all`, and Tim chose it. Tim decided to
+    ignore MusicBrainz's hierarchy, which is organological and patchy (Hammond organ is under
+    both organ and analog synthesizer; bass guitar isn't under guitar); it stays in terms.toml
+    unused. MusicBrainz's generic *bass* suits Tim's use of the word; its *keyboard* is narrower
+    than "keys", left to curation. `voice` has no counterpart. There is a cymbal but no crash,
+    ride, splash, china or floor tom, which is where SD3's entities meet it. Tim kept the
+    analysis, in `docs/research/ontologies/musicbrainz-instrument-analysis.md`. The third run
+    needed four skill changes and two script changes, so the skill is still a draft. The record
+    is `data/runs/ontology-import/2026-12-11-musicbrainz-instrument.toml`.
 - [ ] Queen Mary archives: searched, then imported or listed as not found, observability record written
 - [ ] `vocab.py check` resolves concepts.toml matches against the local terms, and the count is noted here
 
@@ -391,3 +413,12 @@ have separate checklists, so sessions running side by side don't edit the same l
   other form. `terms.toml` gains `required`, `multivalued`, `values`, `equivalentProperty` and
   `equivalentClass`, which phase 2's mapping-set check needs. The scope grammar gains `not:A,B`,
   and `extract FILE --scope` is a dry run. Tim agreed on 2026-12-11. Changed §1.2.
+- 2026-12-11 · SC · MusicBrainz's Work and Recording identity was left out of SC, which imported
+  the instrument list only. MusicBrainz publishes no vocabulary file for them: its XML schema is a
+  web-service grammar under CC BY-SA 2.5, and its work and relationship types are rows in the
+  full database dump. Whether to take them up later stays open. Tim decided on 2026-12-11.
+  Changed §1.3 and the index's pilot set.
+- 2026-12-11 · SC · `ontologies.py` reads MusicBrainz JSON dumps, because MusicBrainz publishes
+  no RDF. `terms.toml` gains `altLabel` and `exactMatch`, a scope can name a term by its label,
+  and `show ID TERM` prints one term with its parent chains. Tim agreed on 2026-12-11. Changed
+  §1.2.

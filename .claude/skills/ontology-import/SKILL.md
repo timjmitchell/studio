@@ -54,7 +54,8 @@ request. The plan behind this skill is
    file. Give each file its own new folder.
 4. Run `uv run scripts/ontologies.py analyse FILE [FILE …]`. It gives the counts, the branches of
    the hierarchy, and each term's exact and shared-word matches against Tim's labels. Save its
-   output in the scratchpad.
+   output in the scratchpad. To look at one term, run `uv run scripts/ontologies.py show FILE
+   TERM`, with its local name or label, rather than reading the download.
 5. Classify each term against the four targets: a concept in concepts.toml, by group and side; a
    domain in studio-vocabulary §4.1; a strand in studio-vocabulary §1; and a catalog entry, where
    catalogs exist. Treat the script's matches as candidates, and judge each one.
@@ -71,15 +72,26 @@ request. The plan behind this skill is
    Fields the studio's data uses for the same job are interim, and the source replaces them, so
    they are what converts, not `matches`. Sort such a source's terms into groups by what the
    studio would do with them, and report the groups.
+   For a source of domain terms, such as instruments, whose terms are values of one of Tim's
+   concepts, judge `matches` against what the studio actually names: the notes, the song docs and
+   the device data, as well as concepts.toml. Those are notes, not curated vocabulary, until the
+   controlled vocabulary is built from the published terms and the device entities. So the
+   judgements inform the scope, and don't cut it: say which terms curation would look at first,
+   and recommend the scope on its own merits.
 7. Read the licence statement, and note the licence's name, its URL and what it allows. The repo
    is public, so note what the licence asks of a copy that is redistributed, such as a link, a
-   copyright notice or the document's status.
+   copyright notice or the document's status. When the original file also holds parts under
+   another licence, such as MusicBrainz's tags and annotations in its CC0 dump, say so in the
+   report, ask Tim whether to keep the file unmodified, and cover each licence in the NOTICE.
 8. Report to Tim in chat, one question at a time, and wait for his answer to each:
    1. what kind of source it is, machinery for vocabularies (labels, mappings, provenance) or
       terms of a domain (music, instruments, the studio), and what importing it lets the studio's
       data or checks do;
    2. the counts by kind and by judgement, and the share in scope;
-   3. examples of each judgement;
+   3. examples of each judgement. For a source with a hierarchy, also trace one or two of the
+      items the studio names through it with `uv run scripts/ontologies.py show FILE TERM`,
+      which prints every chain of parents to the top, so Tim can judge the source's own
+      structure;
    4. the collisions: each term whose label is also one of Tim's labels, or shares a word with
       one, but means something else, and would appear without its namespace prefix (the `skos:`
       in `skos:note`). In data the namespace prefix settles it, and in prose say "SKOS note" or
@@ -107,6 +119,8 @@ request. The plan behind this skill is
    6. Commit the import on its own.
 10. Ask Tim whether to keep the analysis. When he says yes, save it to
     `docs/research/ontologies/<id>-analysis.md`, with your judgements added to the script's table.
+    For a source with hundreds of terms, keep the judged rows that aren't `out-of-scope`,
+    summarise the rest, and give the `analyse ID` command that regenerates the full table.
 11. Follow the run review in [run-review.md](../_includes/run-review.md). Its target is the first
     source's id. Add these lines to the record's `rec` list:
     - your recommended scope for each source. It is `acted`, with the import's commit, when Tim

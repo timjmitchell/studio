@@ -11,7 +11,7 @@
 #   licence   the licence the publisher states, and where it says so
 #   version   the publisher's version or date for the file
 #   fetched   the date the kept file was downloaded
-#   format    rdf-xml, turtle, json-ld or sssom-yaml
+#   format    rdf-xml, turtle, json-ld, sssom-yaml or musicbrainz-json (a MusicBrainz JSON dump)
 #   scope     what extract brings in: all, classes, properties, terms:A,B or branch:A
 #   prefix    the prefix the studio's data uses for the namespace, such as skos
 
@@ -58,3 +58,14 @@ fetched = 2026-12-11
 format = "rdf-xml"
 scope = ["branch:Matching", "terms:MappingReview", "branch:Normalization", "branch:SimilarityMeasure"]
 prefix = "semapv"
+
+[[ontology]]
+id = "musicbrainz-instrument"
+name = "MusicBrainz instruments"
+url = "https://data.metabrainz.org/pub/musicbrainz/data/json-dumps/20261209-001001/instrument.tar.xz"
+licence = "CC0 1.0 for the instrument data, which is MusicBrainz core data (https://musicbrainz.org/doc/About/Data_License); the archive's tags and annotations are supplementary data under CC BY-NC-SA 3.0 and aren't extracted"
+version = "JSON dump of 2026-12-09, schema 31"
+fetched = 2026-12-11
+format = "musicbrainz-json"
+scope = ["all"]
+prefix = "mbi"
