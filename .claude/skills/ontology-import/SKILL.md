@@ -67,6 +67,10 @@ request. The plan behind this skill is
    A term that would be `mechanics` and also anchors a field the studio's data already uses is
    `matches`. For each `mechanics` term, write one line on what the studio would use it for, such
    as "hiddenLabel: misspellings search should still find", so Tim can pick terms, not a bucket.
+   A source that is machinery the studio adopts, such as SSSOM for mappings, is all `mechanics`.
+   Fields the studio's data uses for the same job are interim, and the source replaces them, so
+   they are what converts, not `matches`. Sort such a source's terms into groups by what the
+   studio would do with them, and report the groups.
 7. Read the licence statement, and note the licence's name, its URL and what it allows. The repo
    is public, so note what the licence asks of a copy that is redistributed, such as a link, a
    copyright notice or the document's status.
