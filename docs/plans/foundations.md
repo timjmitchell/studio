@@ -6,9 +6,17 @@
 
 ## 1. Agent observability records
 
-An agent observability record says what one run of an agentic process recommended and what came
-of each recommendation. Its job is to improve the skill, the code and the data from what the run
-taught us. It works like telemetry: small, one file per run, written by the run itself.
+An agent observability record says how one run of a skill went against what the skill says
+should happen, what it cost in tokens, and what to change because of it. Its job is to improve the
+skill, the code and the data from what the run taught us. It works like telemetry: small, one file
+per run, written by the run itself. A run is one execution of a process, as in OpenLineage, and a
+PROV-O Activity.
+
+A skill's prose says what it is for, and its numbered steps declare the path the session should
+take. A **finding** is a gap between that and what happened, noticed by the agent during the run
+or spotted by the operator. Tim set this framing on 2026-12-11. For example, the agent reads an
+error in a dataset and makes the wrong choice, or it spends time and tokens searching for context
+that isn't clearly indexed. A plan session is measured against its plan instead.
 
 ### 1.1 Shape
 
@@ -16,12 +24,14 @@ The spec lives at `data/runs/README.md`, and records live at
 `data/runs/<process>/<date>-<target>.toml`.
 
 ```toml
-run = { at = 2026-12-12T10:00:00, process = "device-capture", version = "abc1234", model = "claude-opus-5-5", operator = "Tim", target = "soundtoys-crystallizer" }
+run = { at = 2026-12-12T10:00:00, process = "device-capture", version = "abc1234", model = "claude-opus-5-5", operator = "Tim", target = "soundtoys-crystallizer", result = "partly", session = "…", turns = [1, 48], tokens = { input = 96, cache_write = 182340, cache_read = 3120554, output = 31877, requests = 48 } }
+
+finding = [
+  { id = "f1", step = "3", expected = "Read AU and VST3 identity from the bundles", happened = "Searched three manuals for the AU subtype first", gap = "off-path", noticed_by = "agent", turns = [12, 17], tokens = { … } },
+]
 
 rec = [
-  { what = "Add Splice as a control", area = "data", outcome = "acted", why = "It is a mode, not a control", commit = "def5678" },
-  { what = "Split the reverb section into two entries", area = "skill", outcome = "declined", why = "The manual groups them on purpose" },
-  { what = "Parse tables, not just headings", area = "code", outcome = "open" },
+  { what = "Make step 3 say to read the bundle before any manual", area = "skill", outcome = "acted", commit = "def5678", from = ["f1"] },
 ]
 ```
 
@@ -30,13 +40,24 @@ The fields mean this:
 - `process` is the skill, script or other agentic process. `version` is the git commit of that
   process when the run started.
 - `model` is the model id the run used, and `operator` is the person who reviewed it.
-- `rec` holds one line per recommendation the agent made, whether or not it was acted on.
+- `result` is how the run went against the skill's purpose: `met`, `partly` or `not-met`.
+- `session` is the Claude Code session, and `turns` the run's first and last request in it.
+- `finding` holds one line per gap. `step` is the skill step, or `purpose`. `gap` is `off-path`
+  (the agent left the path), `path-failed` (it followed the path and the path didn't work) or
+  `no-path` (the skill doesn't cover the case). `noticed_by` is `agent` or `operator`.
+- `rec` holds one line per recommendation the agent made, whether or not it was acted on. `from`
+  names the findings it answers.
 - `area` is where the lesson goes: the `skill`, the `code` or the `data`.
 - `outcome` is `acted`, `declined` or `open`. `why` is optional.
 - `commit` appears only when the outcome is `acted`, and names the commit that made the change.
 
-The counts that make up the curation baseline are derived from the `rec` lines. They aren't
-stored.
+Tokens are measured, not estimated. `scripts/runs.py` reads them from the session's transcript:
+input, cache writes, cache reads, output and requests, for the run and for each finding's turns.
+They stay separate, because every request re-reads the whole context. Cache reads grow with
+context size × requests, and cache writes show what new material a run pulled in.
+
+The counts that make up the curation baseline are derived from the `rec` lines, and the counts of
+findings by gap from the `finding` lines. They aren't stored.
 
 A plan session that no skill runs uses `plan-session` as its process. Pull requests are merged
 with a merge commit, never squashed, so the commits that records name stay in the history.
@@ -55,11 +76,14 @@ The run review is the first include, at `.claude/skills/_includes/run-review.md`
 [skill-authoring.md](../skill-authoring.md) defines the folder, but it doesn't exist yet. Every
 build-and-maintain skill ends with these steps:
 
-1. List every recommendation the run made, with its outcome so far.
-2. Judge what each lesson improves: the skill, the code or the data.
-3. Propose the improvements to Tim. Apply only the ones he approves, each as its own commit, and
+1. Recall the run from `runs.py turns`, not from memory.
+2. List the findings: each gap between what the skill says should happen and what happened.
+3. List every recommendation the run made, with its outcome so far and the findings it answers.
+4. Judge where each recommended improvement would go: the skill, the code or the data.
+5. Propose the improvements to Tim. Apply only the ones he approves, each as its own commit, and
    set their outcome to `acted` with the commit.
-4. Write the record to `data/runs/<process>/`.
+6. Write the record to `data/runs/<process>/`, fill in its tokens with `runs.py tokens`, and check
+   it.
 
 skill-authoring.md keeps a skill's history out of the skill itself, so `data/runs/` is where that
 history goes.
@@ -70,8 +94,11 @@ history goes.
 
 | Command | Job |
 |---|---|
-| `uv run scripts/runs.py check [FILE…]` | Checks the fields, that `outcome` and `area` come from their lists, and that every `acted` line names a commit that exists |
-| `uv run scripts/runs.py summary PROCESS` | Counts recommendations by outcome and area across a process's records, which is the curation baseline |
+| `uv run scripts/runs.py session` | Prints this repo's most recent session id |
+| `uv run scripts/runs.py turns [SESSION]` | Lists the session's requests, numbered, with tool calls, tokens and the operator's messages, so findings can be placed |
+| `uv run scripts/runs.py tokens FILE` | Fills in the run's and each finding's tokens from the transcript |
+| `uv run scripts/runs.py check [FILE…]` | Checks the fields and their lists, that every `acted` line names a commit that exists, that `from` names findings, and that tokens match the transcript where it's on the machine |
+| `uv run scripts/runs.py summary PROCESS` | Gives a process's results, findings by gap, recommendations by outcome and area (the curation baseline) and tokens per run |
 
 ## 2. PROV-O records
 
