@@ -88,7 +88,7 @@ When music goes into a device, translate it with the mapping files the TOML list
 (`[[mapping]]`), such as the studio drum roles in `agents/sd3/roles.toml`. The translations
 between song data and a device (song bars to the device's timeline, concert pitch to the
 device's transpose, chords to its chord form) are in
-[song-model §4.3](../../../docs/ontology/song-model.md#43-translations). Where the device stores
+[song-model §5.3](../../../docs/ontology/song-model.md#53-translations). Where the device stores
 a setting the translation needs, read it from the device's files instead of a song record.
 
 ## 6. Read live state

@@ -6,7 +6,7 @@
 # catalogue terms are outside it. Where an existing ontology covers a concept, the concept maps
 # to it, and a new concept is added only where none fits (see docs/ontology/README.md).
 #
-# This is a draft list, collected from model.md §4–§7 and song-model.md §3, so that every
+# This is a draft list, collected from model.md §4–§7 and song-model.md §2, so that every
 # developer term (glossary.md, mapping files, setup docs) has something to map to, and so the
 # music side can carry over to any device. Nothing here is decided by being listed. Duplicates,
 # open names and gray areas are marked, not resolved.
@@ -57,7 +57,7 @@ alt = ["tune", "the song we're working on"]
 side = "music"
 group = "song"
 definition = "What we open to write, rehearse or record: a title or working title, always a work in progress, with its key, song structure, arrangements and song dataset."
-defined_in = ["song-model §3.2", "model §5 Song"]
+defined_in = ["song-model §2.2", "model §5 Song"]
 status = "agreed"
 note = "Song is the working unit (Tim, 2026-12-06), and Work stays in the background. A song has one or more versions (Tim, 2026-12-07)."
 
@@ -68,7 +68,7 @@ alt = ["the band version", "the one-man-band version", "the slow version", "demo
 side = "music"
 group = "song"
 definition = "One way of doing a song. A version can keep all of the song's data and differ only in how it's performed, or change song data such as tempo, key, song structure or orchestration."
-defined_in = ["song-model §3.2"]
+defined_in = ["song-model §2.2"]
 status = "draft"
 note = "Version is in the everyday sense, not the industry's (remix, edit, release), which is out of scope. Every song has at least one version. A version records only what differs from the song's data; one that changes no data is a different performance, and it points to the DAW project or mixed audio file that holds it. A song played by two Projects would have a version for each, though no song is shared today (Tim, 2026-12-07)."
 
@@ -171,7 +171,7 @@ side = "music"
 group = "structure-and-time"
 definition = "How a song is laid out and played: its song structure plus its orchestration. A song in progress can have several being tried."
 match = [{ term = "mo:Score", relation = "close" }]
-defined_in = ["model §4.4", "song-model §3.2"]
+defined_in = ["model §4.4", "song-model §2.2"]
 status = "agreed"
 
 [[concept]]
@@ -182,7 +182,7 @@ side = "music"
 group = "structure-and-time"
 definition = "The sections, their order and their bar counts."
 part_of = "arrangement"
-defined_in = ["model §4.4", "song-model §3.3"]
+defined_in = ["model §4.4", "song-model §2.4"]
 status = "agreed"
 
 [[concept]]
@@ -203,7 +203,7 @@ alt = ["verse", "chorus", "bridge", "intro", "outro"]
 side = "music"
 group = "structure-and-time"
 definition = "The type of a section, from a small reference list."
-defined_in = ["song-model §3.3"]
+defined_in = ["song-model §2.4"]
 status = "draft"
 
 [[concept]]
@@ -212,7 +212,7 @@ label = "section"
 side = "music"
 group = "structure-and-time"
 definition = "A named passage with its own chords, defined once and able to occur several times."
-defined_in = ["song-model §3.3"]
+defined_in = ["song-model §2.4"]
 status = "open"
 question = "Q47: does 'section' mean the definition or the occurrence (Verse 1, Verse 2)?"
 
@@ -224,7 +224,7 @@ side = "music"
 group = "structure-and-time"
 definition = "One place a section plays in the song structure, with its own label and start bar."
 part_of = "song-structure"
-defined_in = ["song-model §3.3"]
+defined_in = ["song-model §2.4"]
 status = "open"
 question = "Q47"
 
@@ -235,7 +235,7 @@ side = "music"
 group = "structure-and-time"
 definition = "Canonical bar number, counting the arrangement's song structure from 1 (pickup = 0), with no device involved."
 match = [{ term = "tl:AbstractTimeLine", relation = "close", note = "Song bars sit on an abstract timeline, defined by the notation, with no clock time." }]
-defined_in = ["song-model §3.3"]
+defined_in = ["song-model §2.4"]
 status = "open"
 question = "Q48 (name)"
 
@@ -247,7 +247,7 @@ level = "practice"
 group = "structure-and-time"
 definition = "The time axis of a device that has tracks: its own bars and beats, counted from its own start. Where song bar 1 falls on it is a property of the timeline in the schema (Car: Logic bar 11)."
 match = [{ term = "tl:OriginMap", relation = "close", note = "An origin on a bar timeline; the Timeline ontology defines origins on clock time only." }]
-defined_in = ["song-model §3.3"]
+defined_in = ["song-model §2.4"]
 status = "agreed"
 note = "Placement is not a concept (Tim, 2026-12-06). Song bar 1 sits at an origin on the device's timeline, a bar number chosen to leave room to the left (Car: Logic bar 11). It renumbers the bars and moves nothing in time, so it is not a delay (Tim, 2026-12-07)."
 
@@ -280,7 +280,7 @@ label = "beat"
 side = "music"
 group = "structure-and-time"
 definition = "A quarter note, the unit MIDI, Scaler, EZkeys and SD3 all count in."
-defined_in = ["song-model §3.3"]
+defined_in = ["song-model §2.4"]
 status = "draft"
 
 [[concept]]
@@ -291,7 +291,7 @@ side = "music"
 group = "structure-and-time"
 definition = "Beats per bar and the beat unit, per section or per bar where it changes."
 match = [{ term = "mo:meter", relation = "close" }]
-defined_in = ["song-model §3.3", "model §5 Song"]
+defined_in = ["song-model §2.4", "model §5 Song"]
 status = "draft"
 
 [[concept]]
@@ -302,7 +302,7 @@ side = "music"
 group = "structure-and-time"
 definition = "The rate that links bars and beats to clock time, in beats per minute: what turns written bars into a performance's seconds."
 match = [{ term = "mo:bpm", relation = "close" }]
-defined_in = ["song-model §3.3"]
+defined_in = ["song-model §2.4"]
 status = "draft"
 note = "Tempo is the link between the song's abstract bars and beats and the physical performance (Tim, 2026-12-07)."
 
@@ -314,7 +314,7 @@ group = "structure-and-time"
 definition = "Tempo over the song: the timeline map from song bars and beats to clock time, for a performance, a recording or a Session. Held in a device (Logic's Global Tempo track) or a MIDI file."
 broader = "timeline-map"
 match = [{ term = "tl:TimeLineMap", relation = "close", note = "Maps song bars and beats to clock time. Tim sets it, or the DAW derives it from the audio." }]
-defined_in = ["song-model §3.3", "song-model Q33"]
+defined_in = ["song-model §2.4", "song-model Q33"]
 status = "agreed"
 
 [[concept]]
@@ -325,7 +325,7 @@ side = "music"
 group = "structure-and-time"
 definition = "Seconds: nominal when computed from tempo, actual when read from a tempo map."
 match = [{ term = "tl:RelativeTimeLine", relation = "close" }]
-defined_in = ["song-model §3.3"]
+defined_in = ["song-model §2.4"]
 status = "draft"
 
 # ── Harmony ─────────────────────────────────────────────────────────────────────────────────
@@ -338,7 +338,7 @@ side = "music"
 group = "harmony"
 definition = "The key a song sounds in; belongs to the song, recorded as the song doc's `key`."
 match = [{ term = "mo:key", relation = "close" }, { term = "keys:Key", relation = "close" }]
-defined_in = ["model §4.4", "song-model §3.5"]
+defined_in = ["model §4.4", "song-model §2.3"]
 status = "agreed"
 
 [[concept]]
@@ -348,7 +348,7 @@ alt = ["shape key", "the shapes"]
 side = "music"
 group = "harmony"
 definition = "The key a player reads or fingers in one instrument's adaptation (capo as nut, standard tuning)."
-defined_in = ["model §4.4", "song-model §3.5"]
+defined_in = ["model §4.4", "song-model §2.3"]
 status = "agreed"
 
 [[concept]]
@@ -358,7 +358,7 @@ alt = ["mode"]
 side = "music"
 group = "harmony"
 definition = "A set of pitches over a root; modes are read through their parent scale."
-defined_in = ["song-model §3.4", "data/theory/scales.toml", "data/theory/modes.toml"]
+defined_in = ["song-model §2.6", "data/theory/scales.toml", "data/theory/modes.toml"]
 status = "draft"
 
 [[concept]]
@@ -368,7 +368,7 @@ side = "music"
 group = "harmony"
 definition = "A harmony sounding for a length of song time."
 match = [{ term = "chord:ChordEvent", relation = "close" }]
-defined_in = ["song-model §3.4", "data/theory/chords.toml"]
+defined_in = ["song-model §2.6", "data/theory/chords.toml"]
 status = "draft"
 
 [[concept]]
@@ -379,7 +379,7 @@ side = "music"
 group = "harmony"
 definition = "The written name of a chord: root, quality, extensions, bass."
 match = [{ term = "chord:Chord", relation = "close" }]
-defined_in = ["song-model §3.4"]
+defined_in = ["song-model §2.6"]
 status = "draft"
 
 [[concept]]
@@ -388,7 +388,7 @@ label = "voicing"
 side = "music"
 group = "harmony"
 definition = "The actual pitches of a chord, low to high, for one part."
-defined_in = ["song-model §3.4", "data/theory/voicings.toml"]
+defined_in = ["song-model §2.6", "data/theory/voicings.toml"]
 status = "draft"
 question = "Q19: stored as concert pitches with the shape alongside?"
 
@@ -399,7 +399,7 @@ alt = ["fingering", "grip", "113xxx"]
 side = "music"
 group = "harmony"
 definition = "A voicing as one instrument's hand position, valid only in the adaptation that names it."
-defined_in = ["song-model §3.4"]
+defined_in = ["song-model §2.6"]
 status = "draft"
 
 [[concept]]
@@ -409,7 +409,7 @@ alt = ["transpose", "capo"]
 side = "both"
 group = "harmony"
 definition = "A shift between concert pitch and the pitch an instrument plays, reads or is set to: a capo or tuning in an adaptation, a Semitone or Transpose setting on a device."
-defined_in = ["song-model §3.5"]
+defined_in = ["song-model §2.3"]
 status = "agreed"
 
 # ── Players and instruments ─────────────────────────────────────────────────────────────────
@@ -422,7 +422,7 @@ side = "music"
 group = "players"
 definition = "One line of the arrangement, played by one instrument kind."
 part_of = "orchestration"
-defined_in = ["song-model §3.6"]
+defined_in = ["song-model §2.5"]
 status = "draft"
 
 [[concept]]
@@ -453,7 +453,7 @@ alt = ["drop D", "half step down"]
 side = "music"
 group = "players"
 definition = "The open-string pitches of a string instrument."
-defined_in = ["song-model §3.5", "data/theory/tunings.toml"]
+defined_in = ["song-model §2.3", "data/theory/tunings.toml"]
 status = "draft"
 
 [[concept]]
@@ -462,7 +462,7 @@ label = "capo"
 side = "music"
 group = "players"
 definition = "A fret that acts as the nut, raising sounding pitch over the written key."
-defined_in = ["song-model §3.5"]
+defined_in = ["song-model §2.3"]
 status = "draft"
 
 [[concept]]
@@ -472,7 +472,7 @@ alt = ["capo 3 version", "how the guitar plays it"]
 side = "music"
 group = "players"
 definition = "One way an instrument kind plays the song: tuning, capo, written key, and the chart or shapes it uses."
-defined_in = ["song-model §3.5"]
+defined_in = ["song-model §2.3"]
 status = "draft"
 
 [[concept]]
@@ -504,7 +504,7 @@ label = "lead sheet"
 side = "music"
 group = "notation"
 definition = "The time-based master: meter, tempo, sections, song structure, chords and voicings in song bars and concert pitch."
-defined_in = ["song-model §5"]
+defined_in = ["song-model §4"]
 status = "open"
 question = "Q18 (name and file)"
 
@@ -515,7 +515,7 @@ alt = ["chord chart", "chords"]
 side = "music"
 group = "notation"
 definition = "A written page of chords and/or words for a player."
-defined_in = ["model §5 Document", "song-model §3.6"]
+defined_in = ["model §5 Document", "song-model §2.5"]
 status = "draft"
 
 [[concept]]
@@ -525,7 +525,7 @@ alt = ["tab", "GP file", "MIDI transcription"]
 side = "music"
 group = "notation"
 definition = "A note-for-note record of parts, usually from a recording."
-defined_in = ["model §5 Document", "song-model §3.6"]
+defined_in = ["model §5 Document", "song-model §2.5"]
 status = "draft"
 
 [[concept]]
@@ -580,7 +580,7 @@ side = "both"
 group = "data"
 definition = "The set of files stored for a song: the song folder and the files it lists."
 match = [{ term = "prov:Collection", relation = "close" }]
-defined_in = ["song-model §3.2"]
+defined_in = ["song-model §4.1"]
 status = "agreed"
 
 [[concept]]
@@ -590,7 +590,7 @@ alt = ["artifact", "resource"]
 side = "both"
 group = "data"
 definition = "One stored thing in a dataset, in the folder or outside it; each links to what it came from with derived_from."
-defined_in = ["model §6.11 File", "song-model §5.6"]
+defined_in = ["model §6.11 File", "song-model §4.7"]
 status = "agreed"
 note = "Say 'file', because it's clearer (Tim, 2026-12-06). 'Artifact' and 'resource' are only alts."
 
@@ -612,7 +612,7 @@ alt = ["dataset.toml"]
 side = "both"
 group = "data"
 definition = "The song dataset's one machine-readable record of its files, their state, coverage and lineage."
-defined_in = ["song-model §5.6"]
+defined_in = ["song-model §4.7"]
 status = "agreed"
 
 [[concept]]
@@ -623,7 +623,7 @@ side = "both"
 group = "data"
 definition = "One append-only line: what was observed, written, skipped or decided, by whom."
 match = [{ term = "prov:Activity", relation = "close" }]
-defined_in = ["song-model §5.7"]
+defined_in = ["song-model §4.8"]
 status = "open"
 question = "Q39 (fields and name)"
 
@@ -634,7 +634,7 @@ side = "both"
 group = "data"
 definition = "Relation: a file (or signal) was made from another, with what tool."
 match = [{ term = "prov:wasDerivedFrom", relation = "same" }, { term = "mo:derived_from", relation = "close" }]
-defined_in = ["song-model §5.6", "model §6.6"]
+defined_in = ["song-model §4.7", "model §6.6"]
 status = "agreed"
 
 [[concept]]
@@ -659,7 +659,7 @@ level = "gear"
 group = "devices"
 definition = "The collection of devices; music enters it wherever a device reads it."
 match = [{ term = "studio:Studio", relation = "close", note = "Provisional: named in the 2011 paper, no published file." }]
-defined_in = ["model §4.4", "song-model §4.1"]
+defined_in = ["model §4.4", "song-model §2.9"]
 status = "agreed"
 
 [[concept]]
@@ -845,7 +845,7 @@ level = "practice"
 group = "sessions"
 definition = "A DAW project a song is worked on in; holds every plug-in's state as of its last save."
 match = [{ term = "multitrack:MultitrackProject", relation = "close", note = "Provisional: named in the 2011 paper, no published file." }]
-defined_in = ["model §5 Session", "song-model §3.7"]
+defined_in = ["model §5 Session", "song-model §4.4"]
 status = "draft"
 question = "'session' also means a day of recording (an Event): always qualify."
 
@@ -858,7 +858,7 @@ level = "practice"
 group = "sessions"
 definition = "Anything in a device that records or plays back music from a file: a lane on a tape machine or in a DAW, a track in a Guitar Pro file, SD3's or EZkeys' Song Track. In a DAW, a track feeds a channel."
 match = [{ term = "multitrack:MediaTrack", relation = "close", note = "Provisional: named in the 2011 paper, no published file." }]
-defined_in = ["model §4.3", "model §6.15", "song-model §3.6"]
+defined_in = ["model §4.3", "model §6.15", "song-model §2.5"]
 status = "agreed"
 note = "Say 'track', because tracks aren't only in a DAW (Tim, 2026-12-06)."
 

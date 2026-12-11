@@ -497,7 +497,7 @@ LUNA, Ableton, Boss and pedal manuals showed:
 | **recording** | An audio file of a song: one specific mix or edit. For a cover, the recording of the song we're covering is loaded into a device (audio on a track in a Session) to analyze and learn it | the audio, the original, mix, bounce, demo, take-it-home mp3 | MusicBrainz Recording; DDEX Sound Recording; FRBR Expression. ⚠ *not* `mo:Recording`, which is the event |
 | **performance** | Playing a song live, as an Event | playing it live, the gig version | MO Performance |
 | **release** | A published package of Recordings: album, EP, single | album, record, EP | MusicBrainz Release; FRBR Manifestation |
-| **studio** | The collection of devices (hardware, apps, plug-ins). Music and its notation sit outside it until a device is used | the rig, the gear | — (boundary set by Tim, 2026-12-06; song-model §4.1) |
+| **studio** | The collection of devices (hardware, apps, plug-ins). Music and its notation sit outside it until a device is used | the rig, the gear | — (boundary set by Tim, 2026-12-06; song-model §2.9) |
 | **cover** (narrower of song) | A song whose Work someone else wrote | cover | MusicBrainz "cover" attribute |
 | **arrangement** | How a song is laid out and played: its song structure plus its orchestration. A song under construction can have several arrangements being tried out | arrangement, the layout, "the new arrangement" | Splice, Soundbridge (umbrella sense); DAW timelines lean to song structure only (see glossary) |
 | **song structure** (part of arrangement) | The sections, their order and their bar counts; a song's `structure` (§5) | structure, sections, form (music-theory term) | Logic *Arrangement track* holds this (glossary) |
@@ -514,7 +514,7 @@ LUNA, Ableton, Boss and pedal manuals showed:
 > difference matters, say **song structure** or **orchestration**. While a song is under construction,
 > the composer tries out several arrangements, so a song has one or more arrangements and one
 > of them ends up as the song's own (Tim, 2026-12-06). How the candidates are stored is
-> [song-model Q46](song-model.md#9-open-questions).
+> [song-model Q46](song-model.md#8-open-questions).
 >
 > An arrangement isn't the working unit, because a song also owns the key, tempo, feel
 > and adaptations. A cover keeps the Work's melody and fundamental character and changes the
@@ -729,7 +729,7 @@ Tim and band mixes.
 A song is the working unit: what we open to write, rehearse and record (Tim, 2026-12-06). It has
 a title or working title, it's always a work in progress, and it's developed by a Project. This
 is where the musical specifics live (key, song structure, adaptations and arrangements), and it's
-what most studio workflows act on. Its data is its song dataset (song-model §3.2). A cover is a
+what most studio workflows act on. Its data is its song dataset (song-model §4.1). A cover is a
 song whose Work someone else wrote. Version is no longer a concept: what this doc called our
 Version of a Work is the song. **[Q2]**
 
@@ -1095,7 +1095,7 @@ A Preset is the state data, not the file (Tim, 2026-12-06). The same state can s
 (`.aupreset`, whose `jucePluginState` holds the same bytes or text 👁), or a DAW project that
 saved the plug-in instance. So the preset is independent of plug-in format and DAW; the container
 is just where it was saved from. A `project`-scope preset contains song content (MIDI grooves,
-chords, sections), which makes it a device's setup for a song (song-model §3.7).
+chords, sections), which makes it a device's setup for a song (song-model §4.4).
 
 Not every combination of parameter values is a valid State. Some devices enforce rules
 about which states are allowed (interlocks and supervision), often for safety. They come in
