@@ -62,7 +62,8 @@ request. The plan behind this skill is
    **It is about labels, notes, mappings, schemes or provenance?** → `mechanics`.
    **None of these?** → `out-of-scope`.
    A term that would be `mechanics` and also anchors a field the studio's data already uses is
-   `matches`.
+   `matches`. For each `mechanics` term, write one line on what the studio would use it for, such
+   as "hiddenLabel: misspellings search should still find", so Tim can pick terms, not a bucket.
 7. Read the licence statement, and note the licence's name, its URL and what it allows.
 8. Report to Tim in chat, one question at a time, and wait for his answer to each:
    1. what kind of source it is, machinery for vocabularies (labels, mappings, provenance) or
