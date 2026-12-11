@@ -1,16 +1,18 @@
 # Song datasets
 
-> This is phase 4 of the [docs-to-infrastructure plans](docs-to-infrastructure.md) (approved
-> 2026-12-10). It depends on [foundations.md](foundations.md), and it uses the Logic, SD3 and
-> Guitar Pro 8 data from [grounded-capture.md](grounded-capture.md).
+> This is phase 4 of the [docs-to-infrastructure plans](docs-to-infrastructure.md). It was
+> revised on 2026-12-10 after Tim answered phase 0's questions. It depends on
+> [foundations.md](foundations.md), and it uses the Logic, SD3 and Guitar Pro 8 catalogs and user
+> notes from [grounded-capture.md](grounded-capture.md).
 
 [Song-model](../ontology/song-model.md) proposes a song dataset for each song folder:
 
 - a descriptor, `dataset.toml`;
-- a lead sheet;
-- a lineage log.
+- a lead sheet.
 
-It also proposes writers that take the lead sheet instead of `progression.toml`. This phase builds
+Song-model also proposed a lineage log. Tim retired it on 2026-12-10: runs write observability
+records, and writes outside the repo get PROV-O records, as
+[foundations.md](foundations.md) sets out. It also proposes writers that take the lead sheet instead of `progression.toml`. This phase builds
 those in three steps, on the song pilot only:
 
 - **Car** has a progression file, charts, PDFs and a Logic Session.
@@ -54,7 +56,6 @@ status = "present"                # present | wanted | missing | external | not-
 format = "chords-md"              # or schema = "leadsheet"
 layers = ["harmony", "words"]
 adaptation = "guitar-standard"
-confidence = "🔶"
 issues = ["Verse 2 disagrees with the Official tab"]
 
 [[file]]
@@ -68,7 +69,6 @@ song_bar_1 = 11
 [[part]]
 [coverage]                        # one line per layer
 [[question]]                      # id, about, text, status, decided
-[[event]]                         # the lineage log, per foundations.md
 ```
 
 ### 2.2 Script
@@ -83,7 +83,8 @@ module that loads and validates a descriptor, and `song.py`, the command line.
 - generated files older than what they were derived from;
 - `wanted` files, open questions and issues.
 
-It stays quiet about anything a decide event has settled. It prints one line per finding and ends
+It stays quiet about anything the descriptor has settled. For example, a file whose status is
+`not-needed` or `retired` raises nothing. It prints one line per finding and ends
 with a `Next:` line. With no descriptor, it says so and suggests `draft`.
 
 `uv run agents/song/song.py draft FOLDER` prints a draft descriptor to stdout and writes nothing.
@@ -102,10 +103,10 @@ To build the draft, it:
 1. Run `uv run agents/song/song.py check FOLDER`.
 2. If there is no descriptor, run `uv run agents/song/song.py draft FOLDER`.
 3. Judge what the script can't: each file's purpose, the coverage per layer, and the issues.
-4. Write `dataset.toml` on a worktree branch. Log `observe` and `propose` events, and never a
-   `decide` event.
-5. Report to Tim.
-6. Run the run review.
+4. Write `dataset.toml` on a worktree branch. Each judgement is a recommendation in the
+   observability record.
+5. Report to Tim, and open the pull request.
+6. Run the run review, and write the observability record.
 
 The skill reads external paths but never writes them. It overwrites a file only when it says so
 in the diff.
@@ -165,7 +166,7 @@ chord by chord. `song.py check` then gains the lead-sheet checks from
 3. Every writer refuses a meter change it can't place, as Mama's 2/4 bar would require, and says
    so in its translation report.
 4. External presets follow the five-step write rule in the
-   [index](docs-to-infrastructure.md#3-rules-every-plan-follows). Each write is a `write` event.
+   [index](docs-to-infrastructure.md#3-rules-every-plan-follows). Each write gets a PROV-O record.
 
 The Scaler writer waits on one test ([Q30]): which Chord Duration Scaler plays after loading a
 preset. The agent writes a test copy of the `Car` preset with a distinctive `chordDuration`, and
@@ -209,12 +210,12 @@ and the other song folders follow only after Tim has read the run reviews.
 | **[Q28]**, **[Q30]** Is the lane rule per song, and Chord Duration per preset? | C | Yes to both | One global Chord Duration is read from `settings.pref` |
 | **[Q25]**, **[Q29]** Are charts generated, and does Logic's Chord track become a target? | Later | Generated charts; test the Chord track first | Not in this plan |
 
-[Q39] and [Q41] are covered in [foundations.md](foundations.md).
+Tim answered [Q39] and [Q41] on 2026-12-10. The answers are in the
+[index §5](docs-to-infrastructure.md#5-open-questions-by-phase).
 
 ## 7. Dependencies
 
-This phase depends on phase 0, and it uses the Logic, SD3 and Guitar Pro 8 integration data from
-phase 1. Phase 1 moves song-model's device facts for those three devices. The Scaler and EZkeys
+This phase depends on phase 0, and it uses the Logic, SD3 and Guitar Pro 8 catalogs from phase 1. Phase 1 moves song-model's device facts for those three devices. The Scaler and EZkeys
 facts move in step C, when those writers change.
 
 ## 8. Progress
@@ -229,9 +230,9 @@ Agents check items off and add notes as
 - [ ] `song.py check` works
 - [ ] `song.py draft` works
 - [ ] The `dataset-check` skill is written to skill-authoring.md
-- [ ] Car: descriptor written, `check` gives the expected findings, run review written
-- [ ] Mama: descriptor written, `check` gives the expected findings, run review written
-- [ ] carry-on: descriptor written, `check` gives the expected findings, run review written
+- [ ] Car: descriptor written, `check` gives the expected findings, observability record written
+- [ ] Mama: descriptor written, `check` gives the expected findings, observability record written
+- [ ] carry-on: descriptor written, `check` gives the expected findings, observability record written
 
 ### 8.2 Step B
 
@@ -251,9 +252,12 @@ Agents check items off and add notes as
 - [ ] `sections_mid.py` uses the loader and writes empty regions
 - [ ] Each writer matches its baseline, apart from the intended fixes
 - [ ] `progression.toml` and `load_spec` are retired for Car and Mama
-- [ ] The Scaler and EZkeys device facts are moved from song-model into their setup docs
+- [ ] The Scaler and EZkeys device facts are moved from song-model into their user notes
 - [ ] The docs in §5 are cut down or updated
 
 ### 8.4 Changes to the plan
 
-None yet.
+- 2026-12-10 · S1 · The lineage log was dropped from the dataset. The descriptor holds no events
+  and no `confidence` field, and settled states are written as file statuses. Runs write
+  observability records, and external writes get PROV-O records. Tim decided the underlying
+  changes on 2026-12-10.

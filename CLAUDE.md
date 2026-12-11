@@ -65,6 +65,10 @@ read back the result, and keep the prior state so it can be undone.
 
 ## Conventions
 
+- Agents may create worktrees, branches, commits and pull requests for work in this repo without
+  asking each time (Tim, 2026-12-10). Agents never merge: merging is Tim's acceptance. This
+  covers the repo only; writes to live surfaces and files outside the repo still follow the
+  confirmation rules above.
 - **Slugs** for folders and ids: lowercase-with-hyphens (`the-killing-moon`, `apollo-x8`).
 - **Bounces:** `<song-folder>_<YYYY-MM-DD>_<tag>.mp3` in the Drive Bounces folder, then
   `uv run scripts/sync_bounces.py`.

@@ -1,17 +1,18 @@
 # Mappings and coverage
 
-> This is phase 2 of the [docs-to-infrastructure plans](docs-to-infrastructure.md) (approved
-> 2026-12-10). It depends on [grounded-capture.md](grounded-capture.md) for the pilot catalogs and
-> the imported ontologies.
+> This is phase 2 of the [docs-to-infrastructure plans](docs-to-infrastructure.md). It was
+> rewritten on 2026-12-10 after Tim answered phase 0's questions. It depends on
+> [grounded-capture.md](grounded-capture.md) for the pilot catalogs and the imported ontologies.
 
-Once the pilot devices' entities and the chosen published terms are local data, the links between
+Once the pilot devices' terms and the chosen published terms are local data, the links between
 them can be datasets too. This phase stores those links as SSSOM, and adds a thin coverage check
 that answers Tim's question "what's the coverage for this term?" over the pilot data.
 
 ## 1. Mappings in SSSOM
 
 Mappings are authored in TOML, with SSSOM's own field names, at
-`docs/ontology/mappings/<set>.toml`.
+`docs/ontology/mappings/<set>.toml`. SSSOM carries its own provenance in its author, reviewer and
+justification fields, so mapping sets need no PROV-O record.
 
 ```toml
 mapping_set_id = "studio:mappings/uad-console-to-concepts"
@@ -19,7 +20,7 @@ license = "?"
 mapping_date = 2026-12-12
 
 [[mapping]]
-subject_id = "uad-console:Cue"
+subject_id = "uad-console:cue"
 predicate_id = "skos:closeMatch"
 object_id = "studio:monitor-mix"
 mapping_justification = "semapv:ManualMappingCuration"
@@ -34,7 +35,7 @@ The scripts and checks work like this:
 - `uv run scripts/vocab.py sssom` exports each set as the standard TSV with its YAML header.
 - `uv run --with sssom sssom validate` checks the export.
 - `uv run scripts/vocab.py check` validates the predicates and the justification values against
-  the semapv terms imported in phase 1.
+  the semapv terms imported in phase 1. `scripts/check.py` runs both checks.
 - The existing `maps_to` entries convert using the relation table in
   [vocab/README.md](../ontology/vocab/README.md): same → `skos:exactMatch`, close →
   `skos:closeMatch`, and so on.
@@ -47,11 +48,13 @@ There are two pilot sets:
   entries;
 - device to device, starting with Logic, Console and SD3.
 
+The `shared` entries in the catalogs are the first candidates for both sets, because they were
+selected for their mapping value.
+
 To check the sets, confirm that the 29 reviewed mappings round-trip from `maps_to` to SSSOM and
 back. Every object id must resolve to a concept, a catalog entry or an imported ontology term.
 
-Each mapping Tim reviews is a write, so it gets a trailered commit or an event in
-`data/lineage/catalogs.toml`.
+Each mapping the agent recommends goes in the observability record of the run, with its outcome.
 
 ## 2. Coverage check
 
@@ -63,7 +66,7 @@ pilot data only. It looks the term up in five places:
 - the catalogs, and any vocab/ files that remain;
 - the inventory's `kinds`;
 - the `match` fields and the imported ontology terms;
-- a text search of the song docs, setup docs and preferences.
+- a text search of the song docs, user notes and preferences.
 
 It prints where the term appears, under which words, the relations already recorded, and any
 false friends.
@@ -72,12 +75,12 @@ A thin skill wraps the script ([V1]):
 
 1. Run `vocab.py coverage`.
 2. Add the manuals through the `kb` skill.
-3. List the outcomes from
+3. Recommend the outcomes from
    [§5.2](../research/studio-vocabulary.md#52-what-a-coverage-check-can-decide) that fit, with
    their cost and risk.
-4. Record Tim's decision with `uv run scripts/lineage.py append`, including a decision to define
-   nothing.
-5. Run the run review.
+4. Make the change Tim chooses. A choice to define nothing is a declined recommendation, with his
+   reason.
+5. Run the run review, and write the observability record.
 
 The check uses real terms:
 
@@ -90,7 +93,7 @@ The check uses real terms:
 
 The corrections listed in
 [studio-vocabulary §8](../research/studio-vocabulary.md#8-what-needs-refinement) are housekeeping.
-They can go in at any time, each as a trailered commit:
+They can go in at any time, each as its own commit:
 
 - [model.md](../ontology/model.md) [Q2] at lines 734 and 1646 still says Version isn't a concept.
 - model §4.1 at lines 299–323 still names `model/vocabulary.toml` and the field names `pref` and
@@ -114,7 +117,8 @@ The checks of 2026-12-10 found more to correct:
 The split proposed in
 [studio-vocabulary §2.1](../research/studio-vocabulary.md#21-sorting-the-gear-vocabulary) waits
 until after this phase. By then the kinds can be derived from grounded data, as
-[§5.4](../research/studio-vocabulary.md#54-facts-first-then-kinds) asks.
+[§5.4](../research/studio-vocabulary.md#54-facts-first-then-kinds) asks. The reference rigs from
+phase 1 use kinds as their nodes, so they show which kinds the manuals actually need.
 
 `inventory.py` parses gear-vocabulary.md for `kinds`. So the split keeps the output of
 `uv run scripts/inventory.py kinds` and `units --kind` identical before and after.
@@ -144,13 +148,13 @@ Agents check items off and add notes as
 - [ ] `docs/ontology/mappings/` holds the pilot catalog-to-concepts set
 - [ ] The device-to-device set for Logic, Console and SD3 is written
 - [ ] `vocab.py sssom` exports TSV, and `sssom validate` passes
-- [ ] `vocab.py check` validates predicates and justifications
+- [ ] `vocab.py check` validates predicates and justifications, and `scripts/check.py` runs both
 - [ ] Check passed: the 29 reviewed mappings round-trip
 - [ ] Tim has answered [V1]
 - [ ] `vocab.py coverage` works over the pilot data
 - [ ] The coverage-check skill is written to skill-authoring.md
 - [ ] Check passed: "monitor mix", "cue", "darker" and "MidiLoop" give the expected results
-- [ ] The coverage-check run review is written
+- [ ] The coverage-check observability record is written
 - [ ] model.md corrections made (Q2, §4.1, §4.2)
 - [ ] concepts.toml corrections made (Studio Ontology note, Q47)
 - [ ] gear-vocabulary.md and studio-vocabulary corrections made (the "Nothing uses it yet" line, counts, VST3 figure)
@@ -159,4 +163,7 @@ Agents check items off and add notes as
 
 ### 7.2 Changes to the plan
 
-None yet.
+- 2026-12-10 · S1 · Lineage events and trailered commits were replaced by observability records
+  and plain commits. A decision to define nothing became a declined recommendation. The catalogs'
+  `shared` entries became the first mapping candidates. Tim decided the underlying changes on
+  2026-12-10.

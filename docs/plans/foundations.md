@@ -1,187 +1,259 @@
 # Foundations
 
-> This is phase 0 of the [docs-to-infrastructure plans](docs-to-infrastructure.md) (approved
-> 2026-12-10). It is small and comes before everything else, because every later phase persists
-> data and every skill ends with a run review.
+> This is phase 0 of the [docs-to-infrastructure plans](docs-to-infrastructure.md). It was
+> rewritten on 2026-12-10 after Tim answered its questions. It comes before everything else,
+> because every later phase writes data, and every skill ends with an observability record.
 
-## 1. Lineage
+## 1. Agent observability records
 
-The lineage log becomes one shared spec at `data/lineage/README.md`.
-[Song-model §4.8](../ontology/song-model.md#48-lineage-log) and
-[studio-vocabulary §5.5](../research/studio-vocabulary.md#55-provenance-for-what-persists)
-describe the same format, and both shrink to their rationale and a link.
+An agent observability record says what one run of an agentic process recommended and what came
+of each recommendation. Its job is to improve the skill, the code and the data from what the run
+taught us. It works like telemetry: small, one file per run, written by the run itself.
 
-### 1.1 Event shape
+### 1.1 Shape
 
-An event has four required fields and three optional ones, as both docs already agree:
+The spec lives at `data/runs/README.md`, and records live at
+`data/runs/<process>/<date>-<target>.toml`.
 
 ```toml
-[[event]]
-at = 2026-12-11T10:00:00          # required
-by = "agent:device-capture"       # required: "Tim" or "agent:<skill-or-script>"
-kind = "write"                    # optional: decide | propose | observe | write | skip
-about = ["data/catalogs/uad-neve-1073.toml"]   # required
-used = ["data/manuals/plugins/UAD-Plug-Ins-Manual.md#L17787"]  # optional
-generated = []                    # optional
-note = "Drafted 41 entries from the manual headings; Tim kept 30, edited 8, dropped 3"  # required
+run = { at = 2026-12-12T10:00:00, process = "device-capture", version = "abc1234", model = "claude-opus-5-5", operator = "Tim", target = "soundtoys-crystallizer" }
+
+rec = [
+  { what = "Add Splice as a control", area = "data", outcome = "acted", why = "It is a mode, not a control", commit = "def5678" },
+  { what = "Split the reverb section into two entries", area = "skill", outcome = "declined", why = "The manual groups them on purpose" },
+  { what = "Parse tables, not just headings", area = "code", outcome = "open" },
+]
 ```
 
-The rules carry over from song-model §4.8:
+The fields mean this:
 
-- The log only grows, and a later event about the same thing wins.
-- Agents log their own `observe`, `propose`, `write` and `skip` events.
-- Only Tim's word makes a `decide` event.
+- `process` is the skill, script or other agentic process. `version` is the git commit of that
+  process when the run started.
+- `model` is the model id the run used, and `operator` is the person who reviewed it.
+- `rec` holds one line per recommendation the agent made, whether or not it was acted on.
+- `area` is where the lesson goes: the `skill`, the `code` or the `data`.
+- `outcome` is `acted`, `declined` or `open`. `why` is optional.
+- `commit` appears only when the outcome is `acted`, and names the commit that made the change.
 
-Provenance goes only on writes that persist as data for later agents (Tim, 2026-12-10).
+The counts that make up the curation baseline are derived from the `rec` lines. They aren't
+stored.
 
-### 1.2 Where logs live
+### 1.2 Decisions
 
-Under the default for [V2], each dataset keeps its own log.
+A decision exists only when Tim acts on a recommendation and the change is made. A choice that
+changes nothing is a declined recommendation. For example, choosing not to define a term is a
+declined recommendation to define it, with Tim's reason in `why`. A choice that settles a state
+has to be written into the data. For example, a song file that isn't needed gets
+`status = "not-needed"` in its descriptor.
 
-- `data/lineage/catalogs.toml`, `integrations.toml` and `ontologies.toml` hold the events for the
-  phase 1 data.
-- Song datasets keep their events in their own `dataset.toml` (phase 4).
-
-The future query command reads every log, so moving to a single log later changes paths, not
-callers.
-
-### 1.3 Git trailers
-
-A commit that persists data carries the trailers `Dataset: <id>` and `Kind: <kind>`, so an
-in-repo write needs no event. Events hold what git can't show: decisions, observations, skips, and
-writes to files outside the repo. Whether agents may make those commits and pull requests without
-asking each time is [Q41].
-
-### 1.4 Evidence fields already on records
-
-Several records already carry their own evidence fields, and they stay where they are:
-
-- the setup TOMLs' `proof`, `seen` and `on_version`;
-- the catalog's `built` and `built_by`;
-- SSSOM's author, reviewer and justification.
-
-A check needs this evidence on each fact, and SSSOM defines its own fields. The spec maps each
-field to PROV-O. A change to one comes with an event or a trailered commit. This is a design
-choice made in the plan, not an open question in the docs, so Tim confirms it before the spec is
-written.
-
-### 1.5 Script
-
-`scripts/lineage.py` is both a command and a module that other scripts load by path, as
-`theory.py` loads `gp_read.py`. It uses the standard library only.
-
-| Command | Job |
-|---|---|
-| `uv run scripts/lineage.py append LOG --by --kind --about --note [--used --generated]` | Appends one event as text, keeping the file's comments, because `tomllib` can't write. It refuses a `decide` event whose `by` isn't `Tim` |
-| `uv run scripts/lineage.py check [LOG…]` | Checks the required fields, that `at` never goes backwards, that `kind` comes from the list, and that only Tim decides |
-
-The `query` command waits until there are enough events to need it.
-
-To check the script, back-fill Car's decision of 2026-12-06 retiring `Car capo 1.s3p` into a
-scratch log, then run `check` on it.
-
-## 2. Run review
+### 1.3 Run review
 
 The run review is the first include, at `.claude/skills/_includes/run-review.md`.
 [skill-authoring.md](../skill-authoring.md) defines the folder, but it doesn't exist yet. Every
 build-and-maintain skill ends with these steps:
 
-1. Count the run:
-   - what the script drafted;
-   - what Tim accepted unchanged, edited, dropped or added by hand;
-   - the questions raised.
+1. List every recommendation the run made, with its outcome so far.
+2. Judge what each lesson improves: the skill, the code or the data.
+3. Propose the improvements to Tim. Apply only the ones he approves, each as its own commit, and
+   set their outcome to `acted` with the commit.
+4. Write the record to `data/runs/<process>/`.
 
-   These counts are the curation baseline.
-2. Judge what to improve in each of three places:
-   - **the skill:** a step that confused the session, or a decision with no default;
-   - **the code:** work a script could have done instead of the session, or got wrong;
-   - **the data:** a schema field that was missing, or one that was never used.
-3. Propose the improvements to Tim. Apply only the ones he approves, each as its own commit.
-4. Append one entry to `docs/skill-runs/<skill>.md` with the date, the target, the counts and the
-   decisions.
+skill-authoring.md keeps a skill's history out of the skill itself, so `data/runs/` is where that
+history goes.
 
-skill-authoring.md keeps a skill's history out of the skill itself, so `docs/skill-runs/` is
-where that history goes.
+### 1.4 Script
 
-## 3. Draft schemas
+`scripts/runs.py` uses the standard library only.
 
-These schemas are drafts. The first run of `device-capture` refines them, and the run review
-records each change.
+| Command | Job |
+|---|---|
+| `uv run scripts/runs.py check [FILE…]` | Checks the fields, that `outcome` and `area` come from their lists, and that every `acted` line names a commit that exists |
+| `uv run scripts/runs.py summary PROCESS` | Counts recommendations by outcome and area across a process's records, which is the curation baseline |
 
-### 3.1 Integrations
+## 2. PROV-O records
 
-Each device gets an integration record at `data/integrations/<device>.toml`. That follows the
-example the device architecture gives for [A1]. The record holds facts that are true for any
-studio running that device at that version.
+A PROV-O record says where data came from, in the terms of the W3C PROV-O standard. It goes on two
+kinds of write, and nowhere else:
+
+- an ontology dataset being created or edited;
+- a file outside the repo being written.
+
+Inside the repo, git and the pull request's checks carry the rest.
+
+### 2.1 Ontology datasets
+
+An ontology dataset carries its own provenance, because anyone using a vocabulary expects to see
+where each concept and label came from. The ontology datasets are:
+
+- the imported published ontologies in `data/ontologies/`;
+- the device catalogs in `data/catalogs/`, which are each device's vocabulary;
+- [concepts.toml](../ontology/concepts.toml) and the gear vocabulary;
+- the SSSOM mapping sets, which use SSSOM's own provenance fields instead.
+
+Provenance sits at two levels. The dataset as a whole has a `[provenance]` table, and each concept
+or label that came from somewhere specific has its own `prov` inline table.
 
 ```toml
-device = "uad-neve-1073"
-[[surface]]      # id, level = 1..4 (open standard, de facto, OS, device), standard, what,
-                 # proof, seen, on_version
-[[capability]]   # id, surface, direction = "read" | "write" | "monitor", what, tool, rules,
-                 # confirm, proof, seen, on_version, check
-[[constraint]]   # id, applies_to = [capability ids], what, proof, seen, on_version
-[[location]]     # generic paths and formats, as in the trial TOMLs
-[[bundle]]       # plug-ins only: format, path, au_type, au_subtype, manufacturer,
-                 # vst3_subcategories, version
+[provenance]
+wasDerivedFrom = "https://example.org/instruments.rdf"
+generatedAtTime = 2026-12-11T10:00:00
+wasAttributedTo = "agent:ontology-import"
+actedOnBehalfOf = "Tim"
+wasGeneratedBy = "run:ontology-import/2026-12-11-musicbrainz"
+
+[[concept]]
+id = "soundtoys-crystallizer:pitch"
+prefLabel = "PITCH"
+prov = { hadPrimarySource = "data/manuals/plugins/Soundtoys-Crystallizer-Manual.md#L210", wasGeneratedBy = "run:device-capture/2026-12-12-soundtoys-crystallizer" }
 ```
 
-The record changes the trial setup TOMLs in three ways:
+`wasGeneratedBy` names the observability record of the run, which links a piece of data to the
+explanation of how it was made.
 
-- `[[read]]` and `[[control]]` become one `[[capability]]` table with a `direction`. `monitor`
-  covers subscriptions such as the engine's `subscribe`.
-- `[[constraint]]` is new. For example, "the Stream Deck MIDI plugin 4.4 hangs on Mackie
-  feedback" is a constraint.
-- The terms for direction and level stay a fixed list in the schema until Tim answers [A2].
+### 2.2 Writes outside the repo
 
-### 3.2 Catalogs
+A write outside the repo gets a PROV-O record that names the file written, the inputs used, the
+agent, the run and the time. For example, a Scaler preset written from a song's lead sheet is one.
 
-Catalogs keep the shape of
-[soundtoys-crystallizer.toml](../../data/catalogs/soundtoys-crystallizer.toml). That shape is
-`[studio]`, `[[original]]`, `[[claim]]`, and `[[entry]]` with term, kind, section, page, meaning
-and values.
+Where these records live is the open part of [V2]. The default is one file per target app, such as
+`data/provenance/scaler-3.toml`, because these writes cluster by app. The alternative is the
+dataset the write belongs to. For example, a song's Scaler preset would be recorded in that song's
+`dataset.toml`.
 
-The plan gives device entities one home:
+### 2.3 Spec
 
-- the `[[term]]` rows in [vocab/](../ontology/vocab/) join the catalogs;
-- their `maps_to` mappings move to SSSOM in phase 2.
+The spec lives at `data/provenance/README.md`. It lists the PROV-O terms the studio uses, with
+their meaning and an example of each:
 
-This needs Tim's agreement, because the device skill currently calls vocab/ "the catalog".
+- `wasDerivedFrom`, `hadPrimarySource` and `used`, for sources;
+- `wasGeneratedBy` and `generatedAtTime`, for the activity and its time;
+- `wasAttributedTo` and `actedOnBehalfOf`, for the agent and the person it worked for.
 
-## 4. Blocking questions
+Field names are the PROV-O property names without the `prov:` prefix, so compiling them to RDF
+later is mechanical.
+
+## 3. Data conventions
+
+The data is TOML, organized so that it can compile into a graph later. The conventions live at
+`data/README.md`.
+
+- Every thing has a stable id. Units already do, such as `apollo-x8`, and ports are `unit:port`.
+  Catalog entries are `device:term`, such as `boss-es-8:patch`, and rigs are `rig:<id>`.
+- References are ids, never prose. A reference that isn't known yet is `"?"`.
+- A relationship between two things is an explicit edge, with `from`, `to` and `relation`, as
+  `connections.studio.toml` already does.
+- A thing's own attributes stay with the thing. Anything between two things is an edge.
+- `relation` comes from a short list in the spec. The list starts with the relations the inventory
+  already uses, and the pilot runs add to it. Each relation will map to a standard predicate when
+  the graph is compiled.
+
+### 3.1 Catalogs
+
+A catalog is one device's vocabulary: the terms that matter for working with it, in the
+developer's words. It keeps the core of
+[soundtoys-crystallizer.toml](../../data/catalogs/soundtoys-crystallizer.toml), reshaped as a SKOS
+concept scheme.
+
+- Each entry is a concept with an `id`, a `prefLabel` in the developer's spelling, `altLabel` for
+  other spellings, a `definition` taken from the manual, and its manual section and line.
+- Each entry says why it was selected, as `selected = "core"`, `"integration"` or `"shared"` (see
+  [grounded-capture §2.2](grounded-capture.md#22-selection)).
+- An integration entry carries the attributes an agent needs to act on it. For example, a MIDI
+  message entry says whether the device transmits or recognizes it, on which channels and with
+  which range.
+- Edges between entries carry the device's capabilities. For example, Program Change `selects`
+  Patch. A capability isn't stored as its own entry unless the ES-8 run shows it can't be
+  inferred.
+- A `[[constraint]]` attaches to the entry it concerns. For example, "the Stream Deck MIDI plugin
+  4.4 hangs on Mackie feedback" attaches to the plugin's Mackie Control entry.
+- A plug-in's `[[bundle]]` rows record the format, path, AU type and subtype, manufacturer, VST3
+  subcategories and version, read from the bundle.
+- A `[[reference_rig]]` records a wiring pattern the developer's manual describes. Its nodes are
+  kinds of gear, and its edges follow the conventions above.
+- The `[[original]]` and `[[claim]]` tables stay as they are.
+- `[provenance]` and per-entry `prov` follow §2.
+
+The `[[term]]` rows in [vocab/](../ontology/vocab/) join the catalogs. Their reviewed state
+carries over, and their `maps_to` mappings move to SSSOM in phase 2.
+
+The fields `built`, `built_by` and the `🏷` marks in the Crystallizer catalog's `[studio]` table
+are dropped when it is rebuilt. Facts about Tim's copy, such as where his presets live, move to
+studio rigs in phase 3.
+
+## 4. Check command
+
+`uv run scripts/check.py` runs every check that doesn't need the studio running:
+
+- `ruff check` over the repo's Python;
+- `uv run scripts/inventory.py check`;
+- `uv run scripts/vocab.py check`;
+- `uv run scripts/runs.py check`;
+- the catalog checks that phase 1 adds.
+
+A GitHub Actions workflow, `.github/workflows/check.yml`, runs the same command on every pull
+request. If a check reads a path that exists only on the studio Mac, it skips that part in CI and
+says so.
+
+## 5. User notes
+
+The setup docs in `data/setup/` become user notes, in `data/user-notes/`. A user note is Tim's
+know-how for one device: his conventions and decisions, the methods he uses, and what he has
+learned from using it. For example, the ES-8's patch naming code, SD3's rule to remap with a MIDI
+In preset, and the ES-8 Editor's recovery steps are user notes.
+
+The other content of today's setup docs moves out over the following phases:
+
+- control paths, file formats and constraints go to the device's catalog in phase 1;
+- presets, banks, templates and settings go to the studio rigs in phase 3;
+- the two trial setup TOMLs split between the catalog and the rigs.
+
+The rename is its own session, before any capture run, because every later session writes to the
+new paths. It changes these:
+
+- the folder, and the inventory's `setup` field, which becomes `user_notes`;
+- [CLAUDE.md](../../CLAUDE.md), the `device` and `inventory` skills, and the kb index;
+- the links across docs and agents.
+
+`uv run scripts/check.py` passing, and `grep -r "data/setup"` finding nothing outside the plans and git history,
+are the check.
+
+## 6. Blocking questions
 
 | Question | Default | If Tim picks differently |
 |---|---|---|
-| **[Q39]** Is "lineage log" the right name, with four required fields and `kind` optional? | Yes | The spec, the folder name and `check` change |
-| **[V2]** Is there one log, or one per dataset? | The doc has none. The plan uses one per dataset | One `data/lineage/log.toml`, and song descriptors hold no events |
-| **[Q41]** May agents branch, commit and open pull requests without asking each time? | Yes, recorded in CLAUDE.md | Each commit is asked for. The trailers still apply |
-| **[A1]** Do integrations get their own folder? | The doc's example, `data/integrations/` | With a layer tag, both halves stay in the setup TOML, with `layer = "integration"` on each table |
-| **[A4]** Does capability development get skills of its own? | The doc has none. Tim's direction of 2026-12-10 points to new thin skills | As modes, the same steps go into the device and inventory skills |
+| **[V2]** Where do PROV-O records for writes outside the repo live? | One file per target app, in `data/provenance/` | They live in the dataset the write belongs to, such as a song's `dataset.toml` |
 
-## 5. Dependencies
+## 7. Dependencies
 
 Phase 0 depends on nothing. Every later phase depends on it.
 
-## 6. Progress
+## 8. Progress
 
 Agents check items off and add notes as
 [the index §7](docs-to-infrastructure.md#7-working-through-the-plans) sets out.
 
-### 6.1 Checklist
+### 8.1 Checklist
 
-- [ ] Tim has answered [Q39], [V2], [Q41], [A1] and [A4]
-- [ ] Tim has confirmed that the evidence fields stay on their records (§1.4)
-- [ ] Tim has agreed that the vocab/ terms join the catalogs (§3.2)
-- [ ] If [Q41] is yes, the standing agreement is recorded in CLAUDE.md
-- [ ] `data/lineage/README.md` holds the lineage spec, including the PROV-O mapping of the evidence fields
-- [ ] Song-model §4.8 and studio-vocabulary §5.5 are cut to their rationale and a link
-- [ ] `scripts/lineage.py append` works
-- [ ] `scripts/lineage.py check` works
-- [ ] Check passed: Car's 2026-12-06 decision back-filled into a scratch log passes `check`
+- [x] Tim has answered [Q39], [Q41], [A1] and [A4]
+  - 2026-12-10 · S1 · branch `s1-plan-rewrite`. Answers are in the index §5. The plans were
+    rewritten to match, rather than patched.
+- [x] CLAUDE.md records the standing agreement for [Q41]
+  - 2026-12-10 · S1 · branch `s1-plan-rewrite`. Added to its Conventions section.
+- [ ] Tim has answered what is left of [V2]
+- [ ] `data/runs/README.md` holds the observability record spec
+- [ ] `scripts/runs.py check` and `summary` work
 - [ ] `.claude/skills/_includes/run-review.md` is written
-- [ ] The integration schema draft is written down, in `data/integrations/README.md`
-- [ ] The catalog schema draft is written down, beside the Crystallizer catalog
+- [ ] `data/provenance/README.md` holds the PROV-O spec
+- [ ] `data/README.md` holds the data conventions, with the starting list of relations
+- [ ] The catalog schema is written down, beside the Crystallizer catalog
+- [ ] `uv run scripts/check.py` runs every check, and the GitHub Actions workflow runs it on a pull request
+- [ ] Check passed: S2's own pull request passes the workflow
+- [ ] Song-model §4.8 and studio-vocabulary §5.5 are cut to their rationale and a link to the two specs
+- [ ] Setup docs are renamed to user notes, and nothing outside the plans and git history refers to `data/setup`
 
-### 6.2 Changes to the plan
+### 8.2 Changes to the plan
 
-None yet.
+- 2026-12-10 · S1 · The lineage log, its script and git trailers were replaced by observability
+  records (§1) and PROV-O records (§2). Integration records were dropped in favour of catalog
+  entries with edges (§3.1). The data conventions (§3), the check command (§4) and the user notes
+  rename (§5) were added. Tim decided all of this on 2026-12-10.
