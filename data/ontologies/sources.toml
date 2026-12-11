@@ -1,0 +1,16 @@
+# The registry of published ontologies brought into the repo, one [[ontology]] per source.
+#
+# `uv run scripts/ontologies.py` reads it: `fetch ID` downloads `url` into data/ontologies/<id>/,
+# and `extract ID` writes data/ontologies/<id>/terms.toml for `scope`. A source gets an entry only
+# after Tim has approved it, its licence and its scope (docs/plans/grounded-capture.md §1.4).
+#
+# Fields:
+#   id        slug, stable; the folder name under data/ontologies/
+#   name      the source's own name
+#   url       where the original file is downloaded from
+#   licence   the licence the publisher states, and where it says so
+#   version   the publisher's version or date for the file
+#   fetched   the date the kept file was downloaded
+#   format    rdf-xml, turtle, json-ld or sssom-yaml
+#   scope     what extract brings in: all, classes, properties, terms:A,B or branch:A
+#   prefix    the prefix the studio's data uses for the namespace, such as skos
