@@ -210,14 +210,16 @@ def read_linkml(g: Graph, path: Path) -> None:
 
     classes = {name: URIRef(ns + camel(name)) for name in d.get("classes") or {}}
     enums = {name: URIRef(ns + camel(name)) for name in d.get("enums") or {}}
-    types = {name: expand(spec["uri"]) if spec.get("uri") else URIRef(ns + camel(name))
+    types = {name: expand(spec["uri"]) if (spec or {}).get("uri") else URIRef(ns + camel(name))
              for name, spec in (d.get("types") or {}).items()}
     for name, spec in (d.get("enums") or {}).items():
+        spec = spec or {}
         g.add((enums[name], OWL.oneOf, value_list([str(v) for v in spec.get("permissible_values") or {}])))
 
     slots = dict(d.get("slots") or {})
     domains = defaultdict(set)
     for cname, spec in (d.get("classes") or {}).items():
+        spec = spec or {}
         node = classes[cname]
         g.add((node, RDF.type, OWL.Class))
         describe(node, cname, spec)
@@ -233,6 +235,7 @@ def read_linkml(g: Graph, path: Path) -> None:
             domains[sname].add(node)
 
     for sname, spec in slots.items():
+        spec = spec or {}
         node = URIRef(ns + sname.replace(" ", "_"))
         g.add((node, RDF.type, RDF.Property))
         describe(node, sname, spec)
