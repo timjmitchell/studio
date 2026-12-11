@@ -1,0 +1,57 @@
+# SKOS eXtension for Labels (SKOS-XL): the terms in scope, extracted from skos-xl.rdf by
+# `uv run scripts/ontologies.py extract skos-xl`. Don't edit by hand: change the scope in
+# data/ontologies/sources.toml and extract again.
+# Licence: W3C Document License (https://www.w3.org/copyright/document-license/), linked from the Recommendation at https://www.w3.org/TR/2009/REC-skos-reference-20090818/
+# See NOTICE in this folder.
+
+id = "skos-xl"
+prefix = "skosxl"
+namespace = ["http://www.w3.org/2008/05/skos-xl#"]
+scope = ["all"]
+
+[provenance]
+wasDerivedFrom = "http://www.w3.org/2008/05/skos-xl.rdf"
+used = ["data/ontologies/skos-xl/skos-xl.rdf"]
+generatedAtTime = 2026-12-11T11:20:10
+wasAttributedTo = "agent:ontology-import"
+actedOnBehalfOf = "Tim"
+wasGeneratedBy = "run:ontology-import/2026-12-11-skos"
+
+[[concept]]
+uri = "http://www.w3.org/2008/05/skos-xl#Label"
+prefLabel = "Label"
+definition = "A special class of lexical entities."
+disjointWith = ["http://www.w3.org/2004/02/skos/core#Collection", "http://www.w3.org/2004/02/skos/core#Concept", "http://www.w3.org/2004/02/skos/core#ConceptScheme"]
+
+[[property]]
+uri = "http://www.w3.org/2008/05/skos-xl#altLabel"
+prefLabel = "alternative label"
+definition = "The property skosxl:altLabel is used to associate an skosxl:Label with a skos:Concept. The property is analogous to skos:altLabel."
+range = ["http://www.w3.org/2008/05/skos-xl#Label"]
+
+[[property]]
+uri = "http://www.w3.org/2008/05/skos-xl#hiddenLabel"
+prefLabel = "hidden label"
+definition = "The property skosxl:hiddenLabel is used to associate an skosxl:Label with a skos:Concept. The property is analogous to skos:hiddenLabel."
+range = ["http://www.w3.org/2008/05/skos-xl#Label"]
+
+[[property]]
+uri = "http://www.w3.org/2008/05/skos-xl#labelRelation"
+prefLabel = "label relation"
+definition = "The property skosxl:labelRelation is used for representing binary ('direct') relations between instances of the class skosxl:Label."
+scopeNote = ["skosxl:labelRelation is not intended to be used directly, but rather as the basis for a design pattern which can be refined for more specific labeling scenarios."]
+domain = ["http://www.w3.org/2008/05/skos-xl#Label"]
+range = ["http://www.w3.org/2008/05/skos-xl#Label"]
+characteristics = ["symmetric"]
+
+[[property]]
+uri = "http://www.w3.org/2008/05/skos-xl#literalForm"
+prefLabel = "literal form"
+definition = "The property skosxl:literalForm is used to give the literal form of an skosxl:Label."
+domain = ["http://www.w3.org/2008/05/skos-xl#Label"]
+
+[[property]]
+uri = "http://www.w3.org/2008/05/skos-xl#prefLabel"
+prefLabel = "preferred label"
+definition = "The property skosxl:prefLabel is used to associate an skosxl:Label with a skos:Concept. The property is analogous to skos:prefLabel."
+range = ["http://www.w3.org/2008/05/skos-xl#Label"]
