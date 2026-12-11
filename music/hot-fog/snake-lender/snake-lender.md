@@ -14,6 +14,7 @@ logic:
   project: /Volumes/Samsung_X5/Hot Fog/Snake Lender.logicx
   alternative:
   other: /Volumes/Samsung_X5/Hot Fog/snake-lender-riffs.logicx   # riff sketches
+  backup:                         # ❓ no copy found on RAID
 lyrics:
 ---
 

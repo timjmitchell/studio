@@ -12,6 +12,7 @@ tempo: {}
 time_signature:
 luna:
   session: /Volumes/Samsung_X5/Soul Originals/You're Loose/You're Loose.luna
+  backup:                         # ❓ no copy found on RAID
 lyrics:
 ---
 

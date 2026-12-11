@@ -13,6 +13,7 @@ time_signature:
 logic:
   project: /Volumes/Samsung_X5/Oneman Band/Pj-you-said-something/Pj-you-said-something.logicx
   alternative:
+  backup:                         # ❓ no copy found on RAID
 ---
 
 # You Said Something

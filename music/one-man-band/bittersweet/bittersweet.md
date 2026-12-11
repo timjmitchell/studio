@@ -13,6 +13,7 @@ time_signature:
 logic:
   project: /Volumes/Samsung_X5/Oneman Band/hoodoo-gurus-bittersweet/hoodoo-gurus-bittersweet.logicx
   alternative:
+  backup:                         # ❓ no copy found on RAID
 ---
 
 # Bittersweet

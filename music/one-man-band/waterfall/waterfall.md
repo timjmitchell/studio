@@ -13,6 +13,7 @@ time_signature:
 logic:
   project: /Volumes/Samsung_X5/Oneman Band/stone-roses-waterfall/stone-roses-waterfall.logicx
   alternative:
+  backup:                         # ❓ no copy found on RAID
 ---
 
 # Waterfall

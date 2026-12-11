@@ -13,6 +13,7 @@ time_signature:
 logic:
   project: /Volumes/Samsung_X5/Hot Fog/Cavern-lord.logicx
   alternative:
+  backup:                         # ❓ no copy found on RAID
 lyrics:
 ---
 

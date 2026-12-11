@@ -14,6 +14,7 @@ time_signature: 4/4
 logic:
   project: /Volumes/Samsung_X5/Hot Fog/arbitrary-overlord/arbitrary-overlord.logicx
   alternative: arb-overlord-feb
+  backup:                         # ❓ no copy found on RAID
 lyrics: https://docs.google.com/document/d/1vOwBTDSK5aX5LGf7vQo2pRzXUWDuSnrXIVeyNK5UA04/edit
 drive:
   album: https://drive.google.com/drive/folders/1pwXELsp61t3Q_IKaaypZWK1Pe1tpIrxq

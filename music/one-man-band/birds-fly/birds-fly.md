@@ -13,6 +13,7 @@ time_signature:
 logic:
   project: /Volumes/Samsung_X5/Oneman Band/Icicle Works/Icicle Works Birds Fly/Icicle Works Birds Fly.logicx
   alternative:
+  backup:                         # ❓ no copy found on RAID
 ---
 
 # Birds Fly (Whisper to a Scream)

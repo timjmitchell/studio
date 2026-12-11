@@ -12,6 +12,7 @@ tempo: {}
 time_signature:
 ableton:
   set: /Volumes/Samsung_X5/Soul Originals/Nothing To See Here/Nothing2See_live Project/Nothing2See_live.als
+  backup: /Volumes/RAID/Soul/Nothing To See Here/Nothing2See_live Project/Nothing2See_live.als
 lyrics:
 ---
 

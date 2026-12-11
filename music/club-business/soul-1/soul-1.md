@@ -12,6 +12,7 @@ tempo: { main: 80 }
 time_signature:
 logic:
   project: /Volumes/Samsung_X5/Soul Originals/soul 1.logicx
+  backup: /Volumes/RAID/Soul/soul 1.logicx
 lyrics:
 ---
 

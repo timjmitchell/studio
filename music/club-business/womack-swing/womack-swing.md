@@ -12,6 +12,7 @@ tempo: { main: 92 }
 time_signature:
 logic:
   project: /Volumes/Samsung_X5/Soul Originals/Womack_swing.logicx
+  backup: /Volumes/RAID/Soul/Womack_swing.logicx
 lyrics:
 ---
 

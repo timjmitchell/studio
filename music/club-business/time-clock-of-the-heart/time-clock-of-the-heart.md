@@ -13,8 +13,10 @@ time_signature:
 logic:
   project: /Volumes/Samsung_X5/Soul Originals/Time Clock of the Heart/Time Clock of the Heart 2.logicx
   # also: /Volumes/Samsung_X5/Soul Originals/Time Clock of the Heart/Time Clock of the Heart.logicx
+  backup:                         # ❓ none for "2"; RAID has a copy of the "also" project, /Volumes/RAID/Soul/Time Clock of the Heart/Time Clock of the Heart.logicx
 luna:
   session: /Volumes/RAID/Soul/Culture Club Time Clock of the Heart/Culture Club Time Clock of the Heart/Culture Club Time Clock of the Heart.luna
+  backup:                         # ❓ the session itself is on the RAID; no copy on Samsung_X5
 lyrics:
 ---
 

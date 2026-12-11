@@ -12,6 +12,7 @@ tempo: {}
 time_signature:
 ableton:
   set: /Volumes/Samsung_X5/Soul Originals/Southern California/Southern California Project/Southern California.als
+  backup: /Volumes/RAID/Soul/Southern California/Southern California Project/Southern California.als
 lyrics:
 ---
 

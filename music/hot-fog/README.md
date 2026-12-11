@@ -22,4 +22,14 @@ song: key, tuning, tempo, Logic project, Drive links, and recordings.
 
 - [Cavern Lord](cavern-lord/cavern-lord.md)
 - [Snake Lender](snake-lender/snake-lender.md)
-- [Bringin' On the Heartbreak](def-lepard-heartbreak/def-lepard-heartbreak.md) (Def Leppard cover)
+- [Crown of Iron](crown-of-iron/crown-of-iron.md)
+- [Doctor Nurse](doctor-nurse/doctor-nurse.md)
+- [Phantom Reducer](phantom-reducer/phantom-reducer.md)
+- [Trashadash](trashadash/trashadash.md)
+- [Fogriff Maideny](fogriff-maideny/fogriff-maideny.md) (riff sketch)
+
+## Covers
+
+- [Bringin' On the Heartbreak](def-lepard-heartbreak/def-lepard-heartbreak.md) (Def Leppard)
+- [Forever My Queen](forever-my-queen/forever-my-queen.md) (Pentagram)
+- [Wrathchild](wrathchild/wrathchild.md) (Iron Maiden)

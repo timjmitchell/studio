@@ -12,6 +12,7 @@ tempo: {}
 time_signature:
 luna:
   session: /Volumes/Samsung_X5/Soul Originals/light and the sound/light and the sound.luna
+  backup: /Volumes/RAID/Soul/light and the sound/light and the sound.luna   # 🔶 older: RAID 2024-11-27, X5 2025-12-19
 lyrics:
 ---
 

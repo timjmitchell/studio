@@ -47,6 +47,7 @@ adaptations:                      # draft field: one entry per way of playing it
 logic:
   project: /Volumes/Samsung_X5/Oneman Band/Car-built-to-spill/Car-built-to-spill.logicx
   alternative:
+  backup:                         # ❓ no copy found on RAID
 ---
 
 # Car

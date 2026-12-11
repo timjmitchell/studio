@@ -12,6 +12,7 @@ tempo: { main: 75 }
 time_signature:
 logic:
   project: /Volumes/Samsung_X5/Soul Originals/Curtis Slow.logicx
+  backup:                         # ❓ no copy found on RAID
 lyrics:
 ---
 

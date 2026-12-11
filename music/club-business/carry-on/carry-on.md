@@ -12,8 +12,10 @@ tempo: { main: 96 }
 time_signature:
 logic:
   project: /Volumes/Samsung_X5/Soul Originals/Carry On 48/Carry_on_Logic/Carry On 48.logicx
+  backup: /Volumes/RAID/Soul/Carry On 48/Carry On 48.logicx   # 🔶 older: RAID 2024-12-20, X5 2026-03-25
 luna:
   session: /Volumes/Samsung_X5/Soul Originals/Carry On 48/Carry On Luna/Carry On Luna.luna
+  backup:                         # ❓ no copy found on RAID
 lyrics:
 ---
 

@@ -12,6 +12,7 @@ tempo: { main: 105 }
 time_signature:
 logic:
   project: /Volumes/Samsung_X5/Soul Originals/Swing1.logicx
+  backup:                         # ❓ no copy found on RAID
 lyrics:
 ---
 

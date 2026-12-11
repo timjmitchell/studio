@@ -12,6 +12,7 @@ tempo: { main: 96 }
 time_signature:
 logic:
   project: /Volumes/Samsung_X5/Soul Originals/Lift_Song.logicx
+  backup: /Volumes/RAID/Soul/Lift_Song.logicx   # 🔶 older: RAID 2025-04-16, X5 2025-12-19
 lyrics:
 ---
 

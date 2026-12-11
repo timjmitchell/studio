@@ -12,6 +12,7 @@ tempo: { main: 120 }
 time_signature:
 logic:
   project: /Volumes/Samsung_X5/Soul Originals/fear is mind.logicx
+  backup: /Volumes/RAID/Soul/fear is mind.logicx   # 🔶 older: RAID 2023-12-27, X5 2024-05-06
 lyrics:
 ---
 

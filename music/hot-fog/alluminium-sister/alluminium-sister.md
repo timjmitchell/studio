@@ -14,6 +14,7 @@ time_signature:
 logic:
   project: /Volumes/Samsung_X5/Hot Fog/alluminum-sister.logicx
   alternative:
+  backup:                         # ❓ no copy found on RAID
 lyrics: https://docs.google.com/document/d/1wd5zHFNLdpHrycjDooB6P3J95-dy6a8PK7C26UcBnKE/edit
 drive:
   album: https://drive.google.com/drive/folders/1pwXELsp61t3Q_IKaaypZWK1Pe1tpIrxq

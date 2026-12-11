@@ -12,6 +12,7 @@ tempo: { record: ~112, midi: 109, gp: 108 }
 time_signature: 4/4
 logic:
   project: /Volumes/Samsung_X5/Oneman Band/some-might-say-oasis/some-might-say-oasis.logicx
+  backup:                         # ❓ no copy found on RAID
 ---
 
 # Some Might Say
