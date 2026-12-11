@@ -20,7 +20,16 @@ song: key, tuning, tempo, Logic project, Drive links, and recordings.
 
 ## Other songs
 
-These songs have lyrics only so far.
+- [Cavern Lord](cavern-lord/cavern-lord.md)
+- [Snake Lender](snake-lender/snake-lender.md)
+- [Crown of Iron](crown-of-iron/crown-of-iron.md)
+- [Doctor Nurse](doctor-nurse/doctor-nurse.md)
+- [Phantom Reducer](phantom-reducer/phantom-reducer.md)
+- [Trashadash](trashadash/trashadash.md)
+- [Fogriff Maideny](fogriff-maideny/fogriff-maideny.md) (riff sketch)
 
-- [Cavern Lord](cavern-lord/cavern-lord-lyrics.md)
-- [Snake Lender](snake-lender/snake-lender-lyrics.md)
+## Covers
+
+- [Bringin' On the Heartbreak](def-lepard-heartbreak/def-lepard-heartbreak.md) (Def Leppard)
+- [Forever My Queen](forever-my-queen/forever-my-queen.md) (Pentagram)
+- [Wrathchild](wrathchild/wrathchild.md) (Iron Maiden)

@@ -12,8 +12,10 @@ tempo: { main: 80 }
 time_signature:
 logic:
   project: /Volumes/Samsung_X5/Soul Originals/Desperation 48/Desperation 48.logicx
+  backup: /Volumes/RAID/Soul/Desperation 48/Desperation 48.logicx   # 🔶 RAID also has an earlier Desperation.logicx; older: RAID 2024-12-29, X5 2025-02-12
 luna:
   session: /Volumes/Samsung_X5/Soul Originals/Desperation 48/Desperation_luna/Desperation_luna.luna
+  backup:                         # ❓ no copy found on RAID
 lyrics:
 ---
 

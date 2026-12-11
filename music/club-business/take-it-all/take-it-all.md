@@ -12,6 +12,7 @@ tempo: { main: 106 }
 time_signature:
 logic:
   project: /Volumes/Samsung_X5/Soul Originals/Take it All 48/Take it All 48.logicx
+  backup: /Volumes/RAID/Soul/Take it All 48/Take it All 48.logicx   # 🔶 older: RAID 2024-09-23, X5 2024-10-28
 lyrics:
 ---
 

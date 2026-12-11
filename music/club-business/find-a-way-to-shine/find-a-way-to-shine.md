@@ -12,6 +12,7 @@ tempo: {}
 time_signature:
 luna:
   session: /Volumes/Samsung_X5/Soul Originals/Find a way to shine/Find a way to shine.luna
+  backup: /Volumes/RAID/Soul/Find a way to shine/Find a way to shine.luna   # 🔶 older: RAID 2024-11-27, X5 2025-12-19
 lyrics:
 ---
 

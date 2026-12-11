@@ -12,6 +12,7 @@ tempo: {}
 time_signature:
 luna:
   session: /Volumes/Samsung_X5/Soul Originals/Funk #1/Funk #1.luna
+  backup:                         # ❓ no copy found on RAID
 lyrics:
 ---
 

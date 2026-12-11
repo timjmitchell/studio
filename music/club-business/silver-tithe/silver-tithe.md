@@ -12,6 +12,7 @@ tempo: {}
 time_signature:
 luna:
   session: /Volumes/Samsung_X5/Soul Originals/Silver Tithe/Silver Tithe.luna
+  backup: /Volumes/RAID/Soul/Silver Tithe/Silver Tithe.luna   # 🔶 older: RAID 2025-02-11, X5 2025-12-19
 lyrics:
 ---
 

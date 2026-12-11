@@ -44,6 +44,10 @@ adaptations:                      # draft field: one entry per way of playing it
     capo: 1
     written_key: F# minor
     chart: progression.toml       # preset "Car Rhodes chords"; car-capo1-chords.mid for drag-in
+logic:
+  project: /Volumes/Samsung_X5/Oneman Band/Car-built-to-spill/Car-built-to-spill.logicx
+  alternative:
+  backup:                         # ❓ no copy found on RAID
 ---
 
 # Car

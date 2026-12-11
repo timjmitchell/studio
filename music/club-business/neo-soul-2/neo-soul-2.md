@@ -12,6 +12,7 @@ tempo: {}
 time_signature:
 luna:
   session: /Volumes/Samsung_X5/Soul Originals/Neo Soul 2/Neo Soul 2.luna
+  backup:                         # ❓ no copy found on RAID
 lyrics:
 ---
 

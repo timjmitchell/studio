@@ -12,8 +12,10 @@ tempo: {}
 time_signature:
 luna:
   session: /Volumes/Samsung_X5/Soul Originals/Fortune/Fortune/Fortune.luna
+  backup: /Volumes/RAID/Soul/Fortune/Fortune/Fortune.luna   # 🔶 older: RAID 2025-07-10, X5 2025-12-19
 ableton:
   set: /Volumes/Samsung_X5/Soul Originals/Fortune/Fortune Project/Fortune.als
+  backup: /Volumes/RAID/Soul/Fortune/Fortune Project/Fortune.als
 lyrics:
 ---
 

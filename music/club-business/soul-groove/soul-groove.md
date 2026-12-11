@@ -12,6 +12,7 @@ tempo: { main: 79 }
 time_signature:
 logic:
   project: /Volumes/Samsung_X5/Soul Originals/soul_groove.logicx
+  backup: /Volumes/RAID/Soul/soul_groove.logicx   # 🔶 older: RAID 2022-11-15, X5 2026-03-13
 lyrics:
 ---
 

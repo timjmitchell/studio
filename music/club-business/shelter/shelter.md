@@ -12,6 +12,7 @@ tempo: {}
 time_signature:
 ableton:
   set: /Volumes/Samsung_X5/Soul Originals/Shelter/Shelter Project/Shelter.als
+  backup: /Volumes/RAID/Soul/Shelter/Shelter Project/Shelter.als   # 🔶 older: RAID 2025-01-26, X5 2025-12-19
 lyrics:
 ---
 

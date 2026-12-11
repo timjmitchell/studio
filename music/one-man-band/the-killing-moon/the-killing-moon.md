@@ -21,6 +21,10 @@ adaptations:                      # draft field: one entry per way of playing it
     instrument: bass
     tuning: [E, A, D, G]
     written_key: G major
+logic:
+  project: /Volumes/Samsung_X5/Oneman Band/Killing Moon.logicx   # 🔶 matched by name
+  alternative:
+  backup:                         # ❓ no copy found on RAID
 ---
 
 # The Killing Moon

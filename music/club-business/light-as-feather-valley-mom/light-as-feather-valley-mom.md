@@ -12,6 +12,7 @@ tempo: {}
 time_signature:
 luna:
   session: /Volumes/Samsung_X5/Soul Originals/Light as Feather Valley Mom/Light as Feather Valley Mom.luna
+  backup: /Volumes/RAID/Soul/Light as Feather Valley Mom/Light as Feather Valley Mom.luna
 lyrics:
 ---
 

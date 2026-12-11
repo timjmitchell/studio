@@ -12,6 +12,7 @@ tempo: {}
 time_signature:
 logic:
   project: /Volumes/RAID/Soul/Sad Sad Song/Sad Sad Song.logicx
+  backup: /Volumes/RAID/Soul/Sad Sad Song/Sad Sad Song.logicx
 lyrics:
 ---
 

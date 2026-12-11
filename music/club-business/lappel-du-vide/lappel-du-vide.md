@@ -14,8 +14,10 @@ time_signature: 4/4
 logic:
   project: /Volumes/Samsung_X5/Soul Originals/Finished/Lappelle du vide 48/Lappelle-du-vide-Logic/Lappelle du vide 48.logicx
   alternative:                    # ❓ which alternative is current
+  backup:                         # ❓ no copy found on RAID
 luna:
   session: /Volumes/Samsung_X5/Soul Originals/Finished/Lappelle du vide 48/Lappelle du Vide - Luna/Lappelle du Vide.luna
+  backup:                         # ❓ no copy found on RAID
 lyrics:
 drive:
   project: https://drive.google.com/drive/folders/159ii9RceDK697SQcDGuuRo209vCIJi44

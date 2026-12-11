@@ -12,6 +12,7 @@ tempo: { main: 102 }
 time_signature:
 logic:
   project: /Volumes/Samsung_X5/Soul Originals/Soul_write_test.logicx
+  backup: /Volumes/RAID/Soul/Soul_write_test.logicx
 lyrics:
 ---
 

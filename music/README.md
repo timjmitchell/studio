@@ -29,14 +29,47 @@ Every song folder has `<song>.md` with YAML frontmatter:
 | `version` | `cover` or `original` (our take on the song) |
 | `status` | `idea` · `demo` · `arranging` · `tracking` · `mixing` · `done` |
 | `key`, `tuning`, `capo`, `tempo`, `time_signature` | The musical facts of *our* version |
-| `logic`, `luna`, `ableton`, `drive`, `lyrics` | Where the Logic project, the LUNA session, the Ableton set, the Drive folders and the canonical lyrics live |
+| `logic` | The Logic Pro project: `project` (path on Samsung_X5), `alternative` (the current project alternative), `other` (any further Logic project for the song) and `backup` (its copy on RAID) |
+| `luna` | The LUNA session: `session` (path on Samsung_X5) and `backup` (its copy on RAID) |
+| `ableton` | The Ableton set: `set` (path on Samsung_X5) and `backup` (its copy on RAID) |
+| `drive`, `lyrics` | Where the Drive folders and the canonical lyrics live |
 
 The song doc wins over session notes or the Logic project if they disagree.
+
+## DAW sessions and backups
+
+Every song doc lists each DAW session it has on the Samsung_X5 drive, whether it's a Logic Pro
+project, a LUNA session or an Ableton set. A song can have more than one, and each gets its own
+block. Each session also records where its backup sits on the RAID:
+
+```yaml
+logic:
+  project: /Volumes/Samsung_X5/Soul Originals/Desperation 48/Desperation 48.logicx
+  alternative:
+  backup: /Volumes/RAID/Soul/Desperation 48/Desperation 48.logicx
+luna:
+  session: /Volumes/Samsung_X5/Soul Originals/Desperation 48/Desperation_luna/Desperation_luna.luna
+  backup:                         # ❓ no copy found on RAID
+```
+
+Use full paths. Leave `backup` blank and mark it `❓` when no copy is on the RAID, so the gap
+shows. A backup can be older than the working session, so the Samsung_X5 path is the one to
+open.
+
+The working sessions and their backups sit in these folders:
+
+| Project | Sessions on Samsung_X5 | Backups on RAID |
+|---|---|---|
+| `hot-fog` | `/Volumes/Samsung_X5/Hot Fog/` | ❓ none found (`/Volumes/RAID/Hot Fog/` holds rehearsals, demos and artwork) |
+| `club-business` | `/Volumes/Samsung_X5/Soul Originals/` | `/Volumes/RAID/Soul/` |
+| `one-man-band` | `/Volumes/Samsung_X5/Oneman Band/` | ❓ none found |
 
 ## Adding a song
 
 1. Make a folder: `music/<project>/<song-slug>/`.
 2. Copy an existing song doc into it as `<song-slug>.md` and fill in what you know. Leave
    blanks blank.
-3. Drop lyrics, charts and MIDI next to it.
-4. Add it to the project's `README.md`.
+3. Add the path of every DAW session on Samsung_X5 and its backup on the RAID (see
+   [DAW sessions and backups](#daw-sessions-and-backups)).
+4. Drop lyrics, charts and MIDI next to it.
+5. Add it to the project's `README.md`.

@@ -12,6 +12,7 @@ tempo: {}
 time_signature:
 luna:
   session: /Volumes/Samsung_X5/Soul Originals/Pieces of Your Mind/Pieces of Your Mind/Pieces of Your Mind.luna
+  backup: /Volumes/RAID/Soul/Pieces of Your Mind/Pieces of Your Mind/Pieces of Your Mind.luna
 lyrics:
 ---
 

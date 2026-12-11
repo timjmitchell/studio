@@ -12,6 +12,7 @@ tempo: { main: 119 }
 time_signature:
 logic:
   project: /Volumes/Samsung_X5/Soul Originals/New Groovin' thing.logicx
+  backup: /Volumes/RAID/Soul/New Groovin' thing.logicx
 lyrics:
 ---
 
