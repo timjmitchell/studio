@@ -115,10 +115,8 @@ explanation of how it was made.
 A write outside the repo gets a PROV-O record that names the file written, the inputs used, the
 agent, the run and the time. For example, a Scaler preset written from a song's lead sheet is one.
 
-Where these records live is the open part of [V2]. The default is one file per target app, such as
-`data/provenance/scaler-3.toml`, because these writes cluster by app. The alternative is the
-dataset the write belongs to. For example, a song's Scaler preset would be recorded in that song's
-`dataset.toml`.
+These records live in one file per target app, such as `data/provenance/scaler-3.toml`, because
+these writes cluster by app. Tim chose this on 2026-12-10, which answers what was left of [V2].
 
 ### 2.3 Spec
 
@@ -219,9 +217,8 @@ are the check.
 
 ## 6. Blocking questions
 
-| Question | Default | If Tim picks differently |
-|---|---|---|
-| **[V2]** Where do PROV-O records for writes outside the repo live? | One file per target app, in `data/provenance/` | They live in the dataset the write belongs to, such as a song's `dataset.toml` |
+Phase 0 has no blocking questions left. Tim answered [Q39], [Q41], [A1], [A4] and [V2] on
+2026-12-10.
 
 ## 7. Dependencies
 
@@ -239,7 +236,9 @@ Agents check items off and add notes as
     rewritten to match, rather than patched.
 - [x] CLAUDE.md records the standing agreement for [Q41]
   - 2026-12-10 · S1 · branch `s1-plan-rewrite`. Added to its Conventions section.
-- [ ] Tim has answered what is left of [V2]
+- [x] Tim has answered what is left of [V2]
+  - 2026-12-10 · S1 · branch `s1-plan-rewrite`. One file per target app, in `data/provenance/`.
+    §2.2 says so.
 - [ ] `data/runs/README.md` holds the observability record spec
 - [ ] `scripts/runs.py check` and `summary` work
 - [ ] `.claude/skills/_includes/run-review.md` is written

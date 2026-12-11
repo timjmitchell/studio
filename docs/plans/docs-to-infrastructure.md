@@ -156,7 +156,7 @@ This table only says where each one is.
 
 | Phase | Questions |
 |---|---|
-| 0 | Where PROV-O records for writes outside the repo live, which is what's left of [V2] |
+| 0 | None left |
 | 1 | The starting list of relations, which absorbs [A2]; what counts as core for each kind of device; [V4] beyond the pilot |
 | 2 | [V1], [V3], [V5], [V7], [V8], [V9], the `implements` predicate |
 | 3 | [A3], whether device mappings move (device architecture §7, unnumbered) |
@@ -171,6 +171,8 @@ Tim answered these on 2026-12-10:
 - **[A1]** There is no integrations folder. A device's integration points are entries in its
   catalog, and its capabilities are inferred from those entries and their relations. If the ES-8
   run shows that inference fails, verbs come back as entries of their own.
+- **[V2]** PROV-O records for writes outside the repo live in one file per target app, in
+  `data/provenance/`. Ontology datasets carry their own.
 - **[A4]** Capture gets new thin skills. The existing `device` skill is rewritten once the pilot
   devices have user notes, catalogs and rigs, and the `inventory` skill stays.
 
