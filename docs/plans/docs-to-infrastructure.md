@@ -64,7 +64,7 @@ Between Two Amps", whose nodes are kinds of gear rather than Tim's units.
 The published-ontology pilot covers four sources:
 
 - SKOS and SSSOM, with the semapv justification values;
-- the MusicBrainz Instrument list, and its Work and Recording identity;
+- the MusicBrainz Instrument list (its Work and Recording identity was left out in session SC);
 - the AU and VST3 categories of the pilot plug-ins, read from their bundles;
 - archive copies of the Music Ontology and Studio Ontology files, which may not be found.
 
@@ -314,3 +314,6 @@ Changes to §1 to §3 of this index are logged here, one dated entry each, in th
   and PROV-O records, removed evidence fields from records, folded integration records into the
   catalogs, added reference rigs and studio rigs, renamed setup docs to user notes, and added the
   ES-8 and the ES-8 Editor to the pilot.
+- 2026-12-11 · SC · The published-ontology pilot dropped MusicBrainz's Work and Recording
+  identity, because MusicBrainz publishes no vocabulary file for them. Tim decided on
+  2026-12-11. Changed §2, and logged in grounded-capture §7.5.
