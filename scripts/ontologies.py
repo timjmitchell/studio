@@ -1,0 +1,475 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["rdflib>=7,<8"]
+# ///
+"""Fetch, analyse and extract published ontologies into data/ontologies/.
+
+The registry is data/ontologies/sources.toml, with one [[ontology]] per source. Each source keeps
+its original download in data/ontologies/<id>/, beside the terms.toml that `extract` writes from
+it. The plan is docs/plans/grounded-capture.md §1, and the skill that drives this script is
+.claude/skills/ontology-import/SKILL.md.
+
+Usage:
+    uv run scripts/ontologies.py list
+        list the registry
+    uv run scripts/ontologies.py fetch --url URL --dest DIR
+        download a source that isn't registered yet into a new, empty folder (the scratchpad,
+        for the analysis); prints the file, its size, its sha256 and the date
+    uv run scripts/ontologies.py fetch ID [--replace]
+        download a registered source into data/ontologies/<id>/, a fresh folder
+    uv run scripts/ontologies.py analyse FILE|ID [FILE|ID ...] [--ns NAMESPACE]
+        count what the source holds, list its hierarchy's branches, and match each term's
+        labels against docs/ontology/concepts.toml; prints a Markdown report
+    uv run scripts/ontologies.py extract ID [--scope SCOPE ...] [--run RUN]
+        write data/ontologies/<id>/terms.toml for the chosen scope; with no --scope it uses
+        the registry's scope. RUN is the run id for wasGeneratedBy
+
+A scope is a list of these, and a term is in scope if any one selects it:
+    all              every term the source defines
+    classes          every class or concept
+    properties       every property
+    terms:A,B,…      the named terms, by local name
+    branch:A         A and every term below it (subClassOf, subPropertyOf, skos:broader)
+
+The script re-runs itself with python -I before it parses anything, so a downloaded file can
+never load code from the current folder.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import os
+import re
+import sys
+import tomllib
+import urllib.request
+from collections import Counter, defaultdict
+from datetime import date, datetime
+from pathlib import Path
+
+if not sys.flags.isolated:
+    os.execv(sys.executable, [sys.executable, "-I", *sys.argv])
+
+from rdflib import OWL, RDF, RDFS, Graph, Literal, Namespace, URIRef  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+ONTOLOGIES = ROOT / "data/ontologies"
+REGISTRY = ONTOLOGIES / "sources.toml"
+CONCEPTS = ROOT / "docs/ontology/concepts.toml"
+
+SKOS = Namespace("http://www.w3.org/2004/02/skos/core#")
+DCT = Namespace("http://purl.org/dc/terms/")
+DC = Namespace("http://purl.org/dc/elements/1.1/")
+
+REGISTRY_FIELDS = ("id", "name", "url", "licence", "version", "fetched", "format", "scope", "prefix")
+FORMATS = {".rdf": "xml", ".owl": "xml", ".xml": "xml", ".ttl": "turtle", ".nt": "nt", ".jsonld": "json-ld", ".n3": "n3"}
+ACCEPT = "application/rdf+xml, text/turtle;q=0.9, application/ld+json;q=0.8, */*;q=0.1"
+
+CLASS_TYPES = {OWL.Class, RDFS.Class}
+PROPERTY_TYPES = {RDF.Property, OWL.ObjectProperty, OWL.DatatypeProperty, OWL.AnnotationProperty,
+                  OWL.FunctionalProperty, OWL.InverseFunctionalProperty, OWL.TransitiveProperty,
+                  OWL.SymmetricProperty, OWL.AsymmetricProperty, OWL.ReflexiveProperty,
+                  OWL.IrreflexiveProperty}
+CHARACTERISTICS = {OWL.FunctionalProperty: "functional", OWL.InverseFunctionalProperty: "inverse-functional",
+                   OWL.TransitiveProperty: "transitive", OWL.SymmetricProperty: "symmetric",
+                   OWL.AsymmetricProperty: "asymmetric", OWL.ReflexiveProperty: "reflexive",
+                   OWL.IrreflexiveProperty: "irreflexive"}
+META_TYPES = CLASS_TYPES | PROPERTY_TYPES | {OWL.Ontology, SKOS.ConceptScheme, SKOS.Concept, OWL.Restriction}
+LABELS = (SKOS.prefLabel, RDFS.label, DCT.title, DC.title)
+DEFINITIONS = (SKOS.definition, RDFS.comment, DCT.description, DC.description)
+STOPWORDS = {"a", "an", "the", "of", "has", "is", "in", "to", "and", "or", "for", "by", "with"}
+
+
+# ── Registry ────────────────────────────────────────────────────────────────────────────────
+
+def registry() -> list[dict]:
+    if not REGISTRY.exists():
+        return []
+    return tomllib.loads(REGISTRY.read_text()).get("ontology", [])
+
+
+def entry(source_id: str) -> dict:
+    for e in registry():
+        if e["id"] == source_id:
+            return e
+    sys.exit(f"{source_id}: not in {REGISTRY.relative_to(ROOT)}. Add its [[ontology]] entry first.")
+
+
+def file_name(url: str) -> str:
+    name = url.rstrip("/").rsplit("/", 1)[-1] or "source"
+    return name if Path(name).suffix else name + ".rdf"
+
+
+def local_file(e: dict) -> Path:
+    return ONTOLOGIES / e["id"] / file_name(e["url"])
+
+
+# ── Fetch ───────────────────────────────────────────────────────────────────────────────────
+
+def download(url: str, dest: Path) -> Path:
+    req = urllib.request.Request(url, headers={"Accept": ACCEPT, "User-Agent": "studio-ontologies/1"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        data = r.read()
+        final = r.geturl()
+    dest.mkdir(parents=True, exist_ok=True)
+    path = dest / file_name(url)
+    path.write_bytes(data)
+    print(f"{url}" + (f" → {final}" if final != url else ""))
+    print(f"wrote {path} ({len(data):,} bytes, sha256 {hashlib.sha256(data).hexdigest()[:16]}…) on {date.today()}")
+    return path
+
+
+def cmd_fetch(args) -> int:
+    if args.url:
+        dest = Path(args.dest).expanduser()
+        if dest.exists() and any(dest.iterdir()):
+            sys.exit(f"{dest} isn't empty. Downloads go in a new, empty folder.")
+        download(args.url, dest)
+        return 0
+    if not args.id:
+        sys.exit("Give a registered ID, or --url and --dest.")
+    e = entry(args.id)
+    dest = ONTOLOGIES / e["id"]
+    if dest.exists() and any(dest.iterdir()) and not args.replace:
+        sys.exit(f"{dest.relative_to(ROOT)} isn't empty. Pass --replace to download it again.")
+    download(e["url"], dest)
+    print(f"Set fetched = {date.today()} in the registry entry for {e['id']}.")
+    return 0
+
+
+# ── Parsing ─────────────────────────────────────────────────────────────────────────────────
+
+def load_graph(paths: list[Path]) -> Graph:
+    g = Graph()
+    for p in paths:
+        g.parse(p, format=FORMATS.get(p.suffix.lower()))
+    return g
+
+
+def resolve(arg: str) -> Path:
+    p = Path(arg).expanduser()
+    if p.exists():
+        return p
+    path = local_file(entry(arg))
+    if not path.exists():
+        sys.exit(f"{arg}: {path.relative_to(ROOT)} doesn't exist. Run fetch first.")
+    return path
+
+
+def split(uri: str) -> tuple[str, str]:
+    m = re.match(r"^(.*[#/])([^#/]*)$", uri)
+    return (m.group(1), m.group(2)) if m else (uri, "")
+
+
+def text(g: Graph, s, preds) -> str:
+    """The English (or untagged) value of the first predicate that has one."""
+    for p in preds:
+        vals = [o for o in g.objects(s, p) if isinstance(o, Literal)]
+        for v in vals:
+            if v.language in (None, "en"):
+                return " ".join(str(v).split())
+        if vals:
+            return " ".join(str(vals[0]).split())
+    return ""
+
+
+class Source:
+    """The terms one or more files define, by namespace."""
+
+    def __init__(self, g: Graph, namespaces: list[str] | None = None):
+        self.g = g
+        typed = {s for s in g.subjects(RDF.type, None) if isinstance(s, URIRef)}
+        if namespaces:
+            self.ns = namespaces
+        else:
+            counts = Counter(split(str(s))[0] for s in typed if (s, RDF.type, OWL.Ontology) not in g)
+            # Each declared ontology's own namespace, so two files loaded together (SKOS and
+            # SKOS-XL) both count. With no declaration, the namespace with the most terms.
+            onts = [str(o).rstrip("#/") for o in g.subjects(RDF.type, OWL.Ontology)]
+            self.ns = sorted(n for n in counts if n.rstrip("#/") in onts)
+            if not self.ns and counts:
+                self.ns = [counts.most_common(1)[0][0]]
+        bound = {str(n) for _, n in g.namespaces()}
+        for n in self.ns:
+            if n not in bound:  # SKOS-XL binds no prefix for itself: skos-xl# → skosxl
+                g.bind(re.sub(r"[^a-z0-9]", "", n.rstrip("#/").rsplit("/", 1)[-1].lower()), n)
+        self.terms = sorted(s for s in typed if split(str(s))[0] in self.ns)
+        self.kind = {t: self._kind(t) for t in self.terms}
+        self.parents = {t: self._parents(t) for t in self.terms}
+
+    def _kind(self, t) -> str:
+        types = set(self.g.objects(t, RDF.type))
+        if types & CLASS_TYPES:
+            return "class"
+        if types & PROPERTY_TYPES:
+            return "property"
+        if SKOS.Concept in types:
+            return "concept"
+        if SKOS.ConceptScheme in types:
+            return "scheme"
+        if OWL.Ontology in types:
+            return "ontology"
+        return "individual"
+
+    def _parents(self, t) -> list:
+        preds = {"class": [RDFS.subClassOf], "property": [RDFS.subPropertyOf],
+                 "concept": [SKOS.broader]}.get(self.kind[t], [])
+        return sorted({o for p in preds for o in self.g.objects(t, p) if isinstance(o, URIRef) and o != t})
+
+    def curie(self, uri) -> str:
+        ns, name = split(str(uri))
+        for prefix, n in self.g.namespaces():
+            if str(n) == ns and prefix:
+                return f"{prefix}:{name}"
+        return str(uri)
+
+    def depth(self, t, seen=()) -> int:
+        inside = [p for p in self.parents[t] if p in self.kind and p not in seen]
+        return 1 + max((self.depth(p, (*seen, t)) for p in inside), default=0)
+
+    def children(self) -> dict:
+        kids = defaultdict(list)
+        for t in self.terms:
+            for p in self.parents[t]:
+                kids[p].append(t)
+        return kids
+
+    def below(self, root) -> set:
+        kids, out, todo = self.children(), set(), [root]
+        while todo:
+            t = todo.pop()
+            if t not in out:
+                out.add(t)
+                todo.extend(kids.get(t, []))
+        return out
+
+
+# ── Analyse ─────────────────────────────────────────────────────────────────────────────────
+
+def words(s: str) -> list[str]:
+    s = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", s)
+    return [w for w in re.split(r"[^a-z0-9]+", s.lower()) if w]
+
+
+def tim_terms() -> list[tuple[str, str, str]]:
+    """(concept id, the label as written, which field) for every label and alt in concepts.toml."""
+    out = []
+    for c in tomllib.loads(CONCEPTS.read_text())["concept"]:
+        out.append((c["id"], c["label"], "label"))
+        out.extend((c["id"], a, "alt") for a in c.get("alt", []))
+    return out
+
+
+def matches(labels: list[str], tim) -> tuple[list[str], list[str]]:
+    """Exact label matches, and shared-word matches, against Tim's labels."""
+    exact, shared = [], []
+    keys = [" ".join(words(x)) for x in labels if x]
+    kw = {w for k in keys for w in k.split()} - STOPWORDS
+    for cid, lab, field in tim:
+        lk = " ".join(words(lab))
+        if lk in keys:
+            exact.append(f"`{cid}` ({field} “{lab}”)")
+        elif kw & (set(lk.split()) - STOPWORDS):
+            shared.append(f"`{cid}` ({field} “{lab}”)")
+    return exact, shared
+
+
+def cmd_analyse(args) -> int:
+    paths = [resolve(a) for a in args.sources]
+    g = load_graph(paths)
+    src = Source(g, args.ns)
+    tim = tim_terms()
+    out = [f"# Analysis of {', '.join(p.name for p in paths)}", ""]
+    out.append(f"{len(g):,} triples. Term namespaces: {', '.join(f'`{n}`' for n in src.ns)}.")
+    for o in g.subjects(RDF.type, OWL.Ontology):
+        meta = {k: text(g, o, [p]) for k, p in (("title", DCT.title), ("version", OWL.versionInfo),
+                                                  ("modified", DCT.modified), ("rights", DCT.rights),
+                                                  ("license", DCT.license), ("creator", DCT.creator))}
+        meta = {k: v for k, v in meta.items() if v}
+        out.append(f"Ontology `{o}`: " + "; ".join(f"{k} {v}" for k, v in meta.items()) + ".")
+    out += ["", "## Counts", "", "| Kind | Count | Deepest chain |", "|---|---|---|"]
+    by_kind = Counter(src.kind.values())
+    for k in ("class", "property", "concept", "scheme", "individual", "ontology"):
+        if by_kind[k]:
+            deep = max((src.depth(t) for t in src.terms if src.kind[t] == k), default=0)
+            out.append(f"| {k} | {by_kind[k]} | {deep if k in ('class', 'property', 'concept') else ''} |")
+    lists = list(g.subjects(OWL.oneOf, None))
+    out.append(f"| value list (owl:oneOf) | {len(lists)} | |")
+    chars = Counter(CHARACTERISTICS[c] for t in src.terms for c in g.objects(t, RDF.type) if c in CHARACTERISTICS)
+    if chars:
+        out += ["", "Property characteristics: " + ", ".join(f"{v} {k}" for k, v in chars.most_common()) + "."]
+
+    out += ["", "## Branches", "", "Each root and the terms below it, by subClassOf, subPropertyOf or "
+            "skos:broader inside the source. A parent outside the source is shown after the root.", ""]
+    kids = src.children()
+
+    def tree(t, indent, path=()):
+        out.append(f"{'  ' * indent}- {src.curie(t)} ({src.kind[t]})")
+        for c in sorted(kids.get(t, [])):
+            if c in path:  # a cycle in the source: show it once, don't recurse
+                out.append(f"{'  ' * (indent + 1)}- {src.curie(c)} (cycle)")
+            else:
+                tree(c, indent + 1, (*path, t))
+
+    for t in src.terms:
+        inside = [p for p in src.parents[t] if p in src.kind]
+        if not inside and src.kind[t] in ("class", "property", "concept"):
+            outside = [src.curie(p) for p in src.parents[t]]
+            if kids.get(t) or outside:
+                root_line = len(out)
+                tree(t, 0)
+                if outside:
+                    out[root_line] += f" ⊂ {', '.join(outside)}"
+    leaves = [src.curie(t) for t in src.terms if src.kind[t] in ("class", "property", "concept")
+              and not src.parents[t] and not kids.get(t)]
+    out += ["", f"Terms with no parent and no children ({len(leaves)}): {', '.join(leaves)}."]
+
+    out += ["", "## Terms", "", "Exact is a label that matches one of Tim's labels or alt labels in "
+            "concepts.toml. Shared word is a label with a word in common with one of them, which is "
+            "where a collision is most likely.", "",
+            "| Term | Kind | Label | Parent | Definition | Exact | Shared word |", "|---|---|---|---|---|---|---|"]
+    for t in src.terms:
+        label = text(g, t, LABELS)
+        labels = [label, split(str(t))[1], *[str(o) for o in g.objects(t, SKOS.altLabel)]]
+        exact, shared = matches(labels, tim)
+        definition = text(g, t, DEFINITIONS)
+        if len(definition) > 140:
+            definition = definition[:137] + "…"
+        out.append(f"| {src.curie(t)} | {src.kind[t]} | {label} | {', '.join(src.curie(p) for p in src.parents[t])} "
+                   f"| {definition.replace('|', '/')} | {'; '.join(exact)} | {'; '.join(shared)} |")
+    in_ns_used = Counter(src.curie(p) for _, p, _ in g if split(str(p))[0] in src.ns)
+    out += ["", f"{sum(1 for t in src.terms if any(matches([text(g, t, LABELS), split(str(t))[1]], tim)))} of "
+            f"{len(src.terms)} terms have an exact or shared-word match. "
+            f"The source uses {len(in_ns_used)} of its own properties on its own terms."]
+    print("\n".join(out))
+    return 0
+
+
+# ── Extract ─────────────────────────────────────────────────────────────────────────────────
+
+def in_scope(src: Source, scope: list[str]) -> set:
+    by_name = {split(str(t))[1]: t for t in src.terms}
+    chosen = set()
+    for s in scope:
+        kind, _, arg = s.partition(":")
+        if s == "all":
+            chosen |= set(src.terms)
+        elif s == "classes":
+            chosen |= {t for t in src.terms if src.kind[t] in ("class", "concept")}
+        elif s == "properties":
+            chosen |= {t for t in src.terms if src.kind[t] == "property"}
+        elif kind in ("terms", "branch"):
+            for name in filter(None, (n.strip() for n in arg.split(","))):
+                if name not in by_name:
+                    sys.exit(f"scope {s!r}: the source defines no term {name!r}")
+                chosen |= src.below(by_name[name]) if kind == "branch" else {by_name[name]}
+        else:
+            sys.exit(f"unknown scope {s!r}. Use all, classes, properties, terms:A,B or branch:A.")
+    return chosen
+
+
+def toml_str(s: str) -> str:
+    return '"' + s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ") + '"'
+
+
+def toml_list(xs) -> str:
+    return "[" + ", ".join(toml_str(str(x)) for x in xs) + "]"
+
+
+def cmd_extract(args) -> int:
+    e = entry(args.id)
+    path = local_file(e)
+    if not path.exists():
+        sys.exit(f"{path.relative_to(ROOT)} doesn't exist. Run fetch first.")
+    scope = args.scope or e.get("scope") or []
+    if not scope:
+        sys.exit(f"{e['id']}: no scope. Give --scope, or set scope in the registry entry.")
+    g = load_graph([path])
+    src = Source(g)
+    chosen = sorted(in_scope(src, scope))
+    run = args.run or f"run:ontology-import/{date.today()}-{e['id']}"
+    rel = path.relative_to(ROOT)
+    lines = [
+        f"# {e['name']}: the terms in scope, extracted from {path.name} by",
+        f"# `uv run scripts/ontologies.py extract {e['id']}`. Don't edit by hand: change the scope in",
+        "# data/ontologies/sources.toml and extract again.",
+        f"# Licence: {e['licence']}",
+        *(["# See NOTICE in this folder."] if (ONTOLOGIES / e["id"] / "NOTICE").exists() else []),
+        "",
+        f"id = {toml_str(e['id'])}",
+        f"prefix = {toml_str(e.get('prefix', ''))}",
+        f"namespace = {toml_list(src.ns)}",
+        f"scope = {toml_list(scope)}",
+        "",
+        "[provenance]",
+        f"wasDerivedFrom = {toml_str(e['url'])}",
+        f"used = {toml_list([rel])}",
+        f"generatedAtTime = {datetime.now().replace(microsecond=0).isoformat()}",
+        'wasAttributedTo = "agent:ontology-import"',
+        'actedOnBehalfOf = "Tim"',
+        f"wasGeneratedBy = {toml_str(run)}",
+    ]
+    for t in chosen:
+        k = src.kind[t]
+        if k not in ("class", "concept", "property"):
+            continue
+        table = "property" if k == "property" else "concept"
+        lines += ["", f"[[{table}]]", f"uri = {toml_str(t)}", f"prefLabel = {toml_str(text(g, t, LABELS) or split(str(t))[1])}"]
+        if d := text(g, t, (SKOS.definition, RDFS.comment, DCT.description)):
+            lines.append(f"definition = {toml_str(d)}")
+        if notes := [str(o) for o in g.objects(t, SKOS.scopeNote) if getattr(o, "language", None) in (None, "en")]:
+            lines.append(f"scopeNote = {toml_list(notes)}")
+        parents = src.parents[t]
+        if parents:
+            lines.append(f"{'subPropertyOf' if k == 'property' else 'broader'} = {toml_list(parents)}")
+        if k == "property":
+            for field, pred in (("domain", RDFS.domain), ("range", RDFS.range), ("inverseOf", OWL.inverseOf)):
+                vals = sorted(o for o in g.objects(t, pred) if isinstance(o, URIRef))
+                if vals:
+                    lines.append(f"{field} = {toml_list(vals)}")
+            chars = sorted(CHARACTERISTICS[c] for c in g.objects(t, RDF.type) if c in CHARACTERISTICS)
+            if chars:
+                lines.append(f"characteristics = {toml_list(chars)}")
+        disjoint = sorted(o for o in g.objects(t, OWL.disjointWith) if isinstance(o, URIRef))
+        if disjoint:
+            lines.append(f"disjointWith = {toml_list(disjoint)}")
+    out = ONTOLOGIES / e["id"] / "terms.toml"
+    out.write_text("\n".join(lines) + "\n")
+    tomllib.loads(out.read_text())  # the file must parse
+    n = Counter("property" if src.kind[t] == "property" else "concept" for t in chosen if src.kind[t] in ("class", "concept", "property"))
+    print(f"wrote {out.relative_to(ROOT)}: {n['concept']} concepts, {n['property']} properties, scope {scope}")
+    return 0
+
+
+def cmd_list(_args) -> int:
+    for e in registry():
+        missing = [f for f in REGISTRY_FIELDS if f not in e]
+        print(f"{e['id']:<12} {e.get('version', '?'):<12} fetched {e.get('fetched', '?')}  {e.get('name', '')}"
+              + (f"  (missing: {', '.join(missing)})" if missing else ""))
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("list")
+    f = sub.add_parser("fetch")
+    f.add_argument("id", nargs="?")
+    f.add_argument("--url")
+    f.add_argument("--dest")
+    f.add_argument("--replace", action="store_true")
+    a = sub.add_parser("analyse")
+    a.add_argument("sources", nargs="+")
+    a.add_argument("--ns", action="append", help="a term namespace, if the guess is wrong")
+    x = sub.add_parser("extract")
+    x.add_argument("id")
+    x.add_argument("--scope", action="append")
+    x.add_argument("--run")
+    args = ap.parse_args()
+    if args.cmd == "fetch" and args.url and not args.dest:
+        ap.error("--url needs --dest")
+    return {"list": cmd_list, "fetch": cmd_fetch, "analyse": cmd_analyse, "extract": cmd_extract}[args.cmd](args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

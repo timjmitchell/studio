@@ -60,13 +60,15 @@ session judges the rest. If Tim wants to keep the report, it is saved to
 The import brings in only the scope Tim chose.
 
 - The registry is `data/ontologies/sources.toml`. It has one `[[ontology]]` per source, with
-  `id`, `name`, `url`, `licence`, `version`, `fetched`, `format` and `scope`.
+  `id`, `name`, `url`, `licence`, `version`, `fetched`, `format`, `scope` and `prefix`. A source
+  with two namespaces gets one id for each, as SKOS and SKOS-XL do.
 - `uv run scripts/ontologies.py fetch ID` downloads the source into a fresh folder,
   `data/ontologies/<id>/`, and keeps the original file. Anything that parses the download runs
   with `-I`.
 - `uv run scripts/ontologies.py extract ID --scope …` writes `data/ontologies/<id>/terms.toml`.
   It holds one `[[concept]]` per class or concept, with `uri`, `prefLabel`, `definition` and
-  `broader`, for the chosen scope only.
+  `broader`, and one `[[property]]` per property, with `subPropertyOf`, `domain`, `range`,
+  `inverseOf` and `characteristics` where the source gives them, for the chosen scope only.
   - It uses `rdflib` for RDF, and the SSSOM spec's own YAML for SSSOM.
   - Each file gets a `[provenance]` table, as [foundations §2.1](foundations.md#21-ontology-datasets)
     sets out.
@@ -286,10 +288,28 @@ have separate checklists, so sessions running side by side don't edit the same l
 
 ### 7.1 ontology-import
 
-- [ ] `scripts/ontologies.py analyse`, `fetch` and `extract` work
-- [ ] `data/ontologies/sources.toml` exists
-- [ ] `.claude/skills/ontology-import/SKILL.md` is written to skill-authoring.md
-- [ ] SKOS and SKOS-XL: analysis reported, Tim's scope decided, imported, observability record written
+- [x] `scripts/ontologies.py analyse`, `fetch` and `extract` work
+  - 2026-12-11 · SA · branch `sa-import-skos` · commits `26cac65`, `1438496`. Proven on SKOS and SKOS-XL. The first analysis
+    dropped SKOS-XL's terms and printed them as full URIs; fixed in `1438496`. The script re-runs
+    itself with `python -I` before parsing. Scope grammar: `all`, `classes`, `properties`,
+    `terms:A,B`, `branch:A`. Label matching is exact or shared-word against concepts.toml
+    labels and alts only, so collisions with a group name (SKOS notation vs the `notation`
+    group) are found by the session, not the script.
+- [x] `data/ontologies/sources.toml` exists
+  - 2026-12-11 · SA · branch `sa-import-skos` · commit `1d438db`. Holds `skos` and `skos-xl`. It has a `prefix` field beyond the
+    plan's list (see 7.5). Each source folder keeps the original file unmodified, with a
+    `NOTICE`, because the repo is public and the W3C Document License asks for one.
+- [x] `.claude/skills/ontology-import/SKILL.md` is written to skill-authoring.md
+  - 2026-12-11 · SA · branch `sa-import-skos` · commits `26cac65`, then `bbf1b28`, `2778db1`, `1bbc454`, `edf2282` from the run
+    review. It links the run-review include. It is still a draft by skill-authoring.md's test
+    until SB runs it unchanged on a second source.
+- [x] SKOS and SKOS-XL: analysis reported, Tim's scope decided, imported, observability record written
+  - 2026-12-11 · SA · branch `sa-import-skos` · commits `1d438db`, `46edc57`. 38 terms (5 classes, 33 properties), judged 14 matches,
+    24 mechanics, no gaps filled and none out of scope. The agent recommended `all` for both,
+    and Tim chose it. Tim corrected the judgement of Collection, OrderedCollection and
+    hiddenLabel, which he wants. He judged the collisions (SKOS note, notation, mapping, scope)
+    settled by the prefix and the context. He didn't keep the analysis. [V7] stays open. The
+    record is `data/runs/ontology-import/2026-12-11-skos.toml`.
 - [ ] SSSOM and semapv: analysis reported, Tim's scope decided, imported, observability record written
 - [ ] MusicBrainz: licence checked, analysis reported, Tim's scope decided, imported, observability record written
 - [ ] Queen Mary archives: searched, then imported or listed as not found, observability record written
@@ -347,3 +367,7 @@ have separate checklists, so sessions running side by side don't edit the same l
   are selective, under the rule in §2.2. Reference rigs were added. The ES-8 and the ES-8 Editor
   joined the pilot. Proof fields, version checks and lineage events were replaced by checks in
   the pull request and observability records. Tim decided all of this on 2026-12-10.
+- 2026-12-11 · SA · `terms.toml` gains `[[property]]` entries beside `[[concept]]`, because SKOS
+  is 33 properties and 5 classes. The registry gains a `prefix` field, which `vocab.py check` needs
+  to resolve terms such as `skos:exactMatch`. A source with two namespaces gets one id for each,
+  so SKOS and SKOS-XL are `skos` and `skos-xl`. Tim agreed on 2026-12-11. Changed §1.2.

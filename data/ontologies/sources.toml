@@ -1,0 +1,38 @@
+# The registry of published ontologies brought into the repo, one [[ontology]] per source.
+#
+# `uv run scripts/ontologies.py` reads it: `fetch ID` downloads `url` into data/ontologies/<id>/,
+# and `extract ID` writes data/ontologies/<id>/terms.toml for `scope`. A source gets an entry only
+# after Tim has approved it, its licence and its scope (docs/plans/grounded-capture.md §1.4).
+#
+# Fields:
+#   id        slug, stable; the folder name under data/ontologies/
+#   name      the source's own name
+#   url       where the original file is downloaded from
+#   licence   the licence the publisher states, and where it says so
+#   version   the publisher's version or date for the file
+#   fetched   the date the kept file was downloaded
+#   format    rdf-xml, turtle, json-ld or sssom-yaml
+#   scope     what extract brings in: all, classes, properties, terms:A,B or branch:A
+#   prefix    the prefix the studio's data uses for the namespace, such as skos
+
+[[ontology]]
+id = "skos"
+name = "SKOS Simple Knowledge Organization System (core)"
+url = "http://www.w3.org/2004/02/skos/core.rdf"
+licence = "W3C Document License (https://www.w3.org/copyright/document-license/), linked from the Recommendation at https://www.w3.org/TR/2009/REC-skos-reference-20090818/"
+version = "2009-08-18 W3C Recommendation"
+fetched = 2026-12-11
+format = "rdf-xml"
+scope = ["all"]
+prefix = "skos"
+
+[[ontology]]
+id = "skos-xl"
+name = "SKOS eXtension for Labels (SKOS-XL)"
+url = "http://www.w3.org/2008/05/skos-xl.rdf"
+licence = "W3C Document License (https://www.w3.org/copyright/document-license/), linked from the Recommendation at https://www.w3.org/TR/2009/REC-skos-reference-20090818/"
+version = "2009-08-18 W3C Recommendation"
+fetched = 2026-12-11
+format = "rdf-xml"
+scope = ["all"]
+prefix = "skosxl"
