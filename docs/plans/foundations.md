@@ -38,6 +38,9 @@ The fields mean this:
 The counts that make up the curation baseline are derived from the `rec` lines. They aren't
 stored.
 
+A plan session that no skill runs uses `plan-session` as its process. Pull requests are merged
+with a merge commit, never squashed, so the commits that records name stay in the history.
+
 ### 1.2 Decisions
 
 A decision exists only when Tim acts on a recommendation and the change is made. A choice that
@@ -118,6 +121,9 @@ agent, the run and the time. For example, a Scaler preset written from a song's 
 These records live in one file per target app, such as `data/provenance/scaler-3.toml`, because
 these writes cluster by app. Tim chose this on 2026-12-10, which answers what was left of [V2].
 
+Each write is one entry. Its `entity` field is the path of the file written. When the write
+replaced a file, `wasRevisionOf` names the prior copy that the write rules keep.
+
 ### 2.3 Spec
 
 The spec lives at `data/provenance/README.md`. It lists the PROV-O terms the studio uses, with
@@ -125,7 +131,8 @@ their meaning and an example of each:
 
 - `wasDerivedFrom`, `hadPrimarySource` and `used`, for sources;
 - `wasGeneratedBy` and `generatedAtTime`, for the activity and its time;
-- `wasAttributedTo` and `actedOnBehalfOf`, for the agent and the person it worked for.
+- `wasAttributedTo` and `actedOnBehalfOf`, for the agent and the person it worked for;
+- `wasRevisionOf`, for the prior copy a write outside the repo replaced.
 
 Field names are the PROV-O property names without the `prov:` prefix, so compiling them to RDF
 later is mechanical.
@@ -182,10 +189,12 @@ studio rigs in phase 3.
 
 `uv run scripts/check.py` runs every check that doesn't need the studio running:
 
-- `ruff check` over the repo's Python;
+- `ruff check` over the repo's Python, with a pinned ruff version and the rule set in
+  `ruff.toml` (syntax errors and pyflakes to start);
 - `uv run scripts/inventory.py check`;
 - `uv run scripts/vocab.py check`;
 - `uv run scripts/runs.py check`;
+- `uv run scripts/check_theory.py`;
 - the catalog checks that phase 1 adds.
 
 A GitHub Actions workflow, `.github/workflows/check.yml`, runs the same command on every pull
@@ -243,7 +252,7 @@ Agents check items off and add notes as
   - 2026-12-10 · S2 · branch `s2-foundations` · commit `d7b8d6b`. It adds the path rules (a `-2` suffix for a second run
     on the same day), the `run:<process>/<file>` id that `wasGeneratedBy` uses, and
     `plan-session` as the process of a plan session. It asks for merge commits, not squashes, so
-    the commits records name survive. The last two are proposals for Tim; see 8.2.
+    the commits records name survive. Tim agreed to the last two; see 8.2.
 - [x] `scripts/runs.py check` and `summary` work
   - 2026-12-10 · S2 · branch `s2-foundations` · commit `d7b8d6b`. `check` also confirms that the folder and file name
     match `process`, `at` and `target`, that `version` is a real commit, and that only `acted`
@@ -257,8 +266,8 @@ Agents check items off and add notes as
 - [x] `data/provenance/README.md` holds the PROV-O spec
   - 2026-12-10 · S2 · branch `s2-foundations` · commit `d7b8d6b`. It gives the seven terms from §2.3 and the id forms for
     runs, agents, people and sources. Writes outside the repo are `[[write]]` entries in
-    `data/provenance/<app unit id>.toml`. It adds `entity` and `wasRevisionOf`, which §2 doesn't
-    list; see 8.2. No dataset carries provenance yet, so nothing checks it.
+    `data/provenance/<app unit id>.toml`. It adds `entity` and `wasRevisionOf`, which Tim agreed
+    to; see 8.2. No dataset carries provenance yet, so nothing checks it.
 - [x] `data/README.md` holds the data conventions, with the starting list of relations
   - 2026-12-10 · S2 · branch `s2-foundations` · commit `d7b8d6b`. It starts with 12 relations, taken from the inventory's
     fields (`place`, `in`, `part_of`, `runs_on`, `controls`, `emulates`), the connections file
@@ -293,9 +302,8 @@ Agents check items off and add notes as
   records (§1) and PROV-O records (§2). Integration records were dropped in favour of catalog
   entries with edges (§3.1). The data conventions (§3), the check command (§4) and the user notes
   rename (§5) were added. Tim decided all of this on 2026-12-10.
-- 2026-12-10 · S2 · Proposed, waiting for Tim's review of PR #20. The provenance spec adds
+- 2026-12-10 · S2 · Tim agreed on 2026-12-10, and §1.1, §2.2, §2.3 and §4 now say so. The provenance spec adds
   `entity` and `wasRevisionOf` for writes outside the repo (§2.2). `wasRevisionOf` names the
   prior copy the write rules keep. The check command also runs `scripts/check_theory.py` (§4).
   Ruff uses a pinned version and a chosen rule set (§4). The process name `plan-session` and the
-  merge-commit rule were added to the records spec (§1.1). The body of §1, §2 and §4 changes once
-  Tim agrees.
+  merge-commit rule were added to the records spec (§1.1).
