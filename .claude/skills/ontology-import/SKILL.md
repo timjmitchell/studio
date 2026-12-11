@@ -81,8 +81,10 @@ request. The plan behind this skill is
    2. the counts by kind and by judgement, and the share in scope;
    3. examples of each judgement;
    4. the collisions: each term whose label is also one of Tim's labels, or shares a word with
-      one, but means something else, and would appear without its prefix. In data the prefix
-      settles it, and in prose say "SKOS note" or "SKOS notation"; propose no renames for these;
+      one, but means something else, and would appear without its namespace prefix (the `skos:`
+      in `skos:note`). In data the namespace prefix settles it, and in prose say "SKOS note" or
+      "SKOS notation". A field name written as a bare key, such as SSSOM's `confidence`, is
+      settled by the file it's in. Propose no renames for these;
    5. the source and its licence;
    6. your recommended scope: the whole source, a named subset (some branches, or the named
       terms), matches only, or skip. Write it in the scope grammar of
