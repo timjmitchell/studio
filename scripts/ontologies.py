@@ -87,13 +87,14 @@ SKOS = Namespace("http://www.w3.org/2004/02/skos/core#")
 DCT = Namespace("http://purl.org/dc/terms/")
 DC = Namespace("http://purl.org/dc/elements/1.1/")
 LINKML = Namespace("https://w3id.org/linkml/")
+VANN = Namespace("http://purl.org/vocab/vann/")
 
 REGISTRY_FIELDS = ("id", "name", "url", "licence", "version", "fetched", "format", "scope", "prefix")
 LINKML_SUFFIXES = {".yaml", ".yml"}
 MB_INSTRUMENT = "https://musicbrainz.org/instrument/"
 MB_TYPE = "urn:uuid:"
 CC0 = "https://creativecommons.org/publicdomain/zero/1.0/"
-FORMATS = {".rdf": "xml", ".owl": "xml", ".xml": "xml", ".ttl": "turtle", ".nt": "nt", ".jsonld": "json-ld", ".n3": "n3"}
+FORMATS = {".rdf": "xml", ".rdfs": "xml", ".owl": "xml", ".xml": "xml", ".ttl": "turtle", ".nt": "nt", ".jsonld": "json-ld", ".n3": "n3"}
 ACCEPT = "application/rdf+xml, text/turtle;q=0.9, application/ld+json;q=0.8, */*;q=0.1"
 
 CLASS_TYPES = {OWL.Class, RDFS.Class}
@@ -367,10 +368,14 @@ class Source:
             self.ns = sorted(n for n in counts if n.rstrip("#/:") in onts)
             if not self.ns and counts:
                 self.ns = [counts.most_common(1)[0][0]]
-        bound = {str(n) for _, n in g.namespaces()}
+        # A default xmlns ("") doesn't count as a prefix: Timeline and Keys bind only that.
+        bound = {str(n) for p, n in g.namespaces() if p}
+        preferred = {str(o).rstrip("#/:"): str(v) for o in g.subjects(RDF.type, OWL.Ontology)
+                     for v in g.objects(o, VANN.preferredNamespacePrefix)}
         for n in self.ns:
             if n not in bound:  # SKOS-XL binds no prefix for itself: skos-xl# → skosxl
-                g.bind(re.sub(r"[^a-z0-9]", "", n.rstrip("#/").rsplit("/", 1)[-1].lower()), n)
+                name = re.sub(r"\.(owl|rdfs?|ttl|n3)$", "", n.rstrip("#/").rsplit("/", 1)[-1].lower())
+                g.bind(preferred.get(n.rstrip("#/:")) or re.sub(r"[^a-z0-9]", "", name), n, override=True)
         self.terms = sorted(s for s in typed if split(str(s))[0] in self.ns)
         self.kind = {t: self._kind(t) for t in self.terms}
         self.parents = {t: self._parents(t) for t in self.terms}
