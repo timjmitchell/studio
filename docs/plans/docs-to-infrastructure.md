@@ -1,7 +1,8 @@
 # Docs to infrastructure
 
-> This is the index of the plans approved by Tim on 2026-12-10. Implementation is a separate step
-> that Tim starts. The plans themselves change nothing.
+> This is the index of the plans. Tim approved the first version on 2026-12-10, and the plans were
+> rewritten the same day after he worked through phase 0's questions. Implementation is a separate
+> step that Tim starts. The plans themselves change nothing.
 
 The studio's design lives in prose across three docs: [song-model.md](../ontology/song-model.md),
 [studio-device-architecture.md](../research/studio-device-architecture.md) and
@@ -16,16 +17,34 @@ Tim set the approach on 2026-12-10.
 - The first phase of every dataset is a pilot subset with some variety. It doesn't cover every
   device or song. The aim is to learn before processing the whole system and the repo.
 - The work builds toward the studio's build-and-maintain agents, whose job is to capture and
-  update data. They start as thin skills with a lot of human-in-the-loop (HITL) checking.
-- Every run ends by judging how to improve the skill, the code or the dataset.
+  update data. They start as thin skills with a lot of human-in-the-loop (HITL) checking. The
+  existing skills haven't been used in earnest yet, so the capture skills start fresh.
 - The most grounded data comes first: the devices and the published ontologies. Capturing it is
   mostly mechanical.
-- Measuring how much of the mechanical output Tim has to correct gives a baseline for how much
-  curation each kind of data needs.
+- The data is TOML, organized so that it can compile into a graph later. Every thing has a stable
+  id, references are ids, and relationships are explicit edges. There is no graph database yet.
+
+Two kinds of record come out of the work, and they have different jobs.
+
+| Record | Job | Written when | Lives |
+|---|---|---|---|
+| Agent observability record | Helps improve a skill from what one run taught us | Every run of an agentic process | `data/runs/<process>/`, one small file per run |
+| PROV-O record | Says where data came from, for anyone who uses it | An ontology dataset is created or edited, or a file outside the repo is written | Inside the ontology dataset, or beside the external write |
+
+An observability record lists every recommendation the agent made, whether it was acted on or not.
+A decision exists only when Tim acts on a recommendation and the change is made, so a decision
+always comes with a commit. Counting recommendations by outcome gives the curation baseline: how
+much of an agent's output Tim has to correct, for each kind of data.
+
+Evidence for data in the repo is the data itself, plus the checks and tests that pass in its pull
+request. Records carry no evidence fields of their own. For example, a setup TOML's `proof`,
+`seen` and `on_version` fields and a catalog's `built` and `built_by` are dropped as each record is
+migrated. A skill that works on a dataset needs its own kind of test, which may need Tim in the
+loop. Those tests are designed when the first skill reaches them.
 
 ## 2. Pilot set
 
-These six devices make up the device pilot.
+These seven devices make up the device pilot.
 
 | Device | Why it's in the pilot | What exists today |
 |---|---|---|
@@ -34,7 +53,13 @@ These six devices make up the device pilot.
 | Guitar Pro 8 | It stands for songs and notation | Inventory unit; user guide; setup doc; 58 unreviewed draft vocab terms and a log; `gp_read.py`. No setup TOML |
 | UAD Console | It is the mixer app with a live engine | Inventory unit; mirrored manual; a trial setup TOML that has gone stale; `engine-schema.json`; snapshots; 12 reviewed and 63 draft vocab terms |
 | UAD Neve 1073 | It is an audio effect with Unison, a plug-in that also sets the Apollo's preamp hardware | No inventory unit. Four bundles are installed: `UAD Neve 1073`, `UAD Neve 1073 Legacy`, `UAD Neve 1073SE Legacy` and `uaudio_neve_1073`, probably the native UADx version 🔶. The UAD plug-ins manual covers it from line 17787 |
-| Soundtoys Crystallizer | It stands for the Soundtoys effects | Inventory unit; manual; the only hand-built catalog, with 26 entries. Rebuilding it mechanically and comparing gives the first curation measure |
+| Soundtoys Crystallizer | It stands for the Soundtoys effects | Inventory unit; manual; the only hand-built catalog, with 26 entries. Rebuilding it gives the first curation measure |
+| Boss ES-8 with the ES-8 Editor | It is hardware with MIDI control, and its manual is full of implementation tables and wiring patterns that involve other gear | Inventory units `boss-es-8` and `es-8-editor`; Owner's Manual, v2 supplement and Editor manual; a setup doc; `agents/es-8/es8.py`; a 2026-12-04 export of 83 patches |
+
+The ES-8 tests two ideas the other pilot devices can't. The first is whether a device's
+capabilities can be inferred from its nouns and their relations, without a separate list of verbs.
+The second is the reference rig: a wiring pattern from the developer's manual, such as "Switching
+Between Two Amps", whose nodes are kinds of gear rather than Tim's units.
 
 The published-ontology pilot covers four sources:
 
@@ -51,8 +76,7 @@ It comes last.
 
 ## 3. Rules every plan follows
 
-These rules come from [CLAUDE.md](../../CLAUDE.md) and from Tim's decisions while the plans were
-reviewed.
+These rules come from [CLAUDE.md](../../CLAUDE.md) and from Tim's decisions on 2026-12-10.
 
 ### Live surfaces and test writes
 
@@ -62,25 +86,28 @@ reviewed.
 - An agent may prove a write capability on a test file of its own, or on a copy of an existing
   file, and read the result back. For example, it can copy an SD3 preset or a Logic project to a
   test name, write to the copy and dump it.
-- It never writes the original. It marks the result 🧪 with the date, and it removes or names its
-  test files so they can't be mistaken for Tim's.
+- It never writes the original. It removes or names its test files so they can't be mistaken for
+  Tim's.
 
 ### Writes
 
-- A write to a file outside the repo follows five steps:
+- A write in the repo goes on a branch in a worktree, and the pull request's diff is the dry run.
+  Agents may create worktrees, branches, commits and pull requests without asking each time
+  ([Q41], answered yes on 2026-12-10). Agents never merge.
+- A write to a file outside the repo follows five steps, and gets a PROV-O record:
   1. Write it to the scratchpad first.
   2. Show the difference.
   3. Ask Tim.
   4. Write it, keeping the prior file.
   5. Read it back.
-- A write in the repo goes on a branch in a worktree, and the diff is the dry run.
-- Whether agents may open those branches and pull requests without asking each time is [Q41].
-  Until Tim answers, they ask. Agents never merge.
 
-### Provenance
+### Checks
 
-Provenance, in the shape set by [foundations.md](foundations.md), goes on every write that
-persists as data for later agents, and on nothing else.
+- Fitness checks, schema validation and `ruff` run in development and in each pull request. One
+  command, `uv run scripts/check.py`, runs them all, and a GitHub Actions workflow runs it on every
+  pull request.
+- Checks that need the studio running can't run in a pull request. They are scripts in the repo
+  that Tim or an agent runs on demand, and their results go in the pull request description.
 
 ### Tools and data
 
@@ -89,49 +116,65 @@ persists as data for later agents, and on nothing else.
 - Code is shared by loading a module by path, the way `ezkeys.py` loads `scaler3.py`. The plans add
   no package and no `pyproject.toml`.
 - Existing tools are extended before new ones are added. That means `scripts/inventory.py`,
-  `scripts/vocab.py`, `agents/theory/theory.py`, the trial setup TOMLs, concepts.toml, and the
-  device and inventory skills.
-- Claim marks are ✅ 🔶 🧪 ❓, and unknowns stay `?`.
+  `scripts/vocab.py`, `agents/theory/theory.py`, concepts.toml, and the inventory skill.
+- Data follows the conventions in [foundations §3](foundations.md#3-data-conventions): stable ids,
+  references by id, and explicit edges.
+- Data carries no claim marks. The marks ✅ 🔶 🧪 ❓ stay a convention for prose, and unknowns stay
+  `?` in both.
 - The ontology stays out of entry-point READMEs.
-- Nothing grows past its pilot until Tim has read the pilot's run reviews and said so.
+- Nothing grows past its pilot until Tim has read the pilot's observability records and said so.
 
 ## 4. Plans and order
 
 | Phase | Plan | What it delivers | Runs in parallel with |
 |---|---|---|---|
-| 0 | [foundations.md](foundations.md) | The lineage spec and script, the run-review include, and draft schemas for integrations and catalogs | Nothing. It is small and comes first |
-| 1 | [grounded-capture.md](grounded-capture.md) | Two thin skills, `ontology-import` and `device-capture`, run over the pilot set, with a curation baseline | Its two skills run side by side |
+| 0 | [foundations.md](foundations.md) | The observability record and its run-review include, the PROV-O spec, the data conventions, the check command, and the rename of setup docs to user notes | Nothing. It comes first |
+| 1 | [grounded-capture.md](grounded-capture.md) | Two thin skills, `ontology-import` and `device-capture`, run over the pilot set. Each device gets one catalog, with its reference rigs | Its two skills run side by side |
 | 2 | [mappings-and-coverage.md](mappings-and-coverage.md) | SSSOM mapping sets for the pilot devices, and a thin coverage check | Phase 1's later devices |
-| 3 | [configuration.md](configuration.md) | The configuration half of the pilot devices' setup TOMLs, SD3's mappings out of the code folder, and outcomes | Phase 2 |
+| 3 | [configuration.md](configuration.md) | Studio rigs: Tim's wiring, device settings and mappings as one graph-shaped dataset | Phase 2 |
 | 4 | [song-datasets.md](song-datasets.md) | `dataset-check` on the song pilot, then the lead sheet and the writers | Phase 3 |
 
 The smallest slice that delivers something usable is phase 0 plus the Crystallizer and Neve 1073
-runs of `device-capture`. It gives two plug-in catalogs, one rebuilt and one new, with integration
-records and a measured curation rate. That is enough to judge the skill before it meets Logic.
+runs of `device-capture`. It gives two plug-in catalogs, one rebuilt and one new, and the first
+observability records. That is enough to judge the skill before it meets the ES-8 and Logic.
 
 The six workstreams from the original brief map onto the phases this way:
 
 | Workstream | Where it went |
 |---|---|
 | 1. Song datasets | Phase 4 |
-| 2. Lineage and provenance | Phase 0 |
-| 3. Integration data | Phase 1 (`device-capture`) |
-| 4. Configuration | Phase 3 |
+| 2. Lineage and provenance | Phase 0, as observability records and PROV-O records |
+| 3. Integration data | Phase 1. Integration points are catalog entries, and reference rigs come from the manuals |
+| 4. Configuration | Phase 3, as studio rigs |
 | 5. Vocabulary | Phase 1 (`ontology-import`, catalogs) and phase 2 |
-| 6. Device facts out of song-model | Phase 1, during each pilot device's run |
+| 6. Device facts out of song-model | Phase 1, during each pilot device's run, into its user notes |
 
 ## 5. Open questions by phase
 
-Each plan lists its blocking questions with the default from the source doc and what changes if
-Tim picks differently. This table only says where each one is.
+Each plan lists its blocking questions with a default and what changes if Tim picks differently.
+This table only says where each one is.
 
 | Phase | Questions |
 |---|---|
-| 0 | [Q39], [V2], [Q41], [A1], [A4] |
-| 1 | [A2], [V4] beyond the pilot |
+| 0 | None left |
+| 1 | The starting list of relations, which absorbs [A2]; what counts as core for each kind of device; [V4] beyond the pilot |
 | 2 | [V1], [V3], [V5], [V7], [V8], [V9], the `implements` predicate |
 | 3 | [A3], whether device mappings move (device architecture §7, unnumbered) |
 | 4 | [Q18], [Q19], [Q21]–[Q25], [Q27]–[Q30], [Q32], [Q33], [Q36], [Q38], [Q40], [Q45], [Q46], [Q48] |
+
+Tim answered these on 2026-12-10:
+
+- **[Q39]** The lineage log is retired. Its job splits between agent observability records and
+  PROV-O records.
+- **[Q41]** Yes. Agents may create worktrees, branches, commits and pull requests without asking
+  each time, and never merge. CLAUDE.md records it.
+- **[A1]** There is no integrations folder. A device's integration points are entries in its
+  catalog, and its capabilities are inferred from those entries and their relations. If the ES-8
+  run shows that inference fails, verbs come back as entries of their own.
+- **[V2]** PROV-O records for writes outside the repo live in one file per target app, in
+  `data/provenance/`. Ontology datasets carry their own.
+- **[A4]** Capture gets new thin skills. The existing `device` skill is rewritten once the pilot
+  devices have user notes, catalogs and rigs, and the `inventory` skill stays.
 
 ## 6. Corrections found while checking
 
@@ -174,40 +217,44 @@ didn't, and each plan fixes the ones in its scope.
 ## 7. Working through the plans
 
 The plans run over many sessions, not one. Each session does one row of the table below, in its
-own worktree and branch, and ends with a run review and a branch for Tim to review.
+own worktree and branch, and ends with an observability record and a pull request for Tim.
 
 | Session | Work | Plan |
 |---|---|---|
-| S1 | Phase 0, after Tim answers its questions | [foundations.md](foundations.md) |
-| S2 | `device-capture` on Crystallizer | [grounded-capture.md](grounded-capture.md) §2 |
-| S3 | `device-capture` on the Neve 1073 | grounded-capture.md §2 |
-| S4 | `device-capture` on Superior Drummer 3 | grounded-capture.md §2 |
-| S5 | `device-capture` on UAD Console | grounded-capture.md §2 |
-| S6 | `device-capture` on Guitar Pro 8 | grounded-capture.md §2 |
-| S7 | `device-capture` on Logic Pro: the catalog | grounded-capture.md §2 |
-| S8 | `device-capture` on Logic Pro: the integration record, from logic-pro-mcp and retests | grounded-capture.md §2 |
+| S1 | Rewriting the plans after the phase 0 walk-through (done on branch `s1-plan-rewrite`) | This index |
+| S2 | Phase 0: the observability record, the PROV-O spec, the data conventions and the check command | [foundations.md](foundations.md) §1 to §4 |
+| S3 | Phase 0: setup docs renamed to user notes | foundations.md §5 |
+| S4 | `device-capture` on Crystallizer | [grounded-capture.md](grounded-capture.md) §2 |
+| S5 | `device-capture` on the Neve 1073 | grounded-capture.md §2 |
+| S6 | `device-capture` on the ES-8 and the ES-8 Editor | grounded-capture.md §2 |
+| S7 | `device-capture` on Superior Drummer 3 | grounded-capture.md §2 |
+| S8 | `device-capture` on UAD Console | grounded-capture.md §2 |
+| S9 | `device-capture` on Guitar Pro 8 | grounded-capture.md §2 |
+| S10 | `device-capture` on Logic Pro, from the manuals and the DAW survey | grounded-capture.md §2 |
+| S11 | `device-capture` on Logic Pro, from logic-pro-mcp and retests | grounded-capture.md §2 |
 | SA | `ontology-import` on SKOS | grounded-capture.md §1 |
 | SB | `ontology-import` on SSSOM and semapv | grounded-capture.md §1 |
 | SC | `ontology-import` on MusicBrainz | grounded-capture.md §1 |
 | SD | `ontology-import` on the Queen Mary archives | grounded-capture.md §1 |
-| S9 | SSSOM mapping sets | [mappings-and-coverage.md](mappings-and-coverage.md) §1 |
-| S10 | The coverage check | mappings-and-coverage.md §2 |
-| S11 | Configuration, after Tim answers [A3] | [configuration.md](configuration.md) |
-| S12 | `dataset-check` | [song-datasets.md](song-datasets.md) §2 |
-| S13 | The lead sheet and loader, after [Q18], [Q19], [Q23] and [Q24] | song-datasets.md §3 |
-| S14 | The writers | song-datasets.md §4 |
+| S12 | SSSOM mapping sets | [mappings-and-coverage.md](mappings-and-coverage.md) §1 |
+| S13 | The coverage check | mappings-and-coverage.md §2 |
+| S14 | Studio rigs, after Tim answers [A3] | [configuration.md](configuration.md) |
+| S15 | `dataset-check` | [song-datasets.md](song-datasets.md) §2 |
+| S16 | The lead sheet and loader, after [Q18], [Q19], [Q23] and [Q24] | song-datasets.md §3 |
+| S17 | The writers | song-datasets.md §4 |
 
-Sessions SA to SD can run alongside S2 to S8. The vocabulary corrections in mappings-and-coverage
-§3 can go in during any session.
+Sessions SA to SD can run alongside S4 to S11. SA and SB come before S4, because catalogs are
+shaped as SKOS. The vocabulary corrections in mappings-and-coverage §3 can go in during any
+session.
 
 ### 7.1 Starting a session
 
 1. Read this index, then the plan for the session.
 2. Read the plan's Progress section: what's checked off, the notes under each item, and the
    changes to the plan.
-3. Read the earlier run reviews in `docs/skill-runs/` for the skill the session uses.
+3. Read the earlier observability records in `data/runs/` for the skill the session uses.
 4. Create a new worktree and branch. Name the branch after the session, for example
-   `s2-capture-crystallizer`.
+   `s4-capture-crystallizer`.
 5. Tell Tim which checklist items the session will work on.
 
 ### 7.2 Checking items off
@@ -218,10 +265,10 @@ tells the next agent what it needs. The note uses this pattern:
 
 ```markdown
 - [x] Crystallizer catalog rebuilt and compared with the hand-built one
-  - 2026-12-12 · S2 · branch `s2-capture-crystallizer` · commit `abc1234`. The generator found 24
-    of the 26 hand-built entries. It missed *Splice* and *Reverse*, which the manual names only in
-    a table. Tim kept 30 of the 41 drafted entries. The run review is in
-    `docs/skill-runs/device-capture.md`.
+  - 2026-12-12 · S4 · branch `s4-capture-crystallizer` · commit `abc1234`. The skill
+    recommended 24 entries and found 22 of the 26 hand-built ones. It missed *Splice* and
+    *Reverse*, which the manual names only in a table. Tim acted on 20 and declined 4. The record
+    is `data/runs/device-capture/2026-12-12-soundtoys-crystallizer.toml`.
 ```
 
 The note gives the date, the session, the branch and the commit. It then says what was done,
@@ -242,8 +289,8 @@ calls for a change, follow these steps:
 A change entry follows this pattern:
 
 ```markdown
-- 2026-12-12 · S2 · `[[bundle]]` gains a `variant` field, because the Neve 1073's four bundles
-  differ by DSP or native and legacy or current. Tim agreed on 2026-12-12. Changed foundations §3.1.
+- 2026-12-12 · S5 · `[[bundle]]` gains a `variant` field, because the Neve 1073's four bundles
+  differ by DSP or native and legacy or current. Tim agreed on 2026-12-12. Changed foundations §3.
 ```
 
 A change that touches another plan is logged in both plans. A change to the approach, the pilot
@@ -251,14 +298,17 @@ set or the rules in §1 to §3 of this index is also logged in §8 below.
 
 ### 7.4 Ending a session
 
-1. Run the run review.
+1. Write the observability record, following the run-review include.
 2. Update the checklist and its notes.
-3. Commit with the trailers in [foundations §1.3](foundations.md#13-git-trailers), and leave the
-   branch for Tim.
+3. Run `uv run scripts/check.py`, commit, push, and open a pull request for Tim.
 4. Tell Tim which items are done, what changed in the plan, and which session comes next.
 
 ## 8. Changes to the approach
 
 Changes to §1 to §3 of this index are logged here, one dated entry each, in the pattern of §7.3.
 
-None yet.
+- 2026-12-10 · S1 · The plans were rewritten rather than patched, because no implementation had
+  started. Tim's answers in the phase 0 walk-through replaced the lineage log with observability
+  and PROV-O records, removed evidence fields from records, folded integration records into the
+  catalogs, added reference rigs and studio rigs, renamed setup docs to user notes, and added the
+  ES-8 and the ES-8 Editor to the pilot.
