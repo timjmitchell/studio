@@ -112,7 +112,8 @@ request. The plan behind this skill is
       terms), matches only, or skip. Write it in the scope grammar of
       `uv run scripts/ontologies.py extract`, such as `terms:Concept,prefLabel`, and check it
       with `uv run scripts/ontologies.py extract FILE --scope …`, a dry run that lists the terms
-      it selects and writes nothing.
+      it selects and writes nothing. Name each concepts.toml `match` under the source's prefix
+      that the scope leaves out, so Tim can add it or leave it unresolved.
 
    Stop here until Tim approves the source, the licence and a scope. When he skips the source,
    go to step 11.
