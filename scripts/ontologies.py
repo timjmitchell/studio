@@ -374,7 +374,7 @@ class Source:
             if not self.ns and counts:
                 self.ns = [counts.most_common(1)[0][0]]
             # A namespace under a chosen one counts too: Chord keeps its notes in chord/note/.
-            self.ns = sorted({n for n in counts for m in self.ns if n == m or n.startswith(m.rstrip("#"))})
+            self.ns = sorted({n for n in counts for m in self.ns if n == m or n.startswith(m.rstrip("#/") + "/")})
         # A default xmlns ("") doesn't count as a prefix: Timeline and Keys bind only that.
         bound = {str(n) for p, n in g.namespaces() if p}
         preferred = {str(o).rstrip("#/:"): str(v) for o in g.subjects(RDF.type, OWL.Ontology)
@@ -654,9 +654,12 @@ def individual(g: Graph, t, chosen: set) -> list[str]:
     if types := sorted(o for o in g.objects(t, RDF.type) if isinstance(o, URIRef) and o != OWL.NamedIndividual):
         lines.append(f"type = {toml_list(types)}")
     vals = {}
-    for p in sorted({p for p in g.predicates(t, None) if p in chosen}, key=str):
+    preds = sorted({p for p in g.predicates(t, None) if p in chosen}, key=str)
+    names = Counter(split(str(p))[1] for p in preds)
+    for p in preds:
         if v := sorted(str(o) for o in g.objects(t, p) if not isinstance(o, BNode)):
-            vals[split(str(p))[1]] = v
+            # Key by local name, or by the full URI when two properties share one.
+            vals[split(str(p))[1] if names[split(str(p))[1]] == 1 else str(p)] = v
     if vals:
         lines.append("properties = { " + ", ".join(f"{toml_str(k)} = {toml_list(v)}" for k, v in vals.items()) + " }")
     return lines
