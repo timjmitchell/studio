@@ -1,0 +1,204 @@
+# The Multitrack Ontology (Studio Ontology framework): the terms in scope, extracted from multitrack.owl by
+# `uv run scripts/ontologies.py extract multitrack`. Don't edit by hand: change the scope in
+# data/ontologies/sources.toml and extract again.
+# Licence: BSD License, the licence the motools SourceForge project declares for its repository (https://sourceforge.net/projects/motools/), which held this file in studio/; the file and its GitHub repository state none, and the BSD variant isn't named
+# See NOTICE in this folder.
+
+id = "multitrack"
+prefix = "multitrack"
+namespace = ["http://purl.org/ontology/studio/multitrack#"]
+scope = ["all"]
+
+[provenance]
+wasDerivedFrom = "https://raw.githubusercontent.com/motools/multitrackonto/50d65b46ff2ee6e4d1ed003b2ec9c6c6eaa7d7cc/multitrack.owl"
+used = ["data/ontologies/multitrack/multitrack.owl"]
+generatedAtTime = 2026-12-11T18:19:29
+wasAttributedTo = "agent:ontology-import"
+actedOnBehalfOf = "Tim"
+wasGeneratedBy = "run:ontology-import/2026-12-11-mo"
+
+[[concept]]
+uri = "http://purl.org/ontology/studio/multitrack#Annotation"
+prefLabel = "Annotation"
+definition = "A label, marker or some sort of visualization associated with an event in a signal."
+broader = ["http://purl.org/NET/c4dm/event.owl#Event"]
+
+[[concept]]
+uri = "http://purl.org/ontology/studio/multitrack#AnnotationTrack"
+prefLabel = "AnnotationTrack"
+definition = "A sequence of labels or descriptors related to a signal. As an example, it may contain a sequence of FeatureEvents described in the audio feature ontology, or a label stating that someone kicked a microphone stand and a resulting artifact needs to be removed from the recording."
+broader = ["http://purl.org/ontology/studio/multitrack#ProjectTrack"]
+
+[[concept]]
+uri = "http://purl.org/ontology/studio/multitrack#AudioClip"
+prefLabel = "AudioClip"
+definition = "A type of MediaClip for Audio content. It may or may not form a musically meaningful section or part of a song."
+broader = ["http://purl.org/ontology/studio/multitrack#MediaClip"]
+
+[[concept]]
+uri = "http://purl.org/ontology/studio/multitrack#AudioTrack"
+prefLabel = "AudioTrack"
+definition = "An AudioTrack contains a set of audio clips organized in a musically meaningful way."
+broader = ["http://purl.org/ontology/studio/multitrack#MediaTrack"]
+
+[[concept]]
+uri = "http://purl.org/ontology/studio/multitrack#AutomationEvent"
+prefLabel = "AutomationEvent"
+definition = "Reference to some parameter change, e.g. a volume change command in an automation track."
+broader = ["http://purl.org/NET/c4dm/event.owl#Event"]
+
+[[concept]]
+uri = "http://purl.org/ontology/studio/multitrack#AutomationParameter"
+prefLabel = "AutomationParameter"
+definition = "A numerical parameter used for automation, e.g. volume change."
+
+[[concept]]
+uri = "http://purl.org/ontology/studio/multitrack#AutomationTrack"
+prefLabel = "AutomationTrack"
+definition = "Represents a sequence of control parameters of some kind, or an envelope."
+broader = ["http://purl.org/ontology/studio/multitrack#ProjectTrack"]
+
+[[concept]]
+uri = "http://purl.org/ontology/studio/multitrack#Envelope"
+prefLabel = "Envelope"
+definition = "A continuous time function of some sort controlling one or more parameters."
+
+[[concept]]
+uri = "http://purl.org/ontology/studio/multitrack#MIDICommand"
+prefLabel = "MIDICommand"
+definition = "Reference to a single MIDI message containing a command or event. (Clarify this from MIDI specs.)"
+
+[[concept]]
+uri = "http://purl.org/ontology/studio/multitrack#MediaClip"
+prefLabel = "MediaClip"
+definition = "Represents a take of a usually short performance as stored in a media editor application. It is distinct from the signal itself, (e.g. a picture of a waveform on screen and its zoom ratio) and may not be directly related to a signal at all. A non-destructive editor is a good example of this concept. Generally we refer to an internal state of an editor as a result of a performance and a corresponding recording event."
+broader = ["http://purl.org/NET/c4dm/event.owl#Event"]
+
+[[concept]]
+uri = "http://purl.org/ontology/studio/multitrack#MediaTrack"
+prefLabel = "MediaTrack"
+definition = "A track in a multitrack project holding audiovisual information only."
+broader = ["http://purl.org/ontology/studio/multitrack#ProjectTrack"]
+
+[[concept]]
+uri = "http://purl.org/ontology/studio/multitrack#MidiTrack"
+prefLabel = "MidiTrack"
+definition = "Container for a set of commands or events compatible with the MIDI specification."
+broader = ["http://purl.org/ontology/studio/multitrack#ProjectTrack"]
+
+[[concept]]
+uri = "http://purl.org/ontology/studio/multitrack#MultitrackProject"
+prefLabel = "MultitrackProject"
+definition = "A project created in a multitrack media production tool, an audio editor, a DAW, or a sequencer of some kind."
+broader = ["http://xmlns.com/foaf/0.1/Project"]
+
+[[concept]]
+uri = "http://purl.org/ontology/studio/multitrack#ProjectTrack"
+prefLabel = "ProjectTrack"
+definition = "A track in a multitrack project. A container type for audio/media clips, control events, feature events, or annotations."
+
+[[concept]]
+uri = "http://purl.org/ontology/studio/multitrack#VideoClip"
+prefLabel = "VideoClip"
+definition = "Represents a sequence of images constituting a short section of video in a track."
+broader = ["http://purl.org/ontology/studio/multitrack#MediaClip"]
+
+[[concept]]
+uri = "http://purl.org/ontology/studio/multitrack#VideoTrack"
+prefLabel = "VideoTrack"
+definition = "Contains a set of video clips organized in some sense."
+broader = ["http://purl.org/ontology/studio/multitrack#MediaTrack"]
+
+[[property]]
+uri = "http://purl.org/ontology/studio/multitrack#annotation"
+prefLabel = "annotation"
+definition = "Relates an annotation track to an annotation."
+domain = ["http://purl.org/ontology/studio/multitrack#AnnotationTrack"]
+range = ["http://purl.org/ontology/studio/multitrack#Annotation"]
+
+[[property]]
+uri = "http://purl.org/ontology/studio/multitrack#automationEvent"
+prefLabel = "automationEvent"
+definition = "Relates an automation track to a automation event."
+domain = ["http://purl.org/ontology/studio/multitrack#AutomationTrack"]
+range = ["http://purl.org/ontology/studio/multitrack#AutomationEvent"]
+
+[[property]]
+uri = "http://purl.org/ontology/studio/multitrack#clip"
+prefLabel = "clip"
+definition = "a track contains a clip"
+domain = ["http://purl.org/ontology/studio/multitrack#MediaTrack"]
+range = ["http://purl.org/ontology/studio/multitrack#MediaClip"]
+
+[[property]]
+uri = "http://purl.org/ontology/studio/multitrack#envelope"
+prefLabel = "envelope"
+definition = "Link an envelope to an automation track."
+domain = ["http://purl.org/ontology/studio/multitrack#AutomationTrack"]
+range = ["http://purl.org/ontology/studio/multitrack#Envelope"]
+
+[[property]]
+uri = "http://purl.org/ontology/studio/multitrack#functionOf"
+prefLabel = "functionOf"
+definition = "A mathematical expression. Primarily for calculating a parameter between two automation events (e.g. can be a linear function of time.)"
+domain = ["http://purl.org/ontology/studio/multitrack#Envelope"]
+range = ["http://www.w3.org/2001/XMLSchema#string"]
+
+[[property]]
+uri = "http://purl.org/ontology/studio/multitrack#inProject"
+prefLabel = "inProject"
+definition = "Used for a track included in several projects. (inverse of hasTrack)."
+inverseOf = ["http://purl.org/ontology/studio/multitrack#track"]
+
+[[property]]
+uri = "http://purl.org/ontology/studio/multitrack#inTrack"
+prefLabel = "inTrack"
+definition = "Used for a clip included in several tracks. (inverse of holdsClip)."
+inverseOf = ["http://purl.org/ontology/studio/multitrack#clip"]
+
+[[property]]
+uri = "http://purl.org/ontology/studio/multitrack#label"
+prefLabel = "label"
+domain = ["http://purl.org/ontology/studio/multitrack#Annotation"]
+range = ["http://www.w3.org/2001/XMLSchema#string"]
+
+[[property]]
+uri = "http://purl.org/ontology/studio/multitrack#midiCommand"
+prefLabel = "midiCommand"
+definition = "Link a MIDI command to a MIDI Track."
+domain = ["http://purl.org/ontology/studio/multitrack#MidiTrack"]
+range = ["http://purl.org/ontology/studio/multitrack#MIDICommand"]
+
+[[property]]
+uri = "http://purl.org/ontology/studio/multitrack#parameter"
+prefLabel = "parameter"
+definition = "Used to link an automation event to a set of parameters."
+domain = ["http://purl.org/ontology/studio/multitrack#AutomationEvent"]
+range = ["http://purl.org/ontology/studio/multitrack#AutomationParameter"]
+
+[[property]]
+uri = "http://purl.org/ontology/studio/multitrack#representationOf"
+prefLabel = "representationOf"
+definition = "Relates an audio clip to a performance."
+domain = ["http://purl.org/ontology/studio/multitrack#AudioClip"]
+range = ["http://purl.org/ontology/mo/Performance"]
+
+[[property]]
+uri = "http://purl.org/ontology/studio/multitrack#signal"
+prefLabel = "signal"
+definition = "A shortcut to relate a clip to a signal."
+domain = ["http://purl.org/ontology/studio/multitrack#MediaClip"]
+range = ["http://purl.org/ontology/mo/Signal"]
+
+[[property]]
+uri = "http://purl.org/ontology/studio/multitrack#track"
+prefLabel = "track"
+definition = "Used for specifying a track in a project."
+domain = ["http://purl.org/ontology/studio/multitrack#MultitrackProject"]
+range = ["http://purl.org/ontology/studio/multitrack#ProjectTrack"]
+
+[[property]]
+uri = "http://purl.org/ontology/studio/multitrack#value"
+prefLabel = "value"
+domain = ["http://purl.org/ontology/studio/multitrack#AutomationParameter"]
+range = ["http://www.w3.org/2001/XMLSchema#float", "http://www.w3.org/2001/XMLSchema#int", "http://www.w3.org/2001/XMLSchema#integer"]

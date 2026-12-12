@@ -124,3 +124,14 @@ fetched = 2026-12-11
 format = "rdf-xml"
 scope = ["all"]
 prefix = "chord"
+
+[[ontology]]
+id = "multitrack"
+name = "The Multitrack Ontology (Studio Ontology framework)"
+url = "https://raw.githubusercontent.com/motools/multitrackonto/50d65b46ff2ee6e4d1ed003b2ec9c6c6eaa7d7cc/multitrack.owl"
+licence = "BSD License, the licence the motools SourceForge project declares for its repository (https://sourceforge.net/projects/motools/), which held this file in studio/; the file and its GitHub repository state none, and the BSD variant isn't named"
+version = "motools/multitrackonto commit 50d65b4 (2011-10-14; the ontology last changed 2009); byte-identical to the file purl.org/ontology/studio/multitrack served in 2022 (Wayback Machine)"
+fetched = 2026-12-11
+format = "rdf-xml"
+scope = ["all"]
+prefix = "multitrack"
