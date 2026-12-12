@@ -113,3 +113,14 @@ fetched = 2026-12-11
 format = "rdf-xml"
 scope = ["all"]
 prefix = "keys"
+
+[[ontology]]
+id = "chord"
+name = "The Chord Ontology"
+url = "https://raw.githubusercontent.com/motools/chordontology/b26a21e1be42c27bb5bfcf912d73efb29d433d8a/chordontology.rdfs"
+licence = "Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/), stated in the specification (doc/1-intro.htm in the same repository) for the specification and its documentation in RDF"
+version = "Draft 1, motools/chordontology commit b26a21e (2011-10-12; the ontology last changed 2007-10-25); the same terms as LOV's copy of 2007-10-25, with later definitions"
+fetched = 2026-12-11
+format = "rdf-xml"
+scope = ["all"]
+prefix = "chord"

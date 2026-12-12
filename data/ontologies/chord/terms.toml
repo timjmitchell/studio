@@ -1,0 +1,378 @@
+# The Chord Ontology: the terms in scope, extracted from chordontology.rdfs by
+# `uv run scripts/ontologies.py extract chord`. Don't edit by hand: change the scope in
+# data/ontologies/sources.toml and extract again.
+# Licence: Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/), stated in the specification (doc/1-intro.htm in the same repository) for the specification and its documentation in RDF
+# See NOTICE in this folder.
+
+id = "chord"
+prefix = "chord"
+namespace = ["http://purl.org/ontology/chord/", "http://purl.org/ontology/chord/note/"]
+scope = ["all"]
+
+[provenance]
+wasDerivedFrom = "https://raw.githubusercontent.com/motools/chordontology/b26a21e1be42c27bb5bfcf912d73efb29d433d8a/chordontology.rdfs"
+used = ["data/ontologies/chord/chordontology.rdfs"]
+generatedAtTime = 2026-12-11T18:16:11
+wasAttributedTo = "agent:ontology-import"
+actedOnBehalfOf = "Tim"
+wasGeneratedBy = "run:ontology-import/2026-12-11-mo"
+
+[[concept]]
+uri = "http://purl.org/ontology/chord/Chord"
+prefLabel = "Chord"
+definition = "A representation of two or more notes played together."
+
+[[concept]]
+uri = "http://purl.org/ontology/chord/ChordEvent"
+prefLabel = "ChordEvent"
+definition = "An event signifying that a chord is played."
+broader = ["http://purl.org/NET/c4dm/event.owl#Event"]
+
+[[concept]]
+uri = "http://purl.org/ontology/chord/Interval"
+prefLabel = "Interval"
+definition = "An interval above the root of a chord."
+
+[[concept]]
+uri = "http://purl.org/ontology/chord/Modifier"
+prefLabel = "Modifier"
+definition = "A modifier applied to a note to change its pitch."
+
+[[concept]]
+uri = "http://purl.org/ontology/chord/Natural"
+prefLabel = "Natural"
+definition = "One of the seven natural notes of the Western music system."
+broader = ["http://purl.org/ontology/chord/Note"]
+
+[[concept]]
+uri = "http://purl.org/ontology/chord/Note"
+prefLabel = "Note"
+definition = "A musical note which can be one of the seven natural notes or a modified version thereof."
+
+[[concept]]
+uri = "http://purl.org/ontology/chord/ScaleInterval"
+prefLabel = "ScaleInterval"
+definition = "An interval measured in the root scale, made up of the degree of the scale and optional modifier. For use when note names are known."
+broader = ["http://purl.org/ontology/chord/Interval"]
+
+[[concept]]
+uri = "http://purl.org/ontology/chord/SemitoneInterval"
+prefLabel = "SemitoneInterval"
+definition = "An interval measured in semitones. For use when note names are not definitively known."
+broader = ["http://purl.org/ontology/chord/Interval"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/aug"
+prefLabel = "aug"
+definition = "An augmented chord."
+type = ["http://purl.org/ontology/chord/Chord"]
+
+[[property]]
+uri = "http://purl.org/ontology/chord/base_chord"
+prefLabel = "base_chord"
+definition = "The chord on which this one is based. For example, a C7 chord might have chord:symbol/C:maj as its base chord. All intervals of the base chord are expected to be present in this chord, except when explicitly removed using a without_interval statement."
+domain = ["http://purl.org/ontology/chord/Chord"]
+range = ["http://purl.org/ontology/chord/Chord"]
+
+[[property]]
+uri = "http://purl.org/ontology/chord/bass"
+prefLabel = "bass"
+definition = "The bass note of the chord (thus indicating the inversion)."
+domain = ["http://purl.org/ontology/chord/Chord"]
+range = ["http://purl.org/ontology/chord/Interval"]
+
+[[property]]
+uri = "http://purl.org/ontology/chord/chord"
+prefLabel = "chord"
+definition = "Used to attach the Chord played to a ChordEvent."
+domain = ["http://purl.org/ontology/chord/ChordEvent"]
+range = ["http://purl.org/ontology/chord/Chord"]
+
+[[property]]
+uri = "http://purl.org/ontology/chord/degree"
+prefLabel = "degree"
+definition = "The degree of an interval based on the root of a chord."
+domain = ["http://purl.org/ontology/chord/ScaleInterval"]
+range = ["http://www.w3.org/2001/XMLSchema#integer"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/dim"
+prefLabel = "dim"
+definition = "A diminished chord."
+type = ["http://purl.org/ontology/chord/Chord"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/dim7"
+prefLabel = "dim7"
+definition = "A diminished seventh chord."
+type = ["http://purl.org/ontology/chord/Chord"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/doubleflat"
+prefLabel = "double flat"
+type = ["http://purl.org/ontology/chord/Modifier"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/doublesharp"
+prefLabel = "double sharp"
+type = ["http://purl.org/ontology/chord/Modifier"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/flat"
+prefLabel = "flat"
+type = ["http://purl.org/ontology/chord/Modifier"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/hdim7"
+prefLabel = "hdim7"
+definition = "A half-diminished seventh chord."
+type = ["http://purl.org/ontology/chord/Chord"]
+
+[[property]]
+uri = "http://purl.org/ontology/chord/interval"
+prefLabel = "interval"
+definition = "Associates the Intervals making up a chord with the Chord resource itself."
+domain = ["http://purl.org/ontology/chord/Chord"]
+range = ["http://purl.org/ontology/chord/Interval"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/maj"
+prefLabel = "maj"
+definition = "A major chord."
+type = ["http://purl.org/ontology/chord/Chord"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/maj6"
+prefLabel = "maj6"
+definition = "A major sixth chord."
+type = ["http://purl.org/ontology/chord/Chord"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/maj7"
+prefLabel = "maj7"
+definition = "A major seventh chord."
+type = ["http://purl.org/ontology/chord/Chord"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/maj9"
+prefLabel = "maj9"
+definition = "A major ninth chord."
+type = ["http://purl.org/ontology/chord/Chord"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/min"
+prefLabel = "min"
+definition = "A minor chord."
+type = ["http://purl.org/ontology/chord/Chord"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/min6"
+prefLabel = "min6"
+definition = "A minor sixth chord."
+type = ["http://purl.org/ontology/chord/Chord"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/min7"
+prefLabel = "min7"
+definition = "A minor seventh chord."
+type = ["http://purl.org/ontology/chord/Chord"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/min9"
+prefLabel = "min9"
+definition = "A minor ninth chord."
+type = ["http://purl.org/ontology/chord/Chord"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/minmaj7"
+prefLabel = "minmaj7"
+definition = "A minor (major 7th) chord."
+type = ["http://purl.org/ontology/chord/Chord"]
+
+[[property]]
+uri = "http://purl.org/ontology/chord/modifier"
+prefLabel = "modifier"
+definition = "A modification to a note's pitch."
+range = ["http://purl.org/ontology/chord/Modifier"]
+
+[[property]]
+uri = "http://purl.org/ontology/chord/natural"
+prefLabel = "natural"
+definition = "The natural note from which this note is derived."
+domain = ["http://purl.org/ontology/chord/Note"]
+range = ["http://purl.org/ontology/chord/Natural"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/ninth"
+prefLabel = "9"
+definition = "A ninth chord."
+type = ["http://purl.org/ontology/chord/Chord"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/noChord"
+prefLabel = "noChord"
+definition = "Indicates that no chord is played."
+type = ["http://purl.org/ontology/chord/Chord"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/note/A"
+prefLabel = "A"
+type = ["http://purl.org/ontology/chord/Natural"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/note/Ab"
+prefLabel = "Ab"
+type = ["http://purl.org/ontology/chord/Note"]
+properties = { "modifier" = ["http://purl.org/ontology/chord/flat"], "natural" = ["http://purl.org/ontology/chord/note/A"] }
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/note/As"
+prefLabel = "A#"
+type = ["http://purl.org/ontology/chord/Note"]
+properties = { "modifier" = ["http://purl.org/ontology/chord/sharp"], "natural" = ["http://purl.org/ontology/chord/note/A"] }
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/note/B"
+prefLabel = "B"
+type = ["http://purl.org/ontology/chord/Natural"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/note/Bb"
+prefLabel = "Bb"
+type = ["http://purl.org/ontology/chord/Note"]
+properties = { "modifier" = ["http://purl.org/ontology/chord/flat"], "natural" = ["http://purl.org/ontology/chord/note/B"] }
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/note/Bs"
+prefLabel = "B#"
+type = ["http://purl.org/ontology/chord/Note"]
+properties = { "modifier" = ["http://purl.org/ontology/chord/sharp"], "natural" = ["http://purl.org/ontology/chord/note/B"] }
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/note/C"
+prefLabel = "C"
+type = ["http://purl.org/ontology/chord/Natural"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/note/Cb"
+prefLabel = "Cb"
+type = ["http://purl.org/ontology/chord/Note"]
+properties = { "modifier" = ["http://purl.org/ontology/chord/flat"], "natural" = ["http://purl.org/ontology/chord/note/C"] }
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/note/Cs"
+prefLabel = "C#"
+type = ["http://purl.org/ontology/chord/Note"]
+properties = { "modifier" = ["http://purl.org/ontology/chord/sharp"], "natural" = ["http://purl.org/ontology/chord/note/C"] }
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/note/D"
+prefLabel = "D"
+type = ["http://purl.org/ontology/chord/Natural"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/note/Db"
+prefLabel = "Db"
+type = ["http://purl.org/ontology/chord/Note"]
+properties = { "modifier" = ["http://purl.org/ontology/chord/flat"], "natural" = ["http://purl.org/ontology/chord/note/D"] }
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/note/Ds"
+prefLabel = "D#"
+type = ["http://purl.org/ontology/chord/Note"]
+properties = { "modifier" = ["http://purl.org/ontology/chord/sharp"], "natural" = ["http://purl.org/ontology/chord/note/D"] }
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/note/E"
+prefLabel = "E"
+type = ["http://purl.org/ontology/chord/Natural"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/note/Eb"
+prefLabel = "Eb"
+type = ["http://purl.org/ontology/chord/Note"]
+properties = { "modifier" = ["http://purl.org/ontology/chord/flat"], "natural" = ["http://purl.org/ontology/chord/note/E"] }
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/note/Es"
+prefLabel = "E#"
+type = ["http://purl.org/ontology/chord/Note"]
+properties = { "modifier" = ["http://purl.org/ontology/chord/sharp"], "natural" = ["http://purl.org/ontology/chord/note/E"] }
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/note/F"
+prefLabel = "F"
+type = ["http://purl.org/ontology/chord/Natural"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/note/Fb"
+prefLabel = "Fb"
+type = ["http://purl.org/ontology/chord/Note"]
+properties = { "modifier" = ["http://purl.org/ontology/chord/flat"], "natural" = ["http://purl.org/ontology/chord/note/F"] }
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/note/Fs"
+prefLabel = "F#"
+type = ["http://purl.org/ontology/chord/Note"]
+properties = { "modifier" = ["http://purl.org/ontology/chord/sharp"], "natural" = ["http://purl.org/ontology/chord/note/F"] }
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/note/G"
+prefLabel = "G"
+type = ["http://purl.org/ontology/chord/Natural"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/note/Gb"
+prefLabel = "Gb"
+type = ["http://purl.org/ontology/chord/Note"]
+properties = { "modifier" = ["http://purl.org/ontology/chord/flat"], "natural" = ["http://purl.org/ontology/chord/note/G"] }
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/note/Gs"
+prefLabel = "G#"
+type = ["http://purl.org/ontology/chord/Note"]
+properties = { "modifier" = ["http://purl.org/ontology/chord/sharp"], "natural" = ["http://purl.org/ontology/chord/note/G"] }
+
+[[property]]
+uri = "http://purl.org/ontology/chord/root"
+prefLabel = "root"
+definition = "The root note of the chord."
+domain = ["http://purl.org/ontology/chord/Chord"]
+range = ["http://purl.org/ontology/chord/Note"]
+
+[[property]]
+uri = "http://purl.org/ontology/chord/semitone_interval"
+prefLabel = "semitone_interval"
+definition = "The size of a SemitoneInterval, measured in semitones."
+domain = ["http://purl.org/ontology/chord/SemitoneInterval"]
+range = ["http://www.w3.org/2001/XMLSchema#integer"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/seventh"
+prefLabel = "7"
+definition = "A seventh chord."
+type = ["http://purl.org/ontology/chord/Chord"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/sharp"
+prefLabel = "sharp"
+type = ["http://purl.org/ontology/chord/Modifier"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/sus2"
+prefLabel = "sus2"
+definition = "A suspended second chord."
+type = ["http://purl.org/ontology/chord/Chord"]
+
+[[individual]]
+uri = "http://purl.org/ontology/chord/sus4"
+prefLabel = "sus4"
+definition = "A suspended fourth chord."
+type = ["http://purl.org/ontology/chord/Chord"]
+
+[[property]]
+uri = "http://purl.org/ontology/chord/without_interval"
+prefLabel = "without_interval"
+definition = "A degree of the scale expected in the chord but not actually present here. This is intended for the case when a Chord does not include an interval indicated by its base_chord."
+domain = ["http://purl.org/ontology/chord/Chord"]
+range = ["http://purl.org/ontology/chord/ScaleInterval"]
