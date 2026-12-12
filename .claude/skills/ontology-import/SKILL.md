@@ -104,7 +104,9 @@ request. The plan behind this skill is
       one, but means something else, and would appear without its namespace prefix (the `skos:`
       in `skos:note`). In data the namespace prefix settles it, and in prose say "SKOS note" or
       "SKOS notation". A field name written as a bare key, such as SSSOM's `confidence`, is
-      settled by the file it's in. Propose no renames for these;
+      settled by the file it's in. Propose no renames for these. Put each collision to Tim as a
+      question, because a term that looks like a collision may be his concept with a shorter value
+      list, as `keys:mode` is;
    5. the source and its licence;
    6. your recommended scope: the whole source, a named subset (some branches, or the named
       terms), matches only, or skip. Write it in the scope grammar of
