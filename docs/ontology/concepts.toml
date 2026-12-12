@@ -808,7 +808,7 @@ status = "draft"
 [[concept]]
 id = "preset"
 label = "preset"
-alt = ["patch", "program", "scene"]
+alt = ["patch", "sound", "program", "scene"]
 side = "both"
 group = "devices"
 definition = "A named, saved state."
