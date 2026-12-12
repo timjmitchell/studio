@@ -1,0 +1,18 @@
+The original file in this folder, musicontology.rdfs, is copied unmodified from the Music
+Ontology's repository. terms.toml is derived from it.
+
+Source:    The Music Ontology, Revision 2.1.5
+Original:  https://github.com/motools/musicontology/blob/e36df9f9c8c6ea63e6ebcda4aef7f0833cb5c8ae/rdf/musicontology.rdfs
+sha256:    609bbf711d37a9bb5760be42515297ca4c1ab47c5ae9ca458cc4230ad722d68d
+Namespace: http://purl.org/ontology/mo/ (the specification at musicontology.com no longer resolves)
+
+Copyright © 2006-2012 the authors: Yves Raimond, Frédérick Giasson, Kurt Jacobson, George
+Fazekas, Thomas Gängler, Simon Reinhardt and Alexandre Passant.
+
+The specification and its accompanying documentation are licensed under a Creative Commons
+Attribution 1.0 licence: https://creativecommons.org/licenses/by/1.0/. The specification says
+this copyright "does not apply to Music Ontology data formats, ontology terms, or technology".
+The definitions in this file are documentation, so the file is treated as CC BY 1.0.
+
+Changes: none to the original file. terms.toml holds a subset of its terms (the scope in
+data/ontologies/sources.toml), reformatted as TOML.

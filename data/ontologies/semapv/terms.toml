@@ -12,7 +12,7 @@ scope = ["branch:Matching", "terms:MappingReview", "branch:Normalization", "bran
 [provenance]
 wasDerivedFrom = "https://raw.githubusercontent.com/mapping-commons/semantic-mapping-vocabulary/v2026-06-02/semapv.owl"
 used = ["data/ontologies/semapv/semapv.owl"]
-generatedAtTime = 2026-12-11T12:43:15
+generatedAtTime = 2026-12-11T18:30:03
 wasAttributedTo = "agent:ontology-import"
 actedOnBehalfOf = "Tim"
 wasGeneratedBy = "run:ontology-import/2026-12-11-sssom"
@@ -21,6 +21,7 @@ wasGeneratedBy = "run:ontology-import/2026-12-11-sssom"
 uri = "https://w3id.org/semapv/vocab/AgentBasedMatching"
 prefLabel = "agent-based matching process"
 definition = "A matching process in which an autonomous agent plans and executes a multi-step workflow — typically involving tool use, retrieval, intermediate reasoning, and self-evaluation — to determine matches between entities. The agent decides at runtime what information to gather, which techniques to apply, and when to stop."
+altLabel = ["agentic matching", "agentic ontology matching"]
 broader = ["https://w3id.org/semapv/vocab/Matching"]
 
 [[concept]]
@@ -74,12 +75,14 @@ broader = ["https://w3id.org/semapv/vocab/StringBasedSimilarityMeasure"]
 uri = "https://w3id.org/semapv/vocab/EmbeddingBasedMatching"
 prefLabel = "embedding-based matching process"
 definition = "A machine learning-based matching process in which matches are identified by comparing learned vector representations (embeddings) of entities under a vector similarity measure."
+altLabel = ["embedding similarity-based matching"]
 broader = ["https://w3id.org/semapv/vocab/MachineLearningBasedMatching"]
 
 [[concept]]
 uri = "https://w3id.org/semapv/vocab/GraphRepresentationLearningBasedMatching"
 prefLabel = "graph representation learning-based matching process"
 definition = "An embedding-based matching process in which matches are identified by comparing learned vector representations that encode the structural and semantic features of entities and their surrounding graph context."
+altLabel = ["graph embedding-based matching", "graph machine learning-based matching"]
 broader = ["https://w3id.org/semapv/vocab/EmbeddingBasedMatching"]
 
 [[concept]]
@@ -97,6 +100,7 @@ broader = ["https://w3id.org/semapv/vocab/Matching"]
 uri = "https://w3id.org/semapv/vocab/LLMBasedMatching"
 prefLabel = "LLM-based matching process"
 definition = "A machine learning-based matching process in which a large language model determines matches between entities, typically through single-step or few-shot prompting, or through fine-tuning the model to judge mapping candidates or generate mappings directly."
+altLabel = ["large language model-based matching"]
 broader = ["https://w3id.org/semapv/vocab/MachineLearningBasedMatching"]
 
 [[concept]]
@@ -143,6 +147,7 @@ broader = ["https://w3id.org/semapv/vocab/Matching"]
 uri = "https://w3id.org/semapv/vocab/MachineLearningBasedMatching"
 prefLabel = "machine learning-based matching process"
 definition = "A matching process in which matches between entities are predicted by machine learning models trained on labelled data or learned representations."
+altLabel = ["ML-based matching"]
 broader = ["https://w3id.org/semapv/vocab/Matching"]
 
 [[concept]]
@@ -161,6 +166,7 @@ broader = ["https://w3id.org/semapv/vocab/Matching"]
 uri = "https://w3id.org/semapv/vocab/MappingInversion"
 prefLabel = "mapping inversion-based matching process"
 definition = "A matching process based on the inverting or flipping of the subject with the object of a mapping in accordance with the semantics of the mapping predicate."
+altLabel = ["mapping flipping", "mapping inversion", "mapping inverting", "semantic walk-backs"]
 broader = ["https://w3id.org/semapv/vocab/Matching"]
 
 [[concept]]
@@ -173,6 +179,7 @@ broader = ["https://w3id.org/semapv/vocab/MappingActivity"]
 uri = "https://w3id.org/semapv/vocab/Matching"
 prefLabel = "matching process"
 definition = "An process that results in a mapping between a subject and an object entity."
+altLabel = ["matching operation", "matching task"]
 broader = ["https://w3id.org/semapv/vocab/MappingActivity"]
 
 [[concept]]
@@ -253,6 +260,7 @@ broader = ["https://w3id.org/semapv/vocab/StringBasedSimilarityMeasure"]
 [[concept]]
 uri = "https://w3id.org/semapv/vocab/TermExtraction"
 prefLabel = "term extraction"
+altLabel = ["named entity recognition"]
 broader = ["https://w3id.org/semapv/vocab/Normalization"]
 
 [[concept]]

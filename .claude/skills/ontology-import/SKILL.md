@@ -50,6 +50,13 @@ request. The plan behind this skill is
    more than one version, such as a release, a pre-release and a moving main branch, pick the
    one the studio's tools will check against, such as the version a validator pins, and use a
    tag's URL, not a branch's, so the file can't change under the registry.
+   When the publisher's site no longer serves the file, look for copies: the namespace's PURL and
+   where it redirects, the publisher's code repositories, LOV
+   (`lov.linkeddata.es/dataset/lov/vocabs/<prefix>`) and the Wayback Machine's CDX API. Send
+   archives a generic User-Agent, keep to their rate limit, and stop when they refuse. Take the
+   copy from a repository, pinned by commit, and check it against a copy of what the namespace
+   served (a Wayback capture or LOV's harvest) with `uv run scripts/ontologies.py compare A B`. List every place looked and what it gave, and
+   record a source that isn't found as not found, without rebuilding it from papers.
 3. Run `uv run scripts/ontologies.py fetch --url URL --dest <scratchpad>/ontologies/<id>/` for each
    file. Give each file its own new folder.
 4. Run `uv run scripts/ontologies.py analyse FILE [FILE …]`. It gives the counts, the branches of
@@ -83,11 +90,16 @@ request. The plan behind this skill is
    copyright notice or the document's status. When the original file also holds parts under
    another licence, such as MusicBrainz's tags and annotations in its CC0 dump, say so in the
    report, ask Tim whether to keep the file unmodified, and cover each licence in the NOTICE.
+   When neither the file nor its specification states a licence, look for the licence its
+   repository or project declares, such as a SourceForge project's, and say how coarse it is.
+   Offer Tim three choices: import the file under that licence, keep only `terms.toml`, or skip
+   the source.
 8. Report to Tim in chat, one question at a time, and wait for his answer to each:
    1. what kind of source it is, machinery for vocabularies (labels, mappings, provenance) or
       terms of a domain (music, instruments, the studio), and what importing it lets the studio's
       data or checks do;
-   2. the counts by kind and by judgement, and the share in scope;
+   2. the counts by kind and by judgement. For a source of domain terms, report the judgements as
+      where curation would start, not as a share of the source in scope;
    3. examples of each judgement. For a source with a hierarchy, also trace one or two of the
       items the studio names through it with `uv run scripts/ontologies.py show FILE TERM`,
       which prints every chain of parents to the top, so Tim can judge the source's own
@@ -96,13 +108,16 @@ request. The plan behind this skill is
       one, but means something else, and would appear without its namespace prefix (the `skos:`
       in `skos:note`). In data the namespace prefix settles it, and in prose say "SKOS note" or
       "SKOS notation". A field name written as a bare key, such as SSSOM's `confidence`, is
-      settled by the file it's in. Propose no renames for these;
+      settled by the file it's in. Propose no renames for these. Put each collision to Tim as a
+      question, because a term that looks like a collision may be his concept with a shorter value
+      list, as `keys:mode` is;
    5. the source and its licence;
    6. your recommended scope: the whole source, a named subset (some branches, or the named
       terms), matches only, or skip. Write it in the scope grammar of
       `uv run scripts/ontologies.py extract`, such as `terms:Concept,prefLabel`, and check it
       with `uv run scripts/ontologies.py extract FILE --scope …`, a dry run that lists the terms
-      it selects and writes nothing.
+      it selects and writes nothing. Name each concepts.toml `match` under the source's prefix
+      that the scope leaves out, so Tim can add it or leave it unresolved.
 
    Stop here until Tim approves the source, the licence and a scope. When he skips the source,
    go to step 11.
@@ -120,7 +135,11 @@ request. The plan behind this skill is
 10. Ask Tim whether to keep the analysis. When he says yes, save it to
     `docs/research/ontologies/<id>-analysis.md`, with your judgements added to the script's table.
     For a source with hundreds of terms, keep the judged rows that aren't `out-of-scope`,
-    summarise the rest, and give the `analyse ID` command that regenerates the full table.
+    summarise the rest, and give the `analyse ID` command that regenerates the full table. Give
+    the analysis a section for the decisions Tim made about his own vocabulary during the
+    walk-through, such as a definition or an open question, and one for the corrections it found
+    for concepts.toml. Change neither concepts.toml nor the ontology model in this step.
+    Sources found and judged together, such as one publisher's family, share one file.
 11. Follow the run review in [run-review.md](../_includes/run-review.md). Its target is the first
     source's id. Add these lines to the record's `rec` list:
     - your recommended scope for each source. It is `acted`, with the import's commit, when Tim

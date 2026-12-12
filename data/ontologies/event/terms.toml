@@ -1,0 +1,88 @@
+# The Event Ontology: the terms in scope, extracted from event.rdf by
+# `uv run scripts/ontologies.py extract event`. Don't edit by hand: change the scope in
+# data/ontologies/sources.toml and extract again.
+# Licence: Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/), stated in the specification (doc/1-intro.htm in the same repository) for the ontology and its documentation in RDF
+# See NOTICE in this folder.
+
+id = "event"
+prefix = "event"
+namespace = ["http://purl.org/NET/c4dm/event.owl#"]
+scope = ["terms:Event,Factor,Product,agent,factor,literal_factor,place,product,sub_event,time"]
+
+[provenance]
+wasDerivedFrom = "https://raw.githubusercontent.com/motools/eventontology/a03b03a171ec48379f0d03c43b144ca8caf5b1c7/rdf/event.rdf"
+used = ["data/ontologies/event/event.rdf"]
+generatedAtTime = 2026-12-11T17:40:52
+wasAttributedTo = "agent:ontology-import"
+actedOnBehalfOf = "Tim"
+wasGeneratedBy = "run:ontology-import/2026-12-11-mo"
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/event.owl#Event"
+prefLabel = "Event"
+definition = "An arbitrary classification of a space/time region, by a cognitive agent. An event may have actively participating agents, passive factors, products, and a location in space/time."
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/event.owl#Factor"
+prefLabel = "Factor"
+definition = "Everything used as a factor in an event"
+disjointWith = ["http://xmlns.com/foaf/0.1/Agent"]
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/event.owl#Product"
+prefLabel = "Product"
+definition = "Everything produced by an event"
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/event.owl#agent"
+prefLabel = "agent"
+definition = "Relates an event to an active agent (a person, a computer, ... :-) )"
+domain = ["http://purl.org/NET/c4dm/event.owl#Event"]
+range = ["http://xmlns.com/foaf/0.1/Agent"]
+inverseOf = ["http://purl.org/NET/c4dm/event.owl#agent_in"]
+equivalentProperty = ["http://purl.org/NET/c4dm/event.owl#hasAgent"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/event.owl#factor"
+prefLabel = "factor"
+definition = "Relates an event to a passive factor (a tool, an instrument, an abstract cause...)"
+domain = ["http://purl.org/NET/c4dm/event.owl#Event"]
+inverseOf = ["http://purl.org/NET/c4dm/event.owl#factor_of"]
+equivalentProperty = ["http://purl.org/NET/c4dm/event.owl#hasFactor"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/event.owl#literal_factor"
+prefLabel = "literal factor"
+definition = "Relates an event to a factor which can be described as a literal. This property should not be used as-is, but should be subsumed by other, more specific, properties (like an hypothetic :weatherCelsius, linking an event to a temperature)."
+domain = ["http://purl.org/NET/c4dm/event.owl#Event"]
+equivalentProperty = ["http://purl.org/NET/c4dm/event.owl#hasLiteralFactor"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/event.owl#place"
+prefLabel = "place"
+definition = "Relates an event to a spatial object."
+domain = ["http://purl.org/NET/c4dm/event.owl#Event"]
+range = ["http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/event.owl#product"
+prefLabel = "product"
+definition = "Relates an event to something produced during the event---a sound, a pie, whatever..."
+domain = ["http://purl.org/NET/c4dm/event.owl#Event"]
+inverseOf = ["http://purl.org/NET/c4dm/event.owl#produced_in"]
+equivalentProperty = ["http://purl.org/NET/c4dm/event.owl#hasProduct"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/event.owl#sub_event"
+prefLabel = "sub-event"
+definition = "This property provides a way to split a complex event (for example, a performance involving several musicians) into simpler ones (one event per musician)."
+domain = ["http://purl.org/NET/c4dm/event.owl#Event"]
+range = ["http://purl.org/NET/c4dm/event.owl#Event"]
+equivalentProperty = ["http://purl.org/NET/c4dm/event.owl#hasSubEvent"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/event.owl#time"
+prefLabel = "time"
+definition = "Relates an event to a time object, classifying a time region (either instantaneous or having an extent). By using the Timeline ontology here, you can define event happening on a recorded track or on any media with a temporal extent."
+domain = ["http://purl.org/NET/c4dm/event.owl#Event"]
+range = ["http://www.w3.org/2006/time#TemporalEntity"]

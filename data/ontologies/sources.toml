@@ -69,3 +69,69 @@ fetched = 2026-12-11
 format = "musicbrainz-json"
 scope = ["all"]
 prefix = "mbi"
+
+[[ontology]]
+id = "mo"
+name = "The Music Ontology"
+url = "https://raw.githubusercontent.com/motools/musicontology/e36df9f9c8c6ea63e6ebcda4aef7f0833cb5c8ae/rdf/musicontology.rdfs"
+licence = "Creative Commons Attribution 1.0 (https://creativecommons.org/licenses/by/1.0/), stated in the specification's header (doc/1-header.htm in the same repository) for the specification and accompanying documentation, and not for the ontology terms"
+version = "Revision 2.1.5, motools/musicontology commit e36df9f (2013-10-14); purl.org/ontology/mo/ no longer resolves"
+fetched = 2026-12-11
+format = "rdf-xml"
+scope = ["terms:AnalogSignal,Arrangement,Arranger,AudioFile,Composer,Composition,Conductor,DigitalSignal,Instrument,Instrumentation,Libretto,Listener,Lyrics,Medium,Movement,MusicArtist,MusicalExpression,MusicalItem,MusicalWork,Orchestration,Performance,Performer,Recording,RecordingSession,Score,Signal,SignalGroup,Sound,SoundEngineer,Transcription,arranged_in,arrangement_of,bitsPerSample,bpm,channels,composed_in,composer,conducted,conductor,derived_from,encodes,engineer,engineered,headliner,instrument,key,level,listened,listener,lyrics,meter,movement,movement_number,opus,performance_of,performed,performed_in,performer,produced_score,produced_signal,produced_signal_group,produced_sound,produced_work,recorded_as,recorded_in,recording_of,records,sample_rate,sampled_version,sampled_version_of,singer,tempo,text,media_type"]
+prefix = "mo"
+
+[[ontology]]
+id = "event"
+name = "The Event Ontology"
+url = "https://raw.githubusercontent.com/motools/eventontology/a03b03a171ec48379f0d03c43b144ca8caf5b1c7/rdf/event.rdf"
+licence = "Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/), stated in the specification (doc/1-intro.htm in the same repository) for the ontology and its documentation in RDF"
+version = "Revision 1.01, motools/eventontology commit a03b03a (2011-10-12); byte-identical to the file purl.org/NET/c4dm/event.owl served in 2013 (Wayback Machine)"
+fetched = 2026-12-11
+format = "rdf-xml"
+scope = ["terms:Event,Factor,Product,agent,factor,literal_factor,place,product,sub_event,time"]
+prefix = "event"
+
+[[ontology]]
+id = "timeline"
+name = "The Timeline Ontology"
+url = "https://raw.githubusercontent.com/motools/timelineontology/3528020fcd444b4d763bfdb9afb3bae6fa81413d/rdf/timeline.rdf"
+licence = "Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/), stated in the specification (doc/1-intro.htm in the same repository) for the ontology and its documentation in RDF"
+version = "motools/timelineontology commit 3528020 (2014-12-04); the same terms, labels and definitions as the file purl.org/NET/c4dm/timeline.owl served in 2022 (Wayback Machine)"
+fetched = 2026-12-11
+format = "rdf-xml"
+scope = ["all"]
+prefix = "tl"
+
+[[ontology]]
+id = "keys"
+name = "The Keys Ontology"
+url = "https://raw.githubusercontent.com/motools/keysontology/130976cb4eafdb370d5a4fff149799e0082ac4aa/rdf/keys.owl"
+licence = "BSD License, the licence the motools SourceForge project declares for its repository (https://sourceforge.net/projects/motools/), which held this file in keys/; the file, its GitHub repository and the namespace state none, and the BSD variant isn't named"
+version = "motools/keysontology commit 130976c (2011-10-12; the ontology last changed 2007-10-29); the same terms and values as the file purl.org/NET/c4dm/keys.owl served in 2021 (Wayback Machine)"
+fetched = 2026-12-11
+format = "rdf-xml"
+scope = ["all"]
+prefix = "keys"
+
+[[ontology]]
+id = "chord"
+name = "The Chord Ontology"
+url = "https://raw.githubusercontent.com/motools/chordontology/b26a21e1be42c27bb5bfcf912d73efb29d433d8a/chordontology.rdfs"
+licence = "Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/), stated in the specification (doc/1-intro.htm in the same repository) for the specification and its documentation in RDF"
+version = "Draft 1, motools/chordontology commit b26a21e (2011-10-12; the ontology last changed 2007-10-25); the same terms as LOV's copy of 2007-10-25, with later definitions"
+fetched = 2026-12-11
+format = "rdf-xml"
+scope = ["all"]
+prefix = "chord"
+
+[[ontology]]
+id = "multitrack"
+name = "The Multitrack Ontology (Studio Ontology framework)"
+url = "https://raw.githubusercontent.com/motools/multitrackonto/50d65b46ff2ee6e4d1ed003b2ec9c6c6eaa7d7cc/multitrack.owl"
+licence = "BSD License, the licence the motools SourceForge project declares for its repository (https://sourceforge.net/projects/motools/), which held this file in studio/; the file and its GitHub repository state none, and the BSD variant isn't named"
+version = "motools/multitrackonto commit 50d65b4 (2011-10-14; the ontology last changed 2009); byte-identical to the file purl.org/ontology/studio/multitrack served in 2022 (Wayback Machine)"
+fetched = 2026-12-11
+format = "rdf-xml"
+scope = ["all"]
+prefix = "multitrack"

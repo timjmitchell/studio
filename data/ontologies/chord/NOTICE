@@ -1,0 +1,18 @@
+The original file in this folder, chordontology.rdfs, is copied unmodified from the Chord
+Ontology's repository. terms.toml is derived from it.
+
+Source:    The Chord Ontology, Draft 1
+Original:  https://github.com/motools/chordontology/blob/b26a21e1be42c27bb5bfcf912d73efb29d433d8a/chordontology.rdfs
+sha256:    3355ee100371ebcb52f0d793510322ab073332e3a2c935847a614234784e9539
+Namespace: http://purl.org/ontology/chord/ and, for notes, http://purl.org/ontology/chord/note/
+           (the namespace no longer resolves)
+
+Copyright © 2007 Christopher Sutton, Yves Raimond and Matthias Mauch, Centre for Digital Music,
+Queen Mary, University of London (OMRAS2).
+
+Licensed under a Creative Commons Attribution 3.0 licence:
+https://creativecommons.org/licenses/by/3.0/, as the specification states for "the OMRAS2 Chord
+Ontology Specification and accompanying documentation in RDF".
+
+Changes: none to the original file. terms.toml holds all its terms, reformatted as TOML. The
+interval formulas of the chord qualities are anonymous nodes and are not in terms.toml.

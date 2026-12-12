@@ -1,0 +1,19 @@
+The original file in this folder, multitrack.owl, is copied unmodified from the Multitrack
+Ontology's repository. terms.toml is derived from it.
+
+Source:    The Multitrack Ontology, a module of the Studio Ontology framework
+Original:  https://github.com/motools/multitrackonto/blob/50d65b46ff2ee6e4d1ed003b2ec9c6c6eaa7d7cc/multitrack.owl
+sha256:    31b26026b7bffde63079c26a49dc3d37a4d714de7adb45dcab5bbcba9d809630
+Namespace: http://purl.org/ontology/studio/multitrack# (the namespace no longer resolves)
+
+Author: George Fazekas, Centre for Digital Music, Queen Mary, University of London.
+
+Licence: the file states no licence, and neither does its GitHub repository. It was published
+in the Music Ontology tools project on SourceForge (motools, in studio/), which declares a BSD
+License for its repository: https://sourceforge.net/projects/motools/. The project doesn't name
+the BSD variant. This copy is kept under that licence, with this notice and the author's credit
+retained.
+
+Changes: none to the original file. terms.toml holds all its terms, reformatted as TOML. The
+file imports the Music Ontology from a local path (file:/Users/gfazekas/…), which doesn't
+resolve; nothing here depends on it.

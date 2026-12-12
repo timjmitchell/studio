@@ -38,8 +38,15 @@
 #                 chord:       Chord Ontology          http://purl.org/ontology/chord/
 #                 aufx:        Audio Effect Ontology   https://w3id.org/aufx/ontology/1.0#
 #                 prov:        W3C PROV-O              http://www.w3.org/ns/prov#
-#                 studio:, device:, con:, mixer:, multitrack:  Studio Ontology (Fazekas &
+#                 multitrack:  Multitrack Ontology    http://purl.org/ontology/studio/multitrack#
+#                              (the one Studio Ontology module found, 2026-12-11)
+#                 studio:, device:, con:, mixer:  the rest of the Studio Ontology (Fazekas &
 #                              Sandler 2011). No file was found, so these matches are provisional.
+#                              Its namespaces are under http://purl.org/ontology/studio/ (later
+#                              ontologies cite studio/device/ and studio/mixer/), so these prefixes
+#                              are placeholders until a file turns up.
+#               The local copies are in data/ontologies/ (see docs/research/ontologies/
+#               queen-mary-analysis.md).
 #               First pass 2026-12-07, from an audit of all concepts against these ontologies.
 #   defined_in  where the current text lives
 #   status      "agreed" (Tim has decided it), "draft" (written, not decided), "open" (a question
@@ -246,7 +253,7 @@ side = "studio"
 level = "practice"
 group = "structure-and-time"
 definition = "The time axis of a device that has tracks: its own bars and beats, counted from its own start. Where song bar 1 falls on it is a property of the timeline in the schema (Car: Logic bar 11)."
-match = [{ term = "tl:OriginMap", relation = "close", note = "An origin on a bar timeline; the Timeline ontology defines origins on clock time only." }]
+match = [{ term = "tl:TimeLine", relation = "close" }]
 defined_in = ["song-model §2.4"]
 status = "agreed"
 note = "Placement is not a concept (Tim, 2026-12-06). Song bar 1 sits at an origin on the device's timeline, a bar number chosen to leave room to the left (Car: Logic bar 11). It renumbers the bars and moves nothing in time, so it is not a delay (Tim, 2026-12-07)."
@@ -844,7 +851,7 @@ side = "studio"
 level = "practice"
 group = "sessions"
 definition = "A DAW project a song is worked on in; holds every plug-in's state as of its last save."
-match = [{ term = "multitrack:MultitrackProject", relation = "close", note = "Provisional: named in the 2011 paper, no published file." }]
+match = [{ term = "multitrack:MultitrackProject", relation = "close" }]
 defined_in = ["model §5 Session", "song-model §4.4"]
 status = "draft"
 question = "'session' also means a day of recording (an Event): always qualify."
@@ -857,7 +864,7 @@ side = "studio"
 level = "practice"
 group = "sessions"
 definition = "Anything in a device that records or plays back music from a file: a lane on a tape machine or in a DAW, a track in a Guitar Pro file, SD3's or EZkeys' Song Track. In a DAW, a track feeds a channel."
-match = [{ term = "multitrack:MediaTrack", relation = "close", note = "Provisional: named in the 2011 paper, no published file." }]
+match = [{ term = "multitrack:MediaTrack", relation = "close" }]
 defined_in = ["model §4.3", "model §6.15", "song-model §2.5"]
 status = "agreed"
 note = "Say 'track', because tracks aren't only in a DAW (Tim, 2026-12-06)."
@@ -870,7 +877,7 @@ side = "studio"
 level = "practice"
 group = "sessions"
 definition = "A placement on a track's timeline with a start, a length and its content."
-match = [{ term = "multitrack:Clip", relation = "close", note = "Provisional: named in the 2011 paper, no published file." }]
+match = [{ term = "multitrack:MediaClip", relation = "close" }]
 defined_in = ["model §6.15", "glossary (Logic region)"]
 status = "draft"
 
@@ -901,7 +908,7 @@ status = "draft"
 [[concept]]
 id = "signal"
 label = "signal"
-alt = ["sound", "feed", "the DI"]
+alt = ["feed", "the DI"]
 side = "studio"
 level = "technology"
 group = "signal-and-mixing"

@@ -1,0 +1,312 @@
+# The Keys Ontology: the terms in scope, extracted from keys.owl by
+# `uv run scripts/ontologies.py extract keys`. Don't edit by hand: change the scope in
+# data/ontologies/sources.toml and extract again.
+# Licence: BSD License, the licence the motools SourceForge project declares for its repository (https://sourceforge.net/projects/motools/), which held this file in keys/; the file, its GitHub repository and the namespace state none, and the BSD variant isn't named
+# See NOTICE in this folder.
+
+id = "keys"
+prefix = "keys"
+namespace = ["http://purl.org/NET/c4dm/keys.owl#"]
+scope = ["all"]
+
+[provenance]
+wasDerivedFrom = "https://raw.githubusercontent.com/motools/keysontology/130976cb4eafdb370d5a4fff149799e0082ac4aa/rdf/keys.owl"
+used = ["data/ontologies/keys/keys.owl"]
+generatedAtTime = 2026-12-11T18:10:55
+wasAttributedTo = "agent:ontology-import"
+actedOnBehalfOf = "Tim"
+wasGeneratedBy = "run:ontology-import/2026-12-11-mo"
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#A"
+prefLabel = "A"
+type = ["http://purl.org/NET/c4dm/keys.owl#Note"]
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#AFlat"
+prefLabel = "AFlat"
+type = ["http://purl.org/NET/c4dm/keys.owl#Note"]
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#AFlatMajor"
+prefLabel = "AFlatMajor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["major"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#AFlat"], "wikipedia" = ["http://en.wikipedia.org/wiki/A-flat_major"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#AFlatMinor"
+prefLabel = "AFlatMinor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["minor"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#AFlat"], "wikipedia" = ["http://en.wikipedia.org/wiki/A-flat_minor"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#AMajor"
+prefLabel = "AMajor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["major"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#A"], "wikipedia" = ["http://en.wikipedia.org/wiki/A_major"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#AMinor"
+prefLabel = "AMinor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["minor"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#A"], "wikipedia" = ["http://en.wikipedia.org/wiki/A_minor"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#ASharp"
+prefLabel = "ASharp"
+type = ["http://purl.org/NET/c4dm/keys.owl#Note"]
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#ASharpMinor"
+prefLabel = "ASharpMinor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["minor"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#ASharp"], "wikipedia" = ["http://en.wikipedia.org/wiki/A-sharp_minor"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#B"
+prefLabel = "B"
+type = ["http://purl.org/NET/c4dm/keys.owl#Note"]
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#BFlat"
+prefLabel = "BFlat"
+type = ["http://purl.org/NET/c4dm/keys.owl#Note"]
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#BFlatMajor"
+prefLabel = "BFlatMajor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["major"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#BFlat"], "wikipedia" = ["http://en.wikipedia.org/wiki/B-flat_major"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#BFlatMinor"
+prefLabel = "BFlatMinor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["minor"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#BFlat"], "wikipedia" = ["http://en.wikipedia.org/wiki/B-flat_minor"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#BMajor"
+prefLabel = "BMajor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["major"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#B"], "wikipedia" = ["http://en.wikipedia.org/wiki/B_major"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#BMinor"
+prefLabel = "BMinor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["minor"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#B"], "wikipedia" = ["http://en.wikipedia.org/wiki/B_minor"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#C"
+prefLabel = "C"
+type = ["http://purl.org/NET/c4dm/keys.owl#Note"]
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#CFlat"
+prefLabel = "CFlat"
+type = ["http://purl.org/NET/c4dm/keys.owl#Note"]
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#CFlatMajor"
+prefLabel = "CFlatMajor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["major"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#CFlat"], "wikipedia" = ["http://en.wikipedia.org/wiki/C-flat_major"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#CMajor"
+prefLabel = "CMajor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["major"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#C"], "wikipedia" = ["http://en.wikipedia.org/wiki/C_major"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#CMinor"
+prefLabel = "CMinor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["minor"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#C"], "wikipedia" = ["http://en.wikipedia.org/wiki/C_minor"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#CSharp"
+prefLabel = "CSharp"
+type = ["http://purl.org/NET/c4dm/keys.owl#Note"]
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#CSharpMajor"
+prefLabel = "CSharpMajor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["major"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#CSharp"], "wikipedia" = ["http://en.wikipedia.org/wiki/C-sharp_major"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#CSharpMinor"
+prefLabel = "CSharpMinor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["minor"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#CSharp"], "wikipedia" = ["http://en.wikipedia.org/wiki/C-sharp_minor"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#D"
+prefLabel = "D"
+type = ["http://purl.org/NET/c4dm/keys.owl#Note"]
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#DFlat"
+prefLabel = "DFlat"
+type = ["http://purl.org/NET/c4dm/keys.owl#Note"]
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#DFlatMajor"
+prefLabel = "DFlatMajor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["major"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#DFlat"], "wikipedia" = ["http://en.wikipedia.org/wiki/D-flat_major"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#DMajor"
+prefLabel = "DMajor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["major"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#D"], "wikipedia" = ["http://en.wikipedia.org/wiki/D_major"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#DMinor"
+prefLabel = "DMinor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["minor"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#D"], "wikipedia" = ["http://en.wikipedia.org/wiki/D_minor"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#DSharp"
+prefLabel = "DSharp"
+type = ["http://purl.org/NET/c4dm/keys.owl#Note"]
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#DSharpMinor"
+prefLabel = "DSharpMinor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["minor"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#DSharp"], "wikipedia" = ["http://en.wikipedia.org/wiki/D-sharp_minor"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#E"
+prefLabel = "E"
+type = ["http://purl.org/NET/c4dm/keys.owl#Note"]
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#EFlat"
+prefLabel = "EFlat"
+type = ["http://purl.org/NET/c4dm/keys.owl#Note"]
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#EFlatMajor"
+prefLabel = "EFlatMajor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["major"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#EFlat"], "wikipedia" = ["http://en.wikipedia.org/wiki/E-flat_major"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#EFlatMinor"
+prefLabel = "EFlatMinor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["minor"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#EFlat"], "wikipedia" = ["http://en.wikipedia.org/wiki/E-flat_minor"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#EMajor"
+prefLabel = "EMajor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["major"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#E"], "wikipedia" = ["http://en.wikipedia.org/wiki/E_major"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#EMinor"
+prefLabel = "EMinor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["minor"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#E"], "wikipedia" = ["http://en.wikipedia.org/wiki/E_minor"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#F"
+prefLabel = "F"
+type = ["http://purl.org/NET/c4dm/keys.owl#Note"]
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#FMajor"
+prefLabel = "FMajor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["major"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#F"], "wikipedia" = ["http://en.wikipedia.org/wiki/F_major"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#FMinor"
+prefLabel = "FMinor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["minor"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#F"], "wikipedia" = ["http://en.wikipedia.org/wiki/F_minor"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#FSharp"
+prefLabel = "FSharp"
+type = ["http://purl.org/NET/c4dm/keys.owl#Note"]
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#FSharpMajor"
+prefLabel = "FSharpMajor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["major"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#FSharp"], "wikipedia" = ["http://en.wikipedia.org/wiki/F-sharp_major"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#FSharpMinor"
+prefLabel = "FSharpMinor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["minor"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#FSharp"], "wikipedia" = ["http://en.wikipedia.org/wiki/F-sharp_minor"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#G"
+prefLabel = "G"
+type = ["http://purl.org/NET/c4dm/keys.owl#Note"]
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#GFlat"
+prefLabel = "GFlat"
+type = ["http://purl.org/NET/c4dm/keys.owl#Note"]
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#GFlatMajor"
+prefLabel = "GFlatMajor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["major"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#GFlat"], "wikipedia" = ["http://en.wikipedia.org/wiki/G-flat_major"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#GMajor"
+prefLabel = "GMajor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["major"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#G"], "wikipedia" = ["http://en.wikipedia.org/wiki/G_major"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#GMinor"
+prefLabel = "GMinor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["minor"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#G"], "wikipedia" = ["http://en.wikipedia.org/wiki/G_minor"] }
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#GSharp"
+prefLabel = "GSharp"
+type = ["http://purl.org/NET/c4dm/keys.owl#Note"]
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/keys.owl#GSharpMinor"
+prefLabel = "GSharpMinor"
+type = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+properties = { "mode" = ["minor"], "tonic" = ["http://purl.org/NET/c4dm/keys.owl#GSharp"], "wikipedia" = ["http://en.wikipedia.org/wiki/G-sharp_minor"] }
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/keys.owl#Key"
+prefLabel = "Key"
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/keys.owl#Note"
+prefLabel = "Note"
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/keys.owl#mode"
+prefLabel = "mode"
+domain = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+values = ["major", "minor"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/keys.owl#tonic"
+prefLabel = "tonic"
+domain = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/keys.owl#wikipedia"
+prefLabel = "wikipedia"
+range = ["http://www.w3.org/2001/XMLSchema#anyURI"]

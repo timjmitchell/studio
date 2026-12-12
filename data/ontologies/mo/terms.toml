@@ -1,0 +1,536 @@
+# The Music Ontology: the terms in scope, extracted from musicontology.rdfs by
+# `uv run scripts/ontologies.py extract mo`. Don't edit by hand: change the scope in
+# data/ontologies/sources.toml and extract again.
+# Licence: Creative Commons Attribution 1.0 (https://creativecommons.org/licenses/by/1.0/), stated in the specification's header (doc/1-header.htm in the same repository) for the specification and accompanying documentation, and not for the ontology terms
+# See NOTICE in this folder.
+
+id = "mo"
+prefix = "mo"
+namespace = ["http://purl.org/ontology/mo/"]
+scope = ["terms:AnalogSignal,Arrangement,Arranger,AudioFile,Composer,Composition,Conductor,DigitalSignal,Instrument,Instrumentation,Libretto,Listener,Lyrics,Medium,Movement,MusicArtist,MusicalExpression,MusicalItem,MusicalWork,Orchestration,Performance,Performer,Recording,RecordingSession,Score,Signal,SignalGroup,Sound,SoundEngineer,Transcription,arranged_in,arrangement_of,bitsPerSample,bpm,channels,composed_in,composer,conducted,conductor,derived_from,encodes,engineer,engineered,headliner,instrument,key,level,listened,listener,lyrics,meter,movement,movement_number,opus,performance_of,performed,performed_in,performer,produced_score,produced_signal,produced_signal_group,produced_sound,produced_work,recorded_as,recorded_in,recording_of,records,sample_rate,sampled_version,sampled_version_of,singer,tempo,text,media_type"]
+
+[provenance]
+wasDerivedFrom = "https://raw.githubusercontent.com/motools/musicontology/e36df9f9c8c6ea63e6ebcda4aef7f0833cb5c8ae/rdf/musicontology.rdfs"
+used = ["data/ontologies/mo/musicontology.rdfs"]
+generatedAtTime = 2026-12-11T18:36:40
+wasAttributedTo = "agent:ontology-import"
+actedOnBehalfOf = "Tim"
+wasGeneratedBy = "run:ontology-import/2026-12-11-mo"
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/AnalogSignal"
+prefLabel = "analogue signal"
+definition = "An analog signal."
+broader = ["http://purl.org/ontology/mo/Signal"]
+disjointWith = ["http://purl.org/ontology/mo/DigitalSignal"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/Arrangement"
+prefLabel = "arrangement"
+definition = "An arrangement event. Takes as agent the arranger, and produces a score (informational object, not the actually published score)."
+broader = ["http://purl.org/NET/c4dm/event.owl#Event"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/Arranger"
+prefLabel = "arranger"
+broader = ["http://xmlns.com/foaf/0.1/Agent"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/AudioFile"
+prefLabel = "audio file"
+definition = "An audio file, which may be available on a local file system or through http, ftp, etc."
+broader = ["http://purl.org/ontology/mo/Medium", "http://xmlns.com/foaf/0.1/Document"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/Composer"
+prefLabel = "composer"
+broader = ["http://xmlns.com/foaf/0.1/Agent"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/Composition"
+prefLabel = "composition"
+definition = "A composition event. Takes as agent the composer himself. It produces a MusicalWork, or a MusicalExpression (when the initial \"product\" is a score, for example), or both..."
+broader = ["http://purl.org/NET/c4dm/event.owl#Event"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/Conductor"
+prefLabel = "conductor"
+broader = ["http://xmlns.com/foaf/0.1/Agent"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/DigitalSignal"
+prefLabel = "digital signal"
+definition = "A digital signal"
+broader = ["http://purl.org/ontology/mo/Signal"]
+disjointWith = ["http://purl.org/ontology/mo/AnalogSignal"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/Instrument"
+prefLabel = "Instrument"
+definition = "Any of various devices or contrivances that can be used to produce musical tones or sound. Any taxonomy can be used to subsume this concept. The default one is one extracted by Ivan Herman from the Musicbrainz instrument taxonomy, conforming to SKOS. This concept holds a seeAlso link towards this taxonomy."
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/Instrumentation"
+prefLabel = "instrumentation"
+definition = "Instrumentation deals with the techniques of writing music for a specific instrument, including the limitations of the instrument, playing techniques and idiomatic handling of the instrument."
+broader = ["http://purl.org/ontology/mo/Arrangement"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/Libretto"
+prefLabel = "libretto"
+definition = "Libretto"
+broader = ["http://purl.org/ontology/mo/MusicalExpression"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/Listener"
+prefLabel = "listened"
+broader = ["http://xmlns.com/foaf/0.1/Agent"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/Lyrics"
+prefLabel = "lyrics"
+definition = "Lyrics"
+broader = ["http://purl.org/ontology/mo/MusicalExpression"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/Medium"
+prefLabel = "Medium"
+definition = "A means or instrumentality for storing or communicating musical manifestation."
+broader = ["http://purl.org/ontology/mo/MusicalItem"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/Movement"
+prefLabel = "movement"
+definition = "A movement is a self-contained part of a musical work. While individual or selected movements from a composition are sometimes performed separately, a performance of the complete work requires all the movements to be performed in succession. Often a composer attempts to interrelate the movements thematically, or sometimes in more subtle ways, in order that the individual movements exert a cumulative effect. In some forms, composers sometimes link the movements, or ask for them to be played without a pause between them."
+broader = ["http://purl.org/ontology/mo/MusicalWork"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/MusicArtist"
+prefLabel = "music artist"
+definition = "A person or a group of people (or a computer :-) ), whose musical creative work shows sensitivity and imagination"
+broader = ["http://xmlns.com/foaf/0.1/Agent"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/MusicalExpression"
+prefLabel = "musical expression"
+definition = "The intellectual or artistic realization of a work in the form of alpha-numeric, musical, or choreographic notation, sound, etc., or any combination of such forms. For example: Work #1 Franz Schubert's Trout quintet * Expression #1 the composer's score * Expression #2 sound issued from the performance by the Amadeus Quartet and Hephzibah Menuhin on piano * Expression #3 sound issued from the performance by the Cleveland Quartet and Yo-Yo Ma on the cello * . . . . The Music Ontology defines the following sub-concepts of a MusicalExpression, which should be used instead of MusicalExpression itself: Score (the result of an arrangement), Sound (produced during a performance), Signal. However, it is possible to stick to FRBR and bypass the worflow mechanism this ontology defines by using the core FRBR properties on such objects. But it is often better to use events to interconnect such expressions (allowing to go deeply into the production process - `this performer was playing this particular instrument at that particular time')."
+broader = ["http://purl.org/vocab/frbr/core#Expression"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/MusicalItem"
+prefLabel = "MusicalItem"
+definition = "A single exemplar of a musical expression. For example, it could be a single exemplar of a CD. This is normally an single object (a CD) possessed by somebody. From the FRBR final report: The entity defined as item is a concrete entity. It is in many instances a single physical object (e.g., a copy of a one-volume monograph, a single audio cassette, etc.). There are instances, however, where the entity defined as item comprises more than one physical object (e.g., a monograph issued as two separately bound volumes, a recording issued on three separate compact discs, etc.). In terms of intellectual content and physical form, an item exemplifying a manifestation is normally the same as the manifestation itself. However, variations may occur from one item to another, even when the items exemplify the same manifestation, where those variations are the result of actions external to the intent of the producer of the manifestation (e.g., damage occurring after the item was produced, binding performed by a library, etc.)."
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/MusicalWork"
+prefLabel = "musical work"
+definition = "Distinct intellectual or artistic musical creation. From the FRBR final report: A work is an abstract entity; there is no single material object one can point to as the work. We recognize the work through individual realizations or expressions of the work, but the work itself exists only in the commonality of content between and among the various expressions of the work. When we speak of Homer's Iliad as a work, our point of reference is not a particular recitation or text of the work, but the intellectual creation that lies behind all the various expressions of the work. For example: work #1 J. S. Bach's The art of the fugue"
+broader = ["http://purl.org/vocab/frbr/core#Work"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/Orchestration"
+prefLabel = "orchestration"
+definition = "Orchestration includes, in addition to instrumentation, the handling of groups of instruments and their balance and interaction."
+broader = ["http://purl.org/ontology/mo/Arrangement"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/Performance"
+prefLabel = "performance"
+definition = "A performance event. It might include as agents performers, engineers, conductors, or even listeners. It might include as factors a score, a MusicalWork, musical instruments. It might produce a sound:-)"
+broader = ["http://purl.org/NET/c4dm/event.owl#Event"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/Performer"
+prefLabel = "performer"
+broader = ["http://xmlns.com/foaf/0.1/Agent"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/Recording"
+prefLabel = "recording"
+definition = "A recording event. Takes a sound as a factor to produce a signal (analog or digital). The location of such events (if any) is the actual location of the corresponding microphone or the \"recording device\"."
+broader = ["http://purl.org/NET/c4dm/event.owl#Event"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/RecordingSession"
+prefLabel = "recording session"
+definition = "A set of performances/recordings/mastering events. This event can be decomposed in its constituent events using event:sub_event"
+broader = ["http://purl.org/NET/c4dm/event.owl#Event"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/Score"
+prefLabel = "score"
+definition = "Here, we are dealing with the informational object (the MusicalExpression), not the actually \"published\" score. This may be, for example, the product of an arrangement process."
+broader = ["http://purl.org/ontology/mo/MusicalExpression"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/Signal"
+prefLabel = "signal"
+definition = "A subclass of MusicalExpression, representing a signal, for example a master signal produced by a performance and a recording."
+broader = ["http://purl.org/ontology/mo/MusicalExpression"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/SignalGroup"
+prefLabel = "signal group"
+definition = "A musical expression representing a group of signals, for example a set of masters resulting from a whole recording/mastering session."
+broader = ["http://purl.org/ontology/mo/MusicalExpression"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/Sound"
+prefLabel = "sound"
+definition = "A subclass of MusicalExpression, representing a sound. Realisation of a MusicalWork during a musical Performance."
+broader = ["http://purl.org/NET/c4dm/event.owl#Event", "http://purl.org/ontology/mo/MusicalExpression"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/SoundEngineer"
+prefLabel = "sound engineer"
+broader = ["http://xmlns.com/foaf/0.1/Agent"]
+
+[[concept]]
+uri = "http://purl.org/ontology/mo/Transcription"
+prefLabel = "transcription"
+definition = "Transcription event"
+broader = ["http://purl.org/NET/c4dm/event.owl#Event"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/arranged_in"
+prefLabel = "arranged in"
+definition = "Associates a work to an arrangement event where it was arranged"
+subPropertyOf = ["http://purl.org/NET/c4dm/event.owl#isFactorOf"]
+domain = ["http://purl.org/ontology/mo/MusicalWork"]
+range = ["http://purl.org/ontology/mo/Arrangement"]
+inverseOf = ["http://purl.org/ontology/mo/arrangement_of"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/arrangement_of"
+prefLabel = "arrangement of"
+definition = "Associates an arrangement event to a work"
+subPropertyOf = ["http://purl.org/NET/c4dm/event.owl#factor"]
+domain = ["http://purl.org/ontology/mo/Arrangement"]
+range = ["http://purl.org/ontology/mo/MusicalWork"]
+inverseOf = ["http://purl.org/ontology/mo/arranged_in"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/bitsPerSample"
+prefLabel = "bitsPerSample"
+definition = "Associates a digital signal to the number a bits used to encode one sample. Range is xsd:int."
+domain = ["http://purl.org/ontology/mo/DigitalSignal"]
+range = ["http://www.w3.org/2001/XMLSchema#int"]
+characteristics = ["functional"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/bpm"
+prefLabel = "bpm"
+definition = "Indicates the BPM of a MusicalWork or a particular Performance Beats per minute: the pace of music measured by the number of beats occurring in 60 seconds."
+range = ["http://www.w3.org/2001/XMLSchema#float"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/channels"
+prefLabel = "channels"
+definition = "Associates a signal to the number of channels it holds (mono --> 1, stereo --> 2). Range is xsd:int."
+domain = ["http://purl.org/ontology/mo/Signal"]
+range = ["http://www.w3.org/2001/XMLSchema#int"]
+characteristics = ["functional"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/composed_in"
+prefLabel = "composed in"
+definition = "Associates a MusicalWork to the Composition event pertaining to its creation. For example, I might use this property to associate the Magic Flute to its composition event, occuring during 1782 and having as a mo:composer Mozart."
+subPropertyOf = ["http://purl.org/NET/c4dm/event.owl#producedIn"]
+domain = ["http://purl.org/ontology/mo/MusicalWork"]
+range = ["http://purl.org/ontology/mo/Composition"]
+inverseOf = ["http://purl.org/ontology/mo/produced_work"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/composer"
+prefLabel = "composer"
+definition = "Associates a composition event to the actual composer. For example, this property could link the event corresponding to the composition of the Magic Flute in 1782 to Mozart himself (who obviously has a FOAF profile:-) )."
+subPropertyOf = ["http://purl.org/NET/c4dm/event.owl#agent"]
+domain = ["http://purl.org/ontology/mo/Composition"]
+range = ["http://xmlns.com/foaf/0.1/Agent"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/conducted"
+prefLabel = "conducted"
+definition = "Relates agents to the performances they were conducting"
+subPropertyOf = ["http://purl.org/NET/c4dm/event.owl#isAgentIn", "http://purl.org/vocab/bio/0.1/event"]
+domain = ["http://xmlns.com/foaf/0.1/Agent"]
+range = ["http://purl.org/ontology/mo/Performance"]
+inverseOf = ["http://purl.org/ontology/mo/conductor"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/conductor"
+prefLabel = "conductor"
+definition = "Relates a performance to the conductor involved"
+subPropertyOf = ["http://purl.org/NET/c4dm/event.owl#agent"]
+domain = ["http://purl.org/ontology/mo/Performance"]
+range = ["http://xmlns.com/foaf/0.1/Agent"]
+inverseOf = ["http://purl.org/ontology/mo/conducted"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/derived_from"
+prefLabel = "derived from"
+definition = "A related signal from which the described signal is derived."
+subPropertyOf = ["http://purl.org/dc/terms/source"]
+domain = ["http://purl.org/ontology/mo/Signal"]
+range = ["http://purl.org/ontology/mo/Signal"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/encodes"
+prefLabel = "encodes"
+definition = "Relates a MusicalItem (a track on a particular CD, an audio file, a stream somewhere) to the signal it encodes. This is usually a lower-resolution version of the master signal (issued from a Recording event)."
+domain = ["http://purl.org/ontology/mo/MusicalItem"]
+range = ["http://purl.org/ontology/mo/Signal"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/engineer"
+prefLabel = "engineer"
+definition = "Relates a performance or a recording to the engineer involved"
+subPropertyOf = ["http://purl.org/NET/c4dm/event.owl#agent"]
+range = ["http://xmlns.com/foaf/0.1/Agent"]
+inverseOf = ["http://purl.org/ontology/mo/engineered"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/engineered"
+prefLabel = "engineered"
+definition = "Relates agents to the performances/recordings they were engineering in"
+subPropertyOf = ["http://purl.org/NET/c4dm/event.owl#isAgentIn", "http://purl.org/vocab/bio/0.1/event"]
+domain = ["http://xmlns.com/foaf/0.1/Agent"]
+inverseOf = ["http://purl.org/ontology/mo/engineer"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/headliner"
+prefLabel = "headliner"
+definition = "Relates a performance to the headliner(s) involved"
+subPropertyOf = ["http://purl.org/ontology/mo/performer"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/instrument"
+prefLabel = "instrument"
+definition = "Relates a performance to a musical instrument involved"
+subPropertyOf = ["http://purl.org/NET/c4dm/event.owl#factor"]
+domain = ["http://purl.org/ontology/mo/Performance"]
+range = ["http://purl.org/ontology/mo/Instrument"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/key"
+prefLabel = "key"
+definition = "Indicated the key used by the musicians during a performance, or the key of a MusicalWork. Any of 24 major or minor diatonic scales that provide the tonal framework for a piece of music."
+range = ["http://purl.org/NET/c4dm/keys.owl#Key"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/level"
+prefLabel = "level"
+definition = "This annotation property associates to a particular Music Ontology term the corresponding expressiveness level. These levels can be: - 1: Only editorial/Musicbrainz type information - 2: Workflow information - 3: Even decomposition This property is mainly used for specification generation."
+
+[[property]]
+uri = "http://purl.org/ontology/mo/listened"
+prefLabel = "listened"
+definition = "Relates agents to the performances they were listening in"
+subPropertyOf = ["http://purl.org/NET/c4dm/event.owl#isAgentIn", "http://purl.org/vocab/bio/0.1/event"]
+domain = ["http://xmlns.com/foaf/0.1/Agent"]
+range = ["http://purl.org/ontology/mo/Performance"]
+inverseOf = ["http://purl.org/ontology/mo/listener"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/listener"
+prefLabel = "listener"
+definition = "Relates a performance to the listener involved"
+subPropertyOf = ["http://purl.org/NET/c4dm/event.owl#agent"]
+domain = ["http://purl.org/ontology/mo/Performance"]
+range = ["http://xmlns.com/foaf/0.1/Agent"]
+inverseOf = ["http://purl.org/ontology/mo/listened"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/lyrics"
+prefLabel = "lyrics"
+definition = "Associates lyrics with a musical work"
+domain = ["http://purl.org/ontology/mo/MusicalWork"]
+range = ["http://purl.org/ontology/mo/Lyrics"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/media_type"
+prefLabel = "has media type"
+definition = "The mediatype (file format or MIME type, or physical medium) of a musical manifestation, e.g. a MP3, CD or vinyl."
+subPropertyOf = ["http://purl.org/dc/terms/format"]
+domain = ["http://purl.org/ontology/mo/MusicalManifestation"]
+range = ["http://purl.org/dc/terms/MediaType"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/meter"
+prefLabel = "meter"
+definition = "Associates a musical work or a score with its meter"
+
+[[property]]
+uri = "http://purl.org/ontology/mo/movement"
+prefLabel = "has_movement"
+definition = "Indicates that a musical work has movements"
+domain = ["http://purl.org/ontology/mo/MusicalWork"]
+range = ["http://purl.org/ontology/mo/Movement"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/movement_number"
+prefLabel = "movement number"
+definition = "Indicates the position of a movement in a musical work."
+domain = ["http://purl.org/ontology/mo/Movement"]
+range = ["http://www.w3.org/2001/XMLSchema#int"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/opus"
+prefLabel = "opus"
+definition = "Used to define a creative work, especially a musical composition numbered to designate the order of a composer's works."
+domain = ["http://purl.org/ontology/mo/MusicalWork"]
+range = ["http://www.w3.org/2000/01/rdf-schema#Literal"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/performance_of"
+prefLabel = "performance of"
+definition = "Associates a Performance to a musical work or an arrangement that is being used as a factor in it. For example, I might use this property to attach the Magic Flute musical work to a particular Performance."
+subPropertyOf = ["http://purl.org/NET/c4dm/event.owl#factor"]
+domain = ["http://purl.org/ontology/mo/Performance"]
+inverseOf = ["http://purl.org/ontology/mo/performed_in"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/performed"
+prefLabel = "performed"
+definition = "Relates agents to the performances they were performing in"
+subPropertyOf = ["http://purl.org/NET/c4dm/event.owl#isAgentIn", "http://purl.org/vocab/bio/0.1/event"]
+domain = ["http://xmlns.com/foaf/0.1/Agent"]
+range = ["http://purl.org/ontology/mo/Performance"]
+inverseOf = ["http://purl.org/ontology/mo/performer"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/performed_in"
+prefLabel = "performed in"
+definition = "Associates a Musical Work or an Score to Performances in which they were a factor. For example, I might use this property in order to associate the Magic Flute to a particular performance at the Opera Bastille last year."
+subPropertyOf = ["http://purl.org/NET/c4dm/event.owl#isFactorOf"]
+range = ["http://purl.org/ontology/mo/Performance"]
+inverseOf = ["http://purl.org/ontology/mo/performance_of"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/performer"
+prefLabel = "performer"
+definition = "Relates a performance to the performers involved"
+subPropertyOf = ["http://purl.org/NET/c4dm/event.owl#agent"]
+domain = ["http://purl.org/ontology/mo/Performance"]
+range = ["http://xmlns.com/foaf/0.1/Agent"]
+inverseOf = ["http://purl.org/ontology/mo/performed"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/produced_score"
+prefLabel = "produced score"
+definition = "Associates an arrangement or a composition event to a score product (score here does not refer to a published score, but more an abstract arrangement of a particular work)."
+subPropertyOf = ["http://purl.org/NET/c4dm/event.owl#product"]
+range = ["http://purl.org/ontology/mo/Score"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/produced_signal"
+prefLabel = "produced signal"
+definition = "Associates a Recording to the outputted signal."
+subPropertyOf = ["http://purl.org/NET/c4dm/event.owl#product"]
+domain = ["http://purl.org/ontology/mo/Recording"]
+range = ["http://purl.org/ontology/mo/Signal"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/produced_signal_group"
+prefLabel = "produced signal group"
+definition = "Associates a recording session with a group of master signals produced by it."
+subPropertyOf = ["http://purl.org/NET/c4dm/event.owl#product"]
+domain = ["http://purl.org/ontology/mo/RecordingSession"]
+range = ["http://purl.org/ontology/mo/SignalGroup"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/produced_sound"
+prefLabel = "produced sound"
+definition = "Associates a Performance to a physical Sound that is being produced by it."
+subPropertyOf = ["http://purl.org/NET/c4dm/event.owl#product"]
+domain = ["http://purl.org/ontology/mo/Performance"]
+range = ["http://purl.org/ontology/mo/Sound"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/produced_work"
+prefLabel = "produced work"
+definition = "Associates a composition event to the produced MusicalWork. For example, this property could link the event corresponding to the composition of the Magic Flute in 1782 to the Magic Flute musical work itself. This musical work can then be used in particular performances."
+subPropertyOf = ["http://purl.org/NET/c4dm/event.owl#product"]
+domain = ["http://purl.org/ontology/mo/Composition"]
+range = ["http://purl.org/ontology/mo/MusicalWork"]
+inverseOf = ["http://purl.org/ontology/mo/composed_in"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/recorded_as"
+prefLabel = "recorded as"
+definition = "This is a shortcut property, allowing to bypass all the Sound/Recording steps. This property allows to directly link a Performance to the recorded Signal. This is recommended for \"normal\" users. However, advanced users wanting to express things such as the location of the microphone will have to create this shortcut as well as the whole workflow, in order to let the \"normal\" users access simply the, well, simple information:-) ."
+domain = ["http://purl.org/ontology/mo/Performance"]
+range = ["http://purl.org/ontology/mo/Signal"]
+inverseOf = ["http://purl.org/ontology/mo/records"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/recorded_in"
+prefLabel = "recorded in"
+definition = "Associates a physical Sound to a Recording event where it is being used in order to produce a signal. For example, I might use this property to associate the sound produced by a particular performance of the magic flute to a given recording, done using my cell-phone."
+subPropertyOf = ["http://purl.org/NET/c4dm/event.owl#isFactorOf"]
+domain = ["http://purl.org/ontology/mo/Sound"]
+range = ["http://purl.org/ontology/mo/Recording"]
+inverseOf = ["http://purl.org/ontology/mo/recording_of"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/recording_of"
+prefLabel = "recorded sound"
+definition = "Associates a Recording event to a physical Sound being recorded. For example, I might use this property to associate a given recording, done using my cell phone, to the sound produced by a particular performance of the magic flute."
+subPropertyOf = ["http://purl.org/NET/c4dm/event.owl#factor"]
+domain = ["http://purl.org/ontology/mo/Recording"]
+range = ["http://purl.org/ontology/mo/Sound"]
+inverseOf = ["http://purl.org/ontology/mo/recorded_in"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/records"
+prefLabel = "records"
+definition = "This is the inverse of the shortcut property recordedAs, allowing to relate directly a performance to a signal."
+domain = ["http://purl.org/ontology/mo/Signal"]
+range = ["http://purl.org/ontology/mo/Performance"]
+inverseOf = ["http://purl.org/ontology/mo/recordedAs"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/sample_rate"
+prefLabel = "sample_rate"
+definition = "Associates a digital signal to its sample rate. It might be easier to express it this way instead of defining a timeline map:-) Range is xsd:float."
+domain = ["http://purl.org/ontology/mo/DigitalSignal"]
+range = ["http://www.w3.org/2001/XMLSchema#float"]
+characteristics = ["functional"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/sampled_version"
+prefLabel = "sampled version"
+definition = "Associates an analog signal with a sampled version of it"
+domain = ["http://purl.org/ontology/mo/AnalogSignal"]
+range = ["http://purl.org/ontology/mo/DigitalSignal"]
+inverseOf = ["http://purl.org/ontology/mo/sampled_version_of"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/sampled_version_of"
+prefLabel = "sampled version of"
+definition = "Associates a digital signal with the analog version of it"
+subPropertyOf = ["http://purl.org/ontology/mo/derived_from"]
+domain = ["http://purl.org/ontology/mo/DigitalSignal"]
+range = ["http://purl.org/ontology/mo/AnalogSignal"]
+inverseOf = ["http://purl.org/ontology/mo/sampled_version"]
+characteristics = ["functional"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/singer"
+prefLabel = "singer"
+definition = "Relates a performance to an involved singer"
+subPropertyOf = ["http://purl.org/ontology/mo/performer"]
+domain = ["http://purl.org/ontology/mo/Performance"]
+range = ["http://xmlns.com/foaf/0.1/Agent"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/tempo"
+prefLabel = "tempo"
+definition = "Rate of speed or pace of music. Tempo markings are traditionally given in Italian; common markings include: grave (solemn; very, very slow); largo (broad; very slow); adagio (quite slow); andante (a walking pace); moderato (moderate); allegro (fast; cheerful); vivace (lively); presto (very fast); accelerando (getting faster); ritardando (getting slower); and a tempo (in time; returning to the original pace)."
+range = ["http://www.w3.org/2001/XMLSchema#string"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/text"
+prefLabel = "text"
+definition = "Associates lyrics with their text."
+domain = ["http://purl.org/ontology/mo/Lyrics"]

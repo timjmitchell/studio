@@ -1,0 +1,17 @@
+The original file in this folder, event.rdf, is copied unmodified from the Event Ontology's
+repository. terms.toml is derived from it.
+
+Source:    The Event Ontology, Revision 1.01
+Original:  https://github.com/motools/eventontology/blob/a03b03a171ec48379f0d03c43b144ca8caf5b1c7/rdf/event.rdf
+sha256:    d03ff6cc50e3f93a420fdc2f59221c59f91284735299dc0c29ca746f7254d548
+Namespace: http://purl.org/NET/c4dm/event.owl# (the namespace no longer resolves)
+
+Copyright © 2007 Yves Raimond and Samer Abdallah, Centre for Digital Music, Queen Mary,
+University of London.
+
+Licensed under a Creative Commons Attribution 3.0 licence:
+https://creativecommons.org/licenses/by/3.0/, as the specification states for "the Event
+Ontology and accompanying documentation in RDF".
+
+Changes: none to the original file. terms.toml holds a subset of its terms (the scope in
+data/ontologies/sources.toml), reformatted as TOML.

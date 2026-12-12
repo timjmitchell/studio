@@ -23,9 +23,14 @@ Usage:
     uv run scripts/ontologies.py show FILE|ID TERM
         one term, named by local name or exact label: its fields, every chain of parents to the
         top, and its children, each with its label; for drilling into a source's hierarchy
+    uv run scripts/ontologies.py compare A B
+        compare two copies of one source (a repository's and an archive's) term by term: kind,
+        label, parents, definition and an individual's type; exit 1 if they differ
     uv run scripts/ontologies.py extract ID [--scope SCOPE ...] [--run RUN]
         write data/ontologies/<id>/terms.toml for the chosen scope; with no --scope it uses
-        the registry's scope. RUN is the run id for wasGeneratedBy
+        the registry's scope. RUN is the run id for wasGeneratedBy. Classes and concepts become
+        [[concept]], properties [[property]], and individuals (Keys' CMajor, Chord's min7)
+        [[individual]], with their type and their values for the properties in scope
     uv run scripts/ontologies.py extract FILE --scope SCOPE [...]
         a dry run on a download that isn't registered yet: list the terms the scope selects,
         by kind and local name, and write nothing
@@ -87,13 +92,14 @@ SKOS = Namespace("http://www.w3.org/2004/02/skos/core#")
 DCT = Namespace("http://purl.org/dc/terms/")
 DC = Namespace("http://purl.org/dc/elements/1.1/")
 LINKML = Namespace("https://w3id.org/linkml/")
+VANN = Namespace("http://purl.org/vocab/vann/")
 
 REGISTRY_FIELDS = ("id", "name", "url", "licence", "version", "fetched", "format", "scope", "prefix")
 LINKML_SUFFIXES = {".yaml", ".yml"}
 MB_INSTRUMENT = "https://musicbrainz.org/instrument/"
 MB_TYPE = "urn:uuid:"
 CC0 = "https://creativecommons.org/publicdomain/zero/1.0/"
-FORMATS = {".rdf": "xml", ".owl": "xml", ".xml": "xml", ".ttl": "turtle", ".nt": "nt", ".jsonld": "json-ld", ".n3": "n3"}
+FORMATS = {".rdf": "xml", ".rdfs": "xml", ".owl": "xml", ".xml": "xml", ".ttl": "turtle", ".nt": "nt", ".jsonld": "json-ld", ".n3": "n3"}
 ACCEPT = "application/rdf+xml, text/turtle;q=0.9, application/ld+json;q=0.8, */*;q=0.1"
 
 CLASS_TYPES = {OWL.Class, RDFS.Class}
@@ -367,10 +373,16 @@ class Source:
             self.ns = sorted(n for n in counts if n.rstrip("#/:") in onts)
             if not self.ns and counts:
                 self.ns = [counts.most_common(1)[0][0]]
-        bound = {str(n) for _, n in g.namespaces()}
+            # A namespace under a chosen one counts too: Chord keeps its notes in chord/note/.
+            self.ns = sorted({n for n in counts for m in self.ns if n == m or n.startswith(m.rstrip("#/") + "/")})
+        # A default xmlns ("") doesn't count as a prefix: Timeline and Keys bind only that.
+        bound = {str(n) for p, n in g.namespaces() if p}
+        preferred = {str(o).rstrip("#/:"): str(v) for o in g.subjects(RDF.type, OWL.Ontology)
+                     for v in g.objects(o, VANN.preferredNamespacePrefix)}
         for n in self.ns:
             if n not in bound:  # SKOS-XL binds no prefix for itself: skos-xl# → skosxl
-                g.bind(re.sub(r"[^a-z0-9]", "", n.rstrip("#/").rsplit("/", 1)[-1].lower()), n)
+                name = re.sub(r"\.(owl|rdfs?|ttl|n3)$", "", n.rstrip("#/").rsplit("/", 1)[-1].lower())
+                g.bind(preferred.get(n.rstrip("#/:")) or re.sub(r"[^a-z0-9]", "", name), n, override=True)
         self.terms = sorted(s for s in typed if split(str(s))[0] in self.ns)
         self.kind = {t: self._kind(t) for t in self.terms}
         self.parents = {t: self._parents(t) for t in self.terms}
@@ -536,6 +548,8 @@ def cmd_show(args) -> int:
 
     print(f"{name(t)} ({src.kind[t]})")
     print(f"  uri: {t}")
+    if src.kind[t] == "individual":
+        print(f"  type: {', '.join(sorted(name(o) for o in g.objects(t, RDF.type) if isinstance(o, URIRef))) or 'none'}")
     for p in sorted({p for _, p, _ in g.triples((t, None, None))} - {RDF.type}, key=str):
         vals = sorted(str(o) if isinstance(o, Literal) else name(o) for o in g.objects(t, p) if not isinstance(o, BNode))
         if vals and p not in (SKOS.broader, RDFS.subClassOf, RDFS.subPropertyOf):
@@ -630,6 +644,27 @@ def dry_run(path: Path, scope: list[str]) -> int:
     return 0
 
 
+def individual(g: Graph, t, chosen: set) -> list[str]:
+    """One [[individual]]: its type, and its values for the properties in scope. A value that is
+    an anonymous node (Chord's interval formulas) is left out: only named terms and literals."""
+    lines = ["", "[[individual]]", f"uri = {toml_str(t)}",
+             f"prefLabel = {toml_str(text(g, t, LABELS) or split(str(t))[1])}"]
+    if d := text(g, t, (SKOS.definition, RDFS.comment, DCT.description)):
+        lines.append(f"definition = {toml_str(d)}")
+    if types := sorted(o for o in g.objects(t, RDF.type) if isinstance(o, URIRef) and o != OWL.NamedIndividual):
+        lines.append(f"type = {toml_list(types)}")
+    vals = {}
+    preds = sorted({p for p in g.predicates(t, None) if p in chosen}, key=str)
+    names = Counter(split(str(p))[1] for p in preds)
+    for p in preds:
+        if v := sorted(str(o) for o in g.objects(t, p) if not isinstance(o, BNode)):
+            # Key by local name, or by the full URI when two properties share one.
+            vals[split(str(p))[1] if names[split(str(p))[1]] == 1 else str(p)] = v
+    if vals:
+        lines.append("properties = { " + ", ".join(f"{toml_str(k)} = {toml_list(v)}" for k, v in vals.items()) + " }")
+    return lines
+
+
 def cmd_extract(args) -> int:
     if Path(args.id).expanduser().is_file():
         if not args.scope:
@@ -669,6 +704,9 @@ def cmd_extract(args) -> int:
     ]
     for t in chosen:
         k = src.kind[t]
+        if k == "individual":
+            lines += individual(g, t, set(chosen))
+            continue
         if k not in ("class", "concept", "property"):
             continue
         table = "property" if k == "property" else "concept"
@@ -706,8 +744,10 @@ def cmd_extract(args) -> int:
     out = ONTOLOGIES / e["id"] / "terms.toml"
     out.write_text("\n".join(lines) + "\n")
     tomllib.loads(out.read_text())  # the file must parse
-    n = Counter("property" if src.kind[t] == "property" else "concept" for t in chosen if src.kind[t] in ("class", "concept", "property"))
-    print(f"wrote {out.relative_to(ROOT)}: {n['concept']} concepts, {n['property']} properties, scope {scope}")
+    n = Counter({"property": "property", "individual": "individual"}.get(src.kind[t], "concept") for t in chosen
+                if src.kind[t] in ("class", "concept", "property", "individual"))
+    print(f"wrote {out.relative_to(ROOT)}: {n['concept']} concepts, {n['property']} properties, "
+          f"{n['individual']} individuals, scope {scope}")
     return 0
 
 
@@ -717,6 +757,35 @@ def cmd_list(_args) -> int:
         print(f"{e['id']:<12} {e.get('version', '?'):<12} fetched {e.get('fetched', '?')}  {e.get('name', '')}"
               + (f"  (missing: {', '.join(missing)})" if missing else ""))
     return 0
+
+
+def cmd_compare(args) -> int:
+    """Two copies of one source, term by term: kind, label, parents, definition and, for an
+    individual, its type. Exit 1 if they differ."""
+    def rows(path: Path) -> dict:
+        g = load_graph([resolve(path)])
+        src = Source(g)
+        out = {}
+        for t in src.terms:
+            if src.kind[t] == "ontology":
+                continue
+            types = sorted(str(o) for o in g.objects(t, RDF.type) if isinstance(o, URIRef)) if src.kind[t] == "individual" else []
+            out[str(t)] = {"kind": src.kind[t], "label": text(g, t, LABELS), "parents": [str(p) for p in src.parents[t]],
+                           "definition": " ".join(text(g, t, DEFINITIONS).split()), "type": types}
+        return out
+    a, b = rows(args.a), rows(args.b)
+    only_a, only_b = sorted(a.keys() - b.keys()), sorted(b.keys() - a.keys())
+    changed = {t: [f for f in a[t] if a[t][f] != b[t][f]] for t in sorted(a.keys() & b.keys())}
+    changed = {t: fs for t, fs in changed.items() if fs}
+    print(f"{len(a)} terms in {args.a}, {len(b)} in {args.b}; {len(a.keys() & b.keys()) - len(changed)} the same")
+    for t in only_a:
+        print(f"  only in the first: {t}")
+    for t in only_b:
+        print(f"  only in the second: {t}")
+    for t, fs in changed.items():
+        for f in fs:
+            print(f"  {t} {f}:\n    first:  {str(a[t][f])[:200]}\n    second: {str(b[t][f])[:200]}")
+    return 1 if only_a or only_b or changed else 0
 
 
 def main() -> int:
@@ -734,6 +803,9 @@ def main() -> int:
     sh = sub.add_parser("show")
     sh.add_argument("source")
     sh.add_argument("term")
+    c = sub.add_parser("compare")
+    c.add_argument("a")
+    c.add_argument("b")
     x = sub.add_parser("extract")
     x.add_argument("id")
     x.add_argument("--scope", action="append")
@@ -741,7 +813,8 @@ def main() -> int:
     args = ap.parse_args()
     if args.cmd == "fetch" and args.url and not args.dest:
         ap.error("--url needs --dest")
-    return {"list": cmd_list, "fetch": cmd_fetch, "analyse": cmd_analyse, "extract": cmd_extract, "show": cmd_show}[args.cmd](args)
+    return {"list": cmd_list, "fetch": cmd_fetch, "analyse": cmd_analyse, "extract": cmd_extract, "show": cmd_show,
+            "compare": cmd_compare}[args.cmd](args)
 
 
 if __name__ == "__main__":

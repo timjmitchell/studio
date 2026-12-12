@@ -68,8 +68,10 @@ The import brings in only the scope Tim chose.
 - `uv run scripts/ontologies.py extract ID --scope …` writes `data/ontologies/<id>/terms.toml`.
   It holds one `[[concept]]` per class or concept, with `uri`, `prefLabel`, `definition` and
   `broader`, and one `[[property]]` per property, with `subPropertyOf`, `domain`, `range`,
-  `inverseOf` and `characteristics` where the source gives them, for the chosen scope only. A
-  property also carries `required`, `multivalued` and `values` (the values it allows), and a term
+  `inverseOf` and `characteristics` where the source gives them, and one `[[individual]]` per
+  individual, such as a key or a chord quality, with its `type` and its `properties`: its values
+  for the properties in scope, as named terms or literals, leaving out anonymous parts such as
+  Chord's interval formulas. All of this is for the chosen scope only. A property also carries `required`, `multivalued` and `values` (the values it allows), and a term
   carries `equivalentProperty` or `equivalentClass` for a URI it borrows, where the source gives
   them.
   - It uses `rdflib` for RDF. It reads a LinkML schema, such as the SSSOM spec's own YAML, into
@@ -350,8 +352,27 @@ have separate checklists, so sessions running side by side don't edit the same l
     analysis, in `docs/research/ontologies/musicbrainz-instrument-analysis.md`. The third run
     needed four skill changes and two script changes, so the skill is still a draft. The record
     is `data/runs/ontology-import/2026-12-11-musicbrainz-instrument.toml`.
-- [ ] Queen Mary archives: searched, then imported or listed as not found, observability record written
+- [x] Queen Mary archives: searched, then imported or listed as not found, observability record written
+  - 2026-12-11 · SD · branch `sd-import-queen-mary` · commits `46dac3f` (MO), `fcc78f6` (Event),
+    `62a2f39` (Timeline), `c935b28` (Keys), `e6a8261` (Chord), `ee2849e` (Multitrack), `76672fd`
+    (analysis). The original sites are down, so each file comes from the publishers' GitHub
+    repositories, pinned by commit, and was checked against what the namespace served (Wayback
+    captures and LOV harvests): Event and Multitrack are byte-identical, the rest match term for
+    term. The Studio Ontology was not found apart from its Multitrack module: no file for its
+    device, connectivity, mixer, microphone, signal-processing, edit or studio modules exists
+    anywhere searched. MO, Event, Timeline and Chord are CC BY; Keys and Multitrack state no
+    licence and are kept under the motools SourceForge project's BSD License, at Tim's choice.
+    Scopes: MO's production workflow (74 of 239, without the release layer, with `media_type`), Event without its
+    inverses (10 of 21), and all of Timeline (66), Keys (53), Chord (61, with its notes) and
+    Multitrack (30). `extract` now writes individuals (keys, notes, chord qualities). Tim judged
+    the scope on each source's merits, not on matches. The walk-through produced his definitions
+    of signal (live only), sound, transducer, recording and interval, and an open question on
+    where performance ends, all in `docs/research/ontologies/queen-mary-analysis.md`. The fourth
+    run needed seven skill changes and three script changes, so the skill is still a draft. The
+    record is `data/runs/ontology-import/2026-12-11-mo.toml`.
 - [ ] `vocab.py check` resolves concepts.toml matches against the local terms, and the count is noted here
+  - 2026-12-11 · SD · not started. After SD, 25 of the 36 distinct Queen Mary match terms in
+    concepts.toml have a local term. The 11 that don't are the Studio Ontology terms with no file.
 
 ### 7.2 device-capture tools
 
@@ -422,3 +443,9 @@ have separate checklists, so sessions running side by side don't edit the same l
   no RDF. `terms.toml` gains `altLabel` and `exactMatch`, a scope can name a term by its label,
   and `show ID TERM` prints one term with its parent chains. Tim agreed on 2026-12-11. Changed
   §1.2.
+- 2026-12-11 · SD · `terms.toml` gains `[[individual]]`, with `type` and `properties`, because
+  the Keys and Chord ontologies hold most of their terms as individuals (keys, notes, chord
+  qualities), and `extract` dropped them. Each individual is its own entry; its links to other
+  named terms are kept, and anonymous nested parts (Chord's interval formulas) are left out. The
+  analysis counts a namespace under the source's own, as Chord's notes are in `chord/note/`. Tim
+  agreed on 2026-12-11. Changed §1.2.
