@@ -1,0 +1,417 @@
+# The Timeline Ontology: the terms in scope, extracted from timeline.rdf by
+# `uv run scripts/ontologies.py extract timeline`. Don't edit by hand: change the scope in
+# data/ontologies/sources.toml and extract again.
+# Licence: Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/), stated in the specification (doc/1-intro.htm in the same repository) for the ontology and its documentation in RDF
+# See NOTICE in this folder.
+
+id = "timeline"
+prefix = "tl"
+namespace = ["http://purl.org/NET/c4dm/timeline.owl#"]
+scope = ["all"]
+
+[provenance]
+wasDerivedFrom = "https://raw.githubusercontent.com/motools/timelineontology/3528020fcd444b4d763bfdb9afb3bae6fa81413d/rdf/timeline.rdf"
+used = ["data/ontologies/timeline/timeline.rdf"]
+generatedAtTime = 2026-12-11T17:58:35
+wasAttributedTo = "agent:ontology-import"
+actedOnBehalfOf = "Tim"
+wasGeneratedBy = "run:ontology-import/2026-12-11-mo"
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#AbstractInstant"
+prefLabel = "abstract instant"
+definition = "An instant defined on an abstract timeline"
+broader = ["http://purl.org/NET/c4dm/timeline.owl#Instant"]
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#AbstractInterval"
+prefLabel = "abstract interval"
+definition = "An interval defined on an abstract time-line."
+broader = ["http://purl.org/NET/c4dm/timeline.owl#Interval"]
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#AbstractTimeLine"
+prefLabel = "abstract timeline"
+definition = "Abstract time lines may be used as a backbone for Score, Works, ... This allows for TimeLine maps to relate works to a given performance (this part was played at this time)."
+broader = ["http://purl.org/NET/c4dm/timeline.owl#TimeLine"]
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#ContinuousTimeLine"
+prefLabel = "continuous timeline"
+definition = "A continuous timeline, like the universal one, or the one backing an analog signal"
+broader = ["http://purl.org/NET/c4dm/timeline.owl#TimeLine"]
+disjointWith = ["http://purl.org/NET/c4dm/timeline.owl#DiscreteTimeLine"]
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#DiscreteInstant"
+prefLabel = "discrete instant"
+definition = "An instant defined on a discrete timeline"
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#DiscreteInterval"
+prefLabel = "discrete interval"
+definition = "An interval defined on a discrete timeline, like the one backing a digital signal"
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#DiscreteTimeLine"
+prefLabel = "discrete time line"
+definition = "A discrete time line (like the time line backing a digital signal"
+broader = ["http://purl.org/NET/c4dm/timeline.owl#TimeLine"]
+disjointWith = ["http://purl.org/NET/c4dm/timeline.owl#ContinuousTimeLine"]
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#Instant"
+prefLabel = "instant"
+definition = "An instant (same as in OWL-Time)"
+equivalentClass = ["http://www.w3.org/2006/time#Instant"]
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#Interval"
+prefLabel = "interval"
+definition = "An interval (same as in OWL-Time). Allen's relationships are defined in OWL-Time."
+equivalentClass = ["http://www.w3.org/2006/time#ProperInterval"]
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#OriginMap"
+prefLabel = "origin map"
+definition = "A timeline map linking a physical timeline to a relative one (originating at some point on the physical timeline)"
+broader = ["http://purl.org/NET/c4dm/timeline.owl#TimeLineMap"]
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#PhysicalTimeLine"
+prefLabel = "physical timeline"
+definition = "A \"physical\" time-line (the universal time line (UTC)) is an instance of this class. Other time zones consists in instances of this class as well, with a \"shifting\" time line map relating them to the universal time line map."
+broader = ["http://purl.org/NET/c4dm/timeline.owl#ContinuousTimeLine"]
+disjointWith = ["http://purl.org/NET/c4dm/timeline.owl#RelativeTimeLine"]
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#RelativeInstant"
+prefLabel = "relative instant"
+definition = "An instant defined on a relative timeline"
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#RelativeInterval"
+prefLabel = "relative interval"
+definition = "an interval defined on a relative timeline"
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#RelativeTimeLine"
+prefLabel = "relative timeline"
+definition = "Semi infinite time line...canonical coordinate system --> adressed through xsd:duration since the instant 0."
+broader = ["http://purl.org/NET/c4dm/timeline.owl#ContinuousTimeLine"]
+disjointWith = ["http://purl.org/NET/c4dm/timeline.owl#PhysicalTimeLine"]
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#ShiftMap"
+prefLabel = "shift map"
+definition = "a map just shifting one timeline to another"
+broader = ["http://purl.org/NET/c4dm/timeline.owl#TimeLineMap"]
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#TimeLine"
+prefLabel = "timeline"
+definition = "Represents a linear and coherent piece of time -- can be either abstract (such as the one behind a score) or concrete (such as the universal time line). Two timelines can be mapped using timeline maps."
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#TimeLineMap"
+prefLabel = "timeline map"
+definition = "Allows to map two time lines together"
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#UTInstant"
+prefLabel = "instant on the universal timeline"
+definition = "This concept expresses that an instant defined on the universal timeline must be associated to a dateTime value"
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#UTInterval"
+prefLabel = "universal timeline interval"
+definition = "an interval defined on the universal time line"
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#UniformSamplingMap"
+prefLabel = "uniform sampling map"
+definition = "Describe the relation between a continuous time-line and its sampled equivalent"
+broader = ["http://purl.org/NET/c4dm/timeline.owl#TimeLineMap"]
+disjointWith = ["http://purl.org/NET/c4dm/timeline.owl#UniformSamplingWindowingMap", "http://purl.org/NET/c4dm/timeline.owl#UniformWindowingMap"]
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#UniformSamplingWindowingMap"
+prefLabel = "Uniform sampling and windowing map"
+definition = "Describes the relation between a continuous time-line, and a time-line that corresponds to its sampled and windowed equivalent"
+broader = ["http://purl.org/NET/c4dm/timeline.owl#TimeLineMap"]
+disjointWith = ["http://purl.org/NET/c4dm/timeline.owl#UniformSamplingMap", "http://purl.org/NET/c4dm/timeline.owl#UniformWindowingMap"]
+
+[[concept]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#UniformWindowingMap"
+prefLabel = "uniform windowing map"
+definition = "Describes the relation between a discrete time line and its windowed equivalent"
+broader = ["http://purl.org/NET/c4dm/timeline.owl#TimeLineMap"]
+disjointWith = ["http://purl.org/NET/c4dm/timeline.owl#UniformSamplingMap", "http://purl.org/NET/c4dm/timeline.owl#UniformSamplingWindowingMap"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#after"
+prefLabel = "after"
+equivalentProperty = ["http://www.w3.org/2006/time#intervalAfter"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#at"
+prefLabel = "at"
+definition = "refers to a point or an interval on the time line, through an explicit datatype"
+characteristics = ["functional"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#atDate"
+prefLabel = "at (date)"
+definition = "A subproperty of :at, allowing to address a date (beginning of it for an instant, all of it for an interval)"
+subPropertyOf = ["http://purl.org/NET/c4dm/timeline.owl#at"]
+range = ["http://www.w3.org/2001/XMLSchema#date"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#atDateTime"
+prefLabel = "at date/time"
+definition = "This property links an instant defined on the universal time line to an XSD date/time value"
+subPropertyOf = ["http://purl.org/NET/c4dm/timeline.owl#at"]
+range = ["http://www.w3.org/2001/XMLSchema#dateTime"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#atDuration"
+prefLabel = "at (duration)"
+definition = "A property enabling to adress a time point P through the duration of the interval [0,P] on a continuous timeline"
+subPropertyOf = ["http://purl.org/NET/c4dm/timeline.owl#at"]
+range = ["http://www.w3.org/2001/XMLSchema#duration"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#atInt"
+prefLabel = "at (integer)"
+definition = "A subproperty of :at, having as a specific range xsd:int"
+subPropertyOf = ["http://purl.org/NET/c4dm/timeline.owl#at"]
+range = ["http://www.w3.org/2001/XMLSchema#int"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#atReal"
+prefLabel = "at (real)"
+definition = "subproperty of :at, having xsd:float as a range"
+subPropertyOf = ["http://purl.org/NET/c4dm/timeline.owl#at"]
+range = ["http://www.w3.org/2001/XMLSchema#float"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#atYear"
+prefLabel = "at (year)"
+definition = "A subproperty of :at, allowing to address a year (beginning of it for an instant, all of it for an interval)"
+subPropertyOf = ["http://purl.org/NET/c4dm/timeline.owl#at"]
+range = ["http://www.w3.org/2001/XMLSchema#gYear"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#atYearMonth"
+prefLabel = "at (year/month)"
+definition = "A subproperty of :at, allowing to address a year/month (beginning of it for an instant, all of it for an interval)"
+subPropertyOf = ["http://purl.org/NET/c4dm/timeline.owl#at"]
+range = ["http://www.w3.org/2001/XMLSchema#gYearMonth"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#before"
+prefLabel = "before"
+equivalentProperty = ["http://www.w3.org/2006/time#intervalBefore"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#beginsAt"
+prefLabel = "beginsAt"
+equivalentProperty = ["http://purl.org/NET/c4dm/timeline.owl#start"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#beginsAtDateTime"
+prefLabel = "begins at (date/time)"
+definition = "A subproperty of :beginsAt, allowing to address the beginning of an interval as a date/time"
+subPropertyOf = ["http://purl.org/NET/c4dm/timeline.owl#start"]
+range = ["http://www.w3.org/2001/XMLSchema#dateTime"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#beginsAtDuration"
+prefLabel = "begins at (xsd:duration)"
+definition = "A property enabling to adress a start time point P of an interval [P,E] through the duration of the interval [0,P] on a continuous timeline"
+subPropertyOf = ["http://purl.org/NET/c4dm/timeline.owl#start"]
+range = ["http://www.w3.org/2001/XMLSchema#duration"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#beginsAtInt"
+prefLabel = "begins at (integer)"
+definition = "A subproperty of :beginsAt, having xsd:int as a range"
+subPropertyOf = ["http://purl.org/NET/c4dm/timeline.owl#start"]
+range = ["http://www.w3.org/2001/XMLSchema#int"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#contains"
+prefLabel = "contains"
+equivalentProperty = ["http://www.w3.org/2006/time#intervalContains"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#delay"
+prefLabel = "delay"
+definition = "associate a shift map to a particular delay"
+domain = ["http://purl.org/NET/c4dm/timeline.owl#ShiftMap"]
+characteristics = ["functional"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#domainTimeLine"
+prefLabel = "domain timeline"
+definition = "associates a timeline map to its domain timeline"
+domain = ["http://purl.org/NET/c4dm/timeline.owl#TimeLineMap"]
+range = ["http://purl.org/NET/c4dm/timeline.owl#TimeLine"]
+characteristics = ["functional"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#duration"
+prefLabel = "duration"
+definition = "the duration of a time interval"
+domain = ["http://purl.org/NET/c4dm/timeline.owl#Interval"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#durationInt"
+prefLabel = "duration (integer)"
+definition = "A subproperty of :duration, having xsd:int as a range"
+subPropertyOf = ["http://purl.org/NET/c4dm/timeline.owl#duration"]
+range = ["http://www.w3.org/2001/XMLSchema#int"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#durationXSD"
+prefLabel = "duration (xsd:duration)"
+definition = "A subproperty of :duration, having xsd:duration as a range"
+subPropertyOf = ["http://purl.org/NET/c4dm/timeline.owl#duration"]
+range = ["http://www.w3.org/2001/XMLSchema#duration"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#during"
+prefLabel = "during"
+equivalentProperty = ["http://www.w3.org/2006/time#intervalDuring"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#end"
+prefLabel = "ends at"
+definition = "refers to the end of a time interval, through an explicit datatype. time:hasEnd can be used as well, if you want to associate the end of the interval to an explicit time point resource"
+domain = ["http://purl.org/NET/c4dm/timeline.owl#Interval"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#endsAt"
+prefLabel = "endsAt"
+equivalentProperty = ["http://purl.org/NET/c4dm/timeline.owl#end"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#endsAtDateTime"
+prefLabel = "ends at (date/time)"
+definition = "A subproperty of :endsAt, allowing to address the end of an interval as a date/time"
+subPropertyOf = ["http://purl.org/NET/c4dm/timeline.owl#end"]
+range = ["http://www.w3.org/2001/XMLSchema#dateTime"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#endsAtDuration"
+prefLabel = "ends at (xsd:duration)"
+definition = "A property enabling to adress an end time point P of an interval [S,P] through the duration of the interval [0,P] on a continuous timeline"
+subPropertyOf = ["http://purl.org/NET/c4dm/timeline.owl#end"]
+range = ["http://www.w3.org/2001/XMLSchema#duration"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#endsAtInt"
+prefLabel = "ends at (integer)"
+definition = "A subproperty of :endsAt, having xsd:int as a range"
+subPropertyOf = ["http://purl.org/NET/c4dm/timeline.owl#end"]
+range = ["http://www.w3.org/2001/XMLSchema#int"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#equals"
+prefLabel = "equals"
+equivalentProperty = ["http://www.w3.org/2006/time#intervalEquals"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#finishedBy"
+prefLabel = "finishedBy"
+equivalentProperty = ["http://www.w3.org/2006/time#intervalFinishedBy"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#finishes"
+prefLabel = "finishes"
+equivalentProperty = ["http://www.w3.org/2006/time#intervalFinishes"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#hopSize"
+prefLabel = "hop size"
+definition = "hop size, associated to a uniform windowing map"
+range = ["http://www.w3.org/2001/XMLSchema#int"]
+characteristics = ["functional"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#meets"
+prefLabel = "meets"
+equivalentProperty = ["http://www.w3.org/2006/time#intervalMeets"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#metBy"
+prefLabel = "metBy"
+equivalentProperty = ["http://www.w3.org/2006/time#intervalMetBy"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#onTimeLine"
+prefLabel = "onTimeLine"
+equivalentProperty = ["http://purl.org/NET/c4dm/timeline.owl#timeline"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#origin"
+prefLabel = "origin"
+definition = "associate an origin map to its origin on the domain physical timeline"
+domain = ["http://purl.org/NET/c4dm/timeline.owl#OriginMap"]
+range = ["http://www.w3.org/2001/XMLSchema#dateTime"]
+characteristics = ["functional"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#overlappedBy"
+prefLabel = "overlappedBy"
+equivalentProperty = ["http://www.w3.org/2006/time#intervalOverlappedBy"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#overlaps"
+prefLabel = "overlaps"
+equivalentProperty = ["http://www.w3.org/2006/time#intervalOverlaps"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#rangeTimeLine"
+prefLabel = "range timeline"
+definition = "associates a timeline map to its range timeline"
+domain = ["http://purl.org/NET/c4dm/timeline.owl#TimeLineMap"]
+range = ["http://purl.org/NET/c4dm/timeline.owl#TimeLine"]
+characteristics = ["functional"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#sampleRate"
+prefLabel = "sample rate"
+definition = "associates a sample rate value to a uniform sampling map"
+range = ["http://www.w3.org/2001/XMLSchema#int"]
+characteristics = ["functional"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#start"
+prefLabel = "begins at"
+definition = "refers to the beginning of a time interval, through an explicit datatype. time:hasBeginning can be used as well, if you want to associate the beginning of the interval to an explicit time point resource"
+domain = ["http://purl.org/NET/c4dm/timeline.owl#Interval"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#startedBy"
+prefLabel = "startedBy"
+equivalentProperty = ["http://www.w3.org/2006/time#intervalStartedBy"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#starts"
+prefLabel = "starts"
+equivalentProperty = ["http://www.w3.org/2006/time#intervalStarts"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#timeline"
+prefLabel = "on timeline"
+definition = "Relates an interval or an instant to the timeline on which it is defined. The 29th of August, 2007 would be linked through this property to the universal timeline, whereas \"from 2s to 5s on this particular signal\" would be defined on the signal' timeline."
+range = ["http://purl.org/NET/c4dm/timeline.owl#TimeLine"]
+characteristics = ["functional"]
+
+[[property]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#windowLength"
+prefLabel = "window length"
+definition = "window length, associated to a uniform windowing map"
+range = ["http://www.w3.org/2001/XMLSchema#int"]
+characteristics = ["functional"]

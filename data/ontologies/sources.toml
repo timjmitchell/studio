@@ -91,3 +91,14 @@ fetched = 2026-12-11
 format = "rdf-xml"
 scope = ["terms:Event,Factor,Product,agent,factor,literal_factor,place,product,sub_event,time"]
 prefix = "event"
+
+[[ontology]]
+id = "timeline"
+name = "The Timeline Ontology"
+url = "https://raw.githubusercontent.com/motools/timelineontology/3528020fcd444b4d763bfdb9afb3bae6fa81413d/rdf/timeline.rdf"
+licence = "Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/), stated in the specification (doc/1-intro.htm in the same repository) for the ontology and its documentation in RDF"
+version = "motools/timelineontology commit 3528020 (2014-12-04); the same terms, labels and definitions as the file purl.org/NET/c4dm/timeline.owl served in 2022 (Wayback Machine)"
+fetched = 2026-12-11
+format = "rdf-xml"
+scope = ["all"]
+prefix = "tl"

@@ -1,0 +1,16 @@
+The original file in this folder, timeline.rdf, is copied unmodified from the Timeline
+Ontology's repository. terms.toml is derived from it.
+
+Source:    The Timeline Ontology
+Original:  https://github.com/motools/timelineontology/blob/3528020fcd444b4d763bfdb9afb3bae6fa81413d/rdf/timeline.rdf
+sha256:    1689facd09e77baeadbddcc455b30551890473efa41c0bddb8f1d42ca07f9154
+Namespace: http://purl.org/NET/c4dm/timeline.owl# (the namespace no longer resolves)
+
+Copyright © 2007 Yves Raimond and Samer Abdallah, Centre for Digital Music, Queen Mary,
+University of London.
+
+Licensed under a Creative Commons Attribution 3.0 licence:
+https://creativecommons.org/licenses/by/3.0/, as the specification states for "the Timeline
+Ontology and accompanying documentation in RDF".
+
+Changes: none to the original file. terms.toml holds all its terms, reformatted as TOML.
