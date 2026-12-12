@@ -12,7 +12,7 @@ scope = ["all"]
 [provenance]
 wasDerivedFrom = "https://raw.githubusercontent.com/motools/timelineontology/3528020fcd444b4d763bfdb9afb3bae6fa81413d/rdf/timeline.rdf"
 used = ["data/ontologies/timeline/timeline.rdf"]
-generatedAtTime = 2026-12-11T17:58:35
+generatedAtTime = 2026-12-11T18:05:31
 wasAttributedTo = "agent:ontology-import"
 actedOnBehalfOf = "Tim"
 wasGeneratedBy = "run:ontology-import/2026-12-11-mo"
@@ -408,6 +408,12 @@ prefLabel = "on timeline"
 definition = "Relates an interval or an instant to the timeline on which it is defined. The 29th of August, 2007 would be linked through this property to the universal timeline, whereas \"from 2s to 5s on this particular signal\" would be defined on the signal' timeline."
 range = ["http://purl.org/NET/c4dm/timeline.owl#TimeLine"]
 characteristics = ["functional"]
+
+[[individual]]
+uri = "http://purl.org/NET/c4dm/timeline.owl#universaltimeline"
+prefLabel = "the universal time line"
+definition = "this is the `universal' time line -- can adress time intervals on it using date/dateTime -- UTC"
+type = ["http://purl.org/NET/c4dm/timeline.owl#PhysicalTimeLine"]
 
 [[property]]
 uri = "http://purl.org/NET/c4dm/timeline.owl#windowLength"
