@@ -63,8 +63,9 @@ the project's licence.
 
 ## 4. Which concepts.toml matches resolve
 
-concepts.toml has 36 distinct `match` terms under the ten Queen Mary prefixes. 23 resolve to an
-imported term. The 13 that don't are these:
+concepts.toml had 36 distinct `match` terms under the ten Queen Mary prefixes when the session
+started. 23 resolved to an imported term, and 24 do since `region` was corrected (§7). The 13
+that didn't are these:
 
 - The 11 Studio Ontology terms, `studio:`, `device:`, `mixer:` and `con:`, have no file.
 - `multitrack:Clip` isn't in the file. The term is `multitrack:MediaClip`.
