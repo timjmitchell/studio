@@ -7,12 +7,12 @@
 id = "mo"
 prefix = "mo"
 namespace = ["http://purl.org/ontology/mo/"]
-scope = ["terms:AnalogSignal,Arrangement,Arranger,AudioFile,Composer,Composition,Conductor,DigitalSignal,Instrument,Instrumentation,Libretto,Listener,Lyrics,Medium,Movement,MusicArtist,MusicalExpression,MusicalItem,MusicalWork,Orchestration,Performance,Performer,Recording,RecordingSession,Score,Signal,SignalGroup,Sound,SoundEngineer,Transcription,arranged_in,arrangement_of,bitsPerSample,bpm,channels,composed_in,composer,conducted,conductor,derived_from,encodes,engineer,engineered,headliner,instrument,key,level,listened,listener,lyrics,meter,movement,movement_number,opus,performance_of,performed,performed_in,performer,produced_score,produced_signal,produced_signal_group,produced_sound,produced_work,recorded_as,recorded_in,recording_of,records,sample_rate,sampled_version,sampled_version_of,singer,tempo,text"]
+scope = ["terms:AnalogSignal,Arrangement,Arranger,AudioFile,Composer,Composition,Conductor,DigitalSignal,Instrument,Instrumentation,Libretto,Listener,Lyrics,Medium,Movement,MusicArtist,MusicalExpression,MusicalItem,MusicalWork,Orchestration,Performance,Performer,Recording,RecordingSession,Score,Signal,SignalGroup,Sound,SoundEngineer,Transcription,arranged_in,arrangement_of,bitsPerSample,bpm,channels,composed_in,composer,conducted,conductor,derived_from,encodes,engineer,engineered,headliner,instrument,key,level,listened,listener,lyrics,meter,movement,movement_number,opus,performance_of,performed,performed_in,performer,produced_score,produced_signal,produced_signal_group,produced_sound,produced_work,recorded_as,recorded_in,recording_of,records,sample_rate,sampled_version,sampled_version_of,singer,tempo,text,media_type"]
 
 [provenance]
 wasDerivedFrom = "https://raw.githubusercontent.com/motools/musicontology/e36df9f9c8c6ea63e6ebcda4aef7f0833cb5c8ae/rdf/musicontology.rdfs"
 used = ["data/ontologies/mo/musicontology.rdfs"]
-generatedAtTime = 2026-12-11T17:33:53
+generatedAtTime = 2026-12-11T18:36:40
 wasAttributedTo = "agent:ontology-import"
 actedOnBehalfOf = "Tim"
 wasGeneratedBy = "run:ontology-import/2026-12-11-mo"
@@ -346,6 +346,14 @@ prefLabel = "lyrics"
 definition = "Associates lyrics with a musical work"
 domain = ["http://purl.org/ontology/mo/MusicalWork"]
 range = ["http://purl.org/ontology/mo/Lyrics"]
+
+[[property]]
+uri = "http://purl.org/ontology/mo/media_type"
+prefLabel = "has media type"
+definition = "The mediatype (file format or MIME type, or physical medium) of a musical manifestation, e.g. a MP3, CD or vinyl."
+subPropertyOf = ["http://purl.org/dc/terms/format"]
+domain = ["http://purl.org/ontology/mo/MusicalManifestation"]
+range = ["http://purl.org/dc/terms/MediaType"]
 
 [[property]]
 uri = "http://purl.org/ontology/mo/meter"
