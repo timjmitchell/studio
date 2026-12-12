@@ -23,6 +23,9 @@ Usage:
     uv run scripts/ontologies.py show FILE|ID TERM
         one term, named by local name or exact label: its fields, every chain of parents to the
         top, and its children, each with its label; for drilling into a source's hierarchy
+    uv run scripts/ontologies.py compare A B
+        compare two copies of one source (a repository's and an archive's) term by term: kind,
+        label, parents, definition and an individual's type; exit 1 if they differ
     uv run scripts/ontologies.py extract ID [--scope SCOPE ...] [--run RUN]
         write data/ontologies/<id>/terms.toml for the chosen scope; with no --scope it uses
         the registry's scope. RUN is the run id for wasGeneratedBy. Classes and concepts become
@@ -753,6 +756,35 @@ def cmd_list(_args) -> int:
     return 0
 
 
+def cmd_compare(args) -> int:
+    """Two copies of one source, term by term: kind, label, parents, definition and, for an
+    individual, its type. Exit 1 if they differ."""
+    def rows(path: Path) -> dict:
+        g = load_graph([resolve(path)])
+        src = Source(g)
+        out = {}
+        for t in src.terms:
+            if src.kind[t] == "ontology":
+                continue
+            types = sorted(str(o) for o in g.objects(t, RDF.type) if isinstance(o, URIRef)) if src.kind[t] == "individual" else []
+            out[str(t)] = {"kind": src.kind[t], "label": text(g, t, LABELS), "parents": [str(p) for p in src.parents[t]],
+                           "definition": " ".join(text(g, t, DEFINITIONS).split()), "type": types}
+        return out
+    a, b = rows(args.a), rows(args.b)
+    only_a, only_b = sorted(a.keys() - b.keys()), sorted(b.keys() - a.keys())
+    changed = {t: [f for f in a[t] if a[t][f] != b[t][f]] for t in sorted(a.keys() & b.keys())}
+    changed = {t: fs for t, fs in changed.items() if fs}
+    print(f"{len(a)} terms in {args.a}, {len(b)} in {args.b}; {len(a.keys() & b.keys()) - len(changed)} the same")
+    for t in only_a:
+        print(f"  only in the first: {t}")
+    for t in only_b:
+        print(f"  only in the second: {t}")
+    for t, fs in changed.items():
+        for f in fs:
+            print(f"  {t} {f}:\n    first:  {str(a[t][f])[:200]}\n    second: {str(b[t][f])[:200]}")
+    return 1 if only_a or only_b or changed else 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -768,6 +800,9 @@ def main() -> int:
     sh = sub.add_parser("show")
     sh.add_argument("source")
     sh.add_argument("term")
+    c = sub.add_parser("compare")
+    c.add_argument("a")
+    c.add_argument("b")
     x = sub.add_parser("extract")
     x.add_argument("id")
     x.add_argument("--scope", action="append")
@@ -775,7 +810,8 @@ def main() -> int:
     args = ap.parse_args()
     if args.cmd == "fetch" and args.url and not args.dest:
         ap.error("--url needs --dest")
-    return {"list": cmd_list, "fetch": cmd_fetch, "analyse": cmd_analyse, "extract": cmd_extract, "show": cmd_show}[args.cmd](args)
+    return {"list": cmd_list, "fetch": cmd_fetch, "analyse": cmd_analyse, "extract": cmd_extract, "show": cmd_show,
+            "compare": cmd_compare}[args.cmd](args)
 
 
 if __name__ == "__main__":
