@@ -94,7 +94,8 @@ request. The plan behind this skill is
    1. what kind of source it is, machinery for vocabularies (labels, mappings, provenance) or
       terms of a domain (music, instruments, the studio), and what importing it lets the studio's
       data or checks do;
-   2. the counts by kind and by judgement, and the share in scope;
+   2. the counts by kind and by judgement. For a source of domain terms, report the judgements as
+      where curation would start, not as a share of the source in scope;
    3. examples of each judgement. For a source with a hierarchy, also trace one or two of the
       items the studio names through it with `uv run scripts/ontologies.py show FILE TERM`,
       which prints every chain of parents to the top, so Tim can judge the source's own
