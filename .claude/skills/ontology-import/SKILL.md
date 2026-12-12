@@ -90,6 +90,10 @@ request. The plan behind this skill is
    copyright notice or the document's status. When the original file also holds parts under
    another licence, such as MusicBrainz's tags and annotations in its CC0 dump, say so in the
    report, ask Tim whether to keep the file unmodified, and cover each licence in the NOTICE.
+   When neither the file nor its specification states a licence, look for the licence its
+   repository or project declares, such as a SourceForge project's, and say how coarse it is.
+   Offer Tim three choices: import the file under that licence, keep only `terms.toml`, or skip
+   the source.
 8. Report to Tim in chat, one question at a time, and wait for his answer to each:
    1. what kind of source it is, machinery for vocabularies (labels, mappings, provenance) or
       terms of a domain (music, instruments, the studio), and what importing it lets the studio's
