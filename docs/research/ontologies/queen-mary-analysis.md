@@ -117,7 +117,7 @@ and it imports MO from a path on its author's own computer. The scope is all 30 
 ## 6. Tim's design notes
 
 The walk-through settled several points for the controlled vocabulary. They are notes for the
-ontology model, and nothing in `docs/ontology/` was changed.
+ontology model, which wasn't changed.
 
 - A **recording** is the artefact, an audio file (MIDI comes later). The act of recording isn't
   worth a name. What adds value is naming the transformation by what happens, such as an overdub,
@@ -144,7 +144,8 @@ in more detail (playback, monitoring, transport), so the question may not matter
 
 ## 7. Corrections for concepts.toml
 
-These came out of the analysis, for the vocabulary work. None was made in this session.
+These came out of the analysis. Tim approved the first four in the run review, and they were made
+in commit `302642a`. The fifth stays open.
 
 - `timeline` matches `tl:OriginMap`, which was a misunderstanding. It should match `tl:TimeLine`.
 - `region` matches `multitrack:Clip`, which doesn't exist. It should match `multitrack:MediaClip`.
@@ -152,7 +153,7 @@ These came out of the analysis, for the vocabulary work. None was made in this s
 - The header gives the Studio Ontology's prefixes as `studio:`, `device:`, `con:`, `mixer:` and
   `multitrack:`. Its namespaces are under `http://purl.org/ontology/studio/` (`studio/device/`,
   `studio/mixer/`, `studio/multitrack#`), and only Multitrack's file was found.
-- `mo:media_type` won't resolve unless MO's scope adds it.
+- `mo:media_type` won't resolve unless MO's scope adds it. This one is open.
 
 ## 8. Collisions
 
