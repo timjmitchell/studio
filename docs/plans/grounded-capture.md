@@ -362,7 +362,7 @@ have separate checklists, so sessions running side by side don't edit the same l
     device, connectivity, mixer, microphone, signal-processing, edit or studio modules exists
     anywhere searched. MO, Event, Timeline and Chord are CC BY; Keys and Multitrack state no
     licence and are kept under the motools SourceForge project's BSD License, at Tim's choice.
-    Scopes: MO's production workflow (73 of 239, without the release layer), Event without its
+    Scopes: MO's production workflow (74 of 239, without the release layer, with `media_type`), Event without its
     inverses (10 of 21), and all of Timeline (66), Keys (53), Chord (61, with its notes) and
     Multitrack (30). `extract` now writes individuals (keys, notes, chord qualities). Tim judged
     the scope on each source's merits, not on matches. The walk-through produced his definitions
@@ -371,9 +371,8 @@ have separate checklists, so sessions running side by side don't edit the same l
     run needed seven skill changes and three script changes, so the skill is still a draft. The
     record is `data/runs/ontology-import/2026-12-11-mo.toml`.
 - [ ] `vocab.py check` resolves concepts.toml matches against the local terms, and the count is noted here
-  - 2026-12-11 · SD · not started. After SD, 24 of the 36 distinct Queen Mary match terms in
-    concepts.toml have a local term. The 12 that don't are the 11 Studio Ontology terms with no
-    file and `mo:media_type`, which is outside MO's scope.
+  - 2026-12-11 · SD · not started. After SD, 25 of the 36 distinct Queen Mary match terms in
+    concepts.toml have a local term. The 11 that don't are the Studio Ontology terms with no file.
 
 ### 7.2 device-capture tools
 

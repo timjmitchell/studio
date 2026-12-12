@@ -64,12 +64,13 @@ the project's licence.
 ## 4. Which concepts.toml matches resolve
 
 concepts.toml had 36 distinct `match` terms under the ten Queen Mary prefixes when the session
-started. 23 resolved to an imported term, and 24 do since `region` was corrected (§7). The 13
-that didn't are these:
+started. 23 resolved to an imported term at first, and 25 do after the corrections in §7. The 13
+that didn't at first are these:
 
 - The 11 Studio Ontology terms, `studio:`, `device:`, `mixer:` and `con:`, have no file.
 - `multitrack:Clip` isn't in the file. The term is `multitrack:MediaClip`.
-- `mo:media_type`, matched by `format`, is a level 1 MO term, outside the scope Tim chose.
+- `mo:media_type`, matched by `format`, is a level 1 MO term. Tim added it to the scope in the
+  run review.
 
 ## 5. What each source is, and the scope
 
@@ -82,8 +83,8 @@ level: level 1 is editorial and release information, level 2 is the production w
 judged the production workflow useful. The scope is level 2, the level 1 terms the chain ends in
 (`MusicalExpression`, `Signal`, `SignalGroup`, `derived_from`), the artefact link (`AudioFile`,
 `Medium`, `MusicalItem`, `encodes`), `MusicArtist`, `sample_rate`, `bitsPerSample`, `channels`
-and `level`. Tim dropped the release-leaning level 2 terms (`Festival`, `Show`, `Genre`, `genre`,
-`PublishedScore`, `PublishedLyrics`, `PublishedLibretto`, `event_homepage`). That is 73 of 239
+`level` and, after the run review, `media_type`. Tim dropped the release-leaning level 2 terms (`Festival`, `Show`, `Genre`, `genre`,
+`PublishedScore`, `PublishedLyrics`, `PublishedLibretto`, `event_homepage`). That is 74 of 239
 terms. The 21 deprecated camelCase aliases are out. Tim keeps the taxonomy provisionally, and may
 drop it if it conflicts with what the studio's own work finds.
 
@@ -145,16 +146,18 @@ in more detail (playback, monitoring, transport), so the question may not matter
 
 ## 7. Corrections for concepts.toml
 
-These came out of the analysis. Tim approved the first four in the run review, and they were made
-in commit `302642a`. The fifth stays open.
+These came out of the analysis. Tim approved all five in the run review. The first four were made
+in commit `302642a`, and the fifth in `45b066c`. Tim then kept "sound" as an alt label on
+`preset` (`6b875f5`), because it is a good everyday label for a patch.
 
 - `timeline` matches `tl:OriginMap`, which was a misunderstanding. It should match `tl:TimeLine`.
 - `region` matches `multitrack:Clip`, which doesn't exist. It should match `multitrack:MediaClip`.
-- "sound" is an alt label on `signal` and on `preset`. Neither fits Tim's definition of sound.
+- "sound" is an alt label on `signal`, where it doesn't fit Tim's definition of sound. It stays on
+  `preset`, where it means a patch.
 - The header gives the Studio Ontology's prefixes as `studio:`, `device:`, `con:`, `mixer:` and
   `multitrack:`. Its namespaces are under `http://purl.org/ontology/studio/` (`studio/device/`,
   `studio/mixer/`, `studio/multitrack#`), and only Multitrack's file was found.
-- `mo:media_type` won't resolve unless MO's scope adds it. This one is open.
+- `mo:media_type` didn't resolve, because it was outside MO's scope. MO's scope now adds it.
 
 ## 8. Collisions
 
