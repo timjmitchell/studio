@@ -25,7 +25,9 @@ Usage:
         top, and its children, each with its label; for drilling into a source's hierarchy
     uv run scripts/ontologies.py extract ID [--scope SCOPE ...] [--run RUN]
         write data/ontologies/<id>/terms.toml for the chosen scope; with no --scope it uses
-        the registry's scope. RUN is the run id for wasGeneratedBy
+        the registry's scope. RUN is the run id for wasGeneratedBy. Classes and concepts become
+        [[concept]], properties [[property]], and individuals (Keys' CMajor, Chord's min7)
+        [[individual]], with their type and their values for the properties in scope
     uv run scripts/ontologies.py extract FILE --scope SCOPE [...]
         a dry run on a download that isn't registered yet: list the terms the scope selects,
         by kind and local name, and write nothing
@@ -368,6 +370,8 @@ class Source:
             self.ns = sorted(n for n in counts if n.rstrip("#/:") in onts)
             if not self.ns and counts:
                 self.ns = [counts.most_common(1)[0][0]]
+            # A namespace under a chosen one counts too: Chord keeps its notes in chord/note/.
+            self.ns = sorted({n for n in counts for m in self.ns if n == m or n.startswith(m.rstrip("#"))})
         # A default xmlns ("") doesn't count as a prefix: Timeline and Keys bind only that.
         bound = {str(n) for p, n in g.namespaces() if p}
         preferred = {str(o).rstrip("#/:"): str(v) for o in g.subjects(RDF.type, OWL.Ontology)
@@ -541,6 +545,8 @@ def cmd_show(args) -> int:
 
     print(f"{name(t)} ({src.kind[t]})")
     print(f"  uri: {t}")
+    if src.kind[t] == "individual":
+        print(f"  type: {', '.join(sorted(name(o) for o in g.objects(t, RDF.type) if isinstance(o, URIRef))) or 'none'}")
     for p in sorted({p for _, p, _ in g.triples((t, None, None))} - {RDF.type}, key=str):
         vals = sorted(str(o) if isinstance(o, Literal) else name(o) for o in g.objects(t, p) if not isinstance(o, BNode))
         if vals and p not in (SKOS.broader, RDFS.subClassOf, RDFS.subPropertyOf):
@@ -635,6 +641,24 @@ def dry_run(path: Path, scope: list[str]) -> int:
     return 0
 
 
+def individual(g: Graph, t, chosen: set) -> list[str]:
+    """One [[individual]]: its type, and its values for the properties in scope. A value that is
+    an anonymous node (Chord's interval formulas) is left out: only named terms and literals."""
+    lines = ["", "[[individual]]", f"uri = {toml_str(t)}",
+             f"prefLabel = {toml_str(text(g, t, LABELS) or split(str(t))[1])}"]
+    if d := text(g, t, (SKOS.definition, RDFS.comment, DCT.description)):
+        lines.append(f"definition = {toml_str(d)}")
+    if types := sorted(o for o in g.objects(t, RDF.type) if isinstance(o, URIRef) and o != OWL.NamedIndividual):
+        lines.append(f"type = {toml_list(types)}")
+    vals = {}
+    for p in sorted({p for p in g.predicates(t, None) if p in chosen}, key=str):
+        if v := sorted(str(o) for o in g.objects(t, p) if not isinstance(o, BNode)):
+            vals[split(str(p))[1]] = v
+    if vals:
+        lines.append("properties = { " + ", ".join(f"{toml_str(k)} = {toml_list(v)}" for k, v in vals.items()) + " }")
+    return lines
+
+
 def cmd_extract(args) -> int:
     if Path(args.id).expanduser().is_file():
         if not args.scope:
@@ -674,6 +698,9 @@ def cmd_extract(args) -> int:
     ]
     for t in chosen:
         k = src.kind[t]
+        if k == "individual":
+            lines += individual(g, t, set(chosen))
+            continue
         if k not in ("class", "concept", "property"):
             continue
         table = "property" if k == "property" else "concept"
@@ -711,8 +738,10 @@ def cmd_extract(args) -> int:
     out = ONTOLOGIES / e["id"] / "terms.toml"
     out.write_text("\n".join(lines) + "\n")
     tomllib.loads(out.read_text())  # the file must parse
-    n = Counter("property" if src.kind[t] == "property" else "concept" for t in chosen if src.kind[t] in ("class", "concept", "property"))
-    print(f"wrote {out.relative_to(ROOT)}: {n['concept']} concepts, {n['property']} properties, scope {scope}")
+    n = Counter({"property": "property", "individual": "individual"}.get(src.kind[t], "concept") for t in chosen
+                if src.kind[t] in ("class", "concept", "property", "individual"))
+    print(f"wrote {out.relative_to(ROOT)}: {n['concept']} concepts, {n['property']} properties, "
+          f"{n['individual']} individuals, scope {scope}")
     return 0
 
 

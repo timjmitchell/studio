@@ -68,8 +68,10 @@ The import brings in only the scope Tim chose.
 - `uv run scripts/ontologies.py extract ID --scope …` writes `data/ontologies/<id>/terms.toml`.
   It holds one `[[concept]]` per class or concept, with `uri`, `prefLabel`, `definition` and
   `broader`, and one `[[property]]` per property, with `subPropertyOf`, `domain`, `range`,
-  `inverseOf` and `characteristics` where the source gives them, for the chosen scope only. A
-  property also carries `required`, `multivalued` and `values` (the values it allows), and a term
+  `inverseOf` and `characteristics` where the source gives them, and one `[[individual]]` per
+  individual, such as a key or a chord quality, with its `type` and its `properties`: its values
+  for the properties in scope, as named terms or literals, leaving out anonymous parts such as
+  Chord's interval formulas. All of this is for the chosen scope only. A property also carries `required`, `multivalued` and `values` (the values it allows), and a term
   carries `equivalentProperty` or `equivalentClass` for a URI it borrows, where the source gives
   them.
   - It uses `rdflib` for RDF. It reads a LinkML schema, such as the SSSOM spec's own YAML, into
@@ -422,3 +424,9 @@ have separate checklists, so sessions running side by side don't edit the same l
   no RDF. `terms.toml` gains `altLabel` and `exactMatch`, a scope can name a term by its label,
   and `show ID TERM` prints one term with its parent chains. Tim agreed on 2026-12-11. Changed
   §1.2.
+- 2026-12-11 · SD · `terms.toml` gains `[[individual]]`, with `type` and `properties`, because
+  the Keys and Chord ontologies hold most of their terms as individuals (keys, notes, chord
+  qualities), and `extract` dropped them. Each individual is its own entry; its links to other
+  named terms are kept, and anonymous nested parts (Chord's interval formulas) are left out. The
+  analysis counts a namespace under the source's own, as Chord's notes are in `chord/note/`. Tim
+  agreed on 2026-12-11. Changed §1.2.
