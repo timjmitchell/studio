@@ -1,0 +1,18 @@
+The original file in this folder, keys.owl, is copied unmodified from the Keys Ontology's
+repository. terms.toml is derived from it.
+
+Source:    The Keys Ontology
+Original:  https://github.com/motools/keysontology/blob/130976cb4eafdb370d5a4fff149799e0082ac4aa/rdf/keys.owl
+sha256:    ea80da8e3e9c4a3ce2b1a7a6ddb99400f2dbc692e15fdbaf2147c943bc29dab0
+Namespace: http://purl.org/NET/c4dm/keys.owl# (the namespace no longer resolves)
+
+Author: Yves Raimond, Centre for Digital Music, Queen Mary, University of London (the file's
+commits, 2007).
+
+Licence: the file states no licence, and neither does its GitHub repository or namespace. It
+was published in the Music Ontology tools project on SourceForge (motools, in keys/), which
+declares a BSD License for its repository: https://sourceforge.net/projects/motools/. The
+project doesn't name the BSD variant. This copy is kept under that licence, with this notice
+and the author's credit retained.
+
+Changes: none to the original file. terms.toml holds all its terms, reformatted as TOML.

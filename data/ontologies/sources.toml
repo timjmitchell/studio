@@ -102,3 +102,14 @@ fetched = 2026-12-11
 format = "rdf-xml"
 scope = ["all"]
 prefix = "tl"
+
+[[ontology]]
+id = "keys"
+name = "The Keys Ontology"
+url = "https://raw.githubusercontent.com/motools/keysontology/130976cb4eafdb370d5a4fff149799e0082ac4aa/rdf/keys.owl"
+licence = "BSD License, the licence the motools SourceForge project declares for its repository (https://sourceforge.net/projects/motools/), which held this file in keys/; the file, its GitHub repository and the namespace state none, and the BSD variant isn't named"
+version = "motools/keysontology commit 130976c (2011-10-12; the ontology last changed 2007-10-29); the same terms and values as the file purl.org/NET/c4dm/keys.owl served in 2021 (Wayback Machine)"
+fetched = 2026-12-11
+format = "rdf-xml"
+scope = ["all"]
+prefix = "keys"
