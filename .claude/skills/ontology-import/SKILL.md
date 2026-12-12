@@ -50,6 +50,13 @@ request. The plan behind this skill is
    more than one version, such as a release, a pre-release and a moving main branch, pick the
    one the studio's tools will check against, such as the version a validator pins, and use a
    tag's URL, not a branch's, so the file can't change under the registry.
+   When the publisher's site no longer serves the file, look for copies: the namespace's PURL and
+   where it redirects, the publisher's code repositories, LOV
+   (`lov.linkeddata.es/dataset/lov/vocabs/<prefix>`) and the Wayback Machine's CDX API. Send
+   archives a generic User-Agent, keep to their rate limit, and stop when they refuse. Take the
+   copy from a repository, pinned by commit, and check it against a copy of what the namespace
+   served (a Wayback capture or LOV's harvest). List every place looked and what it gave, and
+   record a source that isn't found as not found, without rebuilding it from papers.
 3. Run `uv run scripts/ontologies.py fetch --url URL --dest <scratchpad>/ontologies/<id>/` for each
    file. Give each file its own new folder.
 4. Run `uv run scripts/ontologies.py analyse FILE [FILE …]`. It gives the counts, the branches of
