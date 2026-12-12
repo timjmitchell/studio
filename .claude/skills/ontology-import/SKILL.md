@@ -135,7 +135,11 @@ request. The plan behind this skill is
 10. Ask Tim whether to keep the analysis. When he says yes, save it to
     `docs/research/ontologies/<id>-analysis.md`, with your judgements added to the script's table.
     For a source with hundreds of terms, keep the judged rows that aren't `out-of-scope`,
-    summarise the rest, and give the `analyse ID` command that regenerates the full table.
+    summarise the rest, and give the `analyse ID` command that regenerates the full table. Give
+    the analysis a section for the decisions Tim made about his own vocabulary during the
+    walk-through, such as a definition or an open question, and one for the corrections it found
+    for concepts.toml. Change neither concepts.toml nor the ontology model in this step.
+    Sources found and judged together, such as one publisher's family, share one file.
 11. Follow the run review in [run-review.md](../_includes/run-review.md). Its target is the first
     source's id. Add these lines to the record's `rec` list:
     - your recommended scope for each source. It is `acted`, with the import's commit, when Tim
